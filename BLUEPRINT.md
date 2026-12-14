@@ -297,7 +297,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_of_contDiffOn
 - prose: g C^∞ on {0}ᶜ ⇒ homExt g C^∞ on {0}ᶜ (x ↦ ‖x‖⁻¹x is C^∞ off 0 and maps into the sphere ⊆ {0}ᶜ).
 - citation aid: DG@260d78bd Radial.lean fderiv_normalize_apply (REUSE §2.1); Mathlib contDiffAt_norm, ContDiffOn.comp.
-- status: leaf · parents: [eq-affine-of-energy-le, energy-defect-ge] · audit: ac NO
+- status: leaf · parents: [eq-affine-of-energy-le, energy-defect-ge, energy-split-firstharmonic] · audit: ac NO
 
 #### eq:all subtree (energy-le-three-c-d3)
 
