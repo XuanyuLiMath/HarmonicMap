@@ -365,23 +365,53 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-pythagoras
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.sphere_pythagoras
 - prose: ∫‖u‖² − ‖ū‖² = ∫‖v‖² + ∫‖w‖² for u = ū + v + w (the paper's c = s + (c − s)).
-- status: pending (Stage C wave 2) · parents: [energy-defect-ge]
-- children (tentative): [isprobability-spheremeasure, firstharmonic-projection, firstharmonic-residual-moments,
-  firstharmonic-inner-residual-zero]
+- status: pending (non-leaf) · parents: [energy-defect-ge]
+- children: [isprobability-spheremeasure, firstharmonic-projection, firstharmonic-residual-moments,
+  firstharmonic-inner-residual-zero, continuous-sphere-restrict, integrable-sphere-of-continuous]
+- sketch: pointwise ‖ū+v+w‖² = ‖ū‖²+‖v‖²+‖w‖²+2⟪ū,v⟫+2⟪ū,w⟫+2⟪v,w⟫ (norm_add_sq_real, inner_add_left); every term
+  continuous on the compact sphere ⇒ integrable (integrable-sphere-of-continuous); integral_add; ∫‖ū‖² = ‖ū‖²
+  (probability); ∫⟪ū,v⟫ = ⟪ū,∫v⟫ = 0, ∫⟪ū,w⟫ = 0, ∫⟪v,w⟫ = 0 (three children); ring. (Wave 2b: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
+
+### integrable-sphere-of-continuous
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
+- prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
+  (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero] · audit: ac NO
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
 - prose: E = d∫‖v‖² + ∫|∇w|² (ū constant; ∫|∇v|² = d∫‖v‖² and ∫⟨∇v,∇w⟩ = d∫⟪v,w⟫ = 0 via Green + λ₁ = d).
-- status: pending (Stage C wave 2) · parents: [energy-defect-ge]
-- children (tentative): [gradnormsq-add, sphere-green-identity, laplacian-homext-linear, firstharmonic-inner-residual-zero,
-  contdiffon-homext-of-contdiffon]
+- status: pending (non-leaf) · parents: [energy-defect-ge]
+- children: [gradnormsq-const-add, gradnormsq-add, gradinner-self, continuouson-gradinner,
+  integrable-sphere-of-continuouson-density, sphere-green-identity, laplacian-homext-linear,
+  firstharmonic-inner-residual-zero, contdiffon-homext-of-contdiffon]
+- sketch: off 0, homExt u = ū + (homExt v + homExt w); gradnormsq-const-add drops ū; gradnormsq-add (differentiability
+  from contdiffon-homext-of-contdiffon) gives |∇v|² + 2⟨∇v,∇w⟩ + |∇w|²; densities continuous off 0 (continuouson-gradinner
+  + gradinner-self) ⇒ integrable (integrable-sphere-of-continuouson-density); ∫|∇v|² = −∫⟪Δ homExt v, v⟫ = d∫‖v‖²
+  (sphere-green-identity, laplacian-homext-linear); cross term = d∫⟪v,w⟫ = 0 (firstharmonic-inner-residual-zero); ring.
+  (Wave 2b: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
+
+### gradnormsq-const-add
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_const_add
+- prose: |∇(c + f)|² = |∇f|² (fderiv_const_add).
+- status: leaf · parents: [energy-split-firstharmonic] · audit: ac NO
+
+### gradinner-self
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
+- prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
+- status: leaf · parents: [energy-split-firstharmonic] · audit: ac NO
+
+### integrable-sphere-of-continuouson-density
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
+- prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
+- status: leaf · parents: [energy-split-firstharmonic] · audit: ac NO
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
 - prose: ∫w = 0 and ∫⟪ξ,a⟫•w = 0 for w = u − ū − v (exactly spectral-gap's h0, h1).
-- status: pending (non-leaf) · parents: [energy-defect-ge, sphere-pythagoras]
+- status: pending (non-leaf) · parents: [energy-defect-ge, sphere-pythagoras, firstharmonic-inner-residual-zero]
 - children: [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure, continuous-sphere-restrict]
 - sketch: continuous ⇒ integrable on the compact sphere subtype (σ finite). Part 1: ∫(u − ū − v) = ū − ū − 0
   (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
@@ -390,11 +420,13 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### firstharmonic-inner-residual-zero
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_inner_residual_zero
-- prose: ∫⟪v, u − ū − v⟫ dσ = 0 (Π₁ is a self-adjoint idempotent L² projection; both ∫⟪v,u⟫ and ∫‖v‖² equal
-  (d+1)∬⟪η,ξ⟫⟪u η, u ξ⟫ by sphere-inner-moment). Shared by sphere-pythagoras and energy-split-firstharmonic.
-- status: pending (Stage C wave 2; proposed by the energy-defect-ge expansion) · parents: [sphere-pythagoras,
-  energy-split-firstharmonic]
-- children (tentative): [sphere-inner-moment, firstharmonic-projection]
+- prose: ∫⟪v, u − ū − v⟫ dσ = 0. Shared by sphere-pythagoras and energy-split-firstharmonic.
+- status: pending (non-leaf) · parents: [sphere-pythagoras, energy-split-firstharmonic]
+- children: [firstharmonic-residual-moments, continuous-sphere-restrict, integrable-sphere-of-continuous]
+- sketch: v linear ⇒ v ξ = ∑ᵢ⟪eᵢ,ξ⟫ v eᵢ (stdOrthonormalBasis sum_repr'); ⟪v ξ, w ξ⟫ = ∑ᵢ⟪v eᵢ, ⟪eᵢ,ξ⟫•w ξ⟫;
+  integrable (continuity + integrable-sphere-of-continuous); integral_finsetSum + integral_inner give
+  ∑ᵢ⟪v eᵢ, ∫⟪ξ,eᵢ⟫•w⟫ = 0 by firstharmonic-residual-moments part 2. (Wave 2b: glue elaborated green; replaces the earlier
+  double-integral plan via sphere-inner-moment.)
 - audit: ds NO · ac NO · gc NO
 
 ### isprobability-spheremeasure
@@ -410,13 +442,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
 - prose: ∫⟪ξ,a⟫⟪ξ,b⟫ dσ = ⟪a,b⟫/(d+1). Same port aid as sphere-inner-mean-zero.
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-inner-residual-zero] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection] · audit: ac NO
 
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
 - prose: ∫ v dσ = 0 and ∫⟪ξ,a⟫ v = ∫⟪ξ,a⟫ u for v = firstHarmonic u.
-- status: pending (non-leaf) · parents: [sphere-pythagoras, firstharmonic-residual-moments,
-  firstharmonic-inner-residual-zero]
+- status: pending (non-leaf) · parents: [sphere-pythagoras, firstharmonic-residual-moments]
 - children: [firstharmonic-apply, continuous-sphere-restrict, sphere-inner-mean-zero, sphere-inner-moment,
   isprobability-spheremeasure]
 - sketch: expand v ξ = (d+1)∫⟪η,ξ⟫u(η) (firstharmonic-apply; continuity from continuous-sphere-restrict); every integrand
@@ -434,7 +465,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -572,7 +603,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: leaf · parents: [sphere-green-identity] · audit: ac NO
+- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic] · audit: ac NO
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn

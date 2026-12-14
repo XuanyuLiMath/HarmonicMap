@@ -15,6 +15,18 @@ open scoped RealInnerProductSpace
 
 namespace HarmonicMap
 
+/-- On the diagonal, the polarized gradient inner product is the Dirichlet density. -/
+theorem gradInner_self {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (f : E → F) (x : E) : gradInner f f x = gradNormSq f x := by
+  sorry
+
+/-- Adding a constant does not change the Dirichlet density. -/
+theorem gradNormSq_const_add {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (c : F) (f : E → F) : gradNormSq (fun x => c + f x) = gradNormSq f := by
+  sorry
+
 /-- Pointwise polarization of `gradNormSq` for a sum. -/
 theorem gradNormSq_add {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

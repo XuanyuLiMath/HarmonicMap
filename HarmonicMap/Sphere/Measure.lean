@@ -29,6 +29,22 @@ theorem vanish_of_integral_normSq_zero (d : ℕ) {F : Type*} [NormedAddCommGroup
     ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1, g ξ = 0 := by
   sorry
 
+/-- A continuous function on the (compact) unit sphere subtype is integrable for the normalized
+sphere measure. -/
+theorem integrable_sphere_of_continuous (d : ℕ) {F : Type*} [NormedAddCommGroup F]
+    (f : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 → F) (hf : Continuous f) :
+    Integrable f (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- The restriction to `S^d` of a field continuous off the origin is integrable for the
+normalized sphere measure. -/
+theorem integrable_sphere_of_continuousOn (d : ℕ) {G : Type*} [NormedAddCommGroup G]
+    (φ : EuclideanSpace ℝ (Fin (d + 1)) → G)
+    (hφ : ContinuousOn φ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
+    Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => φ ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
 /-- A field on `S^d` whose degree-0 extension is continuous off the origin is integrable for the
 normalized sphere measure (continuous on a compact space, finite measure). -/
 theorem integrable_sphere_of_continuousOn_homExt (d : ℕ) {F : Type*} [NormedAddCommGroup F]
