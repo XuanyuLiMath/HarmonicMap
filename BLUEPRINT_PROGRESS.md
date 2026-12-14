@@ -172,7 +172,8 @@ Stage C COMPLETE (112 nodes; `4d963ca`). Stage D round 1 in flight in two runs:
 `wf_41061b4c-10a` (77 tasks over the 108 earlier nodes; in flight) and `wf_8303fcd0-290` (DONE, 0 BLOCKING; 7 tasks over the 4 nodes added by
 waves 6b/7a + Parseval-subtree completeness). Main run so far: 22/77 returned, 0 BLOCKING. DIRTY for round 2 (D.2):
 firstharmonic-projection, firstharmonic-residual-moments (child list changed); septestfield-admissible (D.3/D.3b),
-link-of-homogeneous (D.2/D.3/D.3b), sphere-integral-laplacian-zero (D.2) after the 07:35 fixes. Record verdicts with
+link-of-homogeneous (D.2/D.3/D.3b), sphere-integral-laplacian-zero (D.2) after the 07:35 fixes — round 2 LAUNCHED as
+`wf_c1354be7-6dd` (4 tasks) while the main run finishes (73/77 at 07:40). Record verdicts with
 `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date r1)" -f .blueprint/setaudit.awk`.
 Next: when each run returns → read `blocking` from the result (or `grep '"type":"result"'` in
 `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`), verify each witness
