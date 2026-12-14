@@ -118,20 +118,18 @@
 - `e9e17fa` Declare the spherical-harmonic API and the scalar spectral-gap decomposition.
 - `16eb3e5` Progress record. `4ca44e5` Split the Jacobi-form sum of eq:all.
 - `8a753e5` Progress record. `b0b622a` Wire Pythagoras, the energy split and first-harmonic orthogonality.
+- `e51242d`, `d1a0279` Progress record; audit tooling. `280eed2` L2 sum of eq:all. `29b3dc4` L2 Parseval reduced.
 
 ## RESUME POINTER
 
-Iteration 12. Wave 2b COMPLETE (pythagoras, energy-split, inner-residual-zero, residual-moments all pure glue; new leaves
-integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density, gradinner-self, gradnormsq-const-add;
-`b0b622a`). Graph clean at 80 nodes (50 leaf, 28 pending, 2 infra). Orphan candidate: integrable-sphere-of-continuouson
-(superseded; decide at Stage G orphan check). In flight: wave 3a `wf_e882239f-48a` (sum-integral-normsq-linktestfield-
-orthonormalbasis), wave 3b `wf_2f68869b-f48` (sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-
-eq-zero), wave 4a `wf_2438933e-861` (shiftedjacobiform-zero-linktestfield-unit; script `.blueprint/wave4a.js`).
+Iteration 13. Wave 3a COMPLETE (L2 sum → pointwise Parseval leaf + ∫⟪ū,u⟫ leaf; `280eed2`). Wave 3b partial:
+sphere-l2-parseval → orthogonal family + density (both pending, now in wave 5a) + general Hilbert-sum Parseval and
+‖toLp‖² leaves in new `Analysis/L2Parseval.lean` + shared memLp leaf (`29b3dc4`). Graph clean at 87 nodes.
+In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 4a
+`wf_2438933e-861` (shiftedjacobiform-zero-linktestfield-unit), wave 5a `wf_bf99113a-815` (sphericalharmonic-orthogonal,
+sphericalharmonic-dense; shared eigenvalue-bridge id laplacian-homext-harmonic-poly agreed with the dirichlet sibling).
 Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`.
 On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
 (`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
-Stage D audits (Workflow) → D′ → Stage G glue sweep → Stage E.
-Stage D tooling READY: `pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json` builds the task list from BLUEPRINT.md
-(71 tasks on the current tree: citation, D.2 two lenses per file, D.3 + D.3b per file, D.3a per headline subtree); run
-`Workflow({scriptPath: <scratch>/wf/stageD.js, args: <tasks.json contents>})` (copy in `.blueprint/stageD.js`). For D′ rounds
-use `-Only id1,id2,...` on the changed nodes + their parents.
+Stage D (`pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json`; Workflow `.blueprint/stageD.js` with those args)
+→ D′ → Stage G glue sweep → Stage E.
