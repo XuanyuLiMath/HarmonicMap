@@ -126,7 +126,7 @@
 - `d33b5d5` Audit tooling. `4d963ca` Distinct-degree orthogonality and Dirichlet eigencomponent reduced.
 - `c17a723`, `f1af998` Audit records and the integrability child. `519c1fc` Finite dimension for the separated test field.
   `dd20822` Round-2 record. `bbbe8b0` Round-1 verdicts recorded. `e89de51` Subtree completeness sweep record.
-  `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired.
+  `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired. `caa3ca7` Round-2 record.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -190,13 +190,22 @@
   the Fubini swap in firstharmonic-projection needs product integrability on sphere × sphere (pure Mathlib glue).
   Round 3 `wf_6f73d402-b6a` launched: D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero.
 
+- Iteration 26 (08:10): D.3a sweep at 5/6 batches. BLOCKING (omitted-node, eq:defect subtree): spectral-gap reduces
+  the vector gap to the scalar gap over stdOrthonormalBasis components, which needs integrability for
+  integral_comp_comm (h0/h1 transfer) and integral_finsetSum (summing component integrals) — confirmed on the pin
+  (Bochner/Basic.lean:247, Bochner/ContinuousLinearMap.lean:70); no child supplied it. FIXED by adding the five existing
+  leaves continuous-sphere-restrict, integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density,
+  continuouson-gradinner, gradinner-self as children (back-links added; sketch extended); no new declaration, no
+  signature change, so its parent energy-defect-ge is not dirtied. Graph clean (112). Round 4 `wf_204260be-2c4`: D.2 ×2
+  + D.3a on spectral-gap (and spectral-gap-scalar for the completeness pass).
+
 ## RESUME POINTER
 
 Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE (1 BLOCKING, fixed `519c1fc`); round 2 COMPLETE (0 BLOCKING, recorded
-r2). In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero, the
-only nodes with ds NO) and the subtree-level D.3a sweep `wf_c3023b46-a81` (6 batches over the 33 remaining non-leaf nodes;
-3/6 returned, 0 BLOCKING, 1 ADVISORY applied in iteration 24).
-Next: (1) when round 3 or the sweep returns → verify witnesses, fix any BLOCKING (then round 4 on changed nodes + consumers), record
+r2). In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero),
+round 4 `wf_204260be-2c4` (D.2 ×2 + D.3a on spectral-gap after the iteration-26 fix), and the last batch of the
+subtree-level D.3a sweep `wf_c3023b46-a81` (5/6 returned: 1 BLOCKING fixed, 1 ADVISORY applied).
+Next: (1) when rounds 3–4 or the sweep return → verify witnesses, fix any BLOCKING (then round 4 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
 (2) When the D.3a sweep completes: record its verdicts; any omission it names becomes a node (Stage C) and dirties its
