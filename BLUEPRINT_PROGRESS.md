@@ -99,6 +99,8 @@
 - `28cd845` Declare integrability of continuous fields on the sphere as a shared leaf.
 - `8a7f5be` Declare the sharp radial Hardy split and the gradient of the separated test field.
 - `2c856b2` Declare the separation-of-variables and first-harmonic projection subtrees.
+- `332334d` Record progress on the expansion of the d = 3 tree.
+- `c1f1f38` Split the eq:all identity into its Jacobi-form and L2 parts.
 
 ## RESUME POINTER
 
@@ -109,3 +111,6 @@ firstharmonic-residual-moments, firstharmonic-inner-residual-zero; script `.blue
 `.blueprint/stageC-<node>.json`, dedup against on-disk nodes, materialize, `lake build`, update BLUEPRINT.md, commit.
 Then expand any new pending nodes (wave 3, likely the spectral-harmonic engine children and eq:all children). When no
 pending non-leaf node lacks children: Stage D audits (Workflow) → D′ loop → Stage G glue sweep → Stage E.
+UPDATE (iteration 8): eq-all-sum-identity returned and materialized (`c1f1f38`); its two new pending children
+shiftedjacobiform-zero-sum-orthonormalbasis and sum-integral-normsq-linktestfield-orthonormalbasis queue for wave 3
+(launch when wave-2 agents free memory; concurrency cap ~5 total).
