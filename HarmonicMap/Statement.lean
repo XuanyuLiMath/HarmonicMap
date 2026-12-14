@@ -119,7 +119,8 @@ theorem link_classification_d3 (u : EuclideanSpace ℝ (Fin 4) → EuclideanSpac
   have hE := energy_le_three_c_d3 u hu
   -- `∫ ‖u‖² = 1` (`sphere-integral-normsq-one`), so `E ≤ 3(∫ ‖u‖² − ‖ū‖²)`.
   have hN := sphere_integral_normSq_one 3 3 u hu.toIsSmoothLink
-  -- The energy-equality rigidity (`eq-affine-of-energy-le`, `d = 3`) forces `u = ū + firstHarmonic u`.
+  -- The energy-equality rigidity (`eq-affine-of-energy-le`, `d = 3`) forces
+  -- `u = ū + firstHarmonic u`.
   have haff : ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       u ξ = sphereAverage u + firstHarmonic u ξ := by
     apply eq_affine_of_energy_le 3 u hu.toIsSmoothLink.contDiffOn

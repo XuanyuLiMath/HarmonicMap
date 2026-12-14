@@ -50,6 +50,18 @@ theorem integral_radialAngular_toSphere {E : Type*} [NormedAddCommGroup E]
     ∫ x, f x ∂(volume : Measure E)
       = (∫ r in Set.Ioi (0 : ℝ), r ^ (Module.finrank ℝ E - 1) * ρ r)
         * ∫ u : sphere (0 : E) 1, a (u : E) ∂(volume : Measure E).toSphere := by
-  sorry
+  -- Polar coordinates: split `∫ f` into a sphere integral of radial integrals.
+  rw [integral_polar (volume : Measure E) f hf]
+  -- On each ray, `f (r • u) = ρ r * a u`; integrate out the radial factor.
+  have key : ∀ u : sphere (0 : E) 1,
+      (∫ r : Set.Ioi (0 : ℝ), f (r.1 • (u : E))
+          ∂Measure.volumeIoiPow (Module.finrank ℝ E - 1))
+        = (∫ r in Set.Ioi (0 : ℝ), r ^ (Module.finrank ℝ E - 1) * ρ r) * a (u : E) := by
+    intro u
+    rw [integral_congr_ae (Filter.Eventually.of_forall
+        (fun r : Set.Ioi (0 : ℝ) => hsep r.1 r.2 (u : E) u.2)),
+      integral_mul_const, integral_ioiPow (Module.finrank ℝ E - 1) ρ]
+    simp only [smul_eq_mul]
+  rw [integral_congr_ae (Filter.Eventually.of_forall key), integral_const_mul]
 
 end HarmonicMap

@@ -18,7 +18,7 @@ shift `h`. For `d = k = 3` (`h = 1`), stability gives `E ≤ 3 c`.
 -/
 
 open MeasureTheory Metric
-open scoped RealInnerProductSpace ContDiff
+open scoped RealInnerProductSpace ContDiff Laplacian
 
 @[expose] public section
 
@@ -40,7 +40,35 @@ theorem rellich_inner_link {d k : ℕ}
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
       = ∫ ξ, gradNormSq (homExt u) ξ * ⟪b, u ξ⟫ ^ 2
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- `y = ⟪b, u ·⟫` is `u` composed with the constant continuous linear map `K = innerSL b`.
+  set K : EuclideanSpace ℝ (Fin (k + 1)) →L[ℝ] ℝ := innerSL ℝ b with hK
+  have hyK : (fun ζ => (⟪b, u ζ⟫ : ℝ)) = fun ζ => K (u ζ) := by
+    funext ζ; rw [hK, innerSL_apply_apply]
+  -- Smoothness of `homExt y` off the origin: `homExt y = K ∘ homExt u`.
+  have hsmooth : ContDiffOn ℝ ∞ (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ)))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h1 : homExt (fun ζ => (⟪b, u ζ⟫ : ℝ)) = fun x => K (homExt u x) := by
+      funext x; simp only [homExt, hK, innerSL_apply_apply]
+    rw [h1]
+    exact K.contDiff.comp_contDiffOn hu.contDiffOn
+  -- `∫ |∇y|² = ∫ ⟨∇y, ∇y⟩` (diagonal of `gradInner`), then Green's identity with `f = g = y`.
+  have hLHS : (∫ ξ, gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ ξ, gradInner (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ)))
+            (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_congr_ae (Filter.Eventually.of_forall (fun ξ => (gradInner_self _ _).symm))
+  rw [hLHS, sphere_green_identity d (fun ζ => (⟪b, u ζ⟫ : ℝ)) (fun ζ => (⟪b, u ζ⟫ : ℝ))
+      hsmooth hsmooth, ← integral_neg]
+  -- Pointwise on `S^d`: `Δ (homExt y) = -|∇u|² y` (harmonic-link Laplacian child, `K = innerSL b`).
+  refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+  have hΔ : Δ (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+      = -(gradNormSq (homExt u) ↑ξ) * ⟪b, u ↑ξ⟫ := by
+    have hlap := laplacian_homExt_CLM_comp_link u hu hharm K (↑ξ) ξ.2
+    rw [← hyK] at hlap
+    rw [hlap, hK, innerSL_apply_apply, smul_eq_mul]
+  simp only [Real.inner_apply, hΔ]
+  ring
 
 /-- The tangential projection `Pb = b - ⟪u, b⟫ u` has a smooth degree-0 extension. -/
 theorem contDiffOn_homExt_proj {d k : ℕ}

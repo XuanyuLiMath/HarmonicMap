@@ -67,7 +67,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - status: pending · citation: n/a · parents: [] · children: [link-of-homogeneous, link-classification-d3]
 - sketch: link_of_homogeneous 3 3 U hU gives IsStableLink 3 3 U; rescale x ↦ ‖x‖⁻¹x (homogeneity) to move
   nonconstancy and the conclusion between ℝ⁴\{0} and S³; apply link_classification_d3. (Scratch-verified 2026-12-13.)
-- audit: cv n/a · ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: cv n/a · ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### link-of-homogeneous
 - decl: HarmonicMap/Statement.lean:HarmonicMap.link_of_homogeneous
@@ -84,7 +84,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   = d+1 > 0, measure_ball_pos); the limit c ↓ h via ge_of_tendsto (or an explicit δ contradiction).
   (Stage B: 3/3 candidates; reconciler elaborated the full glue in scratch; D.2 audit elaborated all but those two
   standard steps, each compiled separately.)
-- audit: cv n/a · ds YES (2026-12-14 r2) · ac YES (2026-12-14 r2) · gc NO
+- audit: cv n/a · ds YES (2026-12-14 glue) · ac YES (2026-12-14 r2) · gc YES (2026-12-14 glue)
 
 ### link-classification-d3
 - decl: HarmonicMap/Statement.lean:HarmonicMap.link_classification_d3
@@ -95,7 +95,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   E ≤ 3(∫‖u‖² − ‖ū‖²); eq-affine-of-energy-le (d = 3) gives u = ū + firstHarmonic u on S³; orthogonal-of-affine
   (hd := by norm_num, hu.harmonic, c > 0) gives A. (Stage B: 3/3 candidates; eq:defect assembly promoted to the general-d nodes
   energy-defect-ge / eq-affine-of-energy-le by the orchestrator.)
-- audit: cv n/a · ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: cv n/a · ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ## Layer 2+ — link-of-homogeneous subtree
 
@@ -121,7 +121,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   (setIntegral_congr_fun); positivity of the mass from 0 ≤ ∫ r^d f'² < c·mass and c > hShift d ≥ 0.
   (Stage C: glue scratch-elaborated.) Scope note: the expansion offered "add 2 ≤ d"; rejected — link_of_homogeneous
   keeps all d (user decision 2026-12-13), so the d ∈ {0,1} leaf is required.
-- audit: cv n/a · ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: cv n/a · ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### radialhardy-weighted-port
 - decl: HarmonicMap/Port/RadialHardySharp.lean:HarmonicMap.exists_smooth_radialHardy_weighted_lt
@@ -159,7 +159,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   homext-eqon-of-homogeneous); integral-tosphere-smul-spheremeasure rescales to σ; homExt W = W on S^d; ring.
   (Stage C: glue PROVED in scratch to zero sorry over the children; IsLinkVariation's ⟪U,W⟫ = 0 is unused here.)
   The expansion's duplicate child `homExt_smul` was merged into the existing homext-smul-eq.
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### gradnormsq-eqon-homext
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous
@@ -173,7 +173,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - children: [integral-polar, integral-ioipow]
 - sketch: integral-polar rewrites ∫f as an iterated sphere × volumeIoiPow integral; on each ray f(r•u) = ρ(r)a(u);
   integral-ioipow + integral_mul_const turn the inner integral into (∫ r^(dim−1)ρ)·a(u); integral_const_mul outside.
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### integral-tosphere-smul-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure
@@ -202,7 +202,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: φ := η ∘ ‖·‖, G := homExt W (sepTestField η W = φ • G by rfl). gradnormsq-smul-apply expands |∇(φG)|²;
   gradient-comp-norm gives ∇φ(x) = η'(‖x‖)‖x‖⁻¹x, so ‖∇φ‖² = η'(‖x‖)² and the cross term is a multiple of
   D(homExt W)(x) x = 0 (fderiv-homext-radial-zero). (Stage C: glue scratch-elaborated.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### gradnormsq-smul-apply
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_smul_apply
@@ -251,7 +251,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   ∑_α H(W_{b_α}) = 3(1 − B) − E − 2(B − S), B = ‖ū‖², S = ∫⟪ū,u⟫². Each W_{b_α} is admissible
   (linktestfield-islinkvariation), so hu.stable + Finset.sum_nonneg give 0 ≤ ∑; sphere-inner-average-sq-le gives
   S ≤ B; linarith. (Stage C: glue scratch-elaborated against sorried children.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sphere-integral-normsq-one
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.sphere_integral_normSq_one
@@ -267,7 +267,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   homExt w = homExt u − ū − homExt v by rfl; smooth by (hu.sub contDiffOn_const).sub
   (contdiffon-homext-of-contdiffon applied to (firstHarmonic u).contDiff.contDiffOn). vanish-of-integral-normsq-zero
   gives w = 0 on S^d; rearrange. (Stage C: glue scratch-elaborated.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### energy-defect-ge
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_defect_ge
@@ -280,7 +280,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   firstharmonic-residual-moments supplies h0/h1, so spectral-gap gives 2(d+1)W ≤ ∫|∇w|². Then
   E − d(s + W) = ∫|∇w|² − dW ≥ (d+2)W (nlinarith, after an rfl bridge for the β-redex). (Stage C: glue scratch-elaborated;
   the proposed child contdiffon-homext-residual was merged into contdiffon-homext-of-contdiffon.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### orthogonal-of-affine
 - decl: HarmonicMap/Link/Rigidity.lean:HarmonicMap.orthogonal_of_affine
@@ -295,7 +295,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   |∇u|² = c·d on S^d. Harmonic eq: Δ(homExt u) = −(c·d)•u on S^d; integrate with sphere-integral-laplacian-zero:
   (c·d)•ū = 0, c·d ≠ 0 (hc, hd) ⇒ ū = 0 ⇒ c = 1 ⇒ L isometric; exists-transpose-mul-self-of-isometry gives M.
   (Stage C: glue scratch-elaborated with hd.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### vanish-of-integral-normsq-zero
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.vanish_of_integral_normSq_zero
@@ -326,7 +326,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: per α, shifted-jacobi-hshift (smoothness of W_α from linktestfield-islinkvariation .1) gives H_h(W_α) =
   Q(W_α) + h∫‖W_α‖²; sum (Finset.sum_add_distrib, Finset.mul_sum); the two sum children give −(k−2)E and
   k(1−B) − (k−1)(B−S); ring. (Stage C wave 2a: glue scratch-elaborated; generalization to arbitrary h re-derived exact.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### shiftedjacobiform-zero-sum-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_zero_sum_orthonormalBasis
@@ -338,7 +338,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   ← Finset.mul_sum, ∑ const = (k+1)E; ∑ M_α = E (ONB child); 3E − (k+1)E = −(k−2)E by ring. (Stage C wave 3a: glue
   elaborated.) Polarized Jacobi form: expansion recommends NOT adding a public jacobiBilin def (only the diagonal
   invariance is consumed) — decided at the unit child's expansion.
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### shiftedjacobiform-zero-linktestfield-unit
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_zero_linkTestField_unit
@@ -352,7 +352,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   (funext); invariance (V = Pb, hV from contdiffon-homext-proj) gives Q(W_b) = Q(Pb); pointwise integrand via
   gradnormsq-homext-proj and normsq-proj-unit = |∇y|² + 2|∇u|²y² − |∇u|²; split integrals (integrability from continuity);
   rellich-inner-link; ring. (Wave 4a: glue compiled green against sorried children.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### jacobiform-zero-sub-clm-invariance
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_sub_CLM_comp
@@ -361,7 +361,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit]
 - children: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, shiftedjacobiform-zero-clm-comp-self]
 - sketch: rw [expand (A), bilin-vanish at W := V (B), comp-self (C)]; ring. (Wave 6a: glue elaborated, no own sorry.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### shiftedjacobiform-zero-sub-clm-expand
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_sub_CLM_expand
@@ -374,7 +374,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   hu.contDiffOn); gradnormsq-sub + norm_sub_sq_real pointwise; integrability of each density (continuity off 0 via
   continuouson-gradinner + gradinner-self; restrictions via continuous-sphere-restrict) ⇒ integral_add/sub; unfold
   shiftedJacobiForm; ring. (Route from the wave-6a expansion; glue to be compiled in Stage G.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### jacobiform-zero-clm-bilin-vanish
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.jacobiForm_zero_CLM_bilin_vanish
@@ -387,7 +387,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: ∫gradInner(homExt W)(homExt Ku) = ∫gradInner(homExt Ku)(homExt W) (gradinner-comm) = −∫⟪Δ homExt(Ku), W⟫
   (sphere-green-identity, smoothness from contdiffon-homext-clm-comp) = ∫|∇u|²⟪Ku, W⟫ (laplacian-homext-clm-comp-link
   pointwise on S^d); integral_sub with integrability from continuity (the |∇u|² factor rewritten as gradInner(homExt u)(homExt u) by gradinner-self so continuouson-gradinner applies); real_inner_comm; sub_self.
-- audit: ds YES (2026-12-14 r3) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### shiftedjacobiform-zero-clm-comp-self
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_CLM_comp_self
@@ -396,7 +396,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - children: [jacobiform-zero-clm-bilin-vanish, gradinner-self, contdiffon-homext-clm-comp]
 - sketch: unfold shiftedJacobiForm (h = 0); integral_congr_ae to the bilin-vanish integrand at W = Ku (gradinner-self,
   ⟪x,x⟫ = ‖x‖²); the latter is 0.
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### gradnormsq-sub
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_sub
@@ -417,7 +417,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: y := ⟪b, u⟫; homExt y = innerSL b ∘ homExt u (smooth: CLM ∘ hu.contDiffOn); Green (f = g = y) + gradinner-self:
   ∫|∇y|² = −∫ Δ(homExt y)·y; laplacian-homext-clm-comp-link (K = innerSL b): Δ homExt y = −|∇u|² y on S^d; integral_neg;
   ring. (Wave 6a: glue compiled EXIT 0, no warnings.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### laplacian-homext-clm-comp-link
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.laplacian_homExt_CLM_comp_link
@@ -457,7 +457,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   .1 ⇒ integrable-sphere-of-continuous; integral_finsetSum); pointwise sum-normsq-linktestfield-pointwise with y = u ξ
   (‖u ξ‖ = 1), m = ū, card = k+1; integral linearity; σ.real univ = 1, ∫⟪ū,u⟫ = ‖ū‖² (integral-inner-sphereaverage);
   ring. (Wave 3a: glue elaborated green.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sum-normsq-linktestfield-pointwise
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_normSq_linkTestField_pointwise
@@ -486,7 +486,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: pointwise ‖ū+v+w‖² = ‖ū‖²+‖v‖²+‖w‖²+2⟪ū,v⟫+2⟪ū,w⟫+2⟪v,w⟫ (norm_add_sq_real, inner_add_left); every term
   continuous on the compact sphere ⇒ integrable (integrable-sphere-of-continuous); integral_add; ∫‖ū‖² = ‖ū‖²
   (probability); ∫⟪ū,v⟫ = ⟪ū,∫v⟫ = 0, ∫⟪ū,w⟫ = 0, ∫⟪v,w⟫ = 0 (three children); ring. (Wave 2b: glue elaborated green.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### integrable-sphere-of-continuous
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
@@ -506,7 +506,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   + gradinner-self) ⇒ integrable (integrable-sphere-of-continuouson-density); ∫|∇v|² = −∫⟪Δ homExt v, v⟫ = d∫‖v‖²
   (sphere-green-identity, laplacian-homext-linear); cross term = d∫⟪v,w⟫ = 0 (firstharmonic-inner-residual-zero); ring.
   (Wave 2b: glue elaborated green.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### gradnormsq-const-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_const_add
@@ -532,7 +532,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: continuous ⇒ integrable on the compact sphere subtype (integrable-sphere-of-continuous). Part 1: ∫(u − ū − v) = ū − ū − 0
   (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
   = X − 0 − X (sphere-inner-mean-zero, firstharmonic-projection .2). (Stage C wave 2b: glue elaborated green.)
-- audit: ds YES (2026-12-14 r2) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### firstharmonic-inner-residual-zero
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_inner_residual_zero
@@ -543,7 +543,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   integrable (continuity + integrable-sphere-of-continuous); integral_finsetSum + integral_inner give
   ∑ᵢ⟪v eᵢ, ∫⟪ξ,eᵢ⟫•w⟫ = 0 by firstharmonic-residual-moments part 2. (Wave 2b: glue elaborated green; replaces the earlier
   double-integral plan via sphere-inner-moment.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
@@ -570,7 +570,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   is continuous on the compact sphere subtype ⇒ integrable (σ finite: isprobability-spheremeasure). Part 1: Fubini
   (integral_integral_swap), inner ∫⟪η,ξ⟫dσ(ξ) = 0 (sphere-inner-mean-zero). Part 2: Fubini, inner ∫⟪ξ,a⟫⟪ξ,η⟫ =
   ⟪a,η⟫/(d+1) (sphere-inner-moment); (d+1)(d+1)⁻¹ = 1. (Stage C: glue scratch-elaborated green.)
-- audit: ds YES (2026-12-14 r2) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
@@ -608,7 +608,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   hg.continuousOn), hence integrable (integrable-sphere-of-continuous); gradNormSq(homExt gᵢ) = gradInner(homExt gᵢ)(homExt gᵢ)
   (gradinner-self) is continuous on {0}ᶜ (continuouson-gradinner, isOpen_compl_singleton), hence integrable on S^d
   (integrable-sphere-of-continuouson-density).
-- audit: ds YES (2026-12-14 r4) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### spectral-gap-scalar
 - decl: HarmonicMap/Sphere/SpectralGap.lean:HarmonicMap.spectral_gap_scalar
@@ -622,7 +622,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - design (expansion agent, accepted): Π_j / λ_j / ‖Π_j g‖² defined in our Defs on the pinned Mathlib (route B); the only
   genuinely hard import (L² completeness) is localized in sphere-l2-parseval, where porting TauCeti's measure-agnostic
   completeness vs rebuilding via Stone–Weierstrass + Fischer is decided at its expansion. Not a MATH CHOICE (same statement).
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### spherical-harmonic-finitedimensional
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
@@ -643,7 +643,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   ∫g² = ‖f‖² (norm-sq-tolp-integral); hassum-norm-sq-orthogonalprojection with the orthogonal family
   (sphericalharmonic-orthogonal), dense span (sphericalharmonic-dense), completeness of each piece
   (spherical-harmonic-finitedimensional). (Wave 3b: glue elaborated, needs maxHeartbeats 1000000 for Lp instance search.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
@@ -659,7 +659,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - children: [harmonicpoly-integral-orthogonal, inner-eq-integral-of-aeeq]
 - sketch: orthogonalFamily_iff_pairwise; Submodule.isOrtho_span reduces to generators u =ᵐ P|_S, v =ᵐ Q|_S;
   inner-eq-integral-of-aeeq turns ⟪u,v⟫ into ∫PQ dσ; harmonicpoly-integral-orthogonal. (Wave 5a: glue elaborated.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### harmonicpoly-integral-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicPoly_integral_orthogonal
@@ -675,7 +675,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   constant c (evalpoly-homogeneous-zero-const), the other ⟪ξ,a⟫ (evalpoly-homogeneous-one-linear), and
   I = c ∫⟪ξ,a⟫ = 0 (sphere-inner-mean-zero). Expansion glue test-compiled with all children as sorry
   (`.blueprint/stageC-harmonicpoly-integral-orthogonal.json`).
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### evalpoly-homogeneous-zero-const
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
@@ -713,7 +713,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   measure); Stone–Weierstrass (subalgebra_topologicalClosure_eq_top_of_separatesPoints + sphere-restrict-separates-points)
   makes the polynomial restrictions dense in C(S^d); DenseRange.topologicalClosure_map_submodule; their T-image ≤ ⨆_j Π_j
   (sphere-restrict-tolp-mem-isup); topologicalClosure_mono. (Wave 5a: glue compiled EXIT 0, maxHeartbeats 1000000.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sphere-restrict-separates-points
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphereRestrict_range_separatesPoints
@@ -752,7 +752,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   (hassum-inner-orthogonalprojection with the orthogonal dense family) ⇒ HasSum ⟪Π_j h, Π_j g⟫ ⟪h, g⟫;
   sphere-dirichlet-eigencomponent: Π_j h = λ_j Π_j g ⇒ term = λ_j‖Π_j g‖². (Wave 3b: glue compiled EXIT 0; the expansion's
   gradInner_self_eq_gradNormSq was merged into the existing gradinner-self.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### continuouson-homext-of-continuouson
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuousOn_homExt_of_continuousOn
@@ -780,7 +780,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   xh − λ_j•xg ∈ Kᗮ, proved by Submodule.span_induction over the generators with L2.inner_def + MemLp.coeFn_toLp turning the
   generator case into the per-generator identity. No new declaration; expansion glue compiled against the on-disk children
   (`.blueprint/stageC-sphere-dirichlet-eigencomponent.json`).
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### harmoniccomponentsq-zero-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_zero_eq_zero
@@ -790,7 +790,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   isprobability-spheremeasure]
 - sketch: MemLp from continuity; unfold the dite; ‖Π₀f‖² = 0 ⇔ Π₀f = 0 ⇔ f ∈ (Π₀)ᗮ; sphericalharmonic-zero-eq-span-one
   turns this into ⟪toLp 1, f⟫ = ∫g = 0 (L2.inner_def, coeFn_toLp). (Wave 3b: glue elaborated clean.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sphericalharmonic-zero-eq-span-one
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_zero_eq
@@ -805,7 +805,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - children: [memlp-sphere-of-continuouson, sphericalharmonic-one-eq-linear, spherical-harmonic-finitedimensional]
 - sketch: MemLp from continuity; unfold the dite; ‖Π₁f‖² = 0 ⇔ f ∈ (Π₁)ᗮ; sphericalharmonic-one-eq-linear + span_induction
   reduce to ⟪⟪·,a⟫, f⟫ = ∫⟪ξ,a⟫ g = 0 (h1; L2.inner_def, coeFn_toLp). (Wave 3b: glue elaborated green.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sphericalharmonic-one-eq-linear
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_one_eq
@@ -842,7 +842,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   integral-radial-smul-homogeneous-negtwo (continuouson-gradinner, gradinner-homext-smul) = κ·A. RHS: pull η out,
   splitter with H₂ = ⟪Δ homExt f, homExt g⟫ (continuouson-laplacian-contdiffon, laplacian-homext-smul + homext-smul-eq)
   = κ·B. Cancel κ; homExt g = g on the sphere; rescale toSphere → sphereMeasure. (Stage C: glue scratch-elaborated.)
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### sphere-integral-laplacian-zero
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_integral_laplacian_zero
@@ -854,7 +854,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   integral is 0 by definition). No integrability child is needed: case-split on CompleteSpace F (else
   integral_of_not_completeSpace) and on Integrable (else integral_undef); in the remaining case apply
   integral_eq_zero_of_forall_integral_inner_eq_zero (two auditors compiled this route from the sole child).
-- audit: ds YES (2026-12-14 r3) · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 glue) · ac YES (2026-12-14 r1) · gc YES (2026-12-14 glue)
 
 ### exists-radial-cutoff-pos
 - decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.exists_radial_cutoff_pos

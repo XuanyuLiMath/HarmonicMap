@@ -5,6 +5,7 @@ public import HarmonicMap.Defs.Sphere
 public import HarmonicMap.Calculus.HomExt
 public import HarmonicMap.Calculus.Continuity
 public import HarmonicMap.Sphere.Polar
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # Green's identity on the sphere (extrinsic form)
@@ -50,13 +51,116 @@ theorem sphere_green_identity (d : ℕ) {F : Type*} [NormedAddCommGroup F] [Inne
     (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     ∫ ξ, gradInner (homExt f) (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
       = - ∫ ξ, ⟪Δ (homExt f) ξ, g ξ⟫ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  obtain ⟨η, hη, hηc, hη0, hκpos⟩ := exists_radial_cutoff_pos d
+  -- densities: continuity and degree `-2` homogeneity off the origin
+  have hgi_cont : ContinuousOn (gradInner (homExt f) (homExt g))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    continuousOn_gradInner hf hg isOpen_compl_singleton
+  have hgi_hom : ∀ r : ℝ, 0 < r → ∀ x : EuclideanSpace ℝ (Fin (d + 1)), x ≠ 0 →
+      gradInner (homExt f) (homExt g) (r • x)
+        = (r ^ 2)⁻¹ * gradInner (homExt f) (homExt g) x :=
+    fun r hr x hx => gradInner_homExt_homExt_smul hf hg hr hx
+  have hL_cont : ContinuousOn (fun x => ⟪Δ (homExt f) x, homExt g x⟫)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (continuousOn_laplacian_of_contDiffOn hf isOpen_compl_singleton).inner hg.continuousOn
+  have hL_hom : ∀ r : ℝ, 0 < r → ∀ x : EuclideanSpace ℝ (Fin (d + 1)), x ≠ 0 →
+      (⟪Δ (homExt f) (r • x), homExt g (r • x)⟫ : ℝ)
+        = (r ^ 2)⁻¹ * ⟪Δ (homExt f) x, homExt g x⟫ := by
+    intro r hr x hx
+    rw [laplacian_homExt_smul hf hr hx, homExt_smul_eq g hr x, real_inner_smul_left]
+  -- whole-space Green identity against the cutoff
+  have hGreen := wholeSpace_green_cutoff f g η hf hg hη hηc hη0
+  -- LHS: pull the cutoff out (`a.e.`, the origin is null), then split off the sphere
+  have hLHS : (∫ x, gradInner (homExt f) (fun y => η ‖y‖ • homExt g y) x
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ x, η ‖x‖ * gradInner (homExt f) (homExt g) x
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    refine integral_congr_ae ?_
+    filter_upwards [Measure.ae_ne (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) 0] with x hx
+    exact gradInner_homExt_cutoff f g η hf hg hη hx
+  have hLHS2 := integral_radial_smul_homogeneousNegTwo
+    (gradInner (homExt f) (homExt g)) η hgi_cont hgi_hom hη hηc hη0
+  -- RHS: pull the cutoff out (everywhere), then split off the sphere
+  have hRHS : (∫ x, ⟪Δ (homExt f) x, η ‖x‖ • homExt g x⟫
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ x, η ‖x‖ * ⟪Δ (homExt f) x, homExt g x⟫
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    refine integral_congr_ae (Filter.Eventually.of_forall (fun x => ?_))
+    exact real_inner_smul_right _ _ _
+  have hRHS2 : (∫ x, η ‖x‖ * ⟪Δ (homExt f) x, homExt g x⟫
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = (∫ r in Set.Ioi (0 : ℝ), r ^ d * (r ^ 2)⁻¹ * η r)
+          * ∫ u : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+              ⟪Δ (homExt f) (u : EuclideanSpace ℝ (Fin (d + 1))),
+                homExt g (u : EuclideanSpace ℝ (Fin (d + 1)))⟫
+              ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere :=
+    integral_radial_smul_homogeneousNegTwo
+      (fun x => ⟪Δ (homExt f) x, homExt g x⟫) η hL_cont hL_hom hη hηc hη0
+  -- combine and cancel the positive radial weight
+  rw [hLHS.trans hLHS2, hRHS.trans hRHS2, ← mul_neg] at hGreen
+  have hκne : (∫ r in Set.Ioi (0 : ℝ), r ^ d * (r ^ 2)⁻¹ * η r) ≠ 0 := ne_of_gt hκpos
+  have hAB := mul_left_cancel₀ hκne hGreen
+  -- on the unit sphere, `homExt g` agrees with `g`
+  have hsph : ∀ u : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (⟪Δ (homExt f) (u : EuclideanSpace ℝ (Fin (d + 1))),
+          homExt g (u : EuclideanSpace ℝ (Fin (d + 1)))⟫ : ℝ)
+        = ⟪Δ (homExt f) (u : EuclideanSpace ℝ (Fin (d + 1))),
+            g (u : EuclideanSpace ℝ (Fin (d + 1)))⟫ := by
+    intro u
+    have hnorm : ‖(u : EuclideanSpace ℝ (Fin (d + 1)))‖ = 1 :=
+      mem_sphere_zero_iff_norm.mp u.2
+    have hgu : homExt g (u : EuclideanSpace ℝ (Fin (d + 1)))
+        = g (u : EuclideanSpace ℝ (Fin (d + 1))) := by
+      simp [homExt, hnorm]
+    rw [hgu]
+  have hB2B : (∫ u : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          ⟪Δ (homExt f) (u : EuclideanSpace ℝ (Fin (d + 1))),
+            homExt g (u : EuclideanSpace ℝ (Fin (d + 1)))⟫
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere)
+      = ∫ u : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          ⟪Δ (homExt f) (u : EuclideanSpace ℝ (Fin (d + 1))),
+            g (u : EuclideanSpace ℝ (Fin (d + 1)))⟫
+          ∂(volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere :=
+    integral_congr_ae (Filter.Eventually.of_forall hsph)
+  -- rescale raw surface measure to the normalized sphere measure
+  unfold sphereMeasure
+  simp only [integral_smul_measure]
+  rw [hAB, hB2B, smul_neg]
 
 /-- `∫_{S^d} Δ g = 0` for smooth `g` (the closed-manifold divergence identity). -/
 theorem sphere_integral_laplacian_zero (d : ℕ) {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (g : EuclideanSpace ℝ (Fin (d + 1)) → F)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     ∫ ξ, Δ (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
-  sorry
+  -- For every `e : F` the inner product `∫ ⟪Δ (homExt g), e⟫` vanishes, by Green's identity
+  -- applied to `(g, fun _ => e)`: the constant field has zero gradient, so its `gradInner` is `0`.
+  have key : ∀ e : F, ∫ ξ, ⟪Δ (homExt g) ξ, e⟫
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
+    intro e
+    have hconst : ContDiffOn ℝ ∞ (homExt (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => e)) {0}ᶜ := by
+      change ContDiffOn ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => e) {0}ᶜ
+      exact contDiffOn_const
+    have h := sphere_green_identity d g (fun _ => e) hg hconst
+    have hptw : ∀ ξ : EuclideanSpace ℝ (Fin (d + 1)),
+        gradInner (homExt g) (homExt (fun _ => e)) ξ = 0 := by
+      intro ξ
+      have hfd : fderiv ℝ (homExt (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => e)) ξ = 0 := by
+        change fderiv ℝ (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => e) ξ = 0
+        simp
+      simp [gradInner, hfd]
+    rw [show (∫ ξ, gradInner (homExt g) (homExt (fun _ => e)) ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = 0 by simp [hptw]] at h
+    linarith [h]
+  -- Conclude `∫ Δ (homExt g) = 0`: vector integral is `0` when all its inner products vanish.
+  by_cases hC : CompleteSpace F
+  · by_cases hI : Integrable
+        (fun ξ : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          Δ (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+    · refine integral_eq_zero_of_forall_integral_inner_eq_zero ℝ _ hI (fun c => ?_)
+      rw [← key c]
+      exact integral_congr_ae (Filter.Eventually.of_forall (fun ξ => real_inner_comm _ _))
+    · exact integral_undef hI
+  · exact integral_of_not_completeSpace hC
 
 end HarmonicMap

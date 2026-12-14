@@ -44,7 +44,107 @@ theorem harmonicPoly_integral_orthogonal (d : ℕ) {i j : ℕ} (hij : i ≠ j)
     ∫ ξ, MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) P
         * MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) Q
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
-  sorry
+  classical
+  have hPc := contDiffOn_homExt_evalPoly d P
+  have hQc := contDiffOn_homExt_evalPoly d Q
+  have gPQ := sphere_green_identity d (fun x => MvPolynomial.eval (fun i => x i) P)
+      (fun x => MvPolynomial.eval (fun i => x i) Q) hPc hQc
+  have gQP := sphere_green_identity d (fun x => MvPolynomial.eval (fun i => x i) Q)
+      (fun x => MvPolynomial.eval (fun i => x i) P) hQc hPc
+  -- Name the target integral.
+  set I : ℝ := ∫ ξ, MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) P
+      * MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) Q
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) with hI
+  change I = 0
+  -- Green(P,Q) RHS computes to λ_i * I.
+  have hLi : (∫ ξ, gradInner (homExt (fun x => MvPolynomial.eval (fun i => x i) P))
+                (homExt (fun x => MvPolynomial.eval (fun i => x i) Q))
+                (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+            = sphericalEigenvalue d i * I :=
+    calc ∫ ξ, gradInner (homExt (fun x => MvPolynomial.eval (fun i => x i) P))
+              (homExt (fun x => MvPolynomial.eval (fun i => x i) Q))
+              (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+        = - ∫ ξ, ⟪Δ (homExt (fun x : EuclideanSpace ℝ (Fin (d + 1)) =>
+                  MvPolynomial.eval (fun i => x i) P))
+              (ξ : EuclideanSpace ℝ (Fin (d + 1))),
+              MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) Q⟫
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := gPQ
+      _ = - ∫ ξ, (-(sphericalEigenvalue d i))
+              * (MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) P
+                  * MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) Q)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+            congr 1
+            apply integral_congr_ae
+            filter_upwards with ξ
+            rw [laplacian_homExt_harmonicPoly d i P hP hP'
+                  (ξ : EuclideanSpace ℝ (Fin (d + 1))) ξ.2,
+              RCLike.inner_apply', starRingEnd_apply, star_trivial]
+            ring
+      _ = sphericalEigenvalue d i * I := by
+            rw [integral_const_mul, ← hI]; ring
+  -- Green(Q,P) RHS computes to λ_j * I.
+  have hLj : (∫ ξ, gradInner (homExt (fun x => MvPolynomial.eval (fun i => x i) Q))
+                (homExt (fun x => MvPolynomial.eval (fun i => x i) P))
+                (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+            = sphericalEigenvalue d j * I :=
+    calc ∫ ξ, gradInner (homExt (fun x => MvPolynomial.eval (fun i => x i) Q))
+              (homExt (fun x => MvPolynomial.eval (fun i => x i) P))
+              (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+        = - ∫ ξ, ⟪Δ (homExt (fun x : EuclideanSpace ℝ (Fin (d + 1)) =>
+                  MvPolynomial.eval (fun i => x i) Q))
+              (ξ : EuclideanSpace ℝ (Fin (d + 1))),
+              MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P⟫
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := gQP
+      _ = - ∫ ξ, (-(sphericalEigenvalue d j))
+              * (MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) P
+                  * MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) Q)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+            congr 1
+            apply integral_congr_ae
+            filter_upwards with ξ
+            rw [laplacian_homExt_harmonicPoly d j Q hQ hQ'
+                  (ξ : EuclideanSpace ℝ (Fin (d + 1))) ξ.2,
+              RCLike.inner_apply', starRingEnd_apply, star_trivial]
+            ring
+      _ = sphericalEigenvalue d j * I := by
+            rw [integral_const_mul, ← hI]; ring
+  -- Symmetry of gradInner gives λ_i I = λ_j I.
+  have hkey : sphericalEigenvalue d i * I = sphericalEigenvalue d j * I := by
+    rw [← hLi, ← hLj]
+    apply integral_congr_ae
+    filter_upwards with ξ
+    exact gradInner_comm _ _ _
+  -- Conclude: distinct degrees have distinct eigenvalues except on `S^0` with degrees `{0, 1}`.
+  by_cases hlam : sphericalEigenvalue d i = sphericalEigenvalue d j
+  · obtain ⟨hd0, hsum⟩ := sphericalEigenvalue_eq_imp d hij hlam
+    subst hd0
+    have hcases : (i = 0 ∧ j = 1) ∨ (i = 1 ∧ j = 0) := by omega
+    rcases hcases with ⟨hi0, hj1⟩ | ⟨hi1, hj0⟩
+    · subst hi0; subst hj1
+      obtain ⟨c, hc⟩ := evalPoly_homogeneous_zero_const 0 P hP
+      obtain ⟨a, ha⟩ := evalPoly_homogeneous_one_linear 0 Q hQ
+      have hrw : I = ∫ ξ, c * ⟪(ξ : EuclideanSpace ℝ (Fin (0 + 1))), a⟫
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (0 + 1)))) := by
+        rw [hI]; apply integral_congr_ae; filter_upwards with ξ
+        rw [hc, ha]
+      rw [hrw, integral_const_mul, sphere_inner_mean_zero 0 a, mul_zero]
+    · subst hi1; subst hj0
+      obtain ⟨a, ha⟩ := evalPoly_homogeneous_one_linear 0 P hP
+      obtain ⟨c, hc⟩ := evalPoly_homogeneous_zero_const 0 Q hQ
+      have hrw : I = ∫ ξ, c * ⟪(ξ : EuclideanSpace ℝ (Fin (0 + 1))), a⟫
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (0 + 1)))) := by
+        rw [hI]; apply integral_congr_ae; filter_upwards with ξ
+        rw [hc, ha]; ring
+      rw [hrw, integral_const_mul, sphere_inner_mean_zero 0 a, mul_zero]
+  · have hfac : (sphericalEigenvalue d i - sphericalEigenvalue d j) * I = 0 := by
+      rw [sub_mul]; linarith [hkey]
+    rcases mul_eq_zero.mp hfac with h | h
+    · exact absurd (sub_eq_zero.mp h) hlam
+    · exact h
 
 /-- Spherical harmonics of distinct degrees are `L²`-orthogonal. -/
 theorem sphericalHarmonic_orthogonalFamily (d : ℕ) :
@@ -127,7 +227,6 @@ theorem sphericalHarmonic_one_eq (d : ℕ) :
                 fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ } := by
   sorry
 
-set_option maxHeartbeats 1000000 in
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
@@ -165,7 +264,101 @@ theorem sphere_dirichlet_eigencomponent (d j : ℕ) (g : EuclideanSpace ℝ (Fin
     (sphericalHarmonic d j).orthogonalProjectionOnto (hh.toLp _)
       = sphericalEigenvalue d j •
           (sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _) := by
-  sorry
+  -- Per-generator integral eigen-identity
+  -- (Green / `gradInner` symmetry / Green / eigenvalue bridge).
+  have pergen : ∀ (P : MvPolynomial (Fin (d + 1)) ℝ), P.IsHomogeneous j →
+      (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0 →
+      ∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          (-Δ (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+            * MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+        = sphericalEigenvalue d j
+          * ∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+              g (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+                * MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    intro P hP hΔ
+    set Pf := fun x : EuclideanSpace ℝ (Fin (d + 1)) => MvPolynomial.eval (fun i => x i) P
+      with hPf_def
+    have hPf : ContDiffOn ℝ ∞ (homExt Pf) {0}ᶜ := contDiffOn_homExt_evalPoly d P
+    have green1 := sphere_green_identity d g Pf hg hPf
+    have green2 := sphere_green_identity d Pf g hPf hg
+    have hcomm : (∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          gradInner (homExt g) (homExt Pf) (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        = ∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+            gradInner (homExt Pf) (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      integral_congr_ae (Filter.Eventually.of_forall fun ξ => gradInner_comm _ _ _)
+    have lhs : (∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          (-Δ (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+              * Pf (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        = ∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+            gradInner (homExt g) (homExt Pf) (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+      rw [green1, ← integral_neg]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      simp only [Real.inner_apply]; ring
+    have rhs : (∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+          gradInner (homExt Pf) (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        = sphericalEigenvalue d j
+          * ∫ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+              g (ξ : EuclideanSpace ℝ (Fin (d + 1))) * Pf (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+                ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+      rw [green2, ← integral_neg, ← integral_const_mul]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      simp only [hPf_def, Real.inner_apply]
+      rw [laplacian_homExt_harmonicPoly d j P hP hΔ (ξ : EuclideanSpace ℝ (Fin (d + 1))) ξ.2]
+      ring
+    rw [lhs, hcomm, rhs]
+  -- Reduce the `L²`-inner identity `key` to `pergen` via `L2.inner_def` and `coeFn_toLp`.
+  have key : ∀ (φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      (P : MvPolynomial (Fin (d + 1)) ℝ),
+      P.IsHomogeneous j → (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0 →
+      (φ =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+        fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P) →
+      (⟪hh.toLp _, φ⟫ : ℝ) = sphericalEigenvalue d j * ⟪hg2.toLp _, φ⟫ := by
+    intro φ P hP hΔ hae
+    rw [MeasureTheory.L2.inner_def, MeasureTheory.L2.inner_def]
+    have e1 : (fun a => ⟪(hh.toLp _ : Lp ℝ 2 _) a, φ a⟫)
+        =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+        fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          (-Δ (homExt g) (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+            * MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P := by
+      filter_upwards [hh.coeFn_toLp
+        (f := fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => -Δ (homExt g) ξ), hae]
+        with a h1 h2
+      rw [h1, h2, Real.inner_apply]
+    have e2 : (fun a => ⟪(hg2.toLp _ : Lp ℝ 2 _) a, φ a⟫)
+        =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+        fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          g (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            * MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P := by
+      filter_upwards [hg2.coeFn_toLp
+        (f := fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ), hae]
+        with a h1 h2
+      rw [h1, h2, Real.inner_apply]
+    rw [integral_congr_ae e1, integral_congr_ae e2]
+    exact pergen P hP hΔ
+  -- Projection characterization: `xh − λ • xg ∈ Kᗮ` by `span_induction` over the generators.
+  have hmem : hh.toLp _ - sphericalEigenvalue d j • hg2.toLp _ ∈ (sphericalHarmonic d j)ᗮ := by
+    rw [Submodule.mem_orthogonal']
+    intro u hu
+    rw [sphericalHarmonic] at hu
+    induction hu using Submodule.span_induction with
+    | mem φ hφ =>
+        obtain ⟨P, hP, hΔ, hae⟩ := hφ
+        rw [inner_sub_left, real_inner_smul_left, key φ P hP hΔ hae]
+        ring
+    | zero => simp
+    | add a b _ _ ha hb => rw [inner_add_right, ha, hb, add_zero]
+    | smul c a _ ha => rw [inner_smul_right, ha, mul_zero]
+  have hzero := Submodule.orthogonalProjectionOnto_eq_zero_iff.mpr hmem
+  rw [map_sub, map_smul, sub_eq_zero] at hzero
+  exact hzero
 
 /-- Dirichlet Parseval on `S^d`: `∑_j λ_j ‖Π_j g‖² = ∫ |∇ homExt g|²`. -/
 theorem sphere_dirichlet_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
