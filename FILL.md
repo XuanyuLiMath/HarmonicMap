@@ -36,7 +36,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | pending | 0 |
 | septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
-| gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | pending | 0 |
+| gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | proven | 1 |
 | integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | pending | 0 |
 | integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | pending | 0 |
@@ -51,7 +51,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | proven | 1 |
 | linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | proven | 1 |
 | gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | proven | 1 |
-| contdiffon-homext-clm-comp | HarmonicMap/Calculus/HomExt.lean:98 | HarmonicMap.contDiffOn_homExt_CLM_comp | pending | 0 |
+| contdiffon-homext-clm-comp | HarmonicMap/Calculus/HomExt.lean:98 | HarmonicMap.contDiffOn_homExt_CLM_comp | proven | 1 |
 | laplacian-homext-clm-comp-link | HarmonicMap/Link/JacobiForm.lean:42 | HarmonicMap.laplacian_homExt_CLM_comp_link | pending | 0 |
 | contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | proven | 1 |
 | gradnormsq-homext-proj | HarmonicMap/Link/EqAll.lean:90 | HarmonicMap.gradNormSq_homExt_proj | proven | 1 |
@@ -68,7 +68,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
 | sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
 | firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | restated: needs [BorelSpace E] (apply after RoundHarmonics chain) | 1 |
-| continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | pending | 0 |
+| continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | proven | 1 |
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
 | laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
 | spherical-harmonic-finitedimensional | HarmonicMap/Defs/Harmonics.lean:50 | HarmonicMap.sphericalHarmonic.instFiniteDimensional | pending | 0 |
@@ -81,7 +81,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | sphere-restrict-tolp-mem-isup | HarmonicMap/Sphere/Parseval.lean:174 | HarmonicMap.sphereRestrict_toLp_mem_iSup | proven | 1 |
 | norm-sq-tolp-integral | HarmonicMap/Analysis/L2Parseval.lean:27 | HarmonicMap.norm_sq_toLp_eq_integral | proven | 1 |
 | hassum-norm-sq-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:37 | HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto | proven | 1 |
-| continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | pending | 0 |
+| continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | proven | 1 |
 | hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | proven | 1 |
 | sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | done-pending(evalpoly-homogeneous-zero-const) | 1 |
 | sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | done-pending(upstream leaves) | 1 |
@@ -95,7 +95,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
 | continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | pending | 0 |
 | gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | proven | 1 |
-| laplacian-homext-smul | HarmonicMap/Calculus/HomExt.lean:68 | HarmonicMap.laplacian_homExt_smul | pending | 0 |
+| laplacian-homext-smul | HarmonicMap/Calculus/HomExt.lean:68 | HarmonicMap.laplacian_homExt_smul | proven | 1 |
 | homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | proven | 1 |
 | normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | pending | 0 |
 | inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | pending | 0 |
@@ -115,6 +115,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `68957b8` Sphere/Parseval.lean checkpoint: 4 leaves (sphericaleigenvalue-eq-imp … sphericalharmonic-zero-eq-span-one).
 - `af322bd` Sphere/Parseval.lean complete: +3 leaves (sphericalharmonic-one-eq-linear, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge).
 - `f0f0866` Analysis/L2Parseval.lean: 4 leaves.
+- `93f2bd3` Calculus/HomExt.lean complete: +5 leaves (laplacian-homext-smul … contdiffon-homext-clm-comp).
 
 ## Log
 
