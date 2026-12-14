@@ -166,7 +166,47 @@ theorem laplacian_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSp
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {f : E → F} (hf : ContDiffOn ℝ ∞ (homExt f) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E}
     (hx : x ≠ 0) : Δ (homExt f) (r • x) = (r ^ 2)⁻¹ • Δ (homExt f) x := by
-  sorry
+  set e := stdOrthonormalBasis ℝ E with he
+  -- The dilation `L y = r • y` as a continuous linear map.
+  set L : E →L[ℝ] E := r • ContinuousLinearMap.id ℝ E with hLdef
+  have hL : ∀ y : E, L y = r • y := by
+    intro y; rw [hLdef, smul_apply, ContinuousLinearMap.id_apply]
+  -- Degree-0 homogeneity: pre-composing `homExt f` with `L` leaves it unchanged.
+  have hcomp : homExt f ∘ (⇑L) = homExt f := by
+    funext y; rw [Function.comp_apply, hL y, homExt_smul_eq f hr y]
+  -- `L` preserves the punctured space `{0}ᶜ`.
+  have hpre : (⇑L) ⁻¹' ({0}ᶜ : Set E) = ({0}ᶜ : Set E) := by
+    ext y
+    simp only [Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff, hL, smul_eq_zero,
+      hr.ne', false_or]
+  have hopen : IsOpen ({0}ᶜ : Set E) := isOpen_compl_singleton
+  have huniq : UniqueDiffOn ℝ ({0}ᶜ : Set E) := hopen.uniqueDiffOn
+  have huniq' : UniqueDiffOn ℝ ((⇑L) ⁻¹' ({0}ᶜ : Set E)) := by rw [hpre]; exact huniq
+  have hxmem : x ∈ ({0}ᶜ : Set E) := by
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]; exact hx
+  have hrx : (r • x) ∈ ({0}ᶜ : Set E) := by
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]; exact smul_ne_zero hr.ne' hx
+  -- Change of variables in the second iterated derivative on the open set `{0}ᶜ`.
+  have hcr := L.iteratedFDerivWithin_comp_right (f := homExt f) hf huniq huniq'
+    (x := x) (by rw [hL]; exact hrx) (i := 2) (by simp)
+  rw [hcomp, hpre, hL x] at hcr
+  -- Pointwise `r⁻²` scaling of each diagonal entry of the second derivative.
+  have key : ∀ i, iteratedFDeriv ℝ 2 (homExt f) (r • x) ![e i, e i]
+      = (r ^ 2)⁻¹ • iteratedFDeriv ℝ 2 (homExt f) x ![e i, e i] := by
+    intro i
+    have happ := DFunLike.congr_fun hcr ![e i, e i]
+    rw [ContinuousMultilinearMap.compContinuousLinearMap_apply] at happ
+    rw [show (fun j : Fin 2 => L (![e i, e i] j)) = fun j : Fin 2 => r • ![e i, e i] j from
+        funext fun j => hL _] at happ
+    rw [ContinuousMultilinearMap.map_smul_univ] at happ
+    rw [iteratedFDerivWithin_of_isOpen 2 hopen hxmem,
+      iteratedFDerivWithin_of_isOpen 2 hopen hrx] at happ
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at happ
+    rw [happ, smul_smul, inv_mul_cancel₀ (pow_ne_zero 2 hr.ne'), one_smul]
+  -- Sum over the orthonormal basis to recover the Laplacian.
+  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis (homExt f) e]
+  simp only [Finset.smul_sum]
+  exact Finset.sum_congr rfl fun i _ => key i
 
 /-- The restriction to the unit sphere of a field whose degree-0 extension is continuous off the
 origin is continuous (on the sphere subtype). -/
@@ -174,21 +214,60 @@ theorem continuous_sphere_restrict {E : Type*} [NormedAddCommGroup E] [InnerProd
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {u : E → F} (hu : ContinuousOn (homExt u) ({0}ᶜ : Set E)) :
     Continuous (fun ξ : Metric.sphere (0 : E) 1 => u (ξ : E)) := by
-  sorry
+  -- Every point of the unit sphere lies off the origin.
+  have hmem : ∀ ξ : Metric.sphere (0 : E) 1, (ξ : E) ∈ ({0}ᶜ : Set E) := by
+    intro ξ
+    have hnorm : ‖(ξ : E)‖ = 1 := norm_eq_of_mem_sphere ξ
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+    intro h
+    rw [h, norm_zero] at hnorm
+    exact one_ne_zero hnorm.symm
+  -- `homExt u` restricted along the (continuous) inclusion of the sphere is continuous.
+  have hcont : Continuous (fun ξ : Metric.sphere (0 : E) 1 => homExt u (ξ : E)) :=
+    hu.comp_continuous continuous_subtype_val hmem
+  -- On the sphere `‖ξ‖ = 1`, so `homExt u ξ = u (1⁻¹ • ξ) = u ξ`.
+  have heq : (fun ξ : Metric.sphere (0 : E) 1 => u (ξ : E))
+      = fun ξ : Metric.sphere (0 : E) 1 => homExt u (ξ : E) := by
+    funext ξ
+    have hnorm : ‖(ξ : E)‖ = 1 := norm_eq_of_mem_sphere ξ
+    simp only [homExt, hnorm, inv_one, one_smul]
+  rw [heq]
+  exact hcont
 
 /-- For a degree-0 homogeneous `U`, `|∇U|² = |∇ homExt U|²` off the origin. -/
 theorem gradNormSq_eqOn_homExt_of_homogeneous {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {U : E → F} (hU : ∀ c : ℝ, 0 < c → ∀ x, U (c • x) = U x) :
     Set.EqOn (gradNormSq U) (gradNormSq (homExt U)) ({0}ᶜ : Set E) := by
-  sorry
+  intro x hx
+  -- `homExt U` agrees with `U` on the open set `{0}ᶜ ∋ x`, hence eventually near `x`, so their
+  -- Fréchet derivatives at `x` coincide; `gradNormSq` depends only on that derivative.
+  have heqon : Set.EqOn (homExt U) U ({0}ᶜ : Set E) := homExt_eqOn_of_homogeneous hU
+  have hfd : fderiv ℝ (homExt U) x = fderiv ℝ U x :=
+    (heqon.eventuallyEq_of_mem (isOpen_compl_singleton.mem_nhds hx)).fderiv_eq
+  simp only [gradNormSq, hfd]
 
 /-- The degree-0 extension of a map continuous off the origin is continuous off the origin. -/
 theorem continuousOn_homExt_of_continuousOn {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {φ : E → F} (hφ : ContinuousOn φ ({0}ᶜ : Set E)) :
     ContinuousOn (homExt φ) ({0}ᶜ : Set E) := by
-  sorry
+  -- `homExt φ = φ ∘ (x ↦ ‖x‖⁻¹ • x)`. The normalization is continuous off the origin and maps
+  -- `{0}ᶜ` into itself (its image lies on the unit sphere), so the composition is continuous.
+  have hnorm : ContinuousOn (fun x : E => ‖x‖⁻¹ • x) ({0}ᶜ : Set E) := by
+    intro x hx
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx
+    have hInv : ContinuousAt (fun y : E => ‖y‖⁻¹) x :=
+      continuous_norm.continuousAt.inv₀ (norm_pos_iff.mpr hx).ne'
+    exact (hInv.smul continuousAt_id).continuousWithinAt
+  have hmaps : Set.MapsTo (fun x : E => ‖x‖⁻¹ • x) ({0}ᶜ : Set E) ({0}ᶜ : Set E) := by
+    intro x hx
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx ⊢
+    intro hcontra
+    have h1 : ‖(‖x‖⁻¹ : ℝ) • x‖ = 1 := norm_smul_inv_norm hx
+    rw [hcontra, norm_zero] at h1
+    exact zero_ne_one h1
+  exact hφ.comp hnorm hmaps
 
 /-- Composing with a continuous linear map preserves smoothness of the degree-0 extension. -/
 theorem contDiffOn_homExt_CLM_comp {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -196,6 +275,8 @@ theorem contDiffOn_homExt_CLM_comp {E : Type*} [NormedAddCommGroup E] [InnerProd
     {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] (K : F →L[ℝ] G) {u : E → F}
     (hu : ContDiffOn ℝ ∞ (homExt u) ({0}ᶜ : Set E)) :
     ContDiffOn ℝ ∞ (homExt (fun ζ => K (u ζ))) ({0}ᶜ : Set E) := by
-  sorry
+  -- `homExt (K ∘ u) = K ∘ homExt u` definitionally; `K` (a CLM) is `C^∞` and `homExt u` is
+  -- `C^∞` off `0`, so the composition is `C^∞` off `0`.
+  exact K.contDiff.fun_comp_contDiffOn hu
 
 end HarmonicMap
