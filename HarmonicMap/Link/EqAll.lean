@@ -29,6 +29,30 @@ theorem linkTestField_isLinkVariation {d k : ℕ}
     IsLinkVariation u (linkTestField u b) := by
   sorry
 
+/-- For a unit target vector `b` and a harmonic link, `Q(W_b) = 3 ∫ |∇u|² ⟪b, u⟫² - E`
+(`main.tex` lines 380–385). -/
+theorem shiftedJacobiForm_zero_linkTestField_unit {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
+    {b : EuclideanSpace ℝ (Fin (k + 1))} (hb : ‖b‖ = 1) :
+    shiftedJacobiForm 0 u (linkTestField u b)
+      = 3 * (∫ ξ, gradNormSq (homExt u) ξ * ⟪b, u ξ⟫ ^ 2
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        - ∫ ξ, gradNormSq (homExt u) ξ
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- Over an orthonormal target basis, `∑_α ∫ |∇u|² ⟪b_α, u⟫² = E` (Parseval, `‖u‖ = 1`). -/
+theorem sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u)
+    (b : OrthonormalBasis (Fin (k + 1)) ℝ (EuclideanSpace ℝ (Fin (k + 1)))) :
+    ∑ α, (∫ ξ, gradNormSq (homExt u) ξ * ⟪b α, u ξ⟫ ^ 2
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ ξ, gradNormSq (homExt u) ξ
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
 /-- The Jacobi-form part of `eq:all`: `∑_α Q(W_{b_α}) = -(k - 2) E` for a harmonic link. -/
 theorem shiftedJacobiForm_zero_sum_orthonormalBasis {d k : ℕ}
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))

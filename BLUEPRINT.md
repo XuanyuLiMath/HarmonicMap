@@ -327,8 +327,26 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_zero_sum_orthonormalBasis
 - prose: ∑_α Q(W_{b_α}) = −(k−2)E for a harmonic link (l.380–385): Q(V − K∘u) = Q(V) for a constant CLM K
   (−Δ(Ku) = |∇u|²Ku + Green); Rellich ∫|∇y|² = ∫|∇u|²y², y = ⟪b,u⟫; Q(Pb) = 3∫|∇u|²y² − E; ∑_α y_α² = 1.
-- status: pending (Stage C wave 3) · parents: [eq-all-sum-identity]
+- status: pending (non-leaf) · parents: [eq-all-sum-identity]
+- children: [shiftedjacobiform-zero-linktestfield-unit, sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis]
+- sketch: ‖b α‖ = 1 (OrthonormalBasis.norm_eq_one) ⇒ Q(W_α) = 3M_α − E (unit child); Finset.sum_sub_distrib,
+  ← Finset.mul_sum, ∑ const = (k+1)E; ∑ M_α = E (ONB child); 3E − (k+1)E = −(k−2)E by ring. (Stage C wave 3a: glue
+  elaborated.) Polarized Jacobi form: expansion recommends NOT adding a public jacobiBilin def (only the diagonal
+  invariance is consumed) — decided at the unit child's expansion.
 - audit: ds NO · ac NO · gc NO
+
+### shiftedjacobiform-zero-linktestfield-unit
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_zero_linkTestField_unit
+- prose: unit b, harmonic link: Q(W_b) = 3∫|∇u|²⟪b,u⟫² − E (l.380–385): (a) Jacobi invariance Q(V − K∘u) = Q(V) for a
+  constant CLM K (−Δ(K∘homExt u) = |∇u|² K u on S^d + Green); (b) Rellich ∫|∇y|² = ∫|∇u|²y², y = ⟪b,u⟫; (c) pointwise
+  |∇(Pb)|² = |∇y|² + y²|∇u|², ‖Pb‖² = 1 − y².
+- status: pending (Stage C wave 4) · parents: [shiftedjacobiform-zero-sum-orthonormalbasis]
+- audit: ds NO · ac NO · gc NO
+
+### sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis
+- prose: ∑_α ∫|∇u|²⟪b_α,u⟫² = E (integral_finsetSum, Parseval OrthonormalBasis.sum_sq_inner_right, ‖u‖ = 1).
+- status: leaf · parents: [shiftedjacobiform-zero-sum-orthonormalbasis] · audit: ac NO
 
 ### sum-integral-normsq-linktestfield-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_normSq_linkTestField_orthonormalBasis
