@@ -132,4 +132,7 @@ Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/w
 On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
 (`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
 Stage D (`pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json`; Workflow `.blueprint/stageD.js` with those args)
-→ D′ → Stage G glue sweep → Stage E.
+→ D′ → Stage G glue sweep (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`
+with those args; one lean-worker per file, serial top-down within a file; currently 24 glue nodes in 11 files) → Stage E.
+Orphan to resolve after waves 3b/5a return: integrable-sphere-of-continuouson (superseded by integrable-sphere-of-continuous
++ continuous-sphere-restrict; remove its decl + node unless a returning expansion cites it).
