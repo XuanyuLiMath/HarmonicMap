@@ -119,20 +119,19 @@
 - `16eb3e5` Progress record. `4ca44e5` Split the Jacobi-form sum of eq:all.
 - `8a753e5` Progress record. `b0b622a` Wire Pythagoras, the energy split and first-harmonic orthogonality.
 - `e51242d`, `d1a0279` Progress record; audit tooling. `280eed2` L2 sum of eq:all. `29b3dc4` L2 Parseval reduced.
+- `9905592`, `5b2c9a7` Progress record; glue tooling. `eb7916d` Per-vector Jacobi identity reduced.
 
 ## RESUME POINTER
 
-Iteration 13. Wave 3a COMPLETE (L2 sum → pointwise Parseval leaf + ∫⟪ū,u⟫ leaf; `280eed2`). Wave 3b partial:
-sphere-l2-parseval → orthogonal family + density (both pending, now in wave 5a) + general Hilbert-sum Parseval and
-‖toLp‖² leaves in new `Analysis/L2Parseval.lean` + shared memLp leaf (`29b3dc4`). Graph clean at 87 nodes.
-In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 4a
-`wf_2438933e-861` (shiftedjacobiform-zero-linktestfield-unit), wave 5a `wf_bf99113a-815` (sphericalharmonic-orthogonal,
-sphericalharmonic-dense; shared eigenvalue-bridge id laplacian-homext-harmonic-poly agreed with the dirichlet sibling).
+Iteration 14. Wave 4a COMPLETE: shiftedjacobiform-zero-linktestfield-unit → invariance (pending), Rellich (pending),
+three projection leaves; shared leaf laplacian-homext-clm-comp-link declared ahead (`eb7916d`). Graph clean, 93 nodes.
+In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 5a
+`wf_bf99113a-815` (sphericalharmonic-orthogonal, sphericalharmonic-dense; shared id laplacian-homext-harmonic-poly),
+wave 6a `wf_ed668fbc-92b` (jacobiform-zero-sub-clm-invariance, rellich-inner-link; script `.blueprint/wave6a.js`).
 Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`.
 On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
 (`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
 Stage D (`pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json`; Workflow `.blueprint/stageD.js` with those args)
-→ D′ → Stage G glue sweep (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`
-with those args; one lean-worker per file, serial top-down within a file; currently 24 glue nodes in 11 files) → Stage E.
-Orphan to resolve after waves 3b/5a return: integrable-sphere-of-continuouson (superseded by integrable-sphere-of-continuous
-+ continuous-sphere-restrict; remove its decl + node unless a returning expansion cites it).
+→ D′ → Stage G (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
+Orphan to resolve: integrable-sphere-of-continuouson (superseded; remove its decl + node unless a returning expansion
+cites it). Pending wiring: laplacian-homext-clm-comp-link parents (set when wave 6a returns).
