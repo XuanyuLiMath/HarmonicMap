@@ -152,7 +152,23 @@ theorem shiftedJacobiForm_sum_orthonormalBasis {d k : ℕ}
             * (‖sphereAverage u‖ ^ 2
                - ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
                    ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
-  sorry
+  -- `H_h(W) = Q(W) + h ∫‖W‖²` for each paired field (smoothness from the link-variation child).
+  have hsplit : ∀ α, shiftedJacobiForm h u (linkTestField u (b α))
+      = shiftedJacobiForm 0 u (linkTestField u (b α))
+        + h * ∫ ξ, ‖linkTestField u (b α) ξ‖ ^ 2
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := fun α =>
+    shiftedJacobiForm_hShift_eq h hu.contDiffOn
+      (linkTestField_isLinkVariation u hu (b α)).1
+  -- Split the sum into the Jacobi-form part and the `L²` part.
+  have key : ∑ α, shiftedJacobiForm h u (linkTestField u (b α))
+      = (∑ α, shiftedJacobiForm 0 u (linkTestField u (b α)))
+        + h * ∑ α, ∫ ξ, ‖linkTestField u (b α) ξ‖ ^ 2
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun α _ => hsplit α
+  rw [key, shiftedJacobiForm_zero_sum_orthonormalBasis u hu hharm b,
+    sum_integral_normSq_linkTestField_orthonormalBasis u hu b]
+  ring
 
 /-- Cauchy–Schwarz: `∫ ⟪ū, u⟫² ≤ ‖ū‖²` for a sphere-valued link. -/
 theorem sphere_integral_inner_average_sq_le {d k : ℕ}
@@ -167,6 +183,22 @@ theorem energy_le_three_c_d3 (u : EuclideanSpace ℝ (Fin 4) → EuclideanSpace 
     (hu : IsStableLink 3 3 u) :
     ∫ ξ, gradNormSq (homExt u) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin 4)))
       ≤ 3 * (1 - ‖sphereAverage u‖ ^ 2) := by
-  sorry
+  -- The standard orthonormal target basis `(b_α)` of `ℝ⁴`.
+  set b : OrthonormalBasis (Fin 4) ℝ (EuclideanSpace ℝ (Fin 4)) :=
+    EuclideanSpace.basisFun (Fin 4) ℝ with hb
+  -- The shift for `d = 3` is `h = (3 - 1)² / 4 = 1`.
+  have hsh : hShift 3 = (1 : ℝ) := by rw [hShift]; norm_num
+  -- `eq:all` for `d = k = 3` with shift `hShift 3`.
+  have hiden := shiftedJacobiForm_sum_orthonormalBasis (d := 3) (k := 3) u
+    hu.toIsSmoothLink hu.harmonic (hShift 3) b
+  -- Each paired field is an admissible variation, so stability makes each summand `≥ 0`.
+  have hnn : (0 : ℝ) ≤ ∑ α, shiftedJacobiForm (hShift 3) u (linkTestField u (b α)) :=
+    Finset.sum_nonneg fun α _ =>
+      hu.stable _ (linkTestField_isLinkVariation u hu.toIsSmoothLink (b α))
+  -- Cauchy–Schwarz: `∫ ⟪ū, u⟫² ≤ ‖ū‖²`.
+  have hCS := sphere_integral_inner_average_sq_le (d := 3) (k := 3) u hu.toIsSmoothLink
+  rw [hsh] at hiden hnn
+  push_cast at hiden
+  linarith [hiden, hnn, hCS]
 
 end HarmonicMap

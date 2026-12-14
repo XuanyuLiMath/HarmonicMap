@@ -84,6 +84,9 @@ theorem shiftedJacobiForm_zero_sub_CLM_comp {d k : ℕ}
     (V : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
     (hV : ContDiffOn ℝ ∞ (homExt V) ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1))))) :
     shiftedJacobiForm 0 u (fun ξ => V ξ - K (u ξ)) = shiftedJacobiForm 0 u V := by
-  sorry
+  rw [shiftedJacobiForm_zero_sub_CLM_expand u hu K V hV,
+    jacobiForm_zero_CLM_bilin_vanish u hu hharm K V hV,
+    shiftedJacobiForm_zero_CLM_comp_self u hu hharm K]
+  ring
 
 end HarmonicMap

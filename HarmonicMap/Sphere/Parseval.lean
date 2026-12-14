@@ -87,12 +87,32 @@ theorem sphericalHarmonic_one_eq (d : ℕ) :
                 fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ } := by
   sorry
 
+set_option maxHeartbeats 1000000 in
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     HasSum (fun j => harmonicComponentSq d j g)
       (∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
-  sorry
+  -- `g|_{S^d}` is square integrable (continuity off `0` ⇒ `L²` on the compact sphere).
+  have hf : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    memLp_sphere_of_continuousOn_homExt d g hg.continuousOn
+  -- Unfold the component energy as the squared norm of the orthogonal projection of `toLp g`.
+  have hcomp : ∀ j, harmonicComponentSq d j g
+      = ‖(sphericalHarmonic d j).orthogonalProjectionOnto (hf.toLp _)‖ ^ 2 := by
+    intro j
+    unfold harmonicComponentSq
+    split_ifs with h
+    · rfl
+    · exact absurd hf h
+  -- `∫ g² = ‖toLp g‖²`.
+  have hval : (∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ‖hf.toLp _‖ ^ 2 := (norm_sq_toLp_eq_integral hf).symm
+  rw [hval]
+  simp_rw [hcomp]
+  -- Parseval for the orthogonal (orthogonality of distinct degrees) dense (completeness) family.
+  exact hasSum_norm_sq_orthogonalProjectionOnto (sphericalHarmonic d)
+    (sphericalHarmonic_orthogonalFamily d) (sphericalHarmonic_iSup_dense d) (hf.toLp _)
 
 /-- Self-adjoint eigenvalue relation: the degree-`j` projection of `-Δ (homExt g)` restricted to
 `S^d` is `λ_j` times the degree-`j` projection of `g`. -/
