@@ -608,7 +608,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   hg.continuousOn), hence integrable (integrable-sphere-of-continuous); gradNormSq(homExt gᵢ) = gradInner(homExt gᵢ)(homExt gᵢ)
   (gradinner-self) is continuous on {0}ᶜ (continuouson-gradinner, isOpen_compl_singleton), hence integrable on S^d
   (integrable-sphere-of-continuouson-density).
-- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 r4) · ac YES (2026-12-14 r1) · gc NO
 
 ### spectral-gap-scalar
 - decl: HarmonicMap/Sphere/SpectralGap.lean:HarmonicMap.spectral_gap_scalar

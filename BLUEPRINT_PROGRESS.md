@@ -128,6 +128,7 @@
   `dd20822` Round-2 record. `bbbe8b0` Round-1 verdicts recorded. `e89de51` Subtree completeness sweep record.
   `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired. `caa3ca7` Round-2 record.
   `9af4fb3` Integrability children for the vector spectral gap. `242864a`, `9928ab3` Laplacian glue hint; resume note.
+  `5479811` Round-3 record + Jacobi glue hint. `c3b043d` Glue-sweep tooling (hints, olean-based checks).
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -216,6 +217,15 @@
   children. Recorded ds YES r3. Orchestrator re-compiled the auditor full proof of the Jacobi bilinear vanishing lemma
   (exit 0, statement byte-identical to the on-disk signature) and kept it as
   `.blueprint/hints/jacobiForm_zero_CLM_bilin_vanish.lean`. Round 4 (spectral-gap) at 1/3, clean so far.
+
+- Iteration 29 (08:27): round 4 `wf_204260be-2c4` COMPLETE, 3/3 tasks, blockingCount 0: D.2 logical (Lean-checked
+  steps) + quantitative PASS and D.3a PASS on spectral-gap and spectral-gap-scalar. Recorded ds YES r4. No audit field
+  is NO any more (every ds/ac/cv YES; gc NO on the 37 non-leaves pending Stage G). STAGE D′ CONVERGED on the current
+  state: rounds 3 and 4 covered every node changed since round 2, zero BLOCKING. Glue hints added for main_n4 and
+  link_classification_d3 (auditor headline assemblies, re-compiled here, exit 0). Statement.lean is imported only by
+  the aggregate, so its glue may import the Link/Sphere files without a cycle. Stage G tooling: workers check with
+  `lake env lean` on a scratch copy (tested on Green.lean, 18 s) and never run `lake build`; the orchestrator runs the
+  full build and the per-node checks after the sweep.
 
 ## RESUME POINTER
 
