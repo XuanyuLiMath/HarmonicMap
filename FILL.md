@@ -107,7 +107,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 
 ## Commits
 
-(none yet)
+- `c2337b2` Sphere/Measure.lean: 7 leaves (isprobability-spheremeasure … integral-tosphere-smul-spheremeasure).
 
 ## Log
 
