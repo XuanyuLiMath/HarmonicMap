@@ -12,6 +12,7 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
 /-!
 # Parseval identities for spherical harmonics
@@ -32,7 +33,20 @@ namespace HarmonicMap
 /-- Distinct degrees with equal eigenvalues only occur for `d = 0`, `{i, j} = {0, 1}`. -/
 theorem sphericalEigenvalue_eq_imp (d : ℕ) {i j : ℕ} (hij : i ≠ j)
     (h : sphericalEigenvalue d i = sphericalEigenvalue d j) : d = 0 ∧ i + j = 1 := by
-  sorry
+  unfold sphericalEigenvalue at h
+  -- `λ_i − λ_j = (i − j)(i + j + d − 1)`, and `h` says this difference is `0`.
+  have hfac : ((i : ℝ) - (j : ℝ)) * ((i : ℝ) + (j : ℝ) + (d : ℝ) - 1) = 0 := by
+    have e : ((i : ℝ) - (j : ℝ)) * ((i : ℝ) + (j : ℝ) + (d : ℝ) - 1)
+        = (i : ℝ) * ((i : ℝ) + (d : ℝ) - 1) - (j : ℝ) * ((j : ℝ) + (d : ℝ) - 1) := by ring
+    rw [e]; linarith [h]
+  -- `i ≠ j` kills the first factor, so `i + j + d = 1` over `ℝ`, hence over `ℕ`.
+  have hne : (i : ℝ) - (j : ℝ) ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hij)
+  have hsum : (i : ℝ) + (j : ℝ) + (d : ℝ) - 1 = 0 :=
+    (mul_eq_zero.mp hfac).resolve_left hne
+  have hnat : i + j + d = 1 := by
+    have hR : (i : ℝ) + (j : ℝ) + (d : ℝ) = 1 := by linarith
+    exact_mod_cast hR
+  omega
 
 /-- Harmonic homogeneous polynomials of distinct degrees are `L²(S^d)`-orthogonal. -/
 theorem harmonicPoly_integral_orthogonal (d : ℕ) {i j : ℕ} (hij : i ≠ j)
@@ -163,7 +177,247 @@ theorem sphericalHarmonic_orthogonalFamily (d : ℕ) :
 /-- Polynomial restrictions separate the points of `S^d`. -/
 theorem sphereRestrict_range_separatesPoints (d : ℕ) :
     ((sphereRestrict d).range).SeparatesPoints := by
-  sorry
+  intro x y hxy
+  -- Distinct sphere points have distinct ambient coercions.
+  have hne : (x : EuclideanSpace ℝ (Fin (d + 1))) ≠ (y : EuclideanSpace ℝ (Fin (d + 1))) :=
+    fun h => hxy (Subtype.ext h)
+  -- Hence they differ in some coordinate `i`.
+  obtain ⟨i, hi⟩ :
+      ∃ i, (x : EuclideanSpace ℝ (Fin (d + 1))) i ≠ (y : EuclideanSpace ℝ (Fin (d + 1))) i := by
+    by_contra h
+    exact hne (PiLp.ext fun i => not_not.mp fun hni => h ⟨i, hni⟩)
+  -- The restriction of the coordinate polynomial `X i` is `ξ ↦ ξ i`, which separates `x` and `y`.
+  have hval : ∀ ξ : ↥(sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1),
+      (sphereRestrict d (MvPolynomial.X i)) ξ = (ξ : EuclideanSpace ℝ (Fin (d + 1))) i := by
+    intro ξ
+    simp only [sphereRestrict, MvPolynomial.aeval_X, ContinuousMap.coe_mk]
+  refine ⟨⇑(sphereRestrict d (MvPolynomial.X i)),
+    Set.mem_image_of_mem _
+      (SetLike.mem_coe.mpr ((sphereRestrict d).mem_range_self (MvPolynomial.X i))), ?_⟩
+  rw [hval x, hval y]
+  exact hi
+
+section FischerDecomposition
+open MvPolynomial
+
+-- The polynomial Fischer-decomposition facts below (`mvNormSq`, `mvLaplacian`, the single-step
+-- decomposition `exists_harmonic_add_normSq_mul`) are adapted and specialised to `ℝ` from
+-- TauCetiProject/TauCeti @ 0cbc0c7478bfe63a61e0380dde483d6e9017c1c2,
+-- `RingTheory/MvPolynomial/Harmonic.lean` (Apache-2.0, the Tau Ceti contributors), reproving the
+-- chain needed to express a polynomial restriction as a sum of harmonic restrictions on `S^d`.
+
+variable {σ : Type*} [Fintype σ]
+
+/-- `r² = ∑ᵢ Xᵢ²`. -/
+private noncomputable def mvNormSq (σ : Type*) [Fintype σ] : MvPolynomial σ ℝ := ∑ i, X i ^ 2
+
+private theorem isHomogeneous_mvNormSq : (mvNormSq σ).IsHomogeneous 2 := by
+  unfold mvNormSq
+  exact IsHomogeneous.sum _ _ _ fun i _ => by
+    simpa using IsHomogeneous.pow (isHomogeneous_X (R := ℝ) i) 2
+
+private theorem pderiv_mvNormSq (i : σ) : pderiv i (mvNormSq σ) = 2 * X i := by
+  classical
+  simp [mvNormSq, pderiv_X, Pi.single_apply]
+
+/-- `Δ p = ∑ᵢ ∂²p/∂Xᵢ²`, the Laplacian on polynomials. -/
+private noncomputable def mvLaplacian (σ : Type*) [Fintype σ] :
+    MvPolynomial σ ℝ →ₗ[ℝ] MvPolynomial σ ℝ :=
+  ∑ i, (pderiv i).toLinearMap ∘ₗ (pderiv i).toLinearMap
+
+private theorem mvLaplacian_apply (p : MvPolynomial σ ℝ) :
+    mvLaplacian σ p = ∑ i, pderiv i (pderiv i p) := by
+  simp [mvLaplacian]
+
+private theorem mvLaplacian_mul (p q : MvPolynomial σ ℝ) :
+    mvLaplacian σ (p * q) =
+      mvLaplacian σ p * q + 2 * ∑ i, pderiv i p * pderiv i q + p * mvLaplacian σ q := by
+  simp only [mvLaplacian_apply, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [pderiv_mul, map_add]
+  ring
+
+private theorem mvLaplacian_isHomogeneous {p : MvPolynomial σ ℝ} {n : ℕ}
+    (hp : p.IsHomogeneous n) : (mvLaplacian σ p).IsHomogeneous (n - 2) := by
+  rw [mvLaplacian_apply]
+  exact IsHomogeneous.sum _ _ _ fun i _ => by
+    simpa [Nat.sub_sub] using IsHomogeneous.pderiv (IsHomogeneous.pderiv hp)
+
+private theorem mvLaplacian_eq_zero_of_isHomogeneous_le_one {p : MvPolynomial σ ℝ} {n : ℕ}
+    (hp : p.IsHomogeneous n) (hn : n ≤ 1) : mvLaplacian σ p = 0 := by
+  rw [mvLaplacian_apply]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  have h : (pderiv i p).IsHomogeneous 0 := by
+    simpa [Nat.sub_eq_zero_of_le hn] using IsHomogeneous.pderiv hp
+  rw [← totalDegree_zero_iff_isHomogeneous, totalDegree_eq_zero_iff_eq_C] at h
+  rw [h, pderiv_C]
+
+private theorem mvLaplacian_normSq :
+    mvLaplacian σ (mvNormSq σ) = 2 * (Fintype.card σ : MvPolynomial σ ℝ) := by
+  have h2 (i : σ) : pderiv i (2 : MvPolynomial σ ℝ) = 0 := by
+    simpa using (pderiv i).map_natCast 2
+  simp [mvLaplacian_apply, pderiv_mvNormSq, pderiv_X_self, h2, mul_comm]
+
+private theorem mvLaplacian_normSq_mul {q : MvPolynomial σ ℝ} {e : ℕ}
+    (hq : q.IsHomogeneous e) :
+    mvLaplacian σ (mvNormSq σ * q) =
+      mvNormSq σ * mvLaplacian σ q + (2 * Fintype.card σ + 4 * e) • q := by
+  have euler := IsHomogeneous.sum_X_mul_pderiv hq
+  rw [mvLaplacian_mul, mvLaplacian_normSq]
+  simp only [pderiv_mvNormSq, mul_assoc, ← Finset.mul_sum, euler]
+  simp only [nsmul_eq_mul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+  ring
+
+private theorem eq_zero_of_mvLaplacian_normSq_mul_add_nsmul [Nonempty σ] {e : ℕ} :
+    ∀ {q : MvPolynomial σ ℝ} {m : ℕ}, q.IsHomogeneous e →
+      mvLaplacian σ (mvNormSq σ * q) + m • q = 0 → q = 0 := by
+  induction e using Nat.strong_induction_on with
+  | _ e ih =>
+  intro q m hq h
+  rw [mvLaplacian_normSq_mul hq, add_assoc, ← add_smul] at h
+  set N := 2 * Fintype.card σ + 4 * e + m with hNdef
+  have hN : N ≠ 0 := by
+    have : 0 < Fintype.card σ := Fintype.card_pos
+    omega
+  suffices hΔ : mvLaplacian σ q = 0 by
+    rw [hΔ, mul_zero, zero_add] at h
+    rw [nsmul_eq_mul] at h
+    rcases mul_eq_zero.1 h with hc | hc
+    · exact absurd (Nat.cast_eq_zero.1 hc) hN
+    · exact hc
+  rcases lt_or_ge e 2 with he | he
+  · exact mvLaplacian_eq_zero_of_isHomogeneous_le_one hq (by omega)
+  exact @ih (e - 2) (by omega) _ N (mvLaplacian_isHomogeneous hq) <| by
+    simpa only [map_add, map_nsmul, map_zero] using congrArg (mvLaplacian σ) h
+
+private theorem eq_zero_of_mvLaplacian_normSq_mul [Nonempty σ] {q : MvPolynomial σ ℝ}
+    (h : mvLaplacian σ (mvNormSq σ * q) = 0) : q = 0 := by
+  have ht (i : ℕ) :
+      (mvLaplacian σ (mvNormSq σ * homogeneousComponent i q)).IsHomogeneous i := by
+    simpa [add_comm] using mvLaplacian_isHomogeneous
+      (IsHomogeneous.mul isHomogeneous_mvNormSq (homogeneousComponent_isHomogeneous i q))
+  have hc (D : ℕ) : homogeneousComponent D q = 0 := by
+    have hd : mvLaplacian σ (mvNormSq σ * homogeneousComponent D q) = 0 := by
+      have hcong := congrArg (homogeneousComponent D) h
+      conv_lhs at hcong => rw [← sum_homogeneousComponent q]
+      simp only [Finset.mul_sum, map_sum] at hcong
+      rw [Finset.sum_eq_single D (fun i _ hi => by
+          rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule _ _).2 (ht i))]
+          simp [Ne.symm hi]) (fun hD => by
+          rw [Finset.mem_range, not_lt] at hD
+          have hz : homogeneousComponent D q = 0 :=
+            homogeneousComponent_eq_zero (n := D) (φ := q) (by omega)
+          rw [hz]; simp),
+        homogeneousComponent_eq_self (ht D)] at hcong
+      simpa using hcong
+    exact eq_zero_of_mvLaplacian_normSq_mul_add_nsmul (m := 0)
+      (homogeneousComponent_isHomogeneous D q) (by simpa using hd)
+  rw [← sum_homogeneousComponent q]
+  exact Finset.sum_eq_zero fun D _ => hc D
+
+private theorem exists_mvLaplacian_normSq_mul_eq [Nonempty σ] {p : MvPolynomial σ ℝ} {e : ℕ}
+    (hp : p.IsHomogeneous e) :
+    ∃ q : MvPolynomial σ ℝ, q.IsHomogeneous e ∧ mvLaplacian σ (mvNormSq σ * q) = p := by
+  have : FiniteDimensional ℝ (homogeneousSubmodule σ ℝ e) :=
+    (Submodule.fg_iff_finiteDimensional _).1 (homogeneousSubmodule_fg σ ℝ e)
+  let T : Module.End ℝ (homogeneousSubmodule σ ℝ e) :=
+    (mvLaplacian σ ∘ₗ LinearMap.mulLeft ℝ (mvNormSq σ)).restrict fun q hq => by
+      simpa [add_comm] using mvLaplacian_isHomogeneous
+        (IsHomogeneous.mul isHomogeneous_mvNormSq ((mem_homogeneousSubmodule _ _).1 hq))
+  have hT : Function.Injective T := by
+    refine (injective_iff_map_eq_zero T).2 fun q hq => Subtype.ext ?_
+    have hq' : mvLaplacian σ (mvNormSq σ * (q : MvPolynomial σ ℝ)) = 0 := by
+      have hv := congrArg Subtype.val hq
+      simpa [T, LinearMap.coe_restrict_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply]
+        using hv
+    simpa using eq_zero_of_mvLaplacian_normSq_mul hq'
+  obtain ⟨q, hq⟩ := LinearMap.injective_iff_surjective.1 hT ⟨p, hp⟩
+  refine ⟨q, q.property, ?_⟩
+  have hv := congrArg Subtype.val hq
+  simpa [T, LinearMap.coe_restrict_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply] using hv
+
+/-- **Single-step Fischer decomposition**: a homogeneous polynomial of degree `e + 2` is a harmonic
+one of the same degree plus `r²` times a homogeneous polynomial of degree `e`. -/
+private theorem exists_harmonic_add_normSq_mul [Nonempty σ] {P : MvPolynomial σ ℝ} {e : ℕ}
+    (hP : P.IsHomogeneous (e + 2)) :
+    ∃ H Q : MvPolynomial σ ℝ, H.IsHomogeneous (e + 2) ∧ mvLaplacian σ H = 0 ∧
+      Q.IsHomogeneous e ∧ P = H + mvNormSq σ * Q := by
+  obtain ⟨Q, hQ, hΔ⟩ := exists_mvLaplacian_normSq_mul_eq (p := mvLaplacian σ P)
+    (by simpa using mvLaplacian_isHomogeneous hP)
+  have hNQ : (mvNormSq σ * Q).IsHomogeneous (e + 2) := by
+    simpa [add_comm] using IsHomogeneous.mul isHomogeneous_mvNormSq hQ
+  refine ⟨P - mvNormSq σ * Q, Q, ?_, ?_, hQ, by ring⟩
+  · exact (mem_homogeneousSubmodule _ _).1 (Submodule.sub_mem _
+      ((mem_homogeneousSubmodule _ _).2 hP) ((mem_homogeneousSubmodule _ _).2 hNQ))
+  · rw [map_sub, hΔ, sub_self]
+
+/-- Evaluating `sphereRestrict d P` at `ξ` gives `eval (ξ ·) P`. -/
+private theorem sphereRestrict_apply_eq_eval (d : ℕ) (P : MvPolynomial (Fin (d + 1)) ℝ)
+    (ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
+    (sphereRestrict d P) ξ = eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P := by
+  have h : (ContinuousMap.evalAlgHom ℝ ℝ ξ).comp (sphereRestrict d)
+      = aeval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) := by
+    rw [sphereRestrict, comp_aeval]
+    congr 1
+  have h2 := DFunLike.congr_fun h P
+  simp only [AlgHom.comp_apply, ContinuousMap.evalAlgHom_apply] at h2
+  rw [h2, ← aeval_eq_eval]
+
+/-- On the sphere `r²` restricts to the constant `1`. -/
+private theorem sphereRestrict_mvNormSq (d : ℕ) :
+    sphereRestrict d (mvNormSq (Fin (d + 1))) = 1 := by
+  ext ξ
+  rw [ContinuousMap.one_apply, sphereRestrict_apply_eq_eval]
+  have hnorm : ‖(ξ : EuclideanSpace ℝ (Fin (d + 1)))‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
+  have heval : eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) (mvNormSq (Fin (d + 1)))
+      = ∑ i, ((ξ : EuclideanSpace ℝ (Fin (d + 1))) i) ^ 2 := by
+    simp [mvNormSq, eval_X]
+  rw [heval, ← EuclideanSpace.real_norm_sq_eq, hnorm]
+  norm_num
+
+/-- The `L²` class of a harmonic homogeneous restriction lies in its degree's harmonic subspace. -/
+private theorem toLp_sphereRestrict_mem_sphericalHarmonic (d m : ℕ)
+    (H : MvPolynomial (Fin (d + 1)) ℝ) (hH : H.IsHomogeneous m)
+    (hΔ : (∑ i, (pderiv i) ((pderiv i) H)) = 0) :
+    ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
+        (sphereRestrict d H) ∈ sphericalHarmonic d m := by
+  rw [sphericalHarmonic]
+  apply Submodule.subset_span
+  refine ⟨H, hH, hΔ, ?_⟩
+  filter_upwards [ContinuousMap.coeFn_toLp
+    (E := ℝ) (p := 2) (μ := sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) (𝕜 := ℝ)
+    (sphereRestrict d H)] with ξ hξ
+  rw [hξ]
+  exact sphereRestrict_apply_eq_eval d H ξ
+
+/-- By Fischer decomposition and induction on degree, the `L²` class of every homogeneous
+restriction lies in the span of the spherical harmonics. -/
+private theorem toLp_sphereRestrict_mem_iSup_of_homogeneous (d : ℕ) :
+    ∀ (m : ℕ) (H : MvPolynomial (Fin (d + 1)) ℝ), H.IsHomogeneous m →
+      ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
+          (sphereRestrict d H) ∈ ⨆ j, sphericalHarmonic d j := by
+  intro m
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+  intro H hH
+  rcases lt_or_ge m 2 with hm | hm
+  · have hΔ : (∑ i, (pderiv i) ((pderiv i) H)) = 0 := by
+      rw [← mvLaplacian_apply]
+      exact mvLaplacian_eq_zero_of_isHomogeneous_le_one hH (by omega)
+    exact le_iSup (fun j => sphericalHarmonic d j) m
+      (toLp_sphereRestrict_mem_sphericalHarmonic d m H hH hΔ)
+  · obtain ⟨e, rfl⟩ : ∃ e, m = e + 2 := ⟨m - 2, by omega⟩
+    obtain ⟨Hh, Q, hHh, hΔHh, hQ, hEq⟩ := exists_harmonic_add_normSq_mul hH
+    have hsplit : sphereRestrict d H = sphereRestrict d Hh + sphereRestrict d Q := by
+      rw [hEq, map_add, map_mul, sphereRestrict_mvNormSq, one_mul]
+    rw [hsplit, map_add]
+    refine Submodule.add_mem _ ?_ (ih e (by omega) Q hQ)
+    have hΔHh' : (∑ i, (pderiv i) ((pderiv i) Hh)) = 0 := by
+      rw [← mvLaplacian_apply]; exact hΔHh
+    exact le_iSup (fun j => sphericalHarmonic d j) (e + 2)
+      (toLp_sphereRestrict_mem_sphericalHarmonic d (e + 2) Hh hHh hΔHh')
+
+end FischerDecomposition
 
 /-- The `L²` class of every polynomial restriction lies in the span of the spherical harmonics
 (Fischer decomposition `P = H + |x|² Q` and `|x|² = 1` on `S^d`). -/
@@ -171,7 +425,17 @@ theorem sphereRestrict_toLp_mem_iSup (d : ℕ) (P : MvPolynomial (Fin (d + 1)) �
     ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
         (sphereRestrict d P)
       ∈ ⨆ j, sphericalHarmonic d j := by
-  sorry
+  have key : ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
+        (sphereRestrict d P)
+      = ∑ m ∈ Finset.range (P.totalDegree + 1),
+          ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
+            (sphereRestrict d (MvPolynomial.homogeneousComponent m P)) := by
+    conv_lhs => rw [← MvPolynomial.sum_homogeneousComponent P]
+    rw [map_sum, map_sum]
+  rw [key]
+  refine Submodule.sum_mem _ fun m _ => ?_
+  exact toLp_sphereRestrict_mem_iSup_of_homogeneous d m _
+    (MvPolynomial.homogeneousComponent_isHomogeneous m P)
 
 /-- Completeness of spherical harmonics: their span is dense in `L²(S^d)`. -/
 theorem sphericalHarmonic_iSup_dense (d : ℕ) :
@@ -215,7 +479,33 @@ theorem sphericalHarmonic_zero_eq (d : ℕ) :
       = Submodule.span ℝ
           {(MeasureTheory.memLp_const (1 : ℝ)).toLp
             (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ))} := by
-  sorry
+  -- Name the constant-`1` class and record its a.e. value.
+  set one : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (MeasureTheory.memLp_const (1 : ℝ)).toLp
+      (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ)) with hone_def
+  have hone : one =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+      fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ) := by
+    rw [hone_def]; exact MeasureTheory.MemLp.coeFn_toLp _
+  rw [sphericalHarmonic]
+  apply Submodule.span_eq_span
+  · -- A harmonic degree-`0` restriction is a.e. a constant `c`, hence `c • 1`.
+    intro φ hφ
+    obtain ⟨P, hP, -, hae⟩ := hφ
+    rw [SetLike.mem_coe, Submodule.mem_span_singleton]
+    obtain ⟨c, hc⟩ := evalPoly_homogeneous_zero_const d P hP
+    refine ⟨c, ?_⟩
+    refine MeasureTheory.Lp.ext ?_
+    filter_upwards [MeasureTheory.Lp.coeFn_smul c one, hone, hae] with ξ h1 h2 h3
+    simp only [h1, Pi.smul_apply, h2, smul_eq_mul, mul_one, h3, hc]
+  · -- The constant `1` is itself a harmonic degree-`0` restriction (take `P = 1`).
+    rw [Set.singleton_subset_iff]
+    apply Submodule.subset_span
+    refine ⟨1, MvPolynomial.isHomogeneous_one _ _, ?_, ?_⟩
+    · refine Finset.sum_eq_zero fun i _ => ?_
+      rw [MvPolynomial.pderiv_one]
+      exact (MvPolynomial.pderiv i).map_zero
+    · filter_upwards [hone] with ξ h
+      simp only [h, map_one]
 
 /-- Degree-1 spherical harmonics are the restrictions of linear forms `ξ ↦ ⟪ξ, a⟫`. -/
 theorem sphericalHarmonic_one_eq (d : ℕ) :
