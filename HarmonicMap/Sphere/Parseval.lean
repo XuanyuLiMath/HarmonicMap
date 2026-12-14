@@ -50,7 +50,15 @@ theorem harmonicPoly_integral_orthogonal (d : ℕ) {i j : ℕ} (hij : i ≠ j)
 theorem sphericalHarmonic_orthogonalFamily (d : ℕ) :
     OrthogonalFamily ℝ (fun j => sphericalHarmonic d j)
       (fun j => (sphericalHarmonic d j).subtypeₗᵢ) := by
-  sorry
+  -- Reduce to pairwise orthogonality of the spanning subspaces, then to the generators.
+  refine orthogonalFamily_iff_pairwise.mpr fun i j hij => ?_
+  refine Submodule.isOrtho_span.mpr fun u hu v hv => ?_
+  -- Each generator is a.e. the restriction of a harmonic homogeneous polynomial.
+  obtain ⟨P, hP, hP', huP⟩ := hu
+  obtain ⟨Q, hQ, hQ', hvQ⟩ := hv
+  -- The `L²` inner product is the integral of the product; harmonic degrees `i ≠ j` are orthogonal.
+  rw [inner_eq_integral_of_aeeq u v huP hvQ]
+  exact harmonicPoly_integral_orthogonal d hij P Q hP hP' hQ hQ'
 
 /-- Polynomial restrictions separate the points of `S^d`. -/
 theorem sphereRestrict_range_separatesPoints (d : ℕ) :
@@ -184,7 +192,30 @@ theorem harmonicComponentSq_zero_eq_zero (d : ℕ) (g : EuclideanSpace ℝ (Fin 
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
     (h0 : ∫ ξ, g ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0) :
     harmonicComponentSq d 0 g = 0 := by
-  sorry
+  -- `g|_{S^d}` is square integrable (continuity off `0` ⇒ `L²` on the compact sphere).
+  have hf : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    memLp_sphere_of_continuousOn_homExt d g hg.continuousOn
+  -- Unfold the component energy as the squared norm of the degree-`0` projection of `toLp g`.
+  have hcomp : harmonicComponentSq d 0 g
+      = ‖(sphericalHarmonic d 0).orthogonalProjectionOnto (hf.toLp _)‖ ^ 2 := by
+    unfold harmonicComponentSq
+    split_ifs with h
+    · rfl
+    · exact absurd hf h
+  -- `‖Π₀ (toLp g)‖² = 0 ⇔ Π₀ (toLp g) = 0 ⇔ toLp g ⊥ span{toLp 1} ⇔ ⟪toLp 1, toLp g⟫ = 0`.
+  rw [hcomp, sq_eq_zero_iff, norm_eq_zero, Submodule.orthogonalProjectionOnto_eq_zero_iff,
+      sphericalHarmonic_zero_eq, Submodule.mem_orthogonal_singleton_iff_inner_right,
+      MeasureTheory.L2.inner_def, ← h0]
+  -- The inner product against the constant `1` is `∫ g = 0`.
+  apply integral_congr_ae
+  have hw1 : (⇑((MeasureTheory.memLp_const
+        (μ := sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) (p := 2) (1 : ℝ)).toLp
+        (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ))))
+      =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))] fun _ => (1 : ℝ) :=
+    MeasureTheory.MemLp.coeFn_toLp _
+  filter_upwards [hw1, hf.coeFn_toLp] with ξ e1 e2
+  simp only [e1, e2, RCLike.inner_apply, map_one, mul_one]
 
 /-- `Π₁ g = 0` when `∫ ⟪ξ, a⟫ g = 0` for every `a`. -/
 theorem harmonicComponentSq_one_eq_zero (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
@@ -193,7 +224,33 @@ theorem harmonicComponentSq_one_eq_zero (d : ℕ) (g : EuclideanSpace ℝ (Fin (
       ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • g ξ
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0) :
     harmonicComponentSq d 1 g = 0 := by
-  sorry
+  -- `g|_{S^d}` is square integrable (continuity off `0` ⇒ `L²` on the compact sphere).
+  have hf : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    memLp_sphere_of_continuousOn_homExt d g hg.continuousOn
+  -- Unfold the component energy as the squared norm of the degree-`1` projection of `toLp g`.
+  have hcomp : harmonicComponentSq d 1 g
+      = ‖(sphericalHarmonic d 1).orthogonalProjectionOnto (hf.toLp _)‖ ^ 2 := by
+    unfold harmonicComponentSq
+    split_ifs with h
+    · rfl
+    · exact absurd hf h
+  -- `‖Π₁ (toLp g)‖² = 0 ⇔ Π₁ (toLp g) = 0 ⇔ toLp g ⊥ span{linear forms}`.
+  rw [hcomp, sq_eq_zero_iff, norm_eq_zero, Submodule.orthogonalProjectionOnto_eq_zero_iff,
+      sphericalHarmonic_one_eq, Submodule.mem_orthogonal]
+  -- Reduce orthogonality to the span to orthogonality to each generating linear form.
+  intro u hu
+  induction hu using Submodule.span_induction with
+  | mem u hu =>
+      -- `u =ᵐ ⟪·, a⟫`, so `⟪u, toLp g⟫ = ∫ ⟪ξ, a⟫ • g ξ = 0` by `h1 a`.
+      obtain ⟨a, ha⟩ := hu
+      rw [MeasureTheory.L2.inner_def, ← h1 a]
+      apply integral_congr_ae
+      filter_upwards [ha, hf.coeFn_toLp] with ξ e1 e2
+      rw [e1, e2, RCLike.inner_apply, conj_trivial, smul_eq_mul, mul_comm]
+  | zero => rw [inner_zero_left]
+  | add x y _ _ ihx ihy => rw [inner_add_left, ihx, ihy, add_zero]
+  | smul c x _ ih => rw [inner_smul_left, ih, mul_zero]
 
 /-- Component energies are nonnegative. -/
 theorem harmonicComponentSq_nonneg (d j : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ) :

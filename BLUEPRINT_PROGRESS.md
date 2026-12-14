@@ -134,6 +134,7 @@
   `c999c66` Progress record. `d04d1f1` Glue: Jacobi expansion, zero-shift basis sum, Pythagoras, Dirichlet Parseval.
   `207f004` Progress record. `171c620` Glue: Jacobi bilinear vanishing, self-composition, residual moments.
   `2afc935` Glue: main_n4 (Statement.lean reordered, statements unchanged), L2 basis sum of eq:all.
+  `4587a3f` Glue: first-harmonic projection.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -270,6 +271,11 @@
 - Iteration 36 (09:04): glue sweep 16/37. Verified: harmoniccomponentsq-zero-eq-zero (all 4 children) and
   firstharmonic-projection (all 6 children). Checkpoint: RoundHarmonics.lean (exit 0). Parseval.lean waits for the
   harmoniccomponentsq-one-eq-zero report.
+
+- Iteration 37 (09:08): glue sweep 17/37. Verified: harmoniccomponentsq-one-eq-zero (all 3 children, reported);
+  sphericalharmonic-orthogonal verified by the orchestrator BEFORE its report, from the proof body: it cites exactly its two
+  listed children (harmonicPoly_integral_orthogonal, inner_eq_integral_of_aeeq). Checkpoint: Parseval.lean (exit 0) with
+  the degree-0 and degree-1 component nodes and distinct-degree orthogonality.
 
 ## RESUME POINTER
 
