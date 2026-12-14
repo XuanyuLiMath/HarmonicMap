@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.GradInner
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # Calculus of degree-0 homogeneous extensions
@@ -22,43 +23,143 @@ theorem homExt_eqOn_of_homogeneous {E : Type*} [NormedAddCommGroup E] [InnerProd
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {U : E → F}
     (hU : ∀ c : ℝ, 0 < c → ∀ x, U (c • x) = U x) :
     Set.EqOn (homExt U) U ({0}ᶜ : Set E) := by
-  sorry
+  intro x hx
+  simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx
+  have hpos : (0 : ℝ) < ‖x‖⁻¹ := inv_pos.mpr (norm_pos_iff.mpr hx)
+  simpa only [homExt] using hU ‖x‖⁻¹ hpos x
 
 /-- The radial derivative of a degree-0 extension vanishes: `D(homExt W)(x) x = 0` for `x ≠ 0`. -/
 theorem fderiv_homExt_apply_self_eq_zero {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {W : E → F} (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) {x : E} (hx : x ≠ 0) :
     fderiv ℝ (homExt W) x x = 0 := by
-  sorry
+  -- `homExt W` is differentiable at `x` (the complement of the origin is open).
+  have hG : DifferentiableAt ℝ (homExt W) x :=
+    (hW.differentiableOn (by simp)).differentiableAt
+      (isOpen_compl_singleton.mem_nhds (by simpa using hx))
+  -- The radial curve `t ↦ t • x` is the continuous linear map `toSpanSingleton ℝ x`; it has
+  -- derivative `x = (toSpanSingleton ℝ x) 1` at `t = 1` and passes through `x = 1 • x`.
+  have hcurve : HasDerivAt (fun t : ℝ => t • x) x 1 := by
+    have h : HasDerivAt (fun t : ℝ => (ContinuousLinearMap.toSpanSingleton ℝ x) t)
+        ((ContinuousLinearMap.toSpanSingleton ℝ x) 1) 1 :=
+      (ContinuousLinearMap.toSpanSingleton ℝ x).hasFDerivAt.hasDerivAt
+    simpa [ContinuousLinearMap.toSpanSingleton_apply] using h
+  -- Chain rule: `(homExt W ∘ (t ↦ t • x))'(1) = D(homExt W)(x) x` (base point `1 • x = x`).
+  -- Keep the composition unreduced so `hl` fixes `l = homExt W` rather than unfolding to `W`.
+  have hcomp : HasDerivAt (homExt W ∘ fun t : ℝ => t • x) (fderiv ℝ (homExt W) x x) 1 :=
+    HasFDerivAt.comp_hasDerivAt_of_eq (1 : ℝ) hG.hasFDerivAt hcurve (one_smul ℝ x).symm
+  -- Degree-0 homogeneity makes the composition constant near `1`, so its derivative is `0`.
+  have hconst : (homExt W ∘ fun t : ℝ => t • x) =ᶠ[nhds (1 : ℝ)] fun _ => homExt W x := by
+    filter_upwards [Ioi_mem_nhds (show (0 : ℝ) < 1 by norm_num)] with t ht
+    have ht' : (0 : ℝ) < t := ht
+    simp only [Function.comp_apply, homExt]
+    congr 1
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos ht', smul_smul]
+    congr 1
+    rw [mul_inv, mul_right_comm, inv_mul_cancel₀ ht'.ne', one_mul]
+  have hzero : HasDerivAt (homExt W ∘ fun t : ℝ => t • x) 0 1 :=
+    (Filter.EventuallyEq.hasDerivAt_iff hconst).mpr (hasDerivAt_const (1 : ℝ) (homExt W x))
+  exact hcomp.unique hzero
 
+-- The frozen interface carries `hW` (smoothness) and `hx` (`x ≠ 0`) for uniformity with the
+-- `gradInner`/`laplacian` siblings; the `fderiv_comp_smul` proof below needs neither, since
+-- degree-`0` homogeneity forces the `r⁻²` scaling even at junk (non-differentiable) points.
+set_option linter.unusedVariables false in
 /-- `|∇ homExt W|²(r x) = r⁻² |∇ homExt W|²(x)` for `r > 0`, `x ≠ 0`. -/
 theorem gradNormSq_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {W : E → F} (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E}
     (hx : x ≠ 0) :
     gradNormSq (homExt W) (r • x) = (r ^ 2)⁻¹ * gradNormSq (homExt W) x := by
-  sorry
+  -- `homExt W` is positively degree-0 homogeneous: pre-composing with `r • ·` leaves it unchanged.
+  have hhom : (fun y : E => homExt W (r • y)) = homExt W := by
+    funext y
+    simp only [homExt]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, smul_smul, mul_inv_rev, mul_assoc,
+      inv_mul_cancel₀ hr.ne', mul_one]
+  -- Degree `-1` scaling of the derivative, from `fderiv_comp_smul` and the homogeneity above.
+  have hfd : fderiv ℝ (homExt W) x = r • fderiv ℝ (homExt W) (r • x) := by
+    have h := fderiv_comp_smul (𝕜 := ℝ) (f := homExt W) (x := x) r
+    rw [hhom] at h
+    exact h
+  -- Pointwise on each basis vector: `D(r•x) eᵢ = r⁻¹ • D(x) eᵢ`.
+  have key : ∀ i, fderiv ℝ (homExt W) (r • x) (stdOrthonormalBasis ℝ E i)
+      = r⁻¹ • fderiv ℝ (homExt W) x (stdOrthonormalBasis ℝ E i) := by
+    intro i
+    have happ : fderiv ℝ (homExt W) x (stdOrthonormalBasis ℝ E i)
+        = r • fderiv ℝ (homExt W) (r • x) (stdOrthonormalBasis ℝ E i) := by
+      rw [hfd, smul_apply]
+    rw [happ, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
+  -- Sum the `r⁻²` factor out of `gradNormSq`.
+  simp only [gradNormSq]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [key i, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hr, mul_pow, inv_pow]
 
 /-- The degree-0 extension of a map smooth off the origin is smooth off the origin. -/
 theorem contDiffOn_homExt_of_contDiffOn {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {g : E → F} (hg : ContDiffOn ℝ ∞ g ({0}ᶜ : Set E)) :
     ContDiffOn ℝ ∞ (homExt g) ({0}ᶜ : Set E) := by
-  sorry
+  -- `homExt g = g ∘ (x ↦ ‖x‖⁻¹ • x)`. The normalization is `C^∞` off the origin and maps `{0}ᶜ`
+  -- into itself (its image lies on the unit sphere), so the composition is `C^∞` off the origin.
+  have hnorm : ContDiffOn ℝ ∞ (fun x : E => ‖x‖⁻¹ • x) ({0}ᶜ : Set E) := by
+    intro x hx
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx
+    have hInv : ContDiffAt ℝ ∞ (fun y : E => ‖y‖⁻¹) x :=
+      (contDiffAt_norm ℝ hx).inv (norm_pos_iff.mpr hx).ne'
+    exact (hInv.smul contDiffAt_id).contDiffWithinAt
+  have hmaps : Set.MapsTo (fun x : E => ‖x‖⁻¹ • x) ({0}ᶜ : Set E) ({0}ᶜ : Set E) := by
+    intro x hx
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx ⊢
+    intro hcontra
+    have h1 : ‖(‖x‖⁻¹ : ℝ) • x‖ = 1 := norm_smul_inv_norm hx
+    rw [hcontra, norm_zero] at h1
+    exact zero_ne_one h1
+  exact hg.comp hnorm hmaps
 
 /-- `homExt U` is positively homogeneous of degree `0`. -/
 theorem homExt_smul_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (U : E → F) {r : ℝ} (hr : 0 < r)
     (x : E) : homExt U (r • x) = homExt U x := by
-  sorry
+  -- Unfold the normalization and cancel the positive scalar `r`: `‖r • x‖⁻¹ • (r • x) = ‖x‖⁻¹ • x`.
+  simp only [homExt]
+  rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, smul_smul, mul_inv_rev, mul_assoc,
+    inv_mul_cancel₀ hr.ne', mul_one]
 
+-- The frozen interface carries `hf`, `hg` (smoothness) and `hx` (`x ≠ 0`) for uniformity with the
+-- siblings; the scaling below needs none of them, since `fderiv_comp_smul` and degree-`0`
+-- homogeneity force the derivative's `r⁻¹` scaling even at junk (non-differentiable) points.
+set_option linter.unusedVariables false in
 /-- `⟨∇ homExt f, ∇ homExt g⟩(r x) = r⁻² ⟨∇ homExt f, ∇ homExt g⟩(x)` for `r > 0`, `x ≠ 0`. -/
 theorem gradInner_homExt_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {f g : E → F} (hf : ContDiffOn ℝ ∞ (homExt f) ({0}ᶜ : Set E))
     (hg : ContDiffOn ℝ ∞ (homExt g) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E} (hx : x ≠ 0) :
     gradInner (homExt f) (homExt g) (r • x) = (r ^ 2)⁻¹ * gradInner (homExt f) (homExt g) x := by
-  sorry
+  -- Degree `-1` scaling of each derivative (the `key` of `gradNormSq_homExt_smul`, here
+  -- parametrized over the map `w` so it applies to both `f` and `g`): `D(homExt w)(r•x) eᵢ =
+  -- r⁻¹ • D(homExt w)(x) eᵢ`, from `fderiv_comp_smul` and degree-0 homogeneity.
+  have key : ∀ (w : E → F) (i),
+      fderiv ℝ (homExt w) (r • x) (stdOrthonormalBasis ℝ E i)
+        = r⁻¹ • fderiv ℝ (homExt w) x (stdOrthonormalBasis ℝ E i) := by
+    intro w i
+    have hhom : (fun y : E => homExt w (r • y)) = homExt w :=
+      funext fun y => homExt_smul_eq w hr y
+    have hfd : fderiv ℝ (homExt w) x = r • fderiv ℝ (homExt w) (r • x) := by
+      have h := fderiv_comp_smul (𝕜 := ℝ) (f := homExt w) (x := x) r
+      rw [hhom] at h
+      exact h
+    have happ : fderiv ℝ (homExt w) x (stdOrthonormalBasis ℝ E i)
+        = r • fderiv ℝ (homExt w) (r • x) (stdOrthonormalBasis ℝ E i) := by
+      rw [hfd, smul_apply]
+    rw [happ, smul_smul, inv_mul_cancel₀ hr.ne', one_smul]
+  -- Pull the `r⁻²` factor out of each polarized summand `⟪r⁻¹ • a, r⁻¹ • b⟫ = (r²)⁻¹ ⟪a, b⟫`.
+  simp only [gradInner]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [key f i, key g i, real_inner_smul_left, real_inner_smul_right]
+  ring
 
 /-- `Δ (homExt f) (r x) = r⁻² Δ (homExt f) x` for `r > 0`, `x ≠ 0` (degree `-2`). -/
 theorem laplacian_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
