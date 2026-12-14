@@ -488,7 +488,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments] · audit: ac NO
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -523,8 +523,9 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
 - prose: ∫w = 0 and ∫⟪ξ,a⟫•w = 0 for w = u − ū − v (exactly spectral-gap's h0, h1).
 - status: pending (non-leaf) · parents: [energy-defect-ge, sphere-pythagoras, firstharmonic-inner-residual-zero]
-- children: [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure, continuous-sphere-restrict]
-- sketch: continuous ⇒ integrable on the compact sphere subtype (σ finite). Part 1: ∫(u − ū − v) = ū − ū − 0
+- children: [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure, continuous-sphere-restrict,
+  integrable-sphere-of-continuous]
+- sketch: continuous ⇒ integrable on the compact sphere subtype (integrable-sphere-of-continuous). Part 1: ∫(u − ū − v) = ū − ū − 0
   (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
   = X − 0 − X (sphere-inner-mean-zero, firstharmonic-projection .2). (Stage C wave 2b: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
@@ -560,7 +561,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: ∫ v dσ = 0 and ∫⟪ξ,a⟫ v = ∫⟪ξ,a⟫ u for v = firstHarmonic u.
 - status: pending (non-leaf) · parents: [sphere-pythagoras, firstharmonic-residual-moments]
 - children: [firstharmonic-apply, continuous-sphere-restrict, sphere-inner-mean-zero, sphere-inner-moment,
-  isprobability-spheremeasure]
+  isprobability-spheremeasure, integrable-sphere-of-continuous]
 - sketch: expand v ξ = (d+1)∫⟪η,ξ⟫u(η) (firstharmonic-apply; continuity from continuous-sphere-restrict); every integrand
   is continuous on the compact sphere subtype ⇒ integrable (σ finite: isprobability-spheremeasure). Part 1: Fubini
   (integral_integral_swap), inner ∫⟪η,ξ⟫dσ(ξ) = 0 (sphere-inner-mean-zero). Part 2: Fubini, inner ∫⟪ξ,a⟫⟪ξ,η⟫ =

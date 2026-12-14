@@ -152,12 +152,17 @@
   leaves; D.3a completeness PASS on the Parseval subtree (cosmetic note: sphericalharmonic-orthogonal lists
   inner-eq-integral-of-aeeq as a child while its siblings inline that bridge). Verdicts recorded with the new helper
   `.blueprint/setaudit.awk`. Main run `wf_41061b4c-10a`: 10/77 tasks returned, 0 BLOCKING.
+- Iteration 21: main run at 22/77, 0 BLOCKING. ADVISORY applied (D.2 quantitative on the first-harmonic subtree):
+  integrable-sphere-of-continuous added as an explicit child of firstharmonic-projection and
+  firstharmonic-residual-moments (both need integrability of continuous functions on the sphere for the Fubini swap /
+  integral_sub; the auditor compiled part 1 green only with it). DIRTY for D′ round 2: D.2 of those two nodes.
 
 ## RESUME POINTER
 
 Stage C COMPLETE (112 nodes; `4d963ca`). Stage D round 1 in flight in two runs:
 `wf_41061b4c-10a` (77 tasks over the 108 earlier nodes; in flight) and `wf_8303fcd0-290` (DONE, 0 BLOCKING; 7 tasks over the 4 nodes added by
-waves 6b/7a + Parseval-subtree completeness). Main run so far: 10/77 returned, 0 BLOCKING. Record verdicts with
+waves 6b/7a + Parseval-subtree completeness). Main run so far: 22/77 returned, 0 BLOCKING. DIRTY for round 2 (D.2):
+firstharmonic-projection, firstharmonic-residual-moments (child list changed). Record verdicts with
 `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date r1)" -f .blueprint/setaudit.awk`.
 Next: when each run returns → read `blocking` from the result (or `grep '"type":"result"'` in
 `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`), verify each witness
