@@ -131,3 +131,7 @@ Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/w
 On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
 (`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
 Stage D audits (Workflow) → D′ → Stage G glue sweep → Stage E.
+Stage D tooling READY: `pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json` builds the task list from BLUEPRINT.md
+(71 tasks on the current tree: citation, D.2 two lenses per file, D.3 + D.3b per file, D.3a per headline subtree); run
+`Workflow({scriptPath: <scratch>/wf/stageD.js, args: <tasks.json contents>})` (copy in `.blueprint/stageD.js`). For D′ rounds
+use `-Only id1,id2,...` on the changed nodes + their parents.
