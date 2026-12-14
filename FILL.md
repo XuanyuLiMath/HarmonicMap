@@ -33,7 +33,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 |---|---|---|---|---|
 | homext-eqon-of-homogeneous | HarmonicMap/Calculus/HomExt.lean:25 | HarmonicMap.homExt_eqOn_of_homogeneous | pending | 0 |
 | isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | pending | 0 |
-| radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | pending | 0 |
+| radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | pending | 0 |
 | septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
 | gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | pending | 0 |
@@ -109,6 +109,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 
 - `c2337b2` Sphere/Measure.lean: 7 leaves (isprobability-spheremeasure … integral-tosphere-smul-spheremeasure).
 - `74a0c36` Calculus/GradInner.lean: 8 leaves (gradinner-self … gradnormsq-sub).
+- `325156c` Port/RadialHardySharp.lean: 1 leaf (radialhardy-weighted-port, TauCeti port).
 
 ## Log
 
