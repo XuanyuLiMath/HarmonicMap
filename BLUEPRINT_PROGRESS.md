@@ -126,6 +126,7 @@
 - `d33b5d5` Audit tooling. `4d963ca` Distinct-degree orthogonality and Dirichlet eigencomponent reduced.
 - `c17a723`, `f1af998` Audit records and the integrability child. `519c1fc` Finite dimension for the separated test field.
   `dd20822` Round-2 record. `bbbe8b0` Round-1 verdicts recorded. `e89de51` Subtree completeness sweep record.
+  `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -180,18 +181,25 @@
   gradInner(homExt u)(homExt u)); its ds set back to NO → DIRTY for round 3 (D.2 ×2). Graph check also caught a missing
   back-link firstharmonic-residual-moments → gradinner-self (child listed, parent missing); fixed. 112 nodes, graph clean.
 
+- Iteration 25 (08:25): round 2 `wf_c1354be7-6dd` COMPLETE, 4/4 tasks, blockingCount 0: D.2 (logical +
+  quantitative) PASS on link-of-homogeneous, sphere-integral-laplacian-zero (Lean-certified twice from the sole child),
+  firstharmonic-projection, firstharmonic-residual-moments; D.3 + D.3b PASS (Lean-checked) on septestfield-admissible and
+  link-of-homogeneous. Recorded as r2. ADVISORY applied: the sketch of sphere-integral-laplacian-zero cited the non-child
+  continuouson-laplacian-contdiffon for integrability; rewritten to the compiled case-split route (integral_of_not_completeSpace
+  / integral_undef / integral_eq_zero_of_forall_integral_inner_eq_zero), so its ds stays NO → round 3. Logged, not applied:
+  the Fubini swap in firstharmonic-projection needs product integrability on sphere × sphere (pure Mathlib glue).
+  Round 3 `wf_6f73d402-b6a` launched: D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero.
+
 ## RESUME POINTER
 
-Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE: 1 BLOCKING (septestfield-admissible, fixed `519c1fc`), all
-verdicts recorded in BLUEPRINT.md audit fields. In flight: round 2 `wf_c1354be7-6dd` (4 tasks) on the five dirty nodes:
-D.2 ×2 on link-of-homogeneous, sphere-integral-laplacian-zero, firstharmonic-projection, firstharmonic-residual-moments;
-D.3/D.3b on septestfield-admissible and link-of-homogeneous. ALSO in flight: subtree-level D.3a sweep `wf_c3023b46-a81` (6
-batches covering the 33 remaining non-leaf nodes; headline + Parseval-subtree D.3a already done). QUEUED for round 3: D.2 ×2 on
-jacobiform-zero-clm-bilin-vanish (child gradinner-self added in iteration 24), plus whatever rounds 2 / the sweep dirty.
-Next: (1) when round 2 returns → verify witnesses, fix any BLOCKING (then round 3 on changed nodes + consumers), record
+Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE (1 BLOCKING, fixed `519c1fc`); round 2 COMPLETE (0 BLOCKING, recorded
+r2). In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero, the
+only nodes with ds NO) and the subtree-level D.3a sweep `wf_c3023b46-a81` (6 batches over the 33 remaining non-leaf nodes;
+3/6 returned, 0 BLOCKING, 1 ADVISORY applied in iteration 24).
+Next: (1) when round 3 or the sweep returns → verify witnesses, fix any BLOCKING (then round 4 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
-(2) Subtree-level D.3a completeness sweep over every non-leaf (the round-1 D.3a stayed at the headline) — batch by
-subtree, completeness mode, ids = the non-leaf nodes of each subtree. (3) On a zero-BLOCKING round: Stage G
+(2) When the D.3a sweep completes: record its verdicts; any omission it names becomes a node (Stage C) and dirties its
+parents. (3) Once rounds 3+ and the sweep give zero BLOCKING on the current state: Stage G
 (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.

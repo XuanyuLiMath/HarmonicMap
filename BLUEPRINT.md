@@ -84,7 +84,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   = d+1 > 0, measure_ball_pos); the limit c ↓ h via ge_of_tendsto (or an explicit δ contradiction).
   (Stage B: 3/3 candidates; reconciler elaborated the full glue in scratch; D.2 audit elaborated all but those two
   standard steps, each compiled separately.)
-- audit: cv n/a · ds NO · ac NO · gc NO
+- audit: cv n/a · ds YES (2026-12-14 r2) · ac YES (2026-12-14 r2) · gc NO
 
 ### link-classification-d3
 - decl: HarmonicMap/Statement.lean:HarmonicMap.link_classification_d3
@@ -144,7 +144,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: sepTestField η W is an admissible variation of a degree-0 homogeneous U for a link variation W and η smooth,
   compactly supported, vanishing near 0. Requires [FiniteDimensional ℝ E] (D.3b round 1: without it HasCompactSupport
   fails — a closed bounded shell is not compact in infinite dimension; Lean-refuted at ℓ²). Added 2026-12-14.
-- status: leaf · parents: [link-of-homogeneous] · audit: ac NO
+- status: leaf · parents: [link-of-homogeneous] · audit: ac YES (2026-12-14 r2)
 
 ### second-variation-separation
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.secondVariation_sepTestField_eq
@@ -532,7 +532,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: continuous ⇒ integrable on the compact sphere subtype (integrable-sphere-of-continuous). Part 1: ∫(u − ū − v) = ū − ū − 0
   (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
   = X − 0 − X (sphere-inner-mean-zero, firstharmonic-projection .2). (Stage C wave 2b: glue elaborated green.)
-- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 r2) · ac YES (2026-12-14 r1) · gc NO
 
 ### firstharmonic-inner-residual-zero
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_inner_residual_zero
@@ -570,7 +570,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   is continuous on the compact sphere subtype ⇒ integrable (σ finite: isprobability-spheremeasure). Part 1: Fubini
   (integral_integral_swap), inner ∫⟪η,ξ⟫dσ(ξ) = 0 (sphere-inner-mean-zero). Part 2: Fubini, inner ∫⟪ξ,a⟫⟪ξ,η⟫ =
   ⟪a,η⟫/(d+1) (sphere-inner-moment); (d+1)(d+1)⁻¹ = 1. (Stage C: glue scratch-elaborated green.)
-- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 r2) · ac YES (2026-12-14 r1) · gc NO
 
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
@@ -846,8 +846,9 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: for e ∈ F apply sphere-green-identity with (f, g) := (g, fun _ => e): the gradient of a constant is 0, so
   ∫⟪Δ(homExt g), e⟫ = 0 for every e; move the inner product out of the integral (`integral_inner`); conclude
   ∫ Δ(homExt g) = 0 via Mathlib integral_eq_zero_of_forall_integral_inner_eq_zero (for incomplete F the Bochner
-  integral is 0 by definition). Integrability of Δ(homExt g) on the sphere: ContinuousOn.integrableOn_isCompact (sphere
-  compact, sphereMeasure finite) with continuity from continuouson-laplacian-contdiffon.
+  integral is 0 by definition). No integrability child is needed: case-split on CompleteSpace F (else
+  integral_of_not_completeSpace) and on Integrable (else integral_undef); in the remaining case apply
+  integral_eq_zero_of_forall_integral_inner_eq_zero (two auditors compiled this route from the sole child).
 - audit: ds NO · ac YES (2026-12-14 r1) · gc NO
 
 ### exists-radial-cutoff-pos
