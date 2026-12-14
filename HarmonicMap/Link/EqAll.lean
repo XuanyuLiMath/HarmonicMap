@@ -6,6 +6,7 @@ public import HarmonicMap.Defs.LinkTestField
 public import HarmonicMap.Link.JacobiForm
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Calculus.HomExt
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # The stability upper bound from `eq:all`
@@ -29,7 +30,46 @@ theorem linkTestField_isLinkVariation {d k : ℕ}
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
     (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
     IsLinkVariation u (linkTestField u b) := by
-  sorry
+  constructor
+  · -- Smoothness of `homExt W_b` off the origin.
+    -- `homExt` distributes over the pointwise algebra: each `u ζ` becomes `homExt u x`.
+    have hrw : homExt (linkTestField u b) = fun x =>
+        (b - ⟪homExt u x, b⟫ • homExt u x)
+          - (⟪sphereAverage u, homExt u x⟫ • b - ⟪b, homExt u x⟫ • sphereAverage u) := by
+      funext x
+      simp only [homExt, linkTestField]
+    rw [hrw]
+    have hg : ContDiffOn ℝ ∞ (homExt u)
+        ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := hu.contDiffOn
+    have hcb : ContDiffOn ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => b) {0}ᶜ :=
+      contDiffOn_const
+    have hcbar : ContDiffOn ℝ ∞
+        (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => sphereAverage u) {0}ᶜ := contDiffOn_const
+    -- Each inner-product density is a constant continuous linear map precomposed with `homExt u`.
+    have h1 : ContDiffOn ℝ ∞ (fun x => (⟪homExt u x, b⟫ : ℝ)) {0}ᶜ := by
+      have he : (fun x => (⟪homExt u x, b⟫ : ℝ))
+          = fun x => (innerSL ℝ b) (homExt u x) := by
+        funext x; rw [innerSL_apply_apply]; exact real_inner_comm b (homExt u x)
+      rw [he]; exact (innerSL ℝ b).contDiff.comp_contDiffOn hg
+    have h2 : ContDiffOn ℝ ∞ (fun x => (⟪sphereAverage u, homExt u x⟫ : ℝ)) {0}ᶜ := by
+      have he : (fun x => (⟪sphereAverage u, homExt u x⟫ : ℝ))
+          = fun x => (innerSL ℝ (sphereAverage u)) (homExt u x) := by
+        funext x; rw [innerSL_apply_apply]
+      rw [he]; exact (innerSL ℝ (sphereAverage u)).contDiff.comp_contDiffOn hg
+    have h3 : ContDiffOn ℝ ∞ (fun x => (⟪b, homExt u x⟫ : ℝ)) {0}ᶜ := by
+      have he : (fun x => (⟪b, homExt u x⟫ : ℝ))
+          = fun x => (innerSL ℝ b) (homExt u x) := by
+        funext x; rw [innerSL_apply_apply]
+      rw [he]; exact (innerSL ℝ b).contDiff.comp_contDiffOn hg
+    exact (hcb.sub (h1.smul hg)).sub ((h2.smul hcb).sub (h3.smul hcbar))
+  · -- Orthogonality `⟪u ξ, W_b ξ⟫ = 0` on the sphere, using `‖u ξ‖ = 1`.
+    intro ξ hξ
+    have hy : ⟪u ξ, u ξ⟫ = (1 : ℝ) := by
+      have hn : ‖u ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ)
+      rw [real_inner_self_eq_norm_mul_norm, hn, mul_one]
+    simp only [linkTestField, inner_sub_right, real_inner_smul_right]
+    rw [hy, real_inner_comm (sphereAverage u) (u ξ), real_inner_comm b (u ξ)]
+    ring
 
 /-- Rellich identity for `y = ⟪b, u⟫`: `∫ |∇y|² = ∫ |∇u|² y²` for a smooth harmonic link. -/
 theorem rellich_inner_link {d k : ℕ}
@@ -76,7 +116,23 @@ theorem contDiffOn_homExt_proj {d k : ℕ}
     (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
     ContDiffOn ℝ ∞ (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ))
       ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- `homExt` distributes over the pointwise algebra: each `u ζ` becomes `homExt u x`.
+  have hrw : homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)
+      = fun x => b - ⟪homExt u x, b⟫ • homExt u x := by
+    funext x
+    simp only [homExt]
+  rw [hrw]
+  have hg : ContDiffOn ℝ ∞ (homExt u)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := hu.contDiffOn
+  have hcb : ContDiffOn ℝ ∞ (fun _ : EuclideanSpace ℝ (Fin (d + 1)) => b) {0}ᶜ :=
+    contDiffOn_const
+  -- The inner-product density is a constant continuous linear map precomposed with `homExt u`.
+  have h1 : ContDiffOn ℝ ∞ (fun x => (⟪homExt u x, b⟫ : ℝ)) {0}ᶜ := by
+    have he : (fun x => (⟪homExt u x, b⟫ : ℝ))
+        = fun x => (innerSL ℝ b) (homExt u x) := by
+      funext x; rw [innerSL_apply_apply]; exact real_inner_comm b (homExt u x)
+    rw [he]; exact (innerSL ℝ b).contDiff.comp_contDiffOn hg
+  exact hcb.sub (h1.smul hg)
 
 /-- On `S^d`, `|∇(Pb)|² = |∇⟪b, u⟫|² + ⟪b, u⟫² |∇u|²` (the cross term vanishes as `‖u‖ = 1`). -/
 theorem gradNormSq_homExt_proj {d k : ℕ}
@@ -87,7 +143,71 @@ theorem gradNormSq_homExt_proj {d k : ℕ}
     gradNormSq (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) ξ
       = gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ξ
         + ⟪b, u ξ⟫ ^ 2 * gradNormSq (homExt u) ξ := by
-  sorry
+  -- Basic facts about `ξ` on the unit sphere.
+  have hξnorm : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := fun h => by simp [h] at hξnorm
+  have hξmem : ξ ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by simpa using hξ0
+  -- `homExt u` is differentiable at `ξ` and unit-normed off the origin.
+  have hUdiff : DifferentiableAt ℝ (homExt u) ξ :=
+    (hu.contDiffOn.differentiableOn (by simp)).differentiableAt
+      (isOpen_compl_singleton.mem_nhds hξmem)
+  have hUnorm : ∀ x : EuclideanSpace ℝ (Fin (d + 1)), x ≠ 0 → ‖homExt u x‖ = 1 := by
+    intro x hx
+    have hmem : (‖x‖⁻¹ : ℝ) • x ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 := by
+      rw [mem_sphere_zero_iff_norm]; exact norm_smul_inv_norm (𝕜 := ℝ) hx
+    have hu1 := hu.mapsTo_sphere _ hmem
+    rw [mem_sphere_zero_iff_norm] at hu1
+    simpa only [homExt] using hu1
+  have hUξ : homExt u ξ = u ξ := by
+    simp only [homExt, hξnorm, inv_one, one_smul]
+  have hUnξ : ‖homExt u ξ‖ = 1 := hUnorm ξ hξ0
+  -- Orthogonality of `homExt u` to its own derivative, from `‖homExt u‖ = 1` off the origin.
+  have hortho : ∀ v : EuclideanSpace ℝ (Fin (d + 1)),
+      (⟪homExt u ξ, fderiv ℝ (homExt u) ξ v⟫ : ℝ) = 0 := by
+    intro v
+    have hNconst : (fun x => (⟪homExt u x, homExt u x⟫ : ℝ)) =ᶠ[nhds ξ] fun _ => (1 : ℝ) := by
+      filter_upwards [isOpen_compl_singleton.mem_nhds hξmem] with x hx
+      have hx0 : x ≠ 0 := by simpa using hx
+      rw [real_inner_self_eq_norm_sq, hUnorm x hx0]; norm_num
+    have hfd0v : fderiv ℝ (fun x => (⟪homExt u x, homExt u x⟫ : ℝ)) ξ v = 0 := by
+      rw [hNconst.fderiv_eq]; simp
+    have h := fderiv_inner_apply (𝕜 := ℝ) (f := homExt u) (g := homExt u) hUdiff hUdiff v
+    rw [hfd0v, real_inner_comm (homExt u ξ) (fderiv ℝ (homExt u) ξ v)] at h
+    linarith
+  -- A scalar-smul norm-square identity in the target space.
+  have hns : ∀ (r : ℝ) (z : EuclideanSpace ℝ (Fin (k + 1))),
+      ‖r • z‖ ^ 2 = r ^ 2 * ‖z‖ ^ 2 := by
+    intro r z
+    rw [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+  -- Differentiability of the scalar density `y = ⟪b, homExt u ·⟫`.
+  have hφdiff : DifferentiableAt ℝ (fun x => (⟪b, homExt u x⟫ : ℝ)) ξ :=
+    DifferentiableAt.inner (𝕜 := ℝ) (differentiableAt_const b) hUdiff
+  -- Distribute `homExt` over the pointwise algebra and rewrite the sphere value `u ξ`.
+  have hP : homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)
+      = fun x => b - (⟪b, homExt u x⟫ : ℝ) • homExt u x := by
+    funext x; simp only [homExt]; rw [real_inner_comm]
+  have hY : homExt (fun ζ => (⟪b, u ζ⟫ : ℝ)) = fun x => (⟪b, homExt u x⟫ : ℝ) := by
+    funext x; simp only [homExt]
+  rw [hP, hY, ← hUξ]
+  -- The Fréchet derivative of the projection field at `ξ` (Leibniz rule for `y • homExt u`).
+  have hPhfd : HasFDerivAt (fun x => b - (⟪b, homExt u x⟫ : ℝ) • homExt u x)
+      (-((⟪b, homExt u ξ⟫ : ℝ) • fderiv ℝ (homExt u) ξ
+          + (fderiv ℝ (fun x => (⟪b, homExt u x⟫ : ℝ)) ξ).smulRight (homExt u ξ))) ξ :=
+    HasFDerivAt.const_sub (HasFDerivAt.smul hφdiff.hasFDerivAt hUdiff.hasFDerivAt) b
+  -- Expand all Dirichlet densities over `stdOrthonormalBasis` and compare termwise.
+  simp only [gradNormSq]
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  set e := stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin (d + 1))) i with he
+  have hPapp : fderiv ℝ (fun x => b - (⟪b, homExt u x⟫ : ℝ) • homExt u x) ξ e
+      = -((⟪b, homExt u ξ⟫ : ℝ) • fderiv ℝ (homExt u) ξ e
+          + fderiv ℝ (fun x => (⟪b, homExt u x⟫ : ℝ)) ξ e • homExt u ξ) := by
+    rw [hPhfd.fderiv]; simp
+  have hcross : (⟪fderiv ℝ (homExt u) ξ e, homExt u ξ⟫ : ℝ) = 0 := by
+    rw [real_inner_comm]; exact hortho e
+  rw [hPapp, norm_neg, norm_add_sq_real, hns, hns, real_inner_smul_left,
+    real_inner_smul_right, hcross, hUnξ, Real.norm_eq_abs, sq_abs]
+  ring
 
 /-- For a unit `b`, `‖b - ⟪u, b⟫ u‖² = 1 - ⟪b, u⟫²` on `S^d`. -/
 theorem normSq_proj_unit {d k : ℕ}
@@ -96,7 +216,13 @@ theorem normSq_proj_unit {d k : ℕ}
     {ξ : EuclideanSpace ℝ (Fin (d + 1))}
     (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
     ‖b - ⟪u ξ, b⟫ • u ξ‖ ^ 2 = 1 - ⟪b, u ξ⟫ ^ 2 := by
-  sorry
+  -- `u ξ` is a unit vector on `S^d`.
+  have hv : ‖u ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ)
+  have hcomm : (⟪u ξ, b⟫ : ℝ) = ⟪b, u ξ⟫ := real_inner_comm b (u ξ)
+  -- Expand `‖b - ⟪u ξ, b⟫ • u ξ‖²` and use `‖b‖ = ‖u ξ‖ = 1`.
+  rw [norm_sub_sq_real, hb, real_inner_smul_right, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs,
+    hv, hcomm]
+  ring
 
 /-- For a unit target vector `b` and a harmonic link, `Q(W_b) = 3 ∫ |∇u|² ⟪b, u⟫² - E`
 (`main.tex` lines 380–385). -/
@@ -211,7 +337,38 @@ theorem sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis {d k : ℕ}
             ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
       = ∫ ξ, gradNormSq (homExt u) ξ
             ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- Every sphere point is nonzero, so it lies in the domain of the degree-0 extension.
+  have hmem : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (↑ξ : EuclideanSpace ℝ (Fin (d + 1))) ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun ξ => by simpa using ne_zero_of_mem_unit_sphere ξ
+  -- `|∇u|²` is continuous on the (compact) sphere subtype.
+  have cG : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => gradNormSq (homExt u) ↑ξ) := by
+    have h := continuousOn_gradInner hu.contDiffOn hu.contDiffOn isOpen_compl_singleton
+    rw [funext (fun x => gradInner_self (homExt u) x)] at h
+    exact h.comp_continuous continuous_subtype_val hmem
+  -- Each summand `|∇u|² ⟪b_α, u⟫²` is continuous, hence integrable for the finite measure.
+  have iGα : ∀ α, Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        gradNormSq (homExt u) ↑ξ * ⟪b α, u ↑ξ⟫ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    intro α
+    have cyα : Continuous
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪b α, u ↑ξ⟫ : ℝ)) :=
+      continuous_const.inner (continuous_sphere_restrict hu.contDiffOn.continuousOn)
+    exact integrable_sphere_of_continuous d _ (cG.mul (cyα.pow 2))
+  -- Swap `∑` and `∫` (each summand is integrable).
+  have hswap : ∑ α, (∫ ξ, gradNormSq (homExt u) ξ * ⟪b α, u ξ⟫ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ ξ, ∑ α, gradNormSq (homExt u) ξ * ⟪b α, u ξ⟫ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (integral_finsetSum Finset.univ (fun α _ => iGα α)).symm
+  rw [hswap]
+  -- Pointwise Parseval: `∑_α |∇u|² ⟪b_α, u⟫² = |∇u|² ∑_α ⟪b_α, u⟫² = |∇u|² ‖u‖² = |∇u|²`.
+  refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+  simp only []
+  have hnorm : ‖u ↑ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ↑ξ ξ.2)
+  rw [← Finset.mul_sum, b.sum_sq_inner_right (u ↑ξ), hnorm, one_pow, mul_one]
 
 /-- The Jacobi-form part of `eq:all`: `∑_α Q(W_{b_α}) = -(k - 2) E` for a harmonic link. -/
 theorem shiftedJacobiForm_zero_sum_orthonormalBasis {d k : ℕ}
@@ -248,7 +405,52 @@ theorem sum_normSq_linkTestField_pointwise {F : Type*} [NormedAddCommGroup F]
     ∑ α, ‖(b α - ⟪y, b α⟫ • y) - (⟪m, y⟫ • b α - ⟪b α, y⟫ • m)‖ ^ 2
       = ((Fintype.card ι : ℝ) - 1) - 2 * ((Fintype.card ι : ℝ) - 1) * ⟪m, y⟫
         + ‖m‖ ^ 2 + ((Fintype.card ι : ℝ) - 2) * ⟪m, y⟫ ^ 2 := by
-  sorry
+  -- Rewrite each paired vector as `(1 - ⟪m,y⟫) • b α + ⟪y, b α⟫ • (m - y)`.
+  have hv : ∀ α, (b α - ⟪y, b α⟫ • y) - (⟪m, y⟫ • b α - ⟪b α, y⟫ • m)
+      = (1 - ⟪m, y⟫) • b α + ⟪y, b α⟫ • (m - y) := by
+    intro α
+    rw [real_inner_comm y (b α)]
+    module
+  -- Expand the squared norm of that combination into Parseval-shaped products.
+  have hexp : ∀ α, ‖(1 - ⟪m, y⟫) • b α + ⟪y, b α⟫ • (m - y)‖ ^ 2
+      = (1 - ⟪m, y⟫) ^ 2 + 2 * (1 - ⟪m, y⟫) * (⟪y, b α⟫ * ⟪b α, m - y⟫)
+        + ‖m - y‖ ^ 2 * ⟪y, b α⟫ ^ 2 := by
+    intro α
+    have hself : ‖(1 - ⟪m, y⟫) • b α + ⟪y, b α⟫ • (m - y)‖ ^ 2
+        = ⟪(1 - ⟪m, y⟫) • b α + ⟪y, b α⟫ • (m - y),
+            (1 - ⟪m, y⟫) • b α + ⟪y, b α⟫ • (m - y)⟫ := (real_inner_self_eq_norm_sq _).symm
+    rw [hself]
+    simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
+    rw [real_inner_comm (b α) (m - y), real_inner_self_eq_norm_sq (b α), b.norm_eq_one α,
+      real_inner_self_eq_norm_sq (m - y)]
+    ring
+  -- Parseval sums over the orthonormal basis (`‖y‖ = 1`).
+  have hcross : ∑ α, (⟪y, b α⟫ : ℝ) * ⟪b α, m - y⟫ = ⟪y, m - y⟫ :=
+    b.sum_inner_mul_inner y (m - y)
+  have hpars : ∑ α, (⟪y, b α⟫ : ℝ) ^ 2 = 1 := by
+    have h := b.sum_inner_mul_inner y y
+    simp only [real_inner_self_eq_norm_sq, hy, one_pow] at h
+    rw [← h]
+    apply Finset.sum_congr rfl
+    intro α _
+    rw [sq, real_inner_comm y (b α)]
+  -- Values of the two symbolic inner/norm terms using `‖y‖ = 1`.
+  have hyw : (⟪y, m - y⟫ : ℝ) = ⟪m, y⟫ - 1 := by
+    rw [inner_sub_right, real_inner_comm m y, real_inner_self_eq_norm_sq, hy, one_pow]
+  have hww : ‖m - y‖ ^ 2 = ‖m‖ ^ 2 - 2 * ⟪m, y⟫ + 1 := by
+    rw [norm_sub_sq_real, hy, one_pow]
+  -- Split the sum of the three pieces; `∑ 1 = card`, `∑ cross = ⟪y, m - y⟫`, `∑ square = 1`.
+  have hS1 : ∑ _α : ι, (1 - ⟪m, y⟫) ^ 2
+      = (Fintype.card ι : ℝ) * (1 - ⟪m, y⟫) ^ 2 := by
+    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have hS2 : ∑ α, 2 * (1 - ⟪m, y⟫) * (⟪y, b α⟫ * ⟪b α, m - y⟫)
+      = 2 * (1 - ⟪m, y⟫) * ⟪y, m - y⟫ := by
+    rw [← hcross, Finset.mul_sum]
+  have hS3 : ∑ α, ‖m - y‖ ^ 2 * ⟪y, b α⟫ ^ 2 = ‖m - y‖ ^ 2 * 1 := by
+    rw [← hpars, Finset.mul_sum]
+  simp only [hv, hexp]
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hS1, hS2, hS3, mul_one, hyw, hww]
+  ring
 
 /-- `∫ ⟪ū, u⟫ = ‖ū‖²` for the normalized sphere measure. -/
 theorem integral_inner_sphereAverage {d k : ℕ}
