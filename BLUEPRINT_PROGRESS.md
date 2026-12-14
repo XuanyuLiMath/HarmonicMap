@@ -75,6 +75,21 @@
 - Wave 2a (`wf_54d8640f-9ec`, spectral-gap-scalar + eq-all-sum-identity) running; wave 1 still running
   second-variation-separation, firstharmonic-projection.
 
+### 2026-12-14 — iteration 7 (Stage C wave 1 complete; wave 2b launched)
+
+- Wave 1 (`wf_d9307966-772`) finished 10/10. Last two materialized: firstharmonic-projection (decompose:
+  firstharmonic-apply, continuous-sphere-restrict + existing moments/probability; glue elaborated green),
+  second-variation-separation (decompose into 9 children; glue PROVED in scratch to zero sorry).
+- Dedup: expansion child `homExt_smul` = existing `homExt_smul_eq` (merged). continuous_sphere_restrict hypothesis
+  generalized ContDiffOn → ContinuousOn. integral-radial-angular-tosphere made a non-leaf over the ported
+  integral-polar / integral-ioipow (keeps the port nodes reachable). Advisory: integral-radial-smul-homogeneous-negtwo
+  could also be glued from integral-radial-angular-tosphere + an integrability leaf.
+- Build green; BLUEPRINT.md 65 nodes; commits `8a7f5be`, `2c856b2`.
+- Wave 2b launched (`wf_994e86ec-dc6`, script `.blueprint/wave2b.js`, concurrency 3): sphere-pythagoras,
+  energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero (suggested short
+  route for the last: v linear ⇒ ∫⟪v,w⟫ = ∑ᵢ⟪v eᵢ, ∫⟪ξ,eᵢ⟫•w⟫ = 0 from residual moments part 2).
+- Wave 2a (`wf_54d8640f-9ec`: spectral-gap-scalar, eq-all-sum-identity) still running.
+
 ## Commits
 
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
@@ -82,17 +97,15 @@
 - `b5df9e5` Record the blueprint progress for the declared layers.
 - `bc942c3` Declare the eq:defect, eq:all, Green and rigidity subtrees for d = 3.
 - `28cd845` Declare integrability of continuous fields on the sphere as a shared leaf.
+- `8a7f5be` Declare the sharp radial Hardy split and the gradient of the separated test field.
+- `2c856b2` Declare the separation-of-variables and first-harmonic projection subtrees.
 
 ## RESUME POINTER
 
-Stage C wave 1 partially integrated: 8/10 expansions materialized and built green (iteration 6). Workflow
-`wf_d9307966-772` still running for second-variation-separation and firstharmonic-projection
-(journal under `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/
-wf_d9307966-772/journal.jsonl`). On completion: save to `.blueprint/stageC-<node>.json`, materialize, build, update
-BLUEPRINT.md, commit. Then launch Stage C wave 2 on the new pending nodes: eq-all-sum-identity, sphere-pythagoras,
-energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, spectral-gap-scalar
-(+ any pending children from the last four). Then Stage D audits (Workflow) → Stage G glue sweep.
-UPDATE: wave 2a launched early (`wf_54d8640f-9ec`, script `.blueprint/wave2a.js`, concurrency 2) on spectral-gap-scalar
-and eq-all-sum-identity; shared leaf integrable-sphere-of-continuouson declared in Sphere/Measure.lean (build green).
-Wave 2b (sphere-pythagoras, energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero)
-waits for the firstharmonic-projection expansion (shared firstHarmonic formula/integrability helpers, dedup).
+Stage C wave 2 in flight: wave 2a `wf_54d8640f-9ec` (spectral-gap-scalar, eq-all-sum-identity; script
+`.blueprint/wave2a.js`) and wave 2b `wf_994e86ec-dc6` (sphere-pythagoras, energy-split-firstharmonic,
+firstharmonic-residual-moments, firstharmonic-inner-residual-zero; script `.blueprint/wave2b.js`). Journals under
+`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`. On each return: save to
+`.blueprint/stageC-<node>.json`, dedup against on-disk nodes, materialize, `lake build`, update BLUEPRINT.md, commit.
+Then expand any new pending nodes (wave 3, likely the spectral-harmonic engine children and eq:all children). When no
+pending non-leaf node lacks children: Stage D audits (Workflow) → D′ loop → Stage G glue sweep → Stage E.
