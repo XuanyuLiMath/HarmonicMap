@@ -137,7 +137,7 @@ async function mapLimit(items, limit, fn) {
   return results
 }
 
-const results = await mapLimit(NODES, 3, (n) => agent(
+const results = await mapLimit(NODES, 2, (n) => agent(
 `${CONTEXT}
 
 NODE TO EXPAND: ${n.id} (find it in BLUEPRINT.md; read its on-disk declaration via the decl pointer).

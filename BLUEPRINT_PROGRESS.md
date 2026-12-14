@@ -116,9 +116,12 @@
 - `c1f1f38` Split the eq:all identity into its Jacobi-form and L2 parts.
 - `2e4b47e`, `997801e`, `98cee39` Progress records; graph-link fix and checker.
 - `e9e17fa` Declare the spherical-harmonic API and the scalar spectral-gap decomposition.
+- `16eb3e5` Progress record. `4ca44e5` Split the Jacobi-form sum of eq:all.
 
 ## RESUME POINTER
 
+UPDATE (iteration 11): wave 3b launched (`wf_2f68869b-f48`, concurrency 2); wave 3a returned the Jacobi-sum split
+(`4ca44e5`: new pending shiftedjacobiform-zero-linktestfield-unit → queue for wave 4, + 1 leaf); 76 nodes.
 Stage C, waves in flight: wave 2b `wf_994e86ec-dc6` (sphere-pythagoras, energy-split-firstharmonic,
 firstharmonic-inner-residual-zero still running; residual-moments done & recorded) and wave 3a `wf_e882239f-48a`
 (two eq:all sums). Next: launch wave 3b (`Workflow({scriptPath: <scratch>/wf/wave3b.js})`, copy in `.blueprint/wave3b.js`)
