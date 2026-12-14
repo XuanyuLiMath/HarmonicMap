@@ -127,6 +127,7 @@
 - `c17a723`, `f1af998` Audit records and the integrability child. `519c1fc` Finite dimension for the separated test field.
   `dd20822` Round-2 record. `bbbe8b0` Round-1 verdicts recorded. `e89de51` Subtree completeness sweep record.
   `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired. `caa3ca7` Round-2 record.
+  `9af4fb3` Integrability children for the vector spectral gap.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -199,16 +200,27 @@
   signature change, so its parent energy-defect-ge is not dirtied. Graph clean (112). Round 4 `wf_204260be-2c4`: D.2 ×2
   + D.3a on spectral-gap (and spectral-gap-scalar for the completeness pass).
 
+- Iteration 27 (08:14): subtree-level D.3a sweep `wf_c3023b46-a81` COMPLETE (6/6 batches, 33 non-leaf nodes): 30 PASS, many
+  Lean-checked; 2 BLOCKING, 2 ADVISORY. (a) spectral-gap missing integrability children — fixed in `9af4fb3`, re-audit in
+  round 4. (b) sphere-integral-laplacian-zero "needs continuouson-laplacian-contdiffon for integrability" — REFUTED BY
+  GROUND TRUTH, not downgraded: the claim cites the pre-iteration-25 sketch line, and the case-split proof from the sole
+  child sphere-green-identity (by_cases CompleteSpace / Integrable; integral_of_not_completeSpace, integral_undef,
+  integral_eq_zero_of_forall_integral_inner_eq_zero) compiled here with `lake env lean`, exit 0, no warnings (kept as
+  `.blueprint/hints/sphere_integral_laplacian_zero.lean` for the glue sweep). Round 3 re-audits this node on the current
+  sketch. ADVISORY: (c) jacobiform-zero-clm-bilin-vanish gradinner-self edge — applied in iteration 24; (d)
+  firstharmonic-projection Fubini needs product integrability on sphere × sphere — second report, still glue (compact
+  product, IsFiniteMeasure.prod, Continuous.integrable_of_hasCompactSupport), logged, not applied.
+
 ## RESUME POINTER
 
-Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE (1 BLOCKING, fixed `519c1fc`); round 2 COMPLETE (0 BLOCKING, recorded
-r2). In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and sphere-integral-laplacian-zero),
-round 4 `wf_204260be-2c4` (D.2 ×2 + D.3a on spectral-gap after the iteration-26 fix), and the last batch of the
-subtree-level D.3a sweep `wf_c3023b46-a81` (5/6 returned: 1 BLOCKING fixed, 1 ADVISORY applied).
+Stage C COMPLETE (112 nodes). Stage D: round 1 (1 BLOCKING, fixed `519c1fc`), round 2 (0 BLOCKING, recorded r2) and the
+subtree-level D.3a sweep (2 BLOCKING: spectral-gap fixed `9af4fb3`, sphere-integral-laplacian-zero refuted by a compiled
+proof) are COMPLETE. In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and
+sphere-integral-laplacian-zero) and round 4 `wf_204260be-2c4` (D.2 ×2 + D.3a on spectral-gap).
 Next: (1) when rounds 3–4 or the sweep return → verify witnesses, fix any BLOCKING (then round 4 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
-(2) When the D.3a sweep completes: record its verdicts; any omission it names becomes a node (Stage C) and dirties its
-parents. (3) Once rounds 3+ and the sweep give zero BLOCKING on the current state: Stage G
+(2) (done) D.3a sweep. Any later omission finding becomes a node (Stage C) and dirties its
+parents. (3) Once rounds 3 and 4 give zero BLOCKING on the current state: Stage G (hints in `.blueprint/hints/`)
 (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.
