@@ -81,7 +81,98 @@ theorem shiftedJacobiForm_zero_linkTestField_unit {d k : ℕ}
               ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
         - ∫ ξ, gradNormSq (homExt u) ξ
               ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- Every sphere point is nonzero, so it lies in the domain of the degree-0 extensions.
+  have hmem : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (↑ξ : EuclideanSpace ℝ (Fin (d + 1))) ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun ξ => by simpa using ne_zero_of_mem_unit_sphere ξ
+  -- `W_b = V - K_b ∘ u` with `V = Pb` the tangential projection and `K_b` the constant linear
+  -- map `x ↦ ⟪ū, x⟫ b - ⟪b, x⟫ ū`.  Jacobi invariance kills the `K_b ∘ u` part.
+  have key : shiftedJacobiForm 0 u (linkTestField u b)
+      = shiftedJacobiForm 0 u (fun ξ => b - ⟪u ξ, b⟫ • u ξ) := by
+    have hfield : linkTestField u b
+        = (fun ξ => (b - ⟪u ξ, b⟫ • u ξ)
+            - ((innerSL ℝ (sphereAverage u)).smulRight b
+               - (innerSL ℝ b).smulRight (sphereAverage u)) (u ξ)) := by
+      funext ξ
+      simp only [linkTestField, sub_apply, ContinuousLinearMap.smulRight_apply,
+        innerSL_apply_apply]
+    rw [hfield]
+    exact shiftedJacobiForm_zero_sub_CLM_comp u hu hharm
+      ((innerSL ℝ (sphereAverage u)).smulRight b - (innerSL ℝ b).smulRight (sphereAverage u))
+      (fun ξ => b - ⟪u ξ, b⟫ • u ξ) (contDiffOn_homExt_proj u hu b)
+  -- Continuity of the three gradient densities on the (compact) sphere subtype.
+  have cG : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => gradNormSq (homExt u) ↑ξ) := by
+    have h := continuousOn_gradInner hu.contDiffOn hu.contDiffOn isOpen_compl_singleton
+    rw [funext (fun x => gradInner_self (homExt u) x)] at h
+    exact h.comp_continuous continuous_subtype_val hmem
+  have cP : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        gradNormSq (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) ↑ξ) := by
+    have hproj := contDiffOn_homExt_proj u hu b
+    have h := continuousOn_gradInner hproj hproj isOpen_compl_singleton
+    rw [funext (fun x => gradInner_self (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) x)] at h
+    exact h.comp_continuous continuous_subtype_val hmem
+  have cy : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪b, u ↑ξ⟫ : ℝ)) :=
+    continuous_const.inner (continuous_sphere_restrict hu.contDiffOn.continuousOn)
+  -- `|∇⟪b,u⟫|²` is continuous via the projection identity `|∇Pb|² = |∇⟪b,u⟫|² + ⟪b,u⟫²|∇u|²`.
+  have cGy : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ) := by
+    have heq : (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ)
+        = (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          gradNormSq (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) ↑ξ
+            - ⟪b, u ↑ξ⟫ ^ 2 * gradNormSq (homExt u) ↑ξ) := by
+      funext ξ
+      rw [gradNormSq_homExt_proj u hu b ξ.2]; ring
+    rw [heq]
+    exact cP.sub ((cy.pow 2).mul cG)
+  have iGy := integrable_sphere_of_continuous d _ cGy
+  have iGy2 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (continuous_const.mul (cG.mul (cy.pow 2)))
+  have iG := integrable_sphere_of_continuous d _ cG
+  -- Unfold `Q(Pb)` and substitute the pointwise children `gradNormSq_homExt_proj`,
+  -- `normSq_proj_unit`: the integrand becomes `|∇⟪b,u⟫|² + 2|∇u|²⟪b,u⟫² - |∇u|²`.
+  have hunfold : shiftedJacobiForm 0 u (fun ξ => b - ⟪u ξ, b⟫ • u ξ)
+      = ∫ ξ, (gradNormSq (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) ↑ξ
+              + (0 - gradNormSq (homExt u) ↑ξ) * ‖b - ⟪u ↑ξ, b⟫ • u ↑ξ‖ ^ 2)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := rfl
+  have hJ : shiftedJacobiForm 0 u (fun ξ => b - ⟪u ξ, b⟫ • u ξ)
+      = ∫ ξ, (gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+              + 2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2)
+              - gradNormSq (homExt u) ↑ξ)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    rw [hunfold]
+    refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+    simp only []
+    rw [gradNormSq_homExt_proj u hu b ξ.2, normSq_proj_unit u hu hb ξ.2]
+    ring
+  -- Split the integral by linearity; Rellich turns `∫|∇⟪b,u⟫|²` into `∫|∇u|²⟪b,u⟫²`.
+  have h1 : ∫ ξ, (gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+              + 2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2)
+              - gradNormSq (homExt u) ↑ξ)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (∫ ξ, (gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+               + 2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        - ∫ ξ, gradNormSq (homExt u) ↑ξ
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_sub (iGy.add iGy2) iG
+  have h2 : ∫ ξ, (gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+               + 2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (∫ ξ, gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ↑ξ
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        + ∫ ξ, 2 * (gradNormSq (homExt u) ↑ξ * ⟪b, u ↑ξ⟫ ^ 2)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_add iGy iGy2
+  rw [key, hJ, h1, h2, integral_const_mul, rellich_inner_link u hu hharm b]
+  ring
 
 /-- Over an orthonormal target basis, `∑_α ∫ |∇u|² ⟪b_α, u⟫² = E` (Parseval, `‖u‖ = 1`). -/
 theorem sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis {d k : ℕ}

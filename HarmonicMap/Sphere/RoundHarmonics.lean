@@ -196,7 +196,68 @@ theorem firstHarmonic_inner_residual_zero (d : ℕ) {F : Type*} [NormedAddCommGr
     (u : EuclideanSpace ℝ (Fin (d + 1)) → F) (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) :
     ∫ ξ, ⟪firstHarmonic u ξ, u ξ - sphereAverage u - firstHarmonic u ξ⟫
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
-  sorry
+  -- Standard orthonormal basis of the domain: `v ξ = ∑ i ⟪ξ, bᵢ⟫ • v bᵢ`, so the ξ-dependence
+  -- of the first slot becomes scalar weights that commute past the `w`-moment integral.
+  set b := stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin (d + 1))) with hb
+  -- Continuity of `u`, `v = firstHarmonic u` and the residual `w` on the compact sphere subtype.
+  have hu_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        u (ξ : EuclideanSpace ℝ (Fin (d + 1)))) :=
+    continuous_sphere_restrict hu.continuousOn
+  have hv_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (firstHarmonic u).continuous.comp continuous_subtype_val
+  have hw_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u
+          - firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (hu_cont.sub continuous_const).sub hv_cont
+  -- For each basis vector `b i`: the scalar-weighted residual and the summand are integrable.
+  have hgsmul_cont : ∀ i, Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), b i⟫ •
+          (u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u
+            - firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1))))) := fun i =>
+    (continuous_subtype_val.inner continuous_const).smul hw_cont
+  have hgsmul_int : ∀ i, Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), b i⟫ •
+          (u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u
+            - firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1)))))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := fun i =>
+    integrable_sphere_of_continuous d _ (hgsmul_cont i)
+  have hg_int : ∀ i, Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ⟪firstHarmonic u (b i),
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), b i⟫ •
+            (u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u
+              - firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1))))⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := fun i =>
+    integrable_sphere_of_continuous d _ (continuous_const.inner (hgsmul_cont i))
+  -- Pointwise: `⟪v ξ, w ξ⟫ = ∑ i, ⟪v (b i), ⟪ξ, b i⟫ • w ξ⟫` by linearity of `v` in the basis.
+  have hpt : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      ⟪firstHarmonic u ξ, u ξ - sphereAverage u - firstHarmonic u ξ⟫
+        = ∑ i, ⟪firstHarmonic u (b i),
+            ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), b i⟫ •
+              (u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u
+                - firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1))))⟫ := by
+    intro ξ
+    have hrepr : firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+        = ∑ i, ⟪b i, (ξ : EuclideanSpace ℝ (Fin (d + 1)))⟫ • firstHarmonic u (b i) := by
+      conv_lhs => rw [← b.sum_repr' (ξ : EuclideanSpace ℝ (Fin (d + 1)))]
+      rw [map_sum]
+      simp only [map_smul]
+    nth_rewrite 1 [hrepr]
+    rw [sum_inner]
+    refine Finset.sum_congr rfl (fun i _ => ?_)
+    rw [real_inner_smul_left, real_inner_smul_right, real_inner_comm (b i)]
+  -- Linearity of the integral + the degree-1 residual moment (`firstHarmonic_residual_moments`).
+  rw [integral_congr_ae (Filter.Eventually.of_forall hpt),
+    integral_finsetSum Finset.univ (fun i _ => hg_int i)]
+  refine Finset.sum_eq_zero (fun i _ => ?_)
+  rw [integral_inner (hgsmul_int i), (firstHarmonic_residual_moments d u hu).2 (b i),
+    inner_zero_right]
 
 /-- `L²` Pythagoras for `u = ū + v + w`: `∫ ‖u‖² - ‖ū‖² = ∫ ‖v‖² + ∫ ‖w‖²`. -/
 theorem sphere_pythagoras (d : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
