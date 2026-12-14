@@ -383,11 +383,11 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - status: pending (non-leaf) · parents: [jacobiform-zero-sub-clm-invariance, shiftedjacobiform-zero-clm-comp-self]
 - children: [sphere-green-identity, laplacian-homext-clm-comp-link, gradinner-comm, contdiffon-homext-clm-comp,
   continuouson-gradinner, integrable-sphere-of-continuouson-density, continuous-sphere-restrict,
-  integrable-sphere-of-continuous]
+  integrable-sphere-of-continuous, gradinner-self]
 - sketch: ∫gradInner(homExt W)(homExt Ku) = ∫gradInner(homExt Ku)(homExt W) (gradinner-comm) = −∫⟪Δ homExt(Ku), W⟫
   (sphere-green-identity, smoothness from contdiffon-homext-clm-comp) = ∫|∇u|²⟪Ku, W⟫ (laplacian-homext-clm-comp-link
-  pointwise on S^d); integral_sub with integrability from continuity; real_inner_comm; sub_self.
-- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
+  pointwise on S^d); integral_sub with integrability from continuity (the |∇u|² factor rewritten as gradInner(homExt u)(homExt u) by gradinner-self so continuouson-gradinner applies); real_inner_comm; sub_self.
+- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
 
 ### shiftedjacobiform-zero-clm-comp-self
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_CLM_comp_self
@@ -516,7 +516,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link] · audit: ac YES (2026-12-14 r1)
+- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
@@ -528,7 +528,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: ∫w = 0 and ∫⟪ξ,a⟫•w = 0 for w = u − ū − v (exactly spectral-gap's h0, h1).
 - status: pending (non-leaf) · parents: [energy-defect-ge, sphere-pythagoras, firstharmonic-inner-residual-zero]
 - children: [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure, continuous-sphere-restrict,
-  integrable-sphere-of-continuous]
+  integrable-sphere-of-continuous, gradinner-self]
 - sketch: continuous ⇒ integrable on the compact sphere subtype (integrable-sphere-of-continuous). Part 1: ∫(u − ū − v) = ū − ū − 0
   (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
   = X − 0 − X (sphere-inner-mean-zero, firstharmonic-projection .2). (Stage C wave 2b: glue elaborated green.)

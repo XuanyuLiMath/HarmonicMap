@@ -125,7 +125,7 @@
 - `aedce7e` Progress record. `30f657d` Jacobi invariance and Rellich reduced.
 - `d33b5d5` Audit tooling. `4d963ca` Distinct-degree orthogonality and Dirichlet eigencomponent reduced.
 - `c17a723`, `f1af998` Audit records and the integrability child. `519c1fc` Finite dimension for the separated test field.
-  `dd20822` Round-2 record.
+  `dd20822` Round-2 record. `bbbe8b0` Round-1 verdicts recorded. `e89de51` Subtree completeness sweep record.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -174,13 +174,20 @@
   dirty ones under round 2 (`wf_c1354be7-6dd`). Gap noted: the D.3a passes stayed at the headline level, so a
   subtree-level D.3a sweep must run on the final structure before Stage G / exit.
 
+- Iteration 24 (08:01): round 2 at 3/4 tasks, subtree D.3a sweep at 3/6 batches, 0 BLOCKING so far. ADVISORY applied
+  (D.3a on the Jacobi/rigidity subtree): jacobiform-zero-clm-bilin-vanish gains child gradinner-self (its integral_sub
+  needs integrability of |∇u|²⟪W, Ku⟫, i.e. continuity of gradNormSq(homExt u), obtained by rewriting it as
+  gradInner(homExt u)(homExt u)); its ds set back to NO → DIRTY for round 3 (D.2 ×2). Graph check also caught a missing
+  back-link firstharmonic-residual-moments → gradinner-self (child listed, parent missing); fixed. 112 nodes, graph clean.
+
 ## RESUME POINTER
 
 Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE: 1 BLOCKING (septestfield-admissible, fixed `519c1fc`), all
 verdicts recorded in BLUEPRINT.md audit fields. In flight: round 2 `wf_c1354be7-6dd` (4 tasks) on the five dirty nodes:
 D.2 ×2 on link-of-homogeneous, sphere-integral-laplacian-zero, firstharmonic-projection, firstharmonic-residual-moments;
 D.3/D.3b on septestfield-admissible and link-of-homogeneous. ALSO in flight: subtree-level D.3a sweep `wf_c3023b46-a81` (6
-batches covering the 33 remaining non-leaf nodes; headline + Parseval-subtree D.3a already done).
+batches covering the 33 remaining non-leaf nodes; headline + Parseval-subtree D.3a already done). QUEUED for round 3: D.2 ×2 on
+jacobiform-zero-clm-bilin-vanish (child gradinner-self added in iteration 24), plus whatever rounds 2 / the sweep dirty.
 Next: (1) when round 2 returns → verify witnesses, fix any BLOCKING (then round 3 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
