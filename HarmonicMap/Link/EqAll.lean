@@ -151,7 +151,83 @@ theorem sum_integral_normSq_linkTestField_orthonormalBasis {d k : ℕ}
             * (‖sphereAverage u‖ ^ 2
                - ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
                    ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
-  sorry
+  -- Continuity of `ξ ↦ u ξ` on the sphere, from smoothness of the degree-0 extension.
+  have hucont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ξ) :=
+    continuous_sphere_restrict hu.contDiffOn.continuousOn
+  -- Each paired field is continuous on the sphere (link-variation child + restriction), hence
+  -- `‖W_{b α}‖²` is integrable for the finite sphere measure.
+  have hWcont : ∀ α, Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => linkTestField u (b α) ξ) :=
+    fun α => continuous_sphere_restrict (linkTestField_isLinkVariation u hu (b α)).1.continuousOn
+  have hWint : ∀ α, Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => ‖linkTestField u (b α) ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun α => integrable_sphere_of_continuous d _ ((hWcont α).norm.pow 2)
+  -- Continuity / integrability of `ξ ↦ ⟪ū, u ξ⟫` and its square.
+  have hscont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪sphereAverage u, u ξ⟫ : ℝ)) :=
+    continuous_const.inner hucont
+  have hsint : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪sphereAverage u, u ξ⟫ : ℝ))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ hscont
+  have hs2int : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        (⟪sphereAverage u, u ξ⟫ : ℝ) ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (hscont.pow 2)
+  -- Pointwise Parseval (unit `u ξ`, `m = ū`, `card = k + 1`): the paired fields sum to an
+  -- affine–quadratic in `⟪ū, u ξ⟫`.
+  have hptwise : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (∑ α, ‖linkTestField u (b α) ξ‖ ^ 2)
+        = ((k : ℝ) + ‖sphereAverage u‖ ^ 2)
+          + (-(2 * (k : ℝ))) * ⟪sphereAverage u, u ξ⟫
+          + ((k : ℝ) - 1) * ⟪sphereAverage u, u ξ⟫ ^ 2 := by
+    intro ξ
+    have hy : ‖u (ξ : EuclideanSpace ℝ (Fin (d + 1)))‖ = 1 :=
+      mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere (ξ : EuclideanSpace ℝ (Fin (d + 1))) ξ.2)
+    have key := sum_normSq_linkTestField_pointwise b hy (sphereAverage u)
+    simp only [linkTestField]
+    rw [key]
+    push_cast [Fintype.card_fin]
+    ring
+  -- Swap `∑`/`∫`, substitute the pointwise identity, then split by linearity: with the normalized
+  -- (probability) measure, `∫ 1 = 1` and `∫ ⟪ū, u⟫ = ‖ū‖²` (child), leaving `∫ ⟪ū, u⟫²` symbolic.
+  calc ∑ α, ∫ ξ, ‖linkTestField u (b α) ξ‖ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ∫ ξ, (∑ α, ‖linkTestField u (b α) ξ‖ ^ 2)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+        (integral_finsetSum Finset.univ (fun α _ => hWint α)).symm
+    _ = ∫ ξ, (((k : ℝ) + ‖sphereAverage u‖ ^ 2)
+              + (-(2 * (k : ℝ))) * ⟪sphereAverage u, u ξ⟫
+              + ((k : ℝ) - 1) * ⟪sphereAverage u, u ξ⟫ ^ 2)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+        integral_congr_ae (Filter.Eventually.of_forall hptwise)
+    _ = ∫ ξ, (((k : ℝ) + ‖sphereAverage u‖ ^ 2)
+              + (-(2 * (k : ℝ))) * ⟪sphereAverage u, u ξ⟫)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+        + ∫ ξ, (((k : ℝ) - 1) * ⟪sphereAverage u, u ξ⟫ ^ 2)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+        integral_add
+          ((integrable_const ((k : ℝ) + ‖sphereAverage u‖ ^ 2)).add
+            (hsint.const_mul (-(2 * (k : ℝ)))))
+          (hs2int.const_mul ((k : ℝ) - 1))
+    _ = (((k : ℝ) + ‖sphereAverage u‖ ^ 2)
+          + (-(2 * (k : ℝ))) * ∫ ξ, ⟪sphereAverage u, u ξ⟫
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        + ((k : ℝ) - 1) * ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+        rw [integral_add (integrable_const ((k : ℝ) + ‖sphereAverage u‖ ^ 2))
+              (hsint.const_mul (-(2 * (k : ℝ)))),
+          integral_const, integral_const_mul, integral_const_mul, probReal_univ, one_smul]
+    _ = (k : ℝ) * (1 - ‖sphereAverage u‖ ^ 2)
+        - ((k : ℝ) - 1)
+            * (‖sphereAverage u‖ ^ 2
+               - ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
+                   ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
+        rw [integral_inner_sphereAverage u hu.contDiffOn.continuousOn]
+        ring
 
 /-- `eq:all` (general `d`, `k`, shift `h`): the sum of the shifted Jacobi forms of the paired
 fields over an orthonormal target basis. -/

@@ -132,7 +132,7 @@
   `66ae58a` Round-4 record; headline glue hints. `52f3dc9` Glue-sweep launch + checker.
   `35d3ab0` Glue: energy bound (d = 3), summed eq:all identity, Jacobi invariance, L2 Parseval.
   `c999c66` Progress record. `d04d1f1` Glue: Jacobi expansion, zero-shift basis sum, Pythagoras, Dirichlet Parseval.
-  `207f004` Progress record.
+  `207f004` Progress record. `171c620` Glue: Jacobi bilinear vanishing, self-composition, residual moments.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -259,6 +259,12 @@
   bilin-vanish, comp-self — comp-self uses all 3 children). firstharmonic-residual-moments GLUED (5 of 6 listed children;
   gradinner-self unused — ADVISORY surplus edge). main_n4 body written from the hint (statement unchanged), worker not yet
   reported, left out of this checkpoint. Checkpoint: JacobiForm.lean + RoundHarmonics.lean snapshot-compiled (exit 0).
+
+- Iteration 35 (08:55): glue sweep 14/37. main-n4 GLUED from its two children (+ the homogeneity field of
+  IsStableTangentMap). The worker REORDERED Statement.lean so link_of_homogeneous and link_classification_d3 precede
+  main_n4 (Lean forbids forward references); all three docstrings + statements verified byte-identical to HEAD (only order
+  and the main_n4 body changed; frozen content untouched). sum-integral-normsq-linktestfield-orthonormalbasis GLUED (all 6
+  listed children). Checkpoint: Statement.lean + EqAll.lean snapshot-compiled (exit 0).
 
 ## RESUME POINTER
 
