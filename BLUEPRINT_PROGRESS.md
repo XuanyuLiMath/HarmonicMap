@@ -126,8 +126,8 @@
 
 Iteration 15: wave 3b returned dirichlet-parseval (→ pending sphere-dirichlet-eigencomponent + 2 leaves) and
 harmoniccomponentsq-zero-eq-zero (→ leaf sphericalharmonic-zero-eq-span-one); isProbabilityMeasure_sphereMeasure made a
-global instance (`4ec5624`; 97 nodes, graph clean). Queue: sphere-dirichlet-eigencomponent (launch after wave 5a returns
-so the eigenvalue bridge laplacian-homext-harmonic-poly is deduped). Still running: harmoniccomponentsq-one-eq-zero.
+global instance (`4ec5624`; 97 nodes, graph clean). sphere-dirichlet-eigencomponent now in wave 6b `wf_65ae4c7d-367`
+(shared bridge id laplacian-homext-harmonic-poly; dedup vs wave 5a). Still running: harmoniccomponentsq-one-eq-zero.
 Iteration 14. Wave 4a COMPLETE: shiftedjacobiform-zero-linktestfield-unit → invariance (pending), Rellich (pending),
 three projection leaves; shared leaf laplacian-homext-clm-comp-link declared ahead (`eb7916d`). Graph clean, 93 nodes.
 In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 5a
