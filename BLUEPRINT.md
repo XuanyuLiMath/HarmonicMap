@@ -50,6 +50,9 @@ Fixed by `CLAUDE.md` and the frozen definitions in `HarmonicMap/Defs/`:
 - `gradInner f g x = ∑ᵢ ⟪Df eᵢ, Dg eᵢ⟫` (`Defs/GradInner.lean`) — polarization of `gradNormSq`.
 - `sphereAverage u = ∫ u dσ` (`Defs/RoundHarmonics.lean`) — ū, l.343.
 - `firstHarmonic u = (dim E) ∫ ⟪ξ,·⟫ u ξ dσ : E →L[ℝ] F` (`Defs/RoundHarmonics.lean`) — v = Π₁u = Aξ, l.344.
+- `linkTestField u b ξ = (b − ⟪u ξ,b⟫u ξ) − (⟪ū,u ξ⟫b − ⟪b,u ξ⟫ū)` (`Defs/LinkTestField.lean`) — W_b = Pb − K_b u, lem:pairs l.365.
+- `sphericalEigenvalue d j = j(j+d−1)`, `sphericalHarmonic d j` (L²-span of restricted harmonic homogeneous degree-j
+  polynomials), `harmonicComponentSq d j g = ‖Π_j g‖²` (`Defs/Harmonics.lean`) — l.324–339.
 
 ## Tree
 
@@ -360,8 +363,11 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
 - prose: ∫w = 0 and ∫⟪ξ,a⟫•w = 0 for w = u − ū − v (exactly spectral-gap's h0, h1).
-- status: pending (Stage C wave 2) · parents: [energy-defect-ge, sphere-pythagoras]
-- children (tentative): [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure]
+- status: pending (non-leaf) · parents: [energy-defect-ge, sphere-pythagoras]
+- children: [firstharmonic-projection, sphere-inner-mean-zero, isprobability-spheremeasure, continuous-sphere-restrict]
+- sketch: continuous ⇒ integrable on the compact sphere subtype (σ finite). Part 1: ∫(u − ū − v) = ū − ū − 0
+  (integral_sub, integral_const + probability, firstharmonic-projection .1). Part 2: ∫⟪ξ,a⟫•u − (∫⟪ξ,a⟫)•ū − ∫⟪ξ,a⟫•v
+  = X − 0 − X (sphere-inner-mean-zero, firstharmonic-projection .2). (Stage C wave 2b: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
 
 ### firstharmonic-inner-residual-zero
@@ -410,7 +416,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -437,15 +443,59 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### spectral-gap-scalar
 - decl: HarmonicMap/Sphere/SpectralGap.lean:HarmonicMap.spectral_gap_scalar
 - prose: scalar λ₂ gap, general d — THE spherical-harmonic engine.
-- status: pending (Stage C wave 2) · parents: [spectral-gap]
-- planned route (expansion agent): degree-j harmonic L²-subspaces Π_j = range(toLp ∘ harmonicSphereRestriction j);
-  completeness (TauCeti eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero, measure-agnostic) ⇒
-  IsHilbertSum; orthogonality of degrees via eigenvalue Δ_S Y_j = −j(j+d−1)Y_j + sphere-green-identity; Dirichlet
-  Parseval ∫|∇g|² = Σ λ_j‖Π_j g‖²; Π₀g = Π₁g = 0 from h0, h1; λ_j ≥ 2(d+1) for j ≥ 2.
-- port aids: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:499,511
-  (harmonicSphereRestriction, L² completeness), RingTheory/MvPolynomial/Harmonic.lean (fischerEquiv),
-  Analysis/MvPolynomial/Laplacian.lean; na0b/pharmonicpoly-lean (MvPolyLaplacian, GradientEuler). Newer Mathlib → API drift.
+- status: pending (non-leaf) · parents: [spectral-gap]
+- children: [spherical-harmonic-finitedimensional, sphere-l2-parseval, sphere-dirichlet-parseval,
+  harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge]
+- sketch: a j := ‖Π_j g‖². sphere-l2-parseval: HasSum a (∫g²); sphere-dirichlet-parseval: HasSum (λ_j a j) (∫|∇g|²);
+  a 0 = a 1 = 0 (h0, h1); a j ≥ 0; λ_j ≥ 2(d+1) for j ≥ 2 ⇒ termwise 2(d+1) a j ≤ λ_j a j; hasSum_le with
+  HasSum.mul_left. (Stage C wave 2a: glue scratch-elaborated with no own sorry.)
+- design (expansion agent, accepted): Π_j / λ_j / ‖Π_j g‖² defined in our Defs on the pinned Mathlib (route B); the only
+  genuinely hard import (L² completeness) is localized in sphere-l2-parseval, where porting TauCeti's measure-agnostic
+  completeness vs rebuilding via Stone–Weierstrass + Fischer is decided at its expansion. Not a MATH CHOICE (same statement).
 - audit: ds NO · ac NO · gc NO
+
+### spherical-harmonic-finitedimensional
+- decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
+- prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
+  supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
+- status: leaf · parents: [spectral-gap-scalar] · audit: ac NO
+
+### sphere-l2-parseval
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
+- prose: HasSum (j ↦ ‖Π_j g‖²) (∫g²) for smooth g on S^d: orthogonality of distinct degrees (eigenvalue bridge + Green)
+  and L² completeness of spherical harmonics (TauCeti port or Stone–Weierstrass + Fischer), assembled as IsHilbertSum.
+- port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:511
+  eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero (finite Borel measure; fits sphereMeasure).
+- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- audit: ds NO · ac NO · gc NO
+
+### sphere-dirichlet-parseval
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_parseval
+- prose: HasSum (j ↦ λ_j‖Π_j g‖²) (∫|∇ homExt g|²): extrinsic eigenvalue bridge Δ(homExt P)(ξ) = −λ_j P(ξ) for harmonic
+  homogeneous P of degree j (Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P via Euler), sphere-green-identity, L²-Parseval.
+- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- audit: ds NO · ac NO · gc NO
+
+### harmoniccomponentsq-zero-eq-zero
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_zero_eq_zero
+- prose: ∫g = 0 ⇒ Π₀g = 0 (Π₀ = constants; orthogonalProjectionOnto_eq_zero_iff).
+- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- audit: ds NO · ac NO · gc NO
+
+### harmoniccomponentsq-one-eq-zero
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_one_eq_zero
+- prose: ∫⟪ξ,a⟫g = 0 ∀a ⇒ Π₁g = 0 (Π₁ = linear forms).
+- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- audit: ds NO · ac NO · gc NO
+
+### harmoniccomponentsq-nonneg
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_nonneg
+- status: leaf · parents: [spectral-gap-scalar] · audit: ac NO
+
+### sphericaleigenvalue-ge
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_ge
+- prose: 2(d+1) ≤ j(j+d−1) for j ≥ 2 (nlinarith; equality at j = 2).
+- status: leaf · parents: [spectral-gap-scalar] · audit: ac NO
 
 ### gradnormsq-homext-component-sum
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_homExt_eq_sum_inner

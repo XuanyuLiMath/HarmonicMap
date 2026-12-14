@@ -3,6 +3,7 @@ module
 public import HarmonicMap.Defs.Sphere
 public import HarmonicMap.Defs.Calculus
 public import HarmonicMap.Calculus.GradInner
+public import HarmonicMap.Sphere.Parseval
 
 /-!
 # The second spherical-harmonic eigenvalue gap
