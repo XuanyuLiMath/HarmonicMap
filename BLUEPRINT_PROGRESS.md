@@ -133,6 +133,7 @@
   `35d3ab0` Glue: energy bound (d = 3), summed eq:all identity, Jacobi invariance, L2 Parseval.
   `c999c66` Progress record. `d04d1f1` Glue: Jacobi expansion, zero-shift basis sum, Pythagoras, Dirichlet Parseval.
   `207f004` Progress record. `171c620` Glue: Jacobi bilinear vanishing, self-composition, residual moments.
+  `2afc935` Glue: main_n4 (Statement.lean reordered, statements unchanged), L2 basis sum of eq:all.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -265,6 +266,10 @@
   main_n4 (Lean forbids forward references); all three docstrings + statements verified byte-identical to HEAD (only order
   and the main_n4 body changed; frozen content untouched). sum-integral-normsq-linktestfield-orthonormalbasis GLUED (all 6
   listed children). Checkpoint: Statement.lean + EqAll.lean snapshot-compiled (exit 0).
+
+- Iteration 36 (09:04): glue sweep 16/37. Verified: harmoniccomponentsq-zero-eq-zero (all 4 children) and
+  firstharmonic-projection (all 6 children). Checkpoint: RoundHarmonics.lean (exit 0). Parseval.lean waits for the
+  harmoniccomponentsq-one-eq-zero report.
 
 ## RESUME POINTER
 

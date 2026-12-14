@@ -48,7 +48,70 @@ theorem firstHarmonic_projection (d : ℕ) {F : Type*} [NormedAddCommGroup F]
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
         = ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • u ξ
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
-  sorry
+  -- Continuity of `ξ ↦ u ξ` on the compact sphere subtype (for `firstHarmonic_apply`).
+  have hu_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ξ) :=
+    continuous_sphere_restrict hu.continuousOn
+  -- `dim E = d + 1` as a real scalar.
+  have hfr : (Module.finrank ℝ (EuclideanSpace ℝ (Fin (d + 1))) : ℝ) = (d : ℝ) + 1 := by
+    rw [finrank_euclideanSpace_fin]; push_cast; ring
+  have hd1 : ((d : ℝ) + 1) ≠ 0 := by positivity
+  -- `ξ ↦ ↑ξ` is integrable on the (compact) sphere subtype.
+  have hintId : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ continuous_subtype_val
+  refine ⟨?_, ?_⟩
+  · -- Part 1: `∫ v = firstHarmonic u (∫ ↑ξ dσ) = firstHarmonic u 0 = 0`, since the vector
+    -- mean of the sphere vanishes (`sphere_inner_mean_zero` against every direction).
+    have hmean : (∫ ξ, (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = 0 := by
+      refine integral_eq_zero_of_forall_integral_inner_eq_zero ℝ _ hintId (fun c => ?_)
+      simp_rw [← real_inner_comm c]
+      exact sphere_inner_mean_zero d c
+    rw [ContinuousLinearMap.integral_comp_comm _ hintId, hmean, map_zero]
+  · -- Part 2: `∫ ⟪ξ,a⟫•v = firstHarmonic u (∫ ⟪ξ,a⟫•ξ) = firstHarmonic u ((d+1)⁻¹•a)
+    -- = (d+1)⁻¹•firstHarmonic u a = ∫ ⟪ξ,a⟫•u`, using the second sphere moment.
+    intro a
+    -- `ξ ↦ ⟪↑ξ, a⟫ • ↑ξ` is integrable.
+    have cont_inner : Continuous
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫) :=
+      continuous_subtype_val.inner continuous_const
+    have hintM : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      integrable_sphere_of_continuous d _ (cont_inner.smul continuous_subtype_val)
+    -- The weighted vector mean: `∫ ⟪↑ξ,a⟫ • ↑ξ = (d+1)⁻¹ • a` (test against every `b`).
+    have hMaval : (∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ •
+          (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = ((d : ℝ) + 1)⁻¹ • a := by
+      refine ext_inner_right ℝ (fun b => ?_)
+      have h1 : ⟪(∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ •
+            (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))), b⟫
+          = ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ *
+              ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), b⟫
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+        rw [real_inner_comm, ← integral_inner hintM b]
+        refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+        simp only [real_inner_smul_right]
+        rw [real_inner_comm b]
+      rw [h1, sphere_inner_moment d a b, real_inner_smul_left]
+      ring
+    -- Pull the linear map out of the weighted integral.
+    have hLHS : (∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • firstHarmonic u ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        = firstHarmonic u (∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ •
+            (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
+      rw [← ContinuousLinearMap.integral_comp_comm _ hintM]
+      refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+      simp only [map_smul]
+    rw [hLHS, hMaval, map_smul, firstHarmonic_apply u hu_cont a, hfr, smul_smul,
+      inv_mul_cancel₀ hd1, one_smul]
 
 /-- The residual `w = u - ū - v` is `L²`-orthogonal to constants and to linear forms. -/
 theorem firstHarmonic_residual_moments (d : ℕ) {F : Type*} [NormedAddCommGroup F]
