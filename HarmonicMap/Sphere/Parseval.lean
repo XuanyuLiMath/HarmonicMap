@@ -17,7 +17,7 @@ for `j ≥ 2`. General `d`.
 -/
 
 open MeasureTheory Metric
-open scoped ContDiff RealInnerProductSpace
+open scoped ContDiff RealInnerProductSpace Laplacian
 
 @[expose] public section
 
@@ -34,11 +34,31 @@ theorem sphericalHarmonic_iSup_dense (d : ℕ) :
     (⨆ j, sphericalHarmonic d j).topologicalClosure = ⊤ := by
   sorry
 
+/-- Degree-0 spherical harmonics are the constants. -/
+theorem sphericalHarmonic_zero_eq (d : ℕ) :
+    sphericalHarmonic d 0
+      = Submodule.span ℝ
+          {(MeasureTheory.memLp_const (1 : ℝ)).toLp
+            (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ))} := by
+  sorry
+
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     HasSum (fun j => harmonicComponentSq d j g)
       (∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
+  sorry
+
+/-- Self-adjoint eigenvalue relation: the degree-`j` projection of `-Δ (homExt g)` restricted to
+`S^d` is `λ_j` times the degree-`j` projection of `g`. -/
+theorem sphere_dirichlet_eigencomponent (d j : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
+    (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
+    (hh : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => -Δ (homExt g) ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+    (hg2 : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
+    (sphericalHarmonic d j).orthogonalProjectionOnto (hh.toLp _)
+      = sphericalEigenvalue d j • (sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _) := by
   sorry
 
 /-- Dirichlet Parseval on `S^d`: `∑_j λ_j ‖Π_j g‖² = ∫ |∇ homExt g|²`. -/

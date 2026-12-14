@@ -17,7 +17,7 @@ open scoped ContDiff
 namespace HarmonicMap
 
 /-- The normalized sphere measure is a probability measure. -/
-theorem isProbabilityMeasure_sphereMeasure (d : ℕ) :
+instance isProbabilityMeasure_sphereMeasure (d : ℕ) :
     IsProbabilityMeasure (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
   sorry
 

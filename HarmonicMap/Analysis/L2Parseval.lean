@@ -36,4 +36,16 @@ theorem hasSum_norm_sq_orthogonalProjectionOnto
     HasSum (fun i => ‖(F i).orthogonalProjectionOnto x‖ ^ 2) (‖x‖ ^ 2) := by
   sorry
 
+
+/-- Polarized Parseval for an orthogonal family of complete subspaces with dense span:
+`⟪x, y⟫ = ∑ᵢ ⟪Πᵢ x, Πᵢ y⟫`. -/
+theorem hasSum_inner_orthogonalProjectionOnto
+    {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+    [CompleteSpace E] {ι : Type*} (F : ι → Submodule 𝕜 E) [∀ i, CompleteSpace (F i)]
+    (hortho : OrthogonalFamily 𝕜 (fun i => F i) (fun i => (F i).subtypeₗᵢ))
+    (htotal : (⨆ i, F i).topologicalClosure = ⊤) (x y : E) :
+    HasSum (fun i => inner 𝕜 ((F i).orthogonalProjectionOnto x) ((F i).orthogonalProjectionOnto y))
+      (inner 𝕜 x y) := by
+  sorry
+
 end HarmonicMap

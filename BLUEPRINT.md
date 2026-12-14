@@ -459,7 +459,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval] · audit: ac NO
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
@@ -488,8 +488,8 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - audit: ds NO · ac NO · gc NO
 
 ### isprobability-spheremeasure
-- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -565,7 +565,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval] · audit: ac NO
+- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -585,14 +585,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
 - prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
-- status: leaf · parents: [sphere-l2-parseval] · audit: ac NO
+- status: leaf · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
 
 ### sphericalharmonic-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
 - prose: OrthogonalFamily of the degree-j harmonic subspaces: eigenvalue bridge Δ(homExt P) = −λ_j P on S^d + symmetric
   extrinsic Green ⇒ (λ_i − λ_j)⟪Y_i,Y_j⟫ = 0; the only coincidence λ_i = λ_j, i ≠ j is d = 0, {i,j} = {0,1}
   (handled by ∫⟪ξ,a⟫ = 0).
-- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval]
+- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
 - audit: ds NO · ac NO · gc NO
 
 ### sphericalharmonic-dense
@@ -603,7 +603,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   harmonic restrictions — porting only the Fischer leaf from TauCeti RingTheory/MvPolynomial/Harmonic.lean if needed.
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:499
   topologicalClosure_iSup_map_toLp_harmonicSphereRestriction; RingTheory/MvPolynomial/Harmonic.lean fischerEquiv.
-- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval]
+- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
 - audit: ds NO · ac NO · gc NO
 
 ### norm-sq-tolp-integral
@@ -621,14 +621,51 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_parseval
 - prose: HasSum (j ↦ λ_j‖Π_j g‖²) (∫|∇ homExt g|²): extrinsic eigenvalue bridge Δ(homExt P)(ξ) = −λ_j P(ξ) for harmonic
   homogeneous P of degree j (Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P via Euler), sphere-green-identity, L²-Parseval.
-- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar]
+- children: [sphere-green-identity, gradinner-self, continuouson-laplacian-contdiffon, continuouson-homext-of-continuouson,
+  memlp-sphere-of-continuouson, hassum-inner-orthogonalprojection, sphericalharmonic-orthogonal, sphericalharmonic-dense,
+  spherical-harmonic-finitedimensional, sphere-dirichlet-eigencomponent]
+- sketch: h := −Δ(homExt g)|_S ∈ L² (continuity off 0 via continuouson-laplacian-contdiffon + continuouson-homext-of-continuouson,
+  memlp-sphere-of-continuouson); Green (f = g = g) + gradinner-self: ∫|∇g|² = ⟪toLp h, toLp g⟫; polarized Parseval
+  (hassum-inner-orthogonalprojection with the orthogonal dense family) ⇒ HasSum ⟪Π_j h, Π_j g⟫ ⟪h, g⟫;
+  sphere-dirichlet-eigencomponent: Π_j h = λ_j Π_j g ⇒ term = λ_j‖Π_j g‖². (Wave 3b: glue compiled EXIT 0; the expansion's
+  gradInner_self_eq_gradNormSq was merged into the existing gradinner-self.)
+- audit: ds NO · ac NO · gc NO
+
+### continuouson-homext-of-continuouson
+- decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuousOn_homExt_of_continuousOn
+- prose: φ continuous on {0}ᶜ ⇒ homExt φ continuous on {0}ᶜ.
+- status: leaf · parents: [sphere-dirichlet-parseval] · audit: ac NO
+
+### hassum-inner-orthogonalprojection
+- decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_inner_orthogonalProjectionOnto
+- prose: polarized Parseval: ⟪x,y⟫ = ∑ᵢ⟪Πᵢx, Πᵢy⟫ for an orthogonal family of complete subspaces with dense span
+  (general 𝕜). Advisory: hassum-norm-sq-orthogonalprojection is its diagonal.
+- status: leaf · parents: [sphere-dirichlet-parseval] · audit: ac NO
+
+### sphere-dirichlet-eigencomponent
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_eigencomponent
+- prose: Π_j(−Δ homExt g|_S) = λ_j Π_j(g|_S): for generators Y = P|_S, ⟪−Δ homExt g, Y⟫ = ∫⟨∇g,∇Y⟩ = ⟪g, −Δ homExt Y⟫ =
+  λ_j⟪g, Y⟫ (Green twice + eigenvalue bridge laplacian-homext-harmonic-poly), extended by linearity over the
+  finite-dimensional span, then the orthogonal-projection characterization.
+- status: pending (Stage C wave 6) · parents: [sphere-dirichlet-parseval]
 - audit: ds NO · ac NO · gc NO
 
 ### harmoniccomponentsq-zero-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_zero_eq_zero
 - prose: ∫g = 0 ⇒ Π₀g = 0 (Π₀ = constants; orthogonalProjectionOnto_eq_zero_iff).
-- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar]
+- children: [sphericalharmonic-zero-eq-span-one, memlp-sphere-of-continuouson, spherical-harmonic-finitedimensional,
+  isprobability-spheremeasure]
+- sketch: MemLp from continuity; unfold the dite; ‖Π₀f‖² = 0 ⇔ Π₀f = 0 ⇔ f ∈ (Π₀)ᗮ; sphericalharmonic-zero-eq-span-one
+  turns this into ⟪toLp 1, f⟫ = ∫g = 0 (L2.inner_def, coeFn_toLp). (Wave 3b: glue elaborated clean.)
 - audit: ds NO · ac NO · gc NO
+
+### sphericalharmonic-zero-eq-span-one
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_zero_eq
+- prose: sphericalHarmonic d 0 = span{toLp 1} (degree-0 homogeneous polynomials are constants, automatically harmonic).
+  The expansion's [IsFiniteMeasure σ] binder was dropped: isProbabilityMeasure_sphereMeasure is now a global instance.
+- status: leaf · parents: [harmoniccomponentsq-zero-eq-zero] · audit: ac NO
 
 ### harmoniccomponentsq-one-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_one_eq_zero
@@ -656,7 +693,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_green_identity
 - prose: ∫ gradInner (homExt f)(homExt g) dσ = −∫ ⟪Δ(homExt f), g⟫ dσ on S^d (extrinsic Green, general d, ℝ-valued
   integrands so no completeness of F needed).
-- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero]
+- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval]
 - children: [exists-radial-cutoff-pos, wholespace-green-cutoff, gradinner-homext-cutoff,
   integral-radial-smul-homogeneous-negtwo, continuouson-gradinner, gradinner-homext-smul,
   continuouson-laplacian-contdiffon, laplacian-homext-smul, homext-smul-eq]
@@ -707,7 +744,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn
 - prose: Δf continuous on an open set where f is C^∞ (no Mathlib lemma at the pin: grep of Laplacian.lean / Harmonic/*).
-- status: leaf · parents: [sphere-green-identity] · audit: ac NO
+- status: leaf · parents: [sphere-green-identity, sphere-dirichlet-parseval] · audit: ac NO
 
 ### gradinner-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradInner_homExt_homExt_smul

@@ -82,4 +82,11 @@ theorem gradNormSq_eqOn_homExt_of_homogeneous {E : Type*} [NormedAddCommGroup E]
     Set.EqOn (gradNormSq U) (gradNormSq (homExt U)) ({0}ᶜ : Set E) := by
   sorry
 
+/-- The degree-0 extension of a map continuous off the origin is continuous off the origin. -/
+theorem continuousOn_homExt_of_continuousOn {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {φ : E → F} (hφ : ContinuousOn φ ({0}ᶜ : Set E)) :
+    ContinuousOn (homExt φ) ({0}ᶜ : Set E) := by
+  sorry
+
 end HarmonicMap
