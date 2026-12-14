@@ -2,6 +2,18 @@ module
 
 public import HarmonicMap.Defs.TangentMap
 public import HarmonicMap.Defs.Link
+public import HarmonicMap.Defs.RadialTest
+public import HarmonicMap.Calculus.HomExt
+public import HarmonicMap.Calculus.Harmonic
+public import HarmonicMap.Analysis.RadialHardy
+public import HarmonicMap.Link.RadialTest
+public import HarmonicMap.Link.Separation
+public import HarmonicMap.Link.JacobiForm
+public import HarmonicMap.Link.EqAll
+public import HarmonicMap.Link.Defect
+public import HarmonicMap.Link.Rigidity
+public import HarmonicMap.Sphere.Defect
+public import HarmonicMap.Sphere.Measure
 
 /-!
 # Headline statements
@@ -15,11 +27,32 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 All proofs are `sorry` at this stage. Definitions live in `HarmonicMap/Defs/`.
 -/
 
-open Metric Matrix
+open Metric Matrix MeasureTheory
+open scoped ContDiff ENNReal
 
 @[expose] public section
 
 namespace HarmonicMap
+
+/-- Arithmetic core of the stability step: a single Hardy test field (parameters `c > h`, with
+`a < c·b`, `b > 0`) turns stability `0 ≤ M (a·N + b·Q)` into the bound `0 ≤ Q + c·N`. -/
+private lemma link_of_homogeneous_perTest {M a b N Q c : ℝ} (hM : 0 < M) (hb : 0 < b)
+    (hN : 0 ≤ N) (hab : a < c * b) (hstab : 0 ≤ M * (a * N + b * Q)) : 0 ≤ Q + c * N := by
+  have h1 : 0 ≤ a * N + b * Q := nonneg_of_mul_nonneg_right hstab hM
+  nlinarith [h1, hb, hN, mul_nonneg (show (0 : ℝ) ≤ c * b - a by linarith) hN]
+
+/-- Passing to the limit `c ↓ h`: if `0 ≤ Q + c·N` for every `c > h` (and `N ≥ 0`), then the
+bound persists at `c = h`. -/
+private lemma link_of_homogeneous_limit {Q N h : ℝ} (hN : 0 ≤ N)
+    (key : ∀ c, h < c → 0 ≤ Q + c * N) : 0 ≤ Q + h * N := by
+  by_contra hcon
+  rw [not_le] at hcon
+  have hN1 : (0 : ℝ) < N + 1 := by linarith
+  set ε : ℝ := -(Q + h * N) / (N + 1) with hεdef
+  have hεpos : 0 < ε := by rw [hεdef]; exact div_pos (by linarith) hN1
+  have hck := key (h + ε) (by linarith)
+  have hkey : ε * (N + 1) = -(Q + h * N) := by rw [hεdef]; exact div_mul_cancel₀ _ hN1.ne'
+  nlinarith [hck, hkey, hεpos]
 
 /-- **Smooth half of `pr:link`.** The restriction to `S^d` of a smooth stable degree-0
 homogeneous harmonic map `U : ℝ^{d+1} \ {0} → S^k` satisfies `eq:link`: it is a smooth harmonic
@@ -28,7 +61,49 @@ theorem link_of_homogeneous (d k : ℕ)
     (U : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
     (hU : IsStableTangentMap (d + 1) k U) :
     IsStableLink d k U := by
-  sorry
+  -- `homExt U` agrees with the smooth homogeneous `U` off the origin, hence is smooth there.
+  have hsmoothU : ContDiffOn ℝ ∞ (homExt U)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    hU.contDiffOn.congr (fun x hx => homExt_eqOn_of_homogeneous hU.homogeneous hx)
+  -- The unit sphere avoids the origin.
+  have hsub : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 ⊆
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    intro ξ hξ
+    rw [mem_sphere_zero_iff_norm] at hξ
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+    rintro rfl
+    rw [norm_zero] at hξ
+    exact zero_ne_one hξ
+  refine
+    { toIsSmoothLink :=
+        { contDiffOn := hsmoothU
+          mapsTo_sphere := fun ξ hξ => hU.mapsTo_sphere ξ (hsub hξ) }
+      harmonic :=
+        isHarmonicMapOn_congr_of_eqOn_isOpen
+          (isOpen_compl_singleton : IsOpen ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))))
+          (homExt_eqOn_of_homogeneous hU.homogeneous) hsub
+          (fun x hx => hU.harmonic x (hsub hx))
+      stable := ?_ }
+  -- Stability.  Separate variables with the Hardy test field, then let `c ↓ hShift d`.
+  intro W hW
+  have hsmoothW : ContDiffOn ℝ ∞ (homExt W)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := hW.1
+  rw [shiftedJacobiForm_hShift_eq (hShift d) hsmoothU hsmoothW]
+  have hN0 : 0 ≤ ∫ ξ, ‖W ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_nonneg (fun ξ => by positivity)
+  refine link_of_homogeneous_limit hN0 ?_
+  intro c hc
+  obtain ⟨η, hηsmooth, hηc, hη0, hbpos, hab⟩ := exists_radialHardy_sharp d hc
+  have hadm : IsAdmissibleVariation U (sepTestField η W) :=
+    sepTestField_isAdmissibleVariation hU.homogeneous hW hηsmooth hηc hη0
+  have hstab := hU.stable _ hadm
+  rw [secondVariation_sepTestField_eq hU.toIsSmoothTangentMap hW hηsmooth hηc hη0] at hstab
+  have hM : 0 < (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere.real Set.univ := by
+    rw [Measure.toSphere_real_apply_univ, finrank_euclideanSpace_fin, measureReal_def]
+    have hpos : (0 : ℝ≥0∞) < volume (ball (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :=
+      measure_ball_pos _ _ one_pos
+    exact mul_pos (by positivity) (ENNReal.toReal_pos hpos.ne' measure_ball_ne_top)
+  exact link_of_homogeneous_perTest hM hbpos hN0 hab hstab
 
 /-- **`pr:low`, `d = k = 3`.** A nonconstant smooth link `u : S³ → S³` satisfying `eq:link` is
 the restriction of an orthogonal map. -/
@@ -38,7 +113,19 @@ theorem link_classification_d3 (u : EuclideanSpace ℝ (Fin 4) → EuclideanSpac
       ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, u ξ ≠ u η) :
     ∃ A : Matrix (Fin 4) (Fin 4) ℝ, Aᵀ * A = 1 ∧
       ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1, u ξ = toEuclideanLin A ξ := by
-  sorry
+  -- `c := 1 − ‖ū‖² > 0` since `u` is nonconstant (`defect-pos`).
+  have hc := defect_pos 3 3 u hu.toIsSmoothLink hnc
+  -- Energy bound `E ≤ 3c` for `d = k = 3` (`energy-le-three-c-d3`).
+  have hE := energy_le_three_c_d3 u hu
+  -- `∫ ‖u‖² = 1` (`sphere-integral-normsq-one`), so `E ≤ 3(∫ ‖u‖² − ‖ū‖²)`.
+  have hN := sphere_integral_normSq_one 3 3 u hu.toIsSmoothLink
+  -- The energy-equality rigidity (`eq-affine-of-energy-le`, `d = 3`) forces `u = ū + firstHarmonic u`.
+  have haff : ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
+      u ξ = sphereAverage u + firstHarmonic u ξ := by
+    apply eq_affine_of_energy_le 3 u hu.toIsSmoothLink.contDiffOn
+    rw [hN]; push_cast; linarith
+  -- The affine link is orthogonal (`orthogonal-of-affine`).
+  exact orthogonal_of_affine 3 3 (by norm_num) u hu.toIsSmoothLink hu.harmonic hc haff
 
 /-- **Smooth `th:main`, `n = 4`, `k = 3`.** A nonconstant smooth stable harmonic map
 `U : ℝ⁴ \ {0} → S³`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. -/

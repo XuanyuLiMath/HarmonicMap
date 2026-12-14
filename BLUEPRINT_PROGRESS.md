@@ -135,6 +135,7 @@
   `207f004` Progress record. `171c620` Glue: Jacobi bilinear vanishing, self-composition, residual moments.
   `2afc935` Glue: main_n4 (Statement.lean reordered, statements unchanged), L2 basis sum of eq:all.
   `4587a3f` Glue: first-harmonic projection. `549674c` Glue: degree-0/degree-1 components, harmonic orthogonality.
+  `18682b6` Glue: unit test-field Jacobi identity, first-harmonic/residual orthogonality.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -281,6 +282,12 @@
   firstharmonic-inner-residual-zero (all 3) — RoundHarmonics.lean COMPLETE (4/4). link_of_homogeneous body written in
   Statement.lean (Hardy test fields, stability, limit c ↓ h; two private arithmetic helpers with real proofs; seven new
   imports from lower layers), worker not yet reported. Checkpoint: EqAll.lean + RoundHarmonics.lean (exit 0).
+
+- Iteration 39 (09:19): glue sweep 22/37. Statement.lean COMPLETE: link-of-homogeneous (all 6 children, reported)
+  and link-classification-d3 (all 5 children, verified by the orchestrator from the body before its report). All three
+  frozen statements byte-identical to HEAD; Statement.lean elaborates with ZERO sorry warnings (the headline chain carries
+  sorryAx only through leaves in other files). Seven imports added (Defs/Calculus/Analysis/Link layers; only the root
+  aggregate imports Statement.lean, so no cycle). Checkpoint committed.
 
 ## RESUME POINTER
 
