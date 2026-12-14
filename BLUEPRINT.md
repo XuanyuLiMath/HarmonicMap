@@ -95,7 +95,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### homext-eqon-of-homogeneous
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.homExt_eqOn_of_homogeneous
 - prose: a positively degree-0 homogeneous U equals homExt U on {0}ᶜ.
-- status: leaf · parents: [link-of-homogeneous] · audit: ac NO
+- status: leaf · parents: [link-of-homogeneous, second-variation-separation] · audit: ac NO
 
 ### isharmonicmapon-congr-open
 - decl: HarmonicMap/Calculus/Harmonic.lean:HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen
@@ -141,10 +141,45 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### second-variation-separation
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.secondVariation_sepTestField_eq
 - prose: Q_U(sepTestField η W) = M((∫ r^d η'²)∫‖W‖² dσ + (∫ r^d r⁻² η²) Q(W)), M = volume.toSphere.real univ (l.263–266).
-- status: pending (Stage C) · parents: [link-of-homogeneous]
-- children (tentative): [gradnormsq-septestfield, gradnormsq-homext-smul, homext-eqon-of-homogeneous, integral-polar,
-  integral-ioipow]
+- status: pending (non-leaf) · parents: [link-of-homogeneous]
+- children: [gradnormsq-septestfield, gradnormsq-homext-smul, homext-eqon-of-homogeneous, gradnormsq-eqon-homext,
+  homext-smul-eq, integral-radial-angular-tosphere, integral-tosphere-smul-spheremeasure,
+  integrable-septestfield-radial-term, integrable-septestfield-angular-term]
+- sketch: a.e. (x ≠ 0) the integrand is t1 + t2, t1 = η'(‖x‖)²‖homExt W‖², t2 = η(‖x‖)²(|∇homExt W|² − |∇homExt U|²‖homExt W‖²)
+  (gradnormsq-septestfield, ‖Ψ‖² by norm_smul, gradnormsq-eqon-homext); split with the two integrability leaves;
+  integral-radial-angular-tosphere on each (separability from homext-smul-eq, gradnormsq-homext-smul; homExt U smooth via
+  homext-eqon-of-homogeneous); integral-tosphere-smul-spheremeasure rescales to σ; homExt W = W on S^d; ring.
+  (Stage C: glue PROVED in scratch to zero sorry over the children; IsLinkVariation's ⟪U,W⟫ = 0 is unused here.)
+  The expansion's duplicate child `homExt_smul` was merged into the existing homext-smul-eq.
 - audit: ds NO · ac NO · gc NO
+
+### gradnormsq-eqon-homext
+- decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous
+- prose: degree-0 homogeneous U ⇒ |∇U|² = |∇ homExt U|² on {0}ᶜ (homext-eqon + Filter.EventuallyEq.fderiv_eq on an open set).
+- status: leaf · parents: [second-variation-separation] · audit: ac NO
+
+### integral-radial-angular-tosphere
+- decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.integral_radialAngular_toSphere
+- prose: general-E radial × angular split: integrable f with f(r•u) = ρ(r)a(u) on rays ⇒ ∫f = (∫ r^(dim−1)ρ)·∫ a d(toSphere).
+- status: pending (non-leaf) · parents: [second-variation-separation]
+- children: [integral-polar, integral-ioipow]
+- sketch: integral-polar rewrites ∫f as an iterated sphere × volumeIoiPow integral; on each ray f(r•u) = ρ(r)a(u);
+  integral-ioipow + integral_mul_const turn the inner integral into (∫ r^(dim−1)ρ)·a(u); integral_const_mul outside.
+- audit: ds NO · ac NO · gc NO
+
+### integral-tosphere-smul-spheremeasure
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure
+- prose: ∫ f d(volume.toSphere) = M ∫ f dσ, M = volume.toSphere.real univ (unfold sphereMeasure, integral_smul_measure,
+  toSphere univ ∈ (0, ∞)).
+- status: leaf · parents: [second-variation-separation] · audit: ac NO
+
+### integrable-septestfield-radial-term
+- decl: HarmonicMap/Link/Separation.lean:HarmonicMap.integrable_sepTestField_radialTerm
+- status: leaf · parents: [second-variation-separation] · audit: ac NO
+
+### integrable-septestfield-angular-term
+- decl: HarmonicMap/Link/Separation.lean:HarmonicMap.integrable_sepTestField_angularTerm
+- status: leaf · parents: [second-variation-separation] · audit: ac NO
 
 ### shifted-jacobi-hshift
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_hShift_eq
@@ -185,12 +220,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: n/a (ported infra) · citation: HarmonicMap/Port/Polar.lean:HarmonicMap.integral_polar, ported verbatim from
   qinz1yang/differential-geometry@260d78bde1734eea2c25ed8b015c254d680f481f :
   DifferentialGeometry/Analysis/Integration/Measure/Polar/Evaluation.lean:179 (Apache-2.0, same pin; compiles, no sorry)
-- status: infra · parents: [second-variation-separation] · audit: cv NO
+- status: infra · parents: [integral-radial-angular-tosphere] · audit: cv NO
 
 ### integral-ioipow
 - decl: n/a (ported infra) · citation: HarmonicMap/Port/Polar.lean:HarmonicMap.integral_ioiPow (same source, l.88)
 - prose: ∫ F ∂volumeIoiPow d = ∫_{r>0} r^d • F r.
-- status: infra · parents: [second-variation-separation] · audit: cv NO
+- status: infra · parents: [integral-radial-angular-tosphere] · audit: cv NO
 
 ## Layer 2+ — link-classification-d3 subtree
 
@@ -321,7 +356,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection] · audit: ac NO
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -337,9 +372,26 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
 - prose: ∫ v dσ = 0 and ∫⟪ξ,a⟫ v = ∫⟪ξ,a⟫ u for v = firstHarmonic u.
-- status: pending (Stage C wave 1 in flight) · parents: [sphere-pythagoras, firstharmonic-residual-moments,
-  firstharmonic-inner-residual-zero] · children (tentative): [sphere-inner-moment, sphere-inner-mean-zero]
+- status: pending (non-leaf) · parents: [sphere-pythagoras, firstharmonic-residual-moments,
+  firstharmonic-inner-residual-zero]
+- children: [firstharmonic-apply, continuous-sphere-restrict, sphere-inner-mean-zero, sphere-inner-moment,
+  isprobability-spheremeasure]
+- sketch: expand v ξ = (d+1)∫⟪η,ξ⟫u(η) (firstharmonic-apply; continuity from continuous-sphere-restrict); every integrand
+  is continuous on the compact sphere subtype ⇒ integrable (σ finite: isprobability-spheremeasure). Part 1: Fubini
+  (integral_integral_swap), inner ∫⟪η,ξ⟫dσ(ξ) = 0 (sphere-inner-mean-zero). Part 2: Fubini, inner ∫⟪ξ,a⟫⟪ξ,η⟫ =
+  ⟪a,η⟫/(d+1) (sphere-inner-moment); (d+1)(d+1)⁻¹ = 1. (Stage C: glue scratch-elaborated green.)
 - audit: ds NO · ac NO · gc NO
+
+### firstharmonic-apply
+- decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
+- prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
+- status: leaf · parents: [firstharmonic-projection] · audit: ac NO
+
+### continuous-sphere-restrict
+- decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
+- prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
+  (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
+- status: leaf · parents: [firstharmonic-projection] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -453,7 +505,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### homext-smul-eq
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.homExt_smul_eq
 - prose: homExt U (r•x) = homExt U x for r > 0.
-- status: leaf · parents: [sphere-green-identity] · audit: ac NO
+- status: leaf · parents: [sphere-green-identity, second-variation-separation] · audit: ac NO
 
 #### Rigidity subtree (orthogonal-of-affine)
 

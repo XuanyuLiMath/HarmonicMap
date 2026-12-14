@@ -67,4 +67,19 @@ theorem laplacian_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSp
     (hx : x ≠ 0) : Δ (homExt f) (r • x) = (r ^ 2)⁻¹ • Δ (homExt f) x := by
   sorry
 
+/-- The restriction to the unit sphere of a field whose degree-0 extension is continuous off the
+origin is continuous (on the sphere subtype). -/
+theorem continuous_sphere_restrict {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {u : E → F} (hu : ContinuousOn (homExt u) ({0}ᶜ : Set E)) :
+    Continuous (fun ξ : Metric.sphere (0 : E) 1 => u (ξ : E)) := by
+  sorry
+
+/-- For a degree-0 homogeneous `U`, `|∇U|² = |∇ homExt U|²` off the origin. -/
+theorem gradNormSq_eqOn_homExt_of_homogeneous {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] {U : E → F} (hU : ∀ c : ℝ, 0 < c → ∀ x, U (c • x) = U x) :
+    Set.EqOn (gradNormSq U) (gradNormSq (homExt U)) ({0}ᶜ : Set E) := by
+  sorry
+
 end HarmonicMap

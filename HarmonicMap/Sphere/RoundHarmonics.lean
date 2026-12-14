@@ -20,6 +20,15 @@ open scoped ContDiff RealInnerProductSpace Laplacian
 
 namespace HarmonicMap
 
+/-- Pointwise formula for the first harmonic: `v y = (dim E) ∫ ⟪ξ, y⟫ u ξ`. -/
+theorem firstHarmonic_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasureSpace E] {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (u : E → F)
+    (hu : Continuous (fun ξ : sphere (0 : E) 1 => u (ξ : E))) (y : E) :
+    firstHarmonic u y
+      = (Module.finrank ℝ E : ℝ) • ∫ ξ, ⟪(ξ : E), y⟫ • u (ξ : E) ∂(sphereMeasure E) := by
+  sorry
+
 /-- `Δ (homExt L) ξ = -(dim E - 1) • L ξ` on the unit sphere, for a continuous linear map `L`. -/
 theorem laplacian_homExt_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

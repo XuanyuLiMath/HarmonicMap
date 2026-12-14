@@ -6,6 +6,8 @@ public import HarmonicMap.Defs.Link
 public import HarmonicMap.Calculus.HomExt
 public import HarmonicMap.Calculus.GradInner
 public import HarmonicMap.Port.Polar
+public import HarmonicMap.Sphere.Polar
+public import HarmonicMap.Sphere.Measure
 
 /-!
 # Separation of variables for the second variation
@@ -31,6 +33,29 @@ theorem gradNormSq_sepTestField_apply {E : Type*} [NormedAddCommGroup E] [InnerP
     (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) {x : E} (hx : x ≠ 0) :
     gradNormSq (sepTestField η W) x =
       deriv η ‖x‖ ^ 2 * ‖homExt W x‖ ^ 2 + η ‖x‖ ^ 2 * gradNormSq (homExt W) x := by
+  sorry
+
+/-- Integrability of the radial-energy term `η'(‖x‖)² ‖homExt W x‖²`. -/
+theorem integrable_sepTestField_radialTerm {d k : ℕ}
+    {W : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1))}
+    (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))))
+    {η : ℝ → ℝ} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
+    (hη0 : ∃ ε > 0, Set.EqOn η 0 (Set.Iio ε)) :
+    Integrable (fun x => deriv η ‖x‖ ^ 2 * ‖homExt W x‖ ^ 2)
+      (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- Integrability of the angular (Jacobi) term
+`η(‖x‖)² (|∇ homExt W|² - |∇ homExt U|² ‖homExt W‖²)`. -/
+theorem integrable_sepTestField_angularTerm {d k : ℕ}
+    {U W : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1))}
+    (hU : ContDiffOn ℝ ∞ (homExt U) ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))))
+    (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))))
+    {η : ℝ → ℝ} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
+    (hη0 : ∃ ε > 0, Set.EqOn η 0 (Set.Iio ε)) :
+    Integrable (fun x => η ‖x‖ ^ 2 *
+        (gradNormSq (homExt W) x - gradNormSq (homExt U) x * ‖homExt W x‖ ^ 2))
+      (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
   sorry
 
 /-- Separation of variables for `Q_U` on the separated test field. -/

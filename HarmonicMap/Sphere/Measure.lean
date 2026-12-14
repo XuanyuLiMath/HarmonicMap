@@ -45,4 +45,13 @@ theorem sphere_integral_normSq_one (d k : ℕ)
     ∫ ξ, ‖u ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 1 := by
   sorry
 
+/-- Rescaling the raw polar sphere integral: `∫ f ∂(volume.toSphere) = M ∫ f dσ` with
+`M = volume.toSphere.real univ`. -/
+theorem integral_toSphere_eq_real_smul_sphereMeasure {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
+    [(volume : Measure E).IsAddHaarMeasure] [Nontrivial E] (f : sphere (0 : E) 1 → ℝ) :
+    ∫ ξ, f ξ ∂(volume : Measure E).toSphere
+      = ((volume : Measure E).toSphere.real Set.univ) * ∫ ξ, f ξ ∂(sphereMeasure E) := by
+  sorry
+
 end HarmonicMap

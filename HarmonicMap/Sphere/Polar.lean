@@ -40,4 +40,16 @@ theorem exists_radial_cutoff_pos (d : ℕ) :
       0 < ∫ r in Set.Ioi (0 : ℝ), r ^ d * (r ^ 2)⁻¹ * η r := by
   sorry
 
+/-- General radial × angular splitting: if `f (r • u) = ρ r * a u` on rays, then
+`∫ f = (∫_0^∞ r^(dim E - 1) ρ(r) dr) · ∫_{S} a d(volume.toSphere)`. -/
+theorem integral_radialAngular_toSphere {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
+    [(volume : Measure E).IsAddHaarMeasure] [Nontrivial E] (ρ : ℝ → ℝ) (a f : E → ℝ)
+    (hf : Integrable f (volume : Measure E))
+    (hsep : ∀ r : ℝ, 0 < r → ∀ u ∈ sphere (0 : E) 1, f (r • u) = ρ r * a u) :
+    ∫ x, f x ∂(volume : Measure E)
+      = (∫ r in Set.Ioi (0 : ℝ), r ^ (Module.finrank ℝ E - 1) * ρ r)
+        * ∫ u : sphere (0 : E) 1, a (u : E) ∂(volume : Measure E).toSphere := by
+  sorry
+
 end HarmonicMap
