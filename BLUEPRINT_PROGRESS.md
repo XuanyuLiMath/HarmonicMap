@@ -120,9 +120,14 @@
 - `8a753e5` Progress record. `b0b622a` Wire Pythagoras, the energy split and first-harmonic orthogonality.
 - `e51242d`, `d1a0279` Progress record; audit tooling. `280eed2` L2 sum of eq:all. `29b3dc4` L2 Parseval reduced.
 - `9905592`, `5b2c9a7` Progress record; glue tooling. `eb7916d` Per-vector Jacobi identity reduced.
+- `3f8af4a` Progress record. `4ec5624` Dirichlet Parseval and degree-0 component reduced.
 
 ## RESUME POINTER
 
+Iteration 15: wave 3b returned dirichlet-parseval (→ pending sphere-dirichlet-eigencomponent + 2 leaves) and
+harmoniccomponentsq-zero-eq-zero (→ leaf sphericalharmonic-zero-eq-span-one); isProbabilityMeasure_sphereMeasure made a
+global instance (`4ec5624`; 97 nodes, graph clean). Queue: sphere-dirichlet-eigencomponent (launch after wave 5a returns
+so the eigenvalue bridge laplacian-homext-harmonic-poly is deduped). Still running: harmoniccomponentsq-one-eq-zero.
 Iteration 14. Wave 4a COMPLETE: shiftedjacobiform-zero-linktestfield-unit → invariance (pending), Rellich (pending),
 three projection leaves; shared leaf laplacian-homext-clm-comp-link declared ahead (`eb7916d`). Graph clean, 93 nodes.
 In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 5a
