@@ -3,6 +3,7 @@
 # Emits a JSON object { concurrency, context, tasks } for the stageD workflow.
 param(
   [string[]]$Only = @(),
+  [string[]]$Exclude = @(),
   [string]$Out = "",
   [int]$Concurrency = 5
 )
@@ -42,7 +43,10 @@ foreach ($ln in $lines) {
 }
 
 $all = @($nodes.Values)
+$Only = @($Only | ForEach-Object { $_ -split "," } | Where-Object { $_ -ne "" })
+$Exclude = @($Exclude | ForEach-Object { $_ -split "," } | Where-Object { $_ -ne "" })
 if ($Only.Count -gt 0) { $sel = @($all | Where-Object { $Only -contains $_.id }) } else { $sel = $all }
+$sel = @($sel | Where-Object { $Exclude -notcontains $_.id })
 function File-Of($n) { if ($n.decl -match '^([^:]+):') { $Matches[1] } else { 'n/a' } }
 
 $tasks = @()

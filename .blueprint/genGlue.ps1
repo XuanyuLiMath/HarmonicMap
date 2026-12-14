@@ -1,6 +1,7 @@
 # Build Stage G glue groups from BLUEPRINT.md: every non-leaf (pending node with children), grouped by file,
 # ordered top-down (BFS from main-n4). Usage: pwsh .blueprint/genGlue.ps1 [-Only id,...] [-Out path]
 param([string[]]$Only = @(), [string]$Out = "", [int]$Concurrency = 4)
+$Only = @($Only | ForEach-Object { $_ -split "," } | Where-Object { $_ -ne "" })
 $root = Split-Path -Parent $PSScriptRoot
 $text = [IO.File]::ReadAllText((Join-Path $root 'BLUEPRINT.md')) -replace "`r", ''
 $lines = $text -split "`n"
