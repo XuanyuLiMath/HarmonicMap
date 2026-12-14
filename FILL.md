@@ -31,7 +31,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 
 | id | decl (file:line) | name | status | attempts |
 |---|---|---|---|---|
-| homext-eqon-of-homogeneous | HarmonicMap/Calculus/HomExt.lean:25 | HarmonicMap.homExt_eqOn_of_homogeneous | pending | 0 |
+| homext-eqon-of-homogeneous | HarmonicMap/Calculus/HomExt.lean:25 | HarmonicMap.homExt_eqOn_of_homogeneous | proven | 1 |
 | isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | pending | 0 |
 | radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | pending | 0 |
@@ -43,21 +43,21 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | pending | 0 |
 | gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | proven | 1 |
 | gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
-| fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | pending | 0 |
-| gradnormsq-homext-smul | HarmonicMap/Calculus/HomExt.lean:40 | HarmonicMap.gradNormSq_homExt_smul | pending | 0 |
+| fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | proven | 1 |
+| gradnormsq-homext-smul | HarmonicMap/Calculus/HomExt.lean:40 | HarmonicMap.gradNormSq_homExt_smul | proven | 1 |
 | defect-pos | HarmonicMap/Link/Defect.lean:25 | HarmonicMap.defect_pos | pending | 0 |
 | sphere-integral-normsq-one | HarmonicMap/Sphere/Measure.lean:61 | HarmonicMap.sphere_integral_normSq_one | proven | 1 |
 | vanish-of-integral-normsq-zero | HarmonicMap/Sphere/Measure.lean:30 | HarmonicMap.vanish_of_integral_normSq_zero | proven | 1 |
-| contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | pending | 0 |
-| linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | pending | 0 |
+| contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | proven | 1 |
+| linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | proven | 1 |
 | gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | proven | 1 |
 | contdiffon-homext-clm-comp | HarmonicMap/Calculus/HomExt.lean:98 | HarmonicMap.contDiffOn_homExt_CLM_comp | pending | 0 |
 | laplacian-homext-clm-comp-link | HarmonicMap/Link/JacobiForm.lean:42 | HarmonicMap.laplacian_homExt_CLM_comp_link | pending | 0 |
-| contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | pending | 0 |
-| gradnormsq-homext-proj | HarmonicMap/Link/EqAll.lean:90 | HarmonicMap.gradNormSq_homExt_proj | pending | 0 |
-| normsq-proj-unit | HarmonicMap/Link/EqAll.lean:99 | HarmonicMap.normSq_proj_unit | pending | 0 |
-| sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis | HarmonicMap/Link/EqAll.lean:214 | HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis | pending | 0 |
-| sum-normsq-linktestfield-pointwise | HarmonicMap/Link/EqAll.lean:251 | HarmonicMap.sum_normSq_linkTestField_pointwise | pending | 0 |
+| contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | proven | 1 |
+| gradnormsq-homext-proj | HarmonicMap/Link/EqAll.lean:90 | HarmonicMap.gradNormSq_homExt_proj | proven | 1 |
+| normsq-proj-unit | HarmonicMap/Link/EqAll.lean:99 | HarmonicMap.normSq_proj_unit | proven | 1 |
+| sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis | HarmonicMap/Link/EqAll.lean:214 | HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis | done-pending(continuouson-gradinner, continuous-sphere-restrict) | 1 |
+| sum-normsq-linktestfield-pointwise | HarmonicMap/Link/EqAll.lean:251 | HarmonicMap.sum_normSq_linkTestField_pointwise | proven | 1 |
 | integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | pending | 0 |
 | sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | pending | 0 |
 | integrable-sphere-of-continuous | HarmonicMap/Sphere/Measure.lean:37 | HarmonicMap.integrable_sphere_of_continuous | proven | 1 |
@@ -76,14 +76,14 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | evalpoly-homogeneous-zero-const | HarmonicMap/Sphere/RoundHarmonics.lean:408 | HarmonicMap.evalPoly_homogeneous_zero_const | pending | 0 |
 | evalpoly-homogeneous-one-linear | HarmonicMap/Sphere/RoundHarmonics.lean:415 | HarmonicMap.evalPoly_homogeneous_one_linear | pending | 0 |
 | inner-eq-integral-of-aeeq | HarmonicMap/Analysis/L2Parseval.lean:57 | HarmonicMap.inner_eq_integral_of_aeeq | pending | 0 |
-| sphericaleigenvalue-eq-imp | HarmonicMap/Sphere/Parseval.lean:35 | HarmonicMap.sphericalEigenvalue_eq_imp | pending | 0 |
-| sphere-restrict-separates-points | HarmonicMap/Sphere/Parseval.lean:166 | HarmonicMap.sphereRestrict_range_separatesPoints | pending | 0 |
-| sphere-restrict-tolp-mem-isup | HarmonicMap/Sphere/Parseval.lean:174 | HarmonicMap.sphereRestrict_toLp_mem_iSup | pending | 0 |
+| sphericaleigenvalue-eq-imp | HarmonicMap/Sphere/Parseval.lean:35 | HarmonicMap.sphericalEigenvalue_eq_imp | proven | 1 |
+| sphere-restrict-separates-points | HarmonicMap/Sphere/Parseval.lean:166 | HarmonicMap.sphereRestrict_range_separatesPoints | proven | 1 |
+| sphere-restrict-tolp-mem-isup | HarmonicMap/Sphere/Parseval.lean:174 | HarmonicMap.sphereRestrict_toLp_mem_iSup | proven | 1 |
 | norm-sq-tolp-integral | HarmonicMap/Analysis/L2Parseval.lean:27 | HarmonicMap.norm_sq_toLp_eq_integral | pending | 0 |
 | hassum-norm-sq-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:37 | HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto | pending | 0 |
 | continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | pending | 0 |
 | hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | pending | 0 |
-| sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | pending | 0 |
+| sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | done-pending(evalpoly-homogeneous-zero-const) | 1 |
 | sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | pending | 0 |
 | harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | pending | 0 |
 | sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | pending | 0 |
@@ -94,9 +94,9 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | pending | 0 |
 | continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
 | continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | pending | 0 |
-| gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | pending | 0 |
+| gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | proven | 1 |
 | laplacian-homext-smul | HarmonicMap/Calculus/HomExt.lean:68 | HarmonicMap.laplacian_homExt_smul | pending | 0 |
-| homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | pending | 0 |
+| homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | proven | 1 |
 | normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | pending | 0 |
 | inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | pending | 0 |
 | gradnormsq-homext-affine | HarmonicMap/Link/AffineEnergy.lean:42 | HarmonicMap.gradNormSq_homExt_affine | pending | 0 |
@@ -110,6 +110,9 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `c2337b2` Sphere/Measure.lean: 7 leaves (isprobability-spheremeasure … integral-tosphere-smul-spheremeasure).
 - `74a0c36` Calculus/GradInner.lean: 8 leaves (gradinner-self … gradnormsq-sub).
 - `325156c` Port/RadialHardySharp.lean: 1 leaf (radialhardy-weighted-port, TauCeti port).
+- `dca95ae` Calculus/HomExt.lean checkpoint: 6 leaves (homext-eqon-of-homogeneous … gradinner-homext-smul).
+- `3a1720b` Link/EqAll.lean checkpoint: 6 leaves (linktestfield-islinkvariation … sum-normsq-linktestfield-pointwise).
+- `68957b8` Sphere/Parseval.lean checkpoint: 4 leaves (sphericaleigenvalue-eq-imp … sphericalharmonic-zero-eq-span-one).
 
 ## Log
 
@@ -128,11 +131,18 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
   sum-normsq-linktestfield-pointwise (fill returned PROVEN, verify not run) and the then-current leaves of the
   HomExt / Parseval / RoundHarmonics / Green chains.
 
+- 2026-12-14: full `lake build` green (6308 jobs, 41 sorry warnings = 41 pending leaves, no other warning);
+  sphere-restrict-tolp-mem-isup now axiom-clean (proven). Two TRANSIT leaves wait on pending leaves (see table).
+- 2026-12-14 (resumed): dirty files checked with filecheck.sh — no partial edits (stopped agents had not written);
+  the 16 verified leaves committed as checkpoints (dca95ae HomExt 6, 3a1720b EqAll 6, 68957b8 Parseval 4;
+  Parseval attribution corrected to "the Tau Ceti contributors"). Resuming `wf_9107dc89-176` from its cache FAILED:
+  the cache is positional and the parallel chains interleave differently on replay, so finished verify calls re-ran
+  (stopped at once; only read-only verifiers had started, no file changed). Lesson: never resume this workflow
+  from cache; relaunch with only the pending leaves. Full `lake build` run to refresh .olean files, then wave 2.
+
 ## RESUME POINTER
 
-Stage 2 wave 1 PAUSED. Dirty files may hold partial edits from agents killed mid-run. On resume: (1) for each dirty file
-run `sh .blueprint/filecheck.sh <file>`; any leaf whose body is non-sorry but fails (errors, warnings, sorry inside)
-→ restore that body to `sorry` (git show HEAD) before resuming; (2) resume with
-`Workflow({scriptPath: ".blueprint/fill.js", resumeFromRunId: "wf_9107dc89-176"})` (same args), which replays the
-finished agents from cache; (3) re-arm the journal watcher (`scratchpad/fill/watch.sh wf_9107dc89-176 0`) and commit
-each file when its `fileaudit:` result lands. Then the full `lake build`, Stage 3 audit.
+Stage 2 wave 2: 41 pending leaves in 18 file chains, args `.blueprint/fill-args-wave2.json` (≤5 concurrent).
+On interruption: do NOT resume from the workflow cache; run `sh .blueprint/filecheck.sh` on each dirty file, commit
+clean verified leaves as checkpoints (restore any broken body to `sorry`), rebuild, and relaunch `.blueprint/fill.js`
+with only the still-pending leaves. Commit each file when its `fileaudit:` result lands.
