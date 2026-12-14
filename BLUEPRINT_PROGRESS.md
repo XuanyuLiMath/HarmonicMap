@@ -129,6 +129,7 @@
   `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired. `caa3ca7` Round-2 record.
   `9af4fb3` Integrability children for the vector spectral gap. `242864a`, `9928ab3` Laplacian glue hint; resume note.
   `5479811` Round-3 record + Jacobi glue hint. `c3b043d` Glue-sweep tooling (hints, olean-based checks).
+  `66ae58a` Round-4 record; headline glue hints.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -227,15 +228,23 @@
   `lake env lean` on a scratch copy (tested on Green.lean, 18 s) and never run `lake build`; the orchestrator runs the
   full build and the per-node checks after the sweep.
 
+- Iteration 30 (08:35): STAGE G launched — `wf_12930faf-184` (`.blueprint/stageG.js`, args saved as
+  `.blueprint/stageG-args.json`): 37 non-leaf nodes in 12 files, one lean-worker per file (serial within a file,
+  top-down), 4 files at a time, longest chains first (Parseval 8, EqAll 6, JacobiForm 4, RoundHarmonics 4, ...). Workers
+  read the sketch and children from BLUEPRINT.md, use hints where present (4 nodes), and check with `lake env lean` on a
+  scratch copy. New `.blueprint/verifyGlue.sh` (body-level sorry check per non-leaf node): baseline 0/37 glued.
+
 ## RESUME POINTER
 
-Stage C COMPLETE (112 nodes). Stage D: rounds 1–3 and the subtree-level D.3a sweep COMPLETE; round 3 had 0 BLOCKING.
-The only node not yet re-audited on the current state is spectral-gap (children extended in `9af4fb3`): round 4
-`wf_204260be-2c4` (D.2 ×2 + D.3a) in flight, 1/3 returned clean.
-Next: (1) when round 4 returns → verify witnesses, fix any BLOCKING (then round 5 on changed nodes + consumers), record
-verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
-`sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
-(2) (done) D.3a sweep. Any later omission finding becomes a node (Stage C) and dirties its
-parents. (3) If round 4 gives zero BLOCKING (convergence on the current state): Stage G (hints in `.blueprint/hints/`)
-(`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
+Stage C COMPLETE (112 nodes). Stage D′ CONVERGED on the current state (rounds 1–4 + subtree D.3a sweep; last rounds 0
+BLOCKING; every ds/ac/cv field YES). STAGE G IN FLIGHT: `wf_12930faf-184` (37 non-leaves, 12 files). If interrupted, resume
+with Workflow({scriptPath: ".blueprint/stageG.js", resumeFromRunId: "wf_12930faf-184"}) or relaunch with the args in
+`.blueprint/stageG-args.json` restricted to the nodes verifyGlue.sh still reports as SORRY.
+Next: (1) when the sweep returns: run `lake build HarmonicMap` (full, fresh) — zero errors/warnings except `sorry` on
+leaf declarations; `sh .blueprint/verifyGlue.sh` must report each GLUED node with no `sorry` in its body; spot-check
+`#print axioms` (only propext, Classical.choice, Quot.sound, sorryAx); diff each glued file for hypothesis packaging (no
+signature change: compare `git diff` hunks touch proof bodies and imports only). Then set gc YES + ds YES for verified
+nodes. (2) Exits: BLOCKED → dedup-check, add child node, materialise, audit, re-glue; LEAF → reclassify; SIGNATURE
+DEFECT → fix child signature + call sites, re-audit, re-glue. (3) Reachability / orphan check; final whole-tree D.3a on
+the final structure; then Stage E gates (leaf count = sorry count).
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.

@@ -107,14 +107,16 @@ phase('Glue')
 const groupResults = await mapLimit(args.groups, args.concurrency || 4, async (g) => {
   const out = []
   for (const n of g.nodes) {
-    const kids = n.children.map(c => `  - ${c.id} → ${c.decl}`).join('\n')
+    const kids = (n.children && n.children.length)
+      ? n.children.map(c => `  - ${c.id} → ${c.decl}`).join('\n')
+      : `  (listed in the \`- children:\` field of \`### ${n.id}\` in D:\\27621\\lean\\HarmonicMap\\BLUEPRINT.md; each child's \`- decl:\` line in its own \`### <child-id>\` section gives file:identifier — read them all, and use NO other project lemma beyond these children and Mathlib)`
     const prompt = `${args.context}
 
 Node: ${n.decl} (read it on disk) — blueprint id ${n.id}
 Children (cite by name — each is a real on-disk declaration, some
 still \`sorry\`; that is fine):
 ${kids}
-Proof sketch: ${n.sketch}
+Proof sketch: ${n.sketch ? n.sketch : `read the \`- sketch:\` field of the section \`### ${n.id}\` in D:\\27621\\lean\\HarmonicMap\\BLUEPRINT.md (the section also lists the children and parents).`}
 
 Task: replace this node's \`:= sorry\` with a SUBSTANTIVE proof that
 uses ONLY its children (cite them by name — your \`#print axioms\`
