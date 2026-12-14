@@ -121,22 +121,19 @@
 - `e51242d`, `d1a0279` Progress record; audit tooling. `280eed2` L2 sum of eq:all. `29b3dc4` L2 Parseval reduced.
 - `9905592`, `5b2c9a7` Progress record; glue tooling. `eb7916d` Per-vector Jacobi identity reduced.
 - `3f8af4a` Progress record. `4ec5624` Dirichlet Parseval and degree-0 component reduced.
+- `f39d12f`, `566fc4d` Progress records. `1f2035c` Degree-1 component reduced. `f796720` Orthogonality and density reduced.
 
 ## RESUME POINTER
 
-Iteration 15: wave 3b returned dirichlet-parseval (→ pending sphere-dirichlet-eigencomponent + 2 leaves) and
-harmoniccomponentsq-zero-eq-zero (→ leaf sphericalharmonic-zero-eq-span-one); isProbabilityMeasure_sphereMeasure made a
-global instance (`4ec5624`; 97 nodes, graph clean). sphere-dirichlet-eigencomponent now in wave 6b `wf_65ae4c7d-367`
-(shared bridge id laplacian-homext-harmonic-poly; dedup vs wave 5a). Still running: harmoniccomponentsq-one-eq-zero.
-Iteration 14. Wave 4a COMPLETE: shiftedjacobiform-zero-linktestfield-unit → invariance (pending), Rellich (pending),
-three projection leaves; shared leaf laplacian-homext-clm-comp-link declared ahead (`eb7916d`). Graph clean, 93 nodes.
-In flight: wave 3b `wf_2f68869b-f48` (sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-eq-zero), wave 5a
-`wf_bf99113a-815` (sphericalharmonic-orthogonal, sphericalharmonic-dense; shared id laplacian-homext-harmonic-poly),
-wave 6a `wf_ed668fbc-92b` (jacobiform-zero-sub-clm-invariance, rellich-inner-link; script `.blueprint/wave6a.js`).
+Iteration 16. Waves 3b and 5a COMPLETE. Orthogonality → harmonicpoly-integral-orthogonal (pending, wave 7a) + L² inner
+leaf; density (route B: rebuild on the pin) → new def sphereRestrict + separates-points leaf + Fischer-membership leaf
+(sphere-restrict-tolp-mem-isup, TauCeti fischerEquiv port aid). Shared leaves declared ahead: laplacian-homext-harmonic-poly,
+contdiffon-homext-evalpoly, gradinner-comm, sphericaleigenvalue-eq-imp (parents to be wired by waves 6b/7a). Removed orphan
+helpers integrable_sphere_of_continuousOn_homExt and sphereRestrict_apply (`f796720`). 105 nodes, graph clean.
+In flight: wave 6a `wf_ed668fbc-92b` (jacobiform-zero-sub-clm-invariance, rellich-inner-link), wave 6b `wf_65ae4c7d-367`
+(sphere-dirichlet-eigencomponent), wave 7a `wf_26cad983-3ad` (harmonicpoly-integral-orthogonal).
 Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`.
 On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
 (`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
 Stage D (`pwsh .blueprint/genTasks.ps1 -Out <scratch>/wf/tasks.json`; Workflow `.blueprint/stageD.js` with those args)
 → D′ → Stage G (`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
-Orphan to resolve: integrable-sphere-of-continuouson (superseded; remove its decl + node unless a returning expansion
-cites it). Pending wiring: laplacian-homext-clm-comp-link parents (set when wave 6a returns).
