@@ -340,8 +340,49 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: unit b, harmonic link: Q(W_b) = 3∫|∇u|²⟪b,u⟫² − E (l.380–385): (a) Jacobi invariance Q(V − K∘u) = Q(V) for a
   constant CLM K (−Δ(K∘homExt u) = |∇u|² K u on S^d + Green); (b) Rellich ∫|∇y|² = ∫|∇u|²y², y = ⟪b,u⟫; (c) pointwise
   |∇(Pb)|² = |∇y|² + y²|∇u|², ‖Pb‖² = 1 − y².
-- status: pending (Stage C wave 4) · parents: [shiftedjacobiform-zero-sum-orthonormalbasis]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-sum-orthonormalbasis]
+- children: [jacobiform-zero-sub-clm-invariance, rellich-inner-link, contdiffon-homext-proj, gradnormsq-homext-proj,
+  normsq-proj-unit, continuous-sphere-restrict, continuouson-gradinner, gradinner-self, integrable-sphere-of-continuous]
+- sketch: K_b := (innerSL ū).smulRight b − (innerSL b).smulRight ū (inline, K_b x = ⟪ū,x⟫b − ⟪b,x⟫ū); W_b = Pb − K_b∘u
+  (funext); invariance (V = Pb, hV from contdiffon-homext-proj) gives Q(W_b) = Q(Pb); pointwise integrand via
+  gradnormsq-homext-proj and normsq-proj-unit = |∇y|² + 2|∇u|²y² − |∇u|²; split integrals (integrability from continuity);
+  rellich-inner-link; ring. (Wave 4a: glue compiled green against sorried children.)
 - audit: ds NO · ac NO · gc NO
+
+### jacobiform-zero-sub-clm-invariance
+- decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_sub_CLM_comp
+- prose: general (any d, k, constant CLM K, smooth harmonic link u, smooth V): Q(V − K∘u) = Q(V); the polarized form
+  B(V, Ku) vanishes by Green + laplacian-homext-clm-comp-link; expand Q(V − Ku) = Q(V) − 2B(V,Ku) + Q(Ku).
+- status: pending (Stage C wave 6) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- audit: ds NO · ac NO · gc NO
+
+### rellich-inner-link
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.rellich_inner_link
+- prose: ∫|∇⟪b,u⟫|² = ∫|∇u|²⟪b,u⟫² (Green with f = g = y, gradinner-self, laplacian-homext-clm-comp-link with K = innerSL b).
+- status: pending (Stage C wave 6) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- audit: ds NO · ac NO · gc NO
+
+### laplacian-homext-clm-comp-link
+- decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.laplacian_homExt_CLM_comp_link
+- prose: smooth harmonic link u, constant CLM K into any G: on S^d, Δ(homExt(K∘u)) = −|∇u|² • K u
+  (homExt(K∘u) = K∘homExt u; ContDiffAt.laplacian_CLM_comp_left; harmonic eq; homExt u = u on S^d). Shared by
+  jacobiform-zero-sub-clm-invariance and rellich-inner-link (declared ahead by the orchestrator, per the wave-4a expansion).
+- status: leaf · parents: (to be wired by wave 6) · audit: ac NO
+
+### contdiffon-homext-proj
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.contDiffOn_homExt_proj
+- prose: homExt(b − ⟪u,b⟫u) is C^∞ off 0 (ContDiffOn algebra over hu.contDiffOn).
+- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+
+### gradnormsq-homext-proj
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.gradNormSq_homExt_proj
+- prose: on S^d, |∇(Pb)|² = |∇⟪b,u⟫|² + ⟪b,u⟫²|∇u|² (Leibniz; ⟪u, Du⟫ = 0 since ‖homExt u‖ = 1 off 0).
+- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+
+### normsq-proj-unit
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.normSq_proj_unit
+- prose: ‖b‖ = 1 ⇒ ‖b − ⟪u,b⟫u‖² = 1 − ⟪b,u⟫² on S^d.
+- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
 
 ### sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis
@@ -394,7 +435,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -418,7 +459,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: leaf · parents: [energy-split-firstharmonic] · audit: ac NO
+- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
@@ -482,7 +523,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -661,7 +702,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic] · audit: ac NO
+- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn

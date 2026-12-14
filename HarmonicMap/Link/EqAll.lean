@@ -18,7 +18,7 @@ shift `h`. For `d = k = 3` (`h = 1`), stability gives `E ≤ 3 c`.
 -/
 
 open MeasureTheory Metric
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace ContDiff
 
 @[expose] public section
 
@@ -29,6 +29,45 @@ theorem linkTestField_isLinkVariation {d k : ℕ}
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
     (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
     IsLinkVariation u (linkTestField u b) := by
+  sorry
+
+/-- Rellich identity for `y = ⟪b, u⟫`: `∫ |∇y|² = ∫ |∇u|² y²` for a smooth harmonic link. -/
+theorem rellich_inner_link {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
+    (b : EuclideanSpace ℝ (Fin (k + 1))) :
+    ∫ ξ, gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ξ
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ∫ ξ, gradNormSq (homExt u) ξ * ⟪b, u ξ⟫ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- The tangential projection `Pb = b - ⟪u, b⟫ u` has a smooth degree-0 extension. -/
+theorem contDiffOn_homExt_proj {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
+    ContDiffOn ℝ ∞ (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- On `S^d`, `|∇(Pb)|² = |∇⟪b, u⟫|² + ⟪b, u⟫² |∇u|²` (the cross term vanishes as `‖u‖ = 1`). -/
+theorem gradNormSq_homExt_proj {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1)))
+    {ξ : EuclideanSpace ℝ (Fin (d + 1))}
+    (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
+    gradNormSq (homExt (fun ζ => b - ⟪u ζ, b⟫ • u ζ)) ξ
+      = gradNormSq (homExt (fun ζ => (⟪b, u ζ⟫ : ℝ))) ξ
+        + ⟪b, u ξ⟫ ^ 2 * gradNormSq (homExt u) ξ := by
+  sorry
+
+/-- For a unit `b`, `‖b - ⟪u, b⟫ u‖² = 1 - ⟪b, u⟫²` on `S^d`. -/
+theorem normSq_proj_unit {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) {b : EuclideanSpace ℝ (Fin (k + 1))} (hb : ‖b‖ = 1)
+    {ξ : EuclideanSpace ℝ (Fin (d + 1))}
+    (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
+    ‖b - ⟪u ξ, b⟫ • u ξ‖ ^ 2 = 1 - ⟪b, u ξ⟫ ^ 2 := by
   sorry
 
 /-- For a unit target vector `b` and a harmonic link, `Q(W_b) = 3 ∫ |∇u|² ⟪b, u⟫² - E`
