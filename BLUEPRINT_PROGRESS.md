@@ -179,7 +179,8 @@
 Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE: 1 BLOCKING (septestfield-admissible, fixed `519c1fc`), all
 verdicts recorded in BLUEPRINT.md audit fields. In flight: round 2 `wf_c1354be7-6dd` (4 tasks) on the five dirty nodes:
 D.2 ×2 on link-of-homogeneous, sphere-integral-laplacian-zero, firstharmonic-projection, firstharmonic-residual-moments;
-D.3/D.3b on septestfield-admissible and link-of-homogeneous.
+D.3/D.3b on septestfield-admissible and link-of-homogeneous. ALSO in flight: subtree-level D.3a sweep `wf_c3023b46-a81` (6
+batches covering the 33 remaining non-leaf nodes; headline + Parseval-subtree D.3a already done).
 Next: (1) when round 2 returns → verify witnesses, fix any BLOCKING (then round 3 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
