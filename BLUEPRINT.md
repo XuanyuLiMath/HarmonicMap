@@ -197,6 +197,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_hShift_eq
 - prose: H = Q + h‖W‖²_{L²} for smooth u, W (l.287), including integrability on the compact sphere.
 - status: leaf · parents: [link-of-homogeneous, eq-all-sum-identity] · audit: ac YES (2026-12-14 r1)
+- fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### gradnormsq-septestfield
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.gradNormSq_sepTestField_apply
@@ -580,6 +581,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
 - prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
 - status: leaf · parents: [firstharmonic-projection] · audit: ac YES (2026-12-14 r1)
+- fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### continuous-sphere-restrict
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict

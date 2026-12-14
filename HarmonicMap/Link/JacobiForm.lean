@@ -23,7 +23,7 @@ namespace HarmonicMap
 
 /-- `shiftedJacobiForm h u W = shiftedJacobiForm 0 u W + h ∫ ‖W‖²` for smooth `u`, `W`. -/
 theorem shiftedJacobiForm_hShift_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasureSpace E] {F : Type*} [NormedAddCommGroup F]
+    [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {U W : E → F} (h : ℝ)
     (hU : ContDiffOn ℝ ∞ (homExt U) ({0}ᶜ : Set E))
     (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) :
