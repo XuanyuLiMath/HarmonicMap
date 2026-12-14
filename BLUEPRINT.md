@@ -53,6 +53,7 @@ Fixed by `CLAUDE.md` and the frozen definitions in `HarmonicMap/Defs/`:
 - `linkTestField u b ξ = (b − ⟪u ξ,b⟫u ξ) − (⟪ū,u ξ⟫b − ⟪b,u ξ⟫ū)` (`Defs/LinkTestField.lean`) — W_b = Pb − K_b u, lem:pairs l.365.
 - `sphericalEigenvalue d j = j(j+d−1)`, `sphericalHarmonic d j` (L²-span of restricted harmonic homogeneous degree-j
   polynomials), `harmonicComponentSq d j g = ‖Π_j g‖²` (`Defs/Harmonics.lean`) — l.324–339.
+- `sphereRestrict d : MvPolynomial (Fin (d+1)) ℝ →ₐ[ℝ] C(S^d, ℝ)` (`Defs/Harmonics.lean`) — polynomial restriction (density).
 
 ## Tree
 
@@ -489,7 +490,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense] · audit: ac NO
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -592,8 +593,30 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: OrthogonalFamily of the degree-j harmonic subspaces: eigenvalue bridge Δ(homExt P) = −λ_j P on S^d + symmetric
   extrinsic Green ⇒ (λ_i − λ_j)⟪Y_i,Y_j⟫ = 0; the only coincidence λ_i = λ_j, i ≠ j is d = 0, {i,j} = {0,1}
   (handled by ∫⟪ξ,a⟫ = 0).
-- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- children: [harmonicpoly-integral-orthogonal, inner-eq-integral-of-aeeq]
+- sketch: orthogonalFamily_iff_pairwise; Submodule.isOrtho_span reduces to generators u =ᵐ P|_S, v =ᵐ Q|_S;
+  inner-eq-integral-of-aeeq turns ⟪u,v⟫ into ∫PQ dσ; harmonicpoly-integral-orthogonal. (Wave 5a: glue elaborated.)
 - audit: ds NO · ac NO · gc NO
+
+### harmonicpoly-integral-orthogonal
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicPoly_integral_orthogonal
+- prose: P, Q harmonic homogeneous of degrees i ≠ j ⇒ ∫_{S^d} PQ dσ = 0: Green both ways + eigenvalue bridge give
+  (λ_i − λ_j)∫PQ = 0; λ_i = λ_j forces d = 0, {i,j} = {0,1} (sphericaleigenvalue-eq-imp), where ∫ const·⟪ξ,a⟫ = 0.
+- status: pending (Stage C wave 7) · parents: [sphericalharmonic-orthogonal]
+- planned children (expansion agent): laplacian-homext-harmonic-poly, contdiffon-homext-evalpoly, gradinner-comm,
+  sphericaleigenvalue-eq-imp, sphere-green-identity, sphere-inner-mean-zero (+ degree-0/degree-1 evaluation facts).
+- audit: ds NO · ac NO · gc NO
+
+### inner-eq-integral-of-aeeq
+- decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
+- prose: ⟪u, v⟫_{L²} = ∫ f g for a.e. representatives f, g (L2.inner_def + integral_congr_ae).
+- status: leaf · parents: [sphericalharmonic-orthogonal] · audit: ac NO
+
+### sphericaleigenvalue-eq-imp
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_eq_imp
+- prose: i ≠ j, λ_i = λ_j ⇒ d = 0 ∧ i + j = 1 ((i−j)(i+j+d−1) = 0).
+- status: leaf · parents: (to be wired by the harmonicpoly-integral-orthogonal expansion) · audit: ac NO
 
 ### sphericalharmonic-dense
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_iSup_dense
@@ -603,8 +626,26 @@ Format per node: decl · status · citation · parents · children · sketch (no
   harmonic restrictions — porting only the Fischer leaf from TauCeti RingTheory/MvPolynomial/Harmonic.lean if needed.
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:499
   topologicalClosure_iSup_map_toLp_harmonicSphereRestriction; RingTheory/MvPolynomial/Harmonic.lean fischerEquiv.
-- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- children: [sphere-restrict-separates-points, sphere-restrict-tolp-mem-isup, isprobability-spheremeasure]
+- sketch: route B (rebuild on the pin). T := ContinuousMap.toLp 2 σ has dense range (ContinuousMap.toLp_denseRange; finite
+  measure); Stone–Weierstrass (subalgebra_topologicalClosure_eq_top_of_separatesPoints + sphere-restrict-separates-points)
+  makes the polynomial restrictions dense in C(S^d); DenseRange.topologicalClosure_map_submodule; their T-image ≤ ⨆_j Π_j
+  (sphere-restrict-tolp-mem-isup); topologicalClosure_mono. (Wave 5a: glue compiled EXIT 0, maxHeartbeats 1000000.)
 - audit: ds NO · ac NO · gc NO
+
+### sphere-restrict-separates-points
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphereRestrict_range_separatesPoints
+- prose: the coordinate restrictions separate points of S^d.
+- status: leaf · parents: [sphericalharmonic-dense] · audit: ac NO
+
+### sphere-restrict-tolp-mem-isup
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphereRestrict_toLp_mem_iSup
+- prose: toLp(P|_S) ∈ ⨆_j Π_j for every polynomial P: homogeneous components; Fischer P = H + |x|²Q with H harmonic of the
+  same degree; |x|² = 1 on S^d; induction on degree. Genuine leaf (Fischer may be ported).
+- port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : RingTheory/MvPolynomial/Harmonic.lean fischerEquiv;
+  Homogeneous/Basic.lean homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow.
+- status: leaf · parents: [sphericalharmonic-dense] · audit: ac NO
 
 ### norm-sq-tolp-integral
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.norm_sq_toLp_eq_integral
@@ -796,8 +837,23 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 #### Shared helpers
 
-### integrable-sphere-of-continuouson
-- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn_homExt
-- prose: a field on S^d with homExt continuous on {0}ᶜ is integrable for sphereMeasure (compact sphere, finite measure).
-  Declared by the orchestrator as a shared child for the wave-2 expansions (dedup across parallel agents).
-- status: leaf · parents: (to be wired by wave-2 expansions) · audit: ac NO
+(The early shared node integrable-sphere-of-continuouson was REMOVED 2026-12-14: superseded by integrable-sphere-of-continuous
++ continuous-sphere-restrict, cited by no expansion. Likewise the helper sphereRestrict_apply was dropped before
+materialization as glue-unreachable; /fill may re-add it privately.)
+
+### laplacian-homext-harmonic-poly
+- decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_harmonicPoly
+- prose: eigenvalue bridge: P harmonic homogeneous of degree j ⇒ Δ(homExt P)(ξ) = −λ_j P(ξ) on S^d (homExt P = r^{−j}P off 0,
+  Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P by Euler; main.tex l.327–329). j = 1 case is laplacian-homext-linear.
+- status: leaf · parents: (to be wired by the harmonicpoly-integral-orthogonal / sphere-dirichlet-eigencomponent expansions)
+  · audit: ac NO
+
+### contdiffon-homext-evalpoly
+- decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.contDiffOn_homExt_evalPoly
+- prose: homExt of a polynomial restriction is C^∞ off 0 (contdiffon-homext-of-contdiffon ∘ polynomial smoothness).
+- status: leaf · parents: (to be wired) · audit: ac NO
+
+### gradinner-comm
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_comm
+- prose: gradInner f g = gradInner g f (real_inner_comm termwise).
+- status: leaf · parents: (to be wired) · audit: ac NO

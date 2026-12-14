@@ -4,6 +4,11 @@ public import HarmonicMap.Defs.Harmonics
 public import HarmonicMap.Defs.Calculus
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Analysis.L2Parseval
+public import HarmonicMap.Sphere.RoundHarmonics
+public import HarmonicMap.Sphere.Green
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
@@ -23,10 +28,40 @@ open scoped ContDiff RealInnerProductSpace Laplacian
 
 namespace HarmonicMap
 
+/-- Distinct degrees with equal eigenvalues only occur for `d = 0`, `{i, j} = {0, 1}`. -/
+theorem sphericalEigenvalue_eq_imp (d : ℕ) {i j : ℕ} (hij : i ≠ j)
+    (h : sphericalEigenvalue d i = sphericalEigenvalue d j) : d = 0 ∧ i + j = 1 := by
+  sorry
+
+/-- Harmonic homogeneous polynomials of distinct degrees are `L²(S^d)`-orthogonal. -/
+theorem harmonicPoly_integral_orthogonal (d : ℕ) {i j : ℕ} (hij : i ≠ j)
+    (P Q : MvPolynomial (Fin (d + 1)) ℝ)
+    (hP : P.IsHomogeneous i)
+    (hP' : (∑ k, (MvPolynomial.pderiv k) ((MvPolynomial.pderiv k) P)) = 0)
+    (hQ : Q.IsHomogeneous j)
+    (hQ' : (∑ k, (MvPolynomial.pderiv k) ((MvPolynomial.pderiv k) Q)) = 0) :
+    ∫ ξ, MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) P
+        * MvPolynomial.eval (fun k => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k) Q
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
+  sorry
+
 /-- Spherical harmonics of distinct degrees are `L²`-orthogonal. -/
 theorem sphericalHarmonic_orthogonalFamily (d : ℕ) :
     OrthogonalFamily ℝ (fun j => sphericalHarmonic d j)
       (fun j => (sphericalHarmonic d j).subtypeₗᵢ) := by
+  sorry
+
+/-- Polynomial restrictions separate the points of `S^d`. -/
+theorem sphereRestrict_range_separatesPoints (d : ℕ) :
+    ((sphereRestrict d).range).SeparatesPoints := by
+  sorry
+
+/-- The `L²` class of every polynomial restriction lies in the span of the spherical harmonics
+(Fischer decomposition `P = H + |x|² Q` and `|x|² = 1` on `S^d`). -/
+theorem sphereRestrict_toLp_mem_iSup (d : ℕ) (P : MvPolynomial (Fin (d + 1)) ℝ) :
+    ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ
+        (sphereRestrict d P)
+      ∈ ⨆ j, sphericalHarmonic d j := by
   sorry
 
 /-- Completeness of spherical harmonics: their span is dense in `L²(S^d)`. -/

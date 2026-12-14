@@ -48,4 +48,12 @@ theorem hasSum_inner_orthogonalProjectionOnto
       (inner 𝕜 x y) := by
   sorry
 
+
+/-- The `L²` inner product of two classes is the integral of the product of any a.e.
+representatives. -/
+theorem inner_eq_integral_of_aeeq {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    (u v : Lp ℝ 2 μ) {f g : α → ℝ} (hu : ⇑u =ᵐ[μ] f) (hv : ⇑v =ᵐ[μ] g) :
+    inner ℝ u v = ∫ a, f a * g a ∂μ := by
+  sorry
+
 end HarmonicMap

@@ -4,6 +4,8 @@ public import HarmonicMap.Defs.RoundHarmonics
 public import HarmonicMap.Defs.Calculus
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Sphere.Moments
+public import HarmonicMap.Defs.Harmonics
+public import HarmonicMap.Calculus.HomExt
 
 /-!
 # Degree-one spherical harmonics
@@ -77,6 +79,24 @@ theorem sphere_pythagoras (d : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerPro
       = (∫ ξ, ‖firstHarmonic u ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) +
         ∫ ξ, ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+
+/-- The degree-0 extension of a polynomial restricted to the sphere is smooth off the origin. -/
+theorem contDiffOn_homExt_evalPoly (d : ℕ) (P : MvPolynomial (Fin (d + 1)) ℝ) :
+    ContDiffOn ℝ ∞
+      (homExt (fun x : EuclideanSpace ℝ (Fin (d + 1)) => MvPolynomial.eval (fun i => x i) P))
+      {0}ᶜ := by
+  sorry
+
+/-- Eigenvalue bridge: for a harmonic homogeneous polynomial `P` of degree `j`,
+`Δ (homExt P) = -λ_j P` on `S^d`, `λ_j = j (j + d - 1)` (`main.tex` lines 327–329). -/
+theorem laplacian_homExt_harmonicPoly (d j : ℕ) (P : MvPolynomial (Fin (d + 1)) ℝ)
+    (hP : P.IsHomogeneous j)
+    (hΔ : ∑ i, MvPolynomial.pderiv i (MvPolynomial.pderiv i P) = 0)
+    (ξ : EuclideanSpace ℝ (Fin (d + 1))) (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
+    Δ (homExt (fun x : EuclideanSpace ℝ (Fin (d + 1)) => MvPolynomial.eval (fun i => x i) P)) ξ
+      = -(sphericalEigenvalue d j) * MvPolynomial.eval (fun i => ξ i) P := by
   sorry
 
 end HarmonicMap

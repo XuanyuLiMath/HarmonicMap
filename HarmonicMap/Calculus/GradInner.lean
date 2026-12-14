@@ -63,4 +63,10 @@ theorem gradient_comp_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace
     gradient (fun y => η ‖y‖) x = deriv η ‖x‖ • (‖x‖⁻¹ • x) := by
   sorry
 
+/-- `gradInner` is symmetric. -/
+theorem gradInner_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (f g : E → F) (x : E) : gradInner f g x = gradInner g f x := by
+  sorry
+
 end HarmonicMap

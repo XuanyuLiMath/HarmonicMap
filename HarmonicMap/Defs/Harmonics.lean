@@ -5,6 +5,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Topology.ContinuousMap.Algebra
 
 /-!
 # Spherical harmonics on `S^d`
@@ -57,5 +58,15 @@ noncomputable def harmonicComponentSq (d j : ℕ) (g : EuclideanSpace ℝ (Fin (
         (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) then
       ‖(sphericalHarmonic d j).orthogonalProjectionOnto (h.toLp _)‖ ^ 2
     else 0
+
+
+/-- Restriction of polynomials to the unit sphere, as an `ℝ`-algebra homomorphism into
+`C(S^d, ℝ)`. -/
+noncomputable def sphereRestrict (d : ℕ) :
+    MvPolynomial (Fin (d + 1)) ℝ →ₐ[ℝ]
+      C(↥(sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1), ℝ) :=
+  MvPolynomial.aeval (fun i =>
+    (⟨fun ξ => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i, by fun_prop⟩ :
+      C(↥(sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1), ℝ)))
 
 end HarmonicMap

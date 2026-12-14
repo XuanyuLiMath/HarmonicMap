@@ -45,15 +45,6 @@ theorem integrable_sphere_of_continuousOn (d : ℕ) {G : Type*} [NormedAddCommGr
       (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
   sorry
 
-/-- A field on `S^d` whose degree-0 extension is continuous off the origin is integrable for the
-normalized sphere measure (continuous on a compact space, finite measure). -/
-theorem integrable_sphere_of_continuousOn_homExt (d : ℕ) {F : Type*} [NormedAddCommGroup F]
-    [InnerProductSpace ℝ F] (g : EuclideanSpace ℝ (Fin (d + 1)) → F)
-    (hg : ContinuousOn (homExt g) {0}ᶜ) :
-    Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ)
-      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
-
 /-- The restriction to `S^d` of a scalar field whose degree-0 extension is continuous off the
 origin is in `L²` of the normalized sphere measure. -/
 theorem memLp_sphere_of_continuousOn_homExt (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
