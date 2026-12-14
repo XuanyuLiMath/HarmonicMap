@@ -37,7 +37,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | pending | 0 |
 | septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
 | gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | pending | 0 |
-| integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | pending | 0 |
+| integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | pending | 0 |
 | integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | pending | 0 |
 | shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | pending | 0 |
@@ -46,8 +46,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | pending | 0 |
 | gradnormsq-homext-smul | HarmonicMap/Calculus/HomExt.lean:40 | HarmonicMap.gradNormSq_homExt_smul | pending | 0 |
 | defect-pos | HarmonicMap/Link/Defect.lean:25 | HarmonicMap.defect_pos | pending | 0 |
-| sphere-integral-normsq-one | HarmonicMap/Sphere/Measure.lean:61 | HarmonicMap.sphere_integral_normSq_one | pending | 0 |
-| vanish-of-integral-normsq-zero | HarmonicMap/Sphere/Measure.lean:30 | HarmonicMap.vanish_of_integral_normSq_zero | pending | 0 |
+| sphere-integral-normsq-one | HarmonicMap/Sphere/Measure.lean:61 | HarmonicMap.sphere_integral_normSq_one | proven | 1 |
+| vanish-of-integral-normsq-zero | HarmonicMap/Sphere/Measure.lean:30 | HarmonicMap.vanish_of_integral_normSq_zero | proven | 1 |
 | contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | pending | 0 |
 | linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | pending | 0 |
 | gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | pending | 0 |
@@ -60,11 +60,11 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | sum-normsq-linktestfield-pointwise | HarmonicMap/Link/EqAll.lean:251 | HarmonicMap.sum_normSq_linkTestField_pointwise | pending | 0 |
 | integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | pending | 0 |
 | sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | pending | 0 |
-| integrable-sphere-of-continuous | HarmonicMap/Sphere/Measure.lean:37 | HarmonicMap.integrable_sphere_of_continuous | pending | 0 |
+| integrable-sphere-of-continuous | HarmonicMap/Sphere/Measure.lean:37 | HarmonicMap.integrable_sphere_of_continuous | proven | 1 |
 | gradnormsq-const-add | HarmonicMap/Calculus/GradInner.lean:28 | HarmonicMap.gradNormSq_const_add | pending | 0 |
 | gradinner-self | HarmonicMap/Calculus/GradInner.lean:22 | HarmonicMap.gradInner_self | pending | 0 |
-| integrable-sphere-of-continuouson-density | HarmonicMap/Sphere/Measure.lean:46 | HarmonicMap.integrable_sphere_of_continuousOn | pending | 0 |
-| isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | pending | 0 |
+| integrable-sphere-of-continuouson-density | HarmonicMap/Sphere/Measure.lean:46 | HarmonicMap.integrable_sphere_of_continuousOn | proven | 1 |
+| isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | proven | 1 |
 | sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
 | sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
 | firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | pending | 0 |
@@ -72,7 +72,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | pending | 0 |
 | laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
 | spherical-harmonic-finitedimensional | HarmonicMap/Defs/Harmonics.lean:50 | HarmonicMap.sphericalHarmonic.instFiniteDimensional | pending | 0 |
-| memlp-sphere-of-continuouson | HarmonicMap/Sphere/Measure.lean:54 | HarmonicMap.memLp_sphere_of_continuousOn_homExt | pending | 0 |
+| memlp-sphere-of-continuouson | HarmonicMap/Sphere/Measure.lean:54 | HarmonicMap.memLp_sphere_of_continuousOn_homExt | proven | 1 |
 | evalpoly-homogeneous-zero-const | HarmonicMap/Sphere/RoundHarmonics.lean:408 | HarmonicMap.evalPoly_homogeneous_zero_const | pending | 0 |
 | evalpoly-homogeneous-one-linear | HarmonicMap/Sphere/RoundHarmonics.lean:415 | HarmonicMap.evalPoly_homogeneous_one_linear | pending | 0 |
 | inner-eq-integral-of-aeeq | HarmonicMap/Analysis/L2Parseval.lean:57 | HarmonicMap.inner_eq_integral_of_aeeq | pending | 0 |
@@ -112,8 +112,11 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 ## Log
 
 - 2026-12-14: inventory built, FILL.md created; wave 1 = all 73 leaves (21 file chains, ≤5 concurrent).
+- 2026-12-14: wave 1 launched: workflow `wf_9107dc89-176` (task w8ewem1g0), `.blueprint/fill.js` with `.blueprint/fill-args.json`
+  (chain order: HomExt, GradInner, EqAll, Measure, Parseval, Port, RoundHarmonics, Green, RadialHardy, Defect, L2Parseval,
+  AffineEnergy, Polar, Separation, JacobiForm, Continuity, Moments, Defs/Harmonics, RadialTest, Harmonic, Isometry).
 
 ## RESUME POINTER
 
-Stage 2 wave 1 about to launch (`.blueprint/fill.js`, args `.blueprint/fill-args.json`). On resume: run the Stage 1
+Stage 2 wave 1 RUNNING: `wf_9107dc89-176`. Commit each file when its `fileaudit:` result lands. On resume: run the Stage 1
 sorry grep + the frozen-signature check on every dirty file, then read the workflow journal for per-leaf verdicts.
