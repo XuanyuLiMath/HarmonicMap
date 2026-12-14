@@ -138,6 +138,7 @@
   `18682b6` Glue: unit test-field Jacobi identity, first-harmonic/residual orthogonality.
   `4404ed5` Glue: link_of_homogeneous, link_classification_d3 (Statement.lean sorry-free).
   `54b5381` Glue: spherical-harmonic density. `61aacf3` Glue: all remaining non-leaves (sweep complete).
+  `6442dcd` Progress: sweep complete, final completeness audit launched.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -305,10 +306,22 @@
   structure launched: `wf_e6ab5645-3c0` (7 batches, 37 nodes). Note: Statement.lean module docstring still says "All
   proofs are sorry at this stage" (frozen file; left for the user).
 
+- Iteration 42 (12:45): FINAL WHOLE-TREE D.3a `wf_e6ab5645-3c0` COMPLETE (7 batches, all 37 non-leaves, 7/7 agents,
+  0 errors): blockingCount 0; 35 PASS/NONE, 2 ADVISORY (both redundant-child, already logged: the
+  integrable-sphere-of-continuouson-density edge on shiftedjacobiform-zero-sub-clm-expand and the gradinner-self edge on
+  firstharmonic-residual-moments; kept, removing them would re-dirty two glued nodes for no mathematical gain).
+  STAGE E GATES (re-run after the last edit, all pass): statuses only infra/leaf/pending (2/73/37); cv YES on both infra;
+  ds YES + gc YES on all 37 non-leaves; ac YES on all 73 leaves and all 37 non-leaves; graph audit 112 nodes, 0 problems
+  (bilateral links, no orphan, no cycle, depth 10 from main-n4); D.5 coverage complete; `lake build HarmonicMap` EXIT 0,
+  6308 jobs, 0 errors, 0 warnings besides 73 `sorry`; `sorryVsLeaves.sh` 73 = 73; `verifyGlue.sh` 37 GLUED, 0 sorry;
+  `reachFromHeadline.lean` 170 constants, every node decl and both ported citations reached. Convergence: rounds 3 and 4
+  zero BLOCKING on every node changed since round 2; glue sweep 37/37 with no signature change; final D.3a zero BLOCKING
+  after the last fix. Phase 1 COMPLETE.
+
 ## RESUME POINTER
 
-STAGE G COMPLETE (37/37 glue compiled, verified, committed `61aacf3`; build clean; sorry set = leaf set; all 112 nodes
-reachable from main_n4 compiled term). IN FLIGHT: final whole-tree D.3a `wf_e6ab5645-3c0`. On return: zero BLOCKING →
-Stage E gates (all already green: statuses, cv/ds/ac/gc YES, graph, build, sorry=leaves, reachability, commit) → final
-report and recommend /fill. Any BLOCKING → fix, re-audit changed nodes, re-glue, re-verify, re-check gates.
+Phase 1 complete. Signatures + glue on disk, build green, every audit (incl. degeneracy) zero-BLOCKING, all glue
+compiled, only genuine-math leaves remain as `sorry` (73, exactly the `leaf` nodes), committed. Next: `/fill`.
+Open with the user (not gates): the stale "All proofs are `sorry` at this stage" module docstring in the frozen
+Statement.lean; the license choice; main.tex and CLAUDE.md stay untracked unless the user says otherwise.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.

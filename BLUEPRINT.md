@@ -14,6 +14,10 @@ general-d lemmas for reuse in d = 4, 5, 6.
 
 **Started:** 2026-12-13. Pin: Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
+**Phase 1 complete:** 2026-12-14. 112 nodes (2 infra, 73 leaf, 37 non-leaf with glue compiled); the 73 `sorry`s on
+disk are exactly the leaves. Final whole-tree completeness audit `wf_e6ab5645-3c0`: 37/37 non-leaves, 0 BLOCKING.
+Next: `/fill`.
+
 ## Pinned conventions
 
 Fixed by `CLAUDE.md` and the frozen definitions in `HarmonicMap/Defs/`:
