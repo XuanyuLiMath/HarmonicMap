@@ -41,8 +41,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | pending | 0 |
 | integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | pending | 0 |
 | shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | pending | 0 |
-| gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | pending | 0 |
-| gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | pending | 0 |
+| gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | proven | 1 |
+| gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
 | fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | pending | 0 |
 | gradnormsq-homext-smul | HarmonicMap/Calculus/HomExt.lean:40 | HarmonicMap.gradNormSq_homExt_smul | pending | 0 |
 | defect-pos | HarmonicMap/Link/Defect.lean:25 | HarmonicMap.defect_pos | pending | 0 |
@@ -50,7 +50,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | vanish-of-integral-normsq-zero | HarmonicMap/Sphere/Measure.lean:30 | HarmonicMap.vanish_of_integral_normSq_zero | proven | 1 |
 | contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | pending | 0 |
 | linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | pending | 0 |
-| gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | pending | 0 |
+| gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | proven | 1 |
 | contdiffon-homext-clm-comp | HarmonicMap/Calculus/HomExt.lean:98 | HarmonicMap.contDiffOn_homExt_CLM_comp | pending | 0 |
 | laplacian-homext-clm-comp-link | HarmonicMap/Link/JacobiForm.lean:42 | HarmonicMap.laplacian_homExt_CLM_comp_link | pending | 0 |
 | contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | pending | 0 |
@@ -61,15 +61,15 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | pending | 0 |
 | sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | pending | 0 |
 | integrable-sphere-of-continuous | HarmonicMap/Sphere/Measure.lean:37 | HarmonicMap.integrable_sphere_of_continuous | proven | 1 |
-| gradnormsq-const-add | HarmonicMap/Calculus/GradInner.lean:28 | HarmonicMap.gradNormSq_const_add | pending | 0 |
-| gradinner-self | HarmonicMap/Calculus/GradInner.lean:22 | HarmonicMap.gradInner_self | pending | 0 |
+| gradnormsq-const-add | HarmonicMap/Calculus/GradInner.lean:28 | HarmonicMap.gradNormSq_const_add | proven | 1 |
+| gradinner-self | HarmonicMap/Calculus/GradInner.lean:22 | HarmonicMap.gradInner_self | proven | 1 |
 | integrable-sphere-of-continuouson-density | HarmonicMap/Sphere/Measure.lean:46 | HarmonicMap.integrable_sphere_of_continuousOn | proven | 1 |
 | isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | proven | 1 |
 | sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
 | sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
 | firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | pending | 0 |
 | continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | pending | 0 |
-| gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | pending | 0 |
+| gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
 | laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
 | spherical-harmonic-finitedimensional | HarmonicMap/Defs/Harmonics.lean:50 | HarmonicMap.sphericalHarmonic.instFiniteDimensional | pending | 0 |
 | memlp-sphere-of-continuouson | HarmonicMap/Sphere/Measure.lean:54 | HarmonicMap.memLp_sphere_of_continuousOn_homExt | proven | 1 |
@@ -87,7 +87,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | pending | 0 |
 | harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | pending | 0 |
 | sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | pending | 0 |
-| gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | pending | 0 |
+| gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
 | exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | pending | 0 |
 | wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | pending | 0 |
 | gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | pending | 0 |
@@ -103,11 +103,12 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | exists-transpose-mul-self-of-isometry | HarmonicMap/LinearAlgebra/Isometry.lean:24 | HarmonicMap.exists_transpose_mul_self_of_isometry | pending | 0 |
 | laplacian-homext-harmonic-poly | HarmonicMap/Sphere/RoundHarmonics.lean:401 | HarmonicMap.laplacian_homExt_harmonicPoly | pending | 0 |
 | contdiffon-homext-evalpoly | HarmonicMap/Sphere/RoundHarmonics.lean:391 | HarmonicMap.contDiffOn_homExt_evalPoly | pending | 0 |
-| gradinner-comm | HarmonicMap/Calculus/GradInner.lean:70 | HarmonicMap.gradInner_comm | pending | 0 |
+| gradinner-comm | HarmonicMap/Calculus/GradInner.lean:70 | HarmonicMap.gradInner_comm | proven | 1 |
 
 ## Commits
 
 - `c2337b2` Sphere/Measure.lean: 7 leaves (isprobability-spheremeasure … integral-tosphere-smul-spheremeasure).
+- `74a0c36` Calculus/GradInner.lean: 8 leaves (gradinner-self … gradnormsq-sub).
 
 ## Log
 
