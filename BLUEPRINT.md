@@ -548,7 +548,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
 - prose: ∫⟪ξ,a⟫ dσ = 0. Port aid: roos-j/lean-spherical@f0dde64dcef87118c1d1dc9253e039da8f3f0482 :
   LeanSpherical/Auto/RadialFourierTransform.lean:154 map_unitSurfaceMeasure_linearIsometry (O(d)-invariance).
-- status: leaf · parents: [firstharmonic-residual-moments, firstharmonic-projection] · audit: ac NO
+- status: leaf · parents: [firstharmonic-residual-moments, firstharmonic-projection, harmonicpoly-integral-orthogonal] · audit: ac NO
 
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
@@ -618,7 +618,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac NO
+- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-dirichlet-eigencomponent] · audit: ac NO
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -655,10 +655,29 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicPoly_integral_orthogonal
 - prose: P, Q harmonic homogeneous of degrees i ≠ j ⇒ ∫_{S^d} PQ dσ = 0: Green both ways + eigenvalue bridge give
   (λ_i − λ_j)∫PQ = 0; λ_i = λ_j forces d = 0, {i,j} = {0,1} (sphericaleigenvalue-eq-imp), where ∫ const·⟪ξ,a⟫ = 0.
-- status: pending (Stage C wave 7) · parents: [sphericalharmonic-orthogonal]
-- planned children (expansion agent): laplacian-homext-harmonic-poly, contdiffon-homext-evalpoly, gradinner-comm,
-  sphericaleigenvalue-eq-imp, sphere-green-identity, sphere-inner-mean-zero (+ degree-0/degree-1 evaluation facts).
+- status: pending (non-leaf) · parents: [sphericalharmonic-orthogonal]
+- children: [contdiffon-homext-evalpoly, laplacian-homext-harmonic-poly, sphere-green-identity, gradinner-comm,
+  sphericaleigenvalue-eq-imp, sphere-inner-mean-zero, evalpoly-homogeneous-zero-const, evalpoly-homogeneous-one-linear]
+- sketch: P̂, Q̂ := eval of P, Q; homExt P̂, homExt Q̂ are C^∞ off 0 (contdiffon-homext-evalpoly). Green (sphere-green-identity)
+  on (P̂,Q̂) and the eigenvalue bridge (laplacian-homext-harmonic-poly) give ∫ gradInner(homExt P̂)(homExt Q̂) = λ_i·I,
+  I := ∫ P̂Q̂ dσ; symmetrically on (Q̂,P̂) it is λ_j·I; gradinner-comm under integral_congr_ae equates the two, so
+  (λ_i − λ_j) I = 0. If λ_i ≠ λ_j, I = 0. Else sphericaleigenvalue-eq-imp gives d = 0, {i,j} = {0,1}: one factor is a
+  constant c (evalpoly-homogeneous-zero-const), the other ⟪ξ,a⟫ (evalpoly-homogeneous-one-linear), and
+  I = c ∫⟪ξ,a⟫ = 0 (sphere-inner-mean-zero). Expansion glue test-compiled with all children as sorry
+  (`.blueprint/stageC-harmonicpoly-integral-orthogonal.json`).
 - audit: ds NO · ac NO · gc NO
+
+### evalpoly-homogeneous-zero-const
+- decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
+- prose: a homogeneous polynomial of degree 0 evaluates to a constant (Mathlib totalDegree_zero_iff_isHomogeneous +
+  totalDegree_eq_zero_iff_eq_C + eval_C; no single Mathlib lemma). Also usable for sphericalharmonic-zero-eq-span-one.
+- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac NO
+
+### evalpoly-homogeneous-one-linear
+- decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_one_linear
+- prose: a homogeneous polynomial of degree 1 evaluates to ξ ↦ ⟪ξ, a⟫ with a i = coeff (single i 1) Q (Mathlib
+  homogeneousSubmodule_one_eq_span_X + PiLp.inner_apply; no ready statement). Also usable for sphericalharmonic-one-eq-linear.
+- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac NO
 
 ### inner-eq-integral-of-aeeq
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
@@ -668,7 +687,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphericaleigenvalue-eq-imp
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_eq_imp
 - prose: i ≠ j, λ_i = λ_j ⇒ d = 0 ∧ i + j = 1 ((i−j)(i+j+d−1) = 0).
-- status: leaf · parents: (to be wired by the harmonicpoly-integral-orthogonal expansion) · audit: ac NO
+- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac NO
 
 ### sphericalharmonic-dense
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_iSup_dense
@@ -741,7 +760,16 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: Π_j(−Δ homExt g|_S) = λ_j Π_j(g|_S): for generators Y = P|_S, ⟪−Δ homExt g, Y⟫ = ∫⟨∇g,∇Y⟩ = ⟪g, −Δ homExt Y⟫ =
   λ_j⟪g, Y⟫ (Green twice + eigenvalue bridge laplacian-homext-harmonic-poly), extended by linearity over the
   finite-dimensional span, then the orthogonal-projection characterization.
-- status: pending (Stage C wave 6) · parents: [sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [sphere-dirichlet-parseval]
+- children: [sphere-green-identity, gradinner-comm, laplacian-homext-harmonic-poly, contdiffon-homext-evalpoly,
+  spherical-harmonic-finitedimensional]
+- sketch: per generator P (harmonic, homogeneous of degree j): ∫(−Δ homExt g)·P̂ = λ_j ∫ g·P̂, by sphere-green-identity on
+  (g,P̂) and (P̂,g) (smoothness of homExt P̂ from contdiffon-homext-evalpoly), gradinner-comm between them, and
+  laplacian-homext-harmonic-poly. Then K := sphericalHarmonic d j has an orthogonal projection
+  (spherical-harmonic-finitedimensional ⇒ complete); by map_sub/map_smul and orthogonalProjectionOnto_eq_zero_iff the goal is
+  xh − λ_j•xg ∈ Kᗮ, proved by Submodule.span_induction over the generators with L2.inner_def + MemLp.coeFn_toLp turning the
+  generator case into the per-generator identity. No new declaration; expansion glue compiled against the on-disk children
+  (`.blueprint/stageC-sphere-dirichlet-eigencomponent.json`).
 - audit: ds NO · ac NO · gc NO
 
 ### harmoniccomponentsq-zero-eq-zero
@@ -795,7 +823,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_green_identity
 - prose: ∫ gradInner (homExt f)(homExt g) dσ = −∫ ⟪Δ(homExt f), g⟫ dσ on S^d (extrinsic Green, general d, ℝ-valued
   integrands so no completeness of F needed).
-- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link]
+- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent]
 - children: [exists-radial-cutoff-pos, wholespace-green-cutoff, gradinner-homext-cutoff,
   integral-radial-smul-homogeneous-negtwo, continuouson-gradinner, gradinner-homext-smul,
   continuouson-laplacian-contdiffon, laplacian-homext-smul, homext-smul-eq]
@@ -897,15 +925,15 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_harmonicPoly
 - prose: eigenvalue bridge: P harmonic homogeneous of degree j ⇒ Δ(homExt P)(ξ) = −λ_j P(ξ) on S^d (homExt P = r^{−j}P off 0,
   Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P by Euler; main.tex l.327–329). j = 1 case is laplacian-homext-linear.
-- status: leaf · parents: (to be wired by the harmonicpoly-integral-orthogonal / sphere-dirichlet-eigencomponent expansions)
+- status: leaf · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent]
   · audit: ac NO
 
 ### contdiffon-homext-evalpoly
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.contDiffOn_homExt_evalPoly
 - prose: homExt of a polynomial restriction is C^∞ off 0 (contdiffon-homext-of-contdiffon ∘ polynomial smoothness).
-- status: leaf · parents: (to be wired) · audit: ac NO
+- status: leaf · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac NO
 
 ### gradinner-comm
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_comm
 - prose: gradInner f g = gradInner g f (real_inner_comm termwise).
-- status: leaf · parents: [jacobiform-zero-clm-bilin-vanish] · audit: ac NO
+- status: leaf · parents: [jacobiform-zero-clm-bilin-vanish, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac NO

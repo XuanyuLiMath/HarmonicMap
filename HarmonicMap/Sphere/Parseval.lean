@@ -103,7 +103,8 @@ theorem sphere_dirichlet_eigencomponent (d j : ℕ) (g : EuclideanSpace ℝ (Fin
     (hg2 : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
       (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
     (sphericalHarmonic d j).orthogonalProjectionOnto (hh.toLp _)
-      = sphericalEigenvalue d j • (sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _) := by
+      = sphericalEigenvalue d j •
+          (sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _) := by
   sorry
 
 /-- Dirichlet Parseval on `S^d`: `∑_j λ_j ‖Π_j g‖² = ∫ |∇ homExt g|²`. -/

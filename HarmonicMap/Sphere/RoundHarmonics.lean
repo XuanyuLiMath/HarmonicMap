@@ -99,4 +99,18 @@ theorem laplacian_homExt_harmonicPoly (d j : ℕ) (P : MvPolynomial (Fin (d + 1)
       = -(sphericalEigenvalue d j) * MvPolynomial.eval (fun i => ξ i) P := by
   sorry
 
+/-- A homogeneous polynomial of degree `0` evaluates to a constant. -/
+theorem evalPoly_homogeneous_zero_const (d : ℕ) (P : MvPolynomial (Fin (d + 1)) ℝ)
+    (hP : P.IsHomogeneous 0) :
+    ∃ c : ℝ, ∀ x : EuclideanSpace ℝ (Fin (d + 1)),
+      MvPolynomial.eval (fun i => x i) P = c := by
+  sorry
+
+/-- A homogeneous polynomial of degree `1` evaluates to a linear form `ξ ↦ ⟪ξ, a⟫`. -/
+theorem evalPoly_homogeneous_one_linear (d : ℕ) (Q : MvPolynomial (Fin (d + 1)) ℝ)
+    (hQ : Q.IsHomogeneous 1) :
+    ∃ a : EuclideanSpace ℝ (Fin (d + 1)), ∀ ξ : EuclideanSpace ℝ (Fin (d + 1)),
+      MvPolynomial.eval (fun i => ξ i) Q = ⟪ξ, a⟫ := by
+  sorry
+
 end HarmonicMap
