@@ -20,7 +20,8 @@ namespace HarmonicMap
 
 /-- The separated test field is an admissible variation of a degree-0 homogeneous map. -/
 theorem sepTestField_isAdmissibleVariation {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {U W : E → F} (hUhom : ∀ c : ℝ, 0 < c → ∀ x, U (c • x) = U x) (hW : IsLinkVariation U W)
     {η : ℝ → ℝ} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η)
     (hη0 : ∃ ε > 0, Set.EqOn η 0 (Set.Iio ε)) :

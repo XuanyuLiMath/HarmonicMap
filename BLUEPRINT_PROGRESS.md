@@ -156,13 +156,23 @@
   integrable-sphere-of-continuous added as an explicit child of firstharmonic-projection and
   firstharmonic-residual-moments (both need integrability of continuous functions on the sphere for the Fubini swap /
   integral_sub; the auditor compiled part 1 green only with it). DIRTY for D′ round 2: D.2 of those two nodes.
+- Iteration 22 (resumed 07:35 after an interruption): main run at 69/77. FIRST BLOCKING (D.3b): septestfield-admissible
+  lacked [FiniteDimensional ℝ E] — HasCompactSupport of the radial-shell support fails in infinite dimension (auditor
+  compiled a refutation forcing FiniteDimensional ℓ²). FIXED: binder added to sepTestField_isAdmissibleVariation (sole
+  consumer link-of-homogeneous instantiates E = EuclideanSpace, no frozen statement touched); grep found no other
+  declaration with the same gap; build green. ADVISORY applied: Mathlib-glue notes added to the sketches of
+  link-of-homogeneous (M > 0, c ↓ h limit) and sphere-integral-laplacian-zero (integral_eq_zero_of_forall_integral_inner,
+  integrability). Logged, not applied: spectral-gap-scalar lists spherical-harmonic-finitedimensional unused (cosmetic).
+  DIRTY for round 2: septestfield-admissible (D.3, D.3b), link-of-homogeneous (D.2 ×2, D.3, D.3b),
+  sphere-integral-laplacian-zero (D.2 ×2), firstharmonic-projection and firstharmonic-residual-moments (D.2 ×2).
 
 ## RESUME POINTER
 
 Stage C COMPLETE (112 nodes; `4d963ca`). Stage D round 1 in flight in two runs:
 `wf_41061b4c-10a` (77 tasks over the 108 earlier nodes; in flight) and `wf_8303fcd0-290` (DONE, 0 BLOCKING; 7 tasks over the 4 nodes added by
 waves 6b/7a + Parseval-subtree completeness). Main run so far: 22/77 returned, 0 BLOCKING. DIRTY for round 2 (D.2):
-firstharmonic-projection, firstharmonic-residual-moments (child list changed). Record verdicts with
+firstharmonic-projection, firstharmonic-residual-moments (child list changed); septestfield-admissible (D.3/D.3b),
+link-of-homogeneous (D.2/D.3/D.3b), sphere-integral-laplacian-zero (D.2) after the 07:35 fixes. Record verdicts with
 `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date r1)" -f .blueprint/setaudit.awk`.
 Next: when each run returns → read `blocking` from the result (or `grep '"type":"result"'` in
 `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`), verify each witness

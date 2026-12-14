@@ -80,7 +80,10 @@ Format per node: decl · status · citation · parents · children · sketch (no
   isharmonicmapon-congr-open (f = homExt U, g = U, s = {0}ᶜ). Stable: fix W, N = ∫‖W‖² ≥ 0, Q = shiftedJacobiForm 0 U W;
   shifted-jacobi-hshift turns the goal into 0 ≤ Q + hN. For c > h, radial-hardy-sharp gives η with b > 0 and a < cb;
   septestfield-admissible + hU.stable + second-variation-separation give 0 ≤ M(aN + bQ), M > 0, so Q ≥ −cN; c ↓ h.
-  (Stage B: 3/3 candidates; reconciler elaborated the full glue in scratch.)
+  Mathlib glue: M = volume.toSphere.real univ > 0 via Measure.toSphere_real_apply_univ (= dim E · vol(ball 0 1), dim E
+  = d+1 > 0, measure_ball_pos); the limit c ↓ h via ge_of_tendsto (or an explicit δ contradiction).
+  (Stage B: 3/3 candidates; reconciler elaborated the full glue in scratch; D.2 audit elaborated all but those two
+  standard steps, each compiled separately.)
 - audit: cv n/a · ds NO · ac NO · gc NO
 
 ### link-classification-d3
@@ -139,7 +142,8 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### septestfield-admissible
 - decl: HarmonicMap/Link/RadialTest.lean:HarmonicMap.sepTestField_isAdmissibleVariation
 - prose: sepTestField η W is an admissible variation of a degree-0 homogeneous U for a link variation W and η smooth,
-  compactly supported, vanishing near 0.
+  compactly supported, vanishing near 0. Requires [FiniteDimensional ℝ E] (D.3b round 1: without it HasCompactSupport
+  fails — a closed bounded shell is not compact in infinite dimension; Lean-refuted at ℓ²). Added 2026-12-14.
 - status: leaf · parents: [link-of-homogeneous] · audit: ac NO
 
 ### second-variation-separation
@@ -841,7 +845,9 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - status: pending (non-leaf) · parents: [orthogonal-of-affine] · children: [sphere-green-identity]
 - sketch: for e ∈ F apply sphere-green-identity with (f, g) := (g, fun _ => e): the gradient of a constant is 0, so
   ∫⟪Δ(homExt g), e⟫ = 0 for every e; move the inner product out of the integral (`integral_inner`); conclude
-  ∫ Δ(homExt g) = 0 (for incomplete F the Bochner integral is 0 by definition).
+  ∫ Δ(homExt g) = 0 via Mathlib integral_eq_zero_of_forall_integral_inner_eq_zero (for incomplete F the Bochner
+  integral is 0 by definition). Integrability of Δ(homExt g) on the sphere: ContinuousOn.integrableOn_isCompact (sphere
+  compact, sphereMeasure finite) with continuity from continuouson-laplacian-contdiffon.
 - audit: ds NO · ac NO · gc NO
 
 ### exists-radial-cutoff-pos
