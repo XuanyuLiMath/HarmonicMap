@@ -124,6 +124,8 @@
 - `f39d12f`, `566fc4d` Progress records. `1f2035c` Degree-1 component reduced. `f796720` Orthogonality and density reduced.
 - `aedce7e` Progress record. `30f657d` Jacobi invariance and Rellich reduced.
 - `d33b5d5` Audit tooling. `4d963ca` Distinct-degree orthogonality and Dirichlet eigencomponent reduced.
+- `c17a723`, `f1af998` Audit records and the integrability child. `519c1fc` Finite dimension for the separated test field.
+  `dd20822` Round-2 record.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -165,21 +167,23 @@
   integrability). Logged, not applied: spectral-gap-scalar lists spherical-harmonic-finitedimensional unused (cosmetic).
   DIRTY for round 2: septestfield-admissible (D.3, D.3b), link-of-homogeneous (D.2 ×2, D.3, D.3b),
   sphere-integral-laplacian-zero (D.2 ×2), firstharmonic-projection and firstharmonic-residual-moments (D.2 ×2).
+- Iteration 23: Stage D round 1 COMPLETE (`wf_41061b4c-10a`, 77/77 tasks, 18.2 h wall incl. a usage-limit pause at
+  ~04:10–06:20): blockingCount = 1 (septestfield-admissible, fixed in `519c1fc`). Whole-headline completeness: both
+  passes compiled the full glue of main-n4 and link-classification-d3 from on-disk children. Verdicts recorded in
+  BLUEPRINT.md: 138 fields (104 ac, 31 ds, 3 cv) + the 6 from the subtree run; the only nodes not YES are the five
+  dirty ones under round 2 (`wf_c1354be7-6dd`). Gap noted: the D.3a passes stayed at the headline level, so a
+  subtree-level D.3a sweep must run on the final structure before Stage G / exit.
 
 ## RESUME POINTER
 
-Stage C COMPLETE (112 nodes; `4d963ca`). Stage D round 1 in flight in two runs:
-`wf_41061b4c-10a` (77 tasks over the 108 earlier nodes; in flight) and `wf_8303fcd0-290` (DONE, 0 BLOCKING; 7 tasks over the 4 nodes added by
-waves 6b/7a + Parseval-subtree completeness). Main run so far: 22/77 returned, 0 BLOCKING. DIRTY for round 2 (D.2):
-firstharmonic-projection, firstharmonic-residual-moments (child list changed); septestfield-admissible (D.3/D.3b),
-link-of-homogeneous (D.2/D.3/D.3b), sphere-integral-laplacian-zero (D.2) after the 07:35 fixes — round 2 LAUNCHED as
-`wf_c1354be7-6dd` (4 tasks) while the main run finishes (73/77 at 07:40). Record verdicts with
-`awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date r1)" -f .blueprint/setaudit.awk`.
-Next: when each run returns → read `blocking` from the result (or `grep '"type":"result"'` in
-`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`), verify each witness
-on disk (re-run the auditor's scratch if given), apply fixes (tighten signatures / add nodes, update call sites, build),
-record verdicts in the BLUEPRINT.md audit fields (`ds`/`ac`/`cv`), apply cheap ADVISORY items (citation line numbers),
-commit; then D′: re-audit changed nodes + consumers (`genTasks.ps1 -Only <ids>`, compact to id-only tasks, Workflow
-`.blueprint/stageD.js`) until a round has zero BLOCKING. Then Stage G (`pwsh .blueprint/genGlue.ps1 -Out
-<scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
+Stage C COMPLETE (112 nodes). Stage D round 1 COMPLETE: 1 BLOCKING (septestfield-admissible, fixed `519c1fc`), all
+verdicts recorded in BLUEPRINT.md audit fields. In flight: round 2 `wf_c1354be7-6dd` (4 tasks) on the five dirty nodes:
+D.2 ×2 on link-of-homogeneous, sphere-integral-laplacian-zero, firstharmonic-projection, firstharmonic-residual-moments;
+D.3/D.3b on septestfield-admissible and link-of-homogeneous.
+Next: (1) when round 2 returns → verify witnesses, fix any BLOCKING (then round 3 on changed nodes + consumers), record
+verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
+`sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
+(2) Subtree-level D.3a completeness sweep over every non-leaf (the round-1 D.3a stayed at the headline) — batch by
+subtree, completeness mode, ids = the non-leaf nodes of each subtree. (3) On a zero-BLOCKING round: Stage G
+(`pwsh .blueprint/genGlue.ps1 -Out <scratch>/wf/glue.json`; Workflow `.blueprint/stageG.js`) → Stage E.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.
