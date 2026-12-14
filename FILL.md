@@ -75,14 +75,14 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | memlp-sphere-of-continuouson | HarmonicMap/Sphere/Measure.lean:54 | HarmonicMap.memLp_sphere_of_continuousOn_homExt | proven | 1 |
 | evalpoly-homogeneous-zero-const | HarmonicMap/Sphere/RoundHarmonics.lean:408 | HarmonicMap.evalPoly_homogeneous_zero_const | pending | 0 |
 | evalpoly-homogeneous-one-linear | HarmonicMap/Sphere/RoundHarmonics.lean:415 | HarmonicMap.evalPoly_homogeneous_one_linear | pending | 0 |
-| inner-eq-integral-of-aeeq | HarmonicMap/Analysis/L2Parseval.lean:57 | HarmonicMap.inner_eq_integral_of_aeeq | pending | 0 |
+| inner-eq-integral-of-aeeq | HarmonicMap/Analysis/L2Parseval.lean:57 | HarmonicMap.inner_eq_integral_of_aeeq | proven | 1 |
 | sphericaleigenvalue-eq-imp | HarmonicMap/Sphere/Parseval.lean:35 | HarmonicMap.sphericalEigenvalue_eq_imp | proven | 1 |
 | sphere-restrict-separates-points | HarmonicMap/Sphere/Parseval.lean:166 | HarmonicMap.sphereRestrict_range_separatesPoints | proven | 1 |
 | sphere-restrict-tolp-mem-isup | HarmonicMap/Sphere/Parseval.lean:174 | HarmonicMap.sphereRestrict_toLp_mem_iSup | proven | 1 |
-| norm-sq-tolp-integral | HarmonicMap/Analysis/L2Parseval.lean:27 | HarmonicMap.norm_sq_toLp_eq_integral | pending | 0 |
-| hassum-norm-sq-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:37 | HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto | pending | 0 |
+| norm-sq-tolp-integral | HarmonicMap/Analysis/L2Parseval.lean:27 | HarmonicMap.norm_sq_toLp_eq_integral | proven | 1 |
+| hassum-norm-sq-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:37 | HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto | proven | 1 |
 | continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | pending | 0 |
-| hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | pending | 0 |
+| hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | proven | 1 |
 | sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | done-pending(evalpoly-homogeneous-zero-const) | 1 |
 | sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | done-pending(upstream leaves) | 1 |
 | harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | done-pending(upstream leaves) | 1 |
@@ -114,6 +114,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `3a1720b` Link/EqAll.lean checkpoint: 6 leaves (linktestfield-islinkvariation … sum-normsq-linktestfield-pointwise).
 - `68957b8` Sphere/Parseval.lean checkpoint: 4 leaves (sphericaleigenvalue-eq-imp … sphericalharmonic-zero-eq-span-one).
 - `af322bd` Sphere/Parseval.lean complete: +3 leaves (sphericalharmonic-one-eq-linear, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge).
+- `f0f0866` Analysis/L2Parseval.lean: 4 leaves.
 
 ## Log
 
