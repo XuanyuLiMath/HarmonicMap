@@ -147,12 +147,18 @@
   wired; over-long line in Parseval.lean fixed. 112 nodes (2 infra, 73 leaf, 37 pending non-leaf), graph clean, build
   green (`4d963ca`). Audit of the new subtree launched (`wf_8303fcd0-290`, 7 tasks incl. a Parseval-subtree
   completeness pass).
+- Iteration 20: subtree audit `wf_8303fcd0-290` COMPLETE, 0 BLOCKING, 0 ADVISORY: D.2 (both lenses) PASS on
+  harmonicpoly-integral-orthogonal and sphere-dirichlet-eigencomponent; D.3/D.3b PASS on those two and on the evalpoly
+  leaves; D.3a completeness PASS on the Parseval subtree (cosmetic note: sphericalharmonic-orthogonal lists
+  inner-eq-integral-of-aeeq as a child while its siblings inline that bridge). Verdicts recorded with the new helper
+  `.blueprint/setaudit.awk`. Main run `wf_41061b4c-10a`: 10/77 tasks returned, 0 BLOCKING.
 
 ## RESUME POINTER
 
 Stage C COMPLETE (112 nodes; `4d963ca`). Stage D round 1 in flight in two runs:
-`wf_41061b4c-10a` (77 tasks over the 108 earlier nodes) and `wf_8303fcd0-290` (7 tasks over the 4 nodes added by
-waves 6b/7a + Parseval-subtree completeness). Results so far: 2/77 returned, 0 BLOCKING.
+`wf_41061b4c-10a` (77 tasks over the 108 earlier nodes; in flight) and `wf_8303fcd0-290` (DONE, 0 BLOCKING; 7 tasks over the 4 nodes added by
+waves 6b/7a + Parseval-subtree completeness). Main run so far: 10/77 returned, 0 BLOCKING. Record verdicts with
+`awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date r1)" -f .blueprint/setaudit.awk`.
 Next: when each run returns → read `blocking` from the result (or `grep '"type":"result"'` in
 `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`), verify each witness
 on disk (re-run the auditor's scratch if given), apply fixes (tighten signatures / add nodes, update call sites, build),

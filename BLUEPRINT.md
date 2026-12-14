@@ -665,19 +665,19 @@ Format per node: decl · status · citation · parents · children · sketch (no
   constant c (evalpoly-homogeneous-zero-const), the other ⟪ξ,a⟫ (evalpoly-homogeneous-one-linear), and
   I = c ∫⟪ξ,a⟫ = 0 (sphere-inner-mean-zero). Expansion glue test-compiled with all children as sorry
   (`.blueprint/stageC-harmonicpoly-integral-orthogonal.json`).
-- audit: ds NO · ac NO · gc NO
+- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
 
 ### evalpoly-homogeneous-zero-const
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
 - prose: a homogeneous polynomial of degree 0 evaluates to a constant (Mathlib totalDegree_zero_iff_isHomogeneous +
   totalDegree_eq_zero_iff_eq_C + eval_C; no single Mathlib lemma). Also usable for sphericalharmonic-zero-eq-span-one.
-- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac NO
+- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### evalpoly-homogeneous-one-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_one_linear
 - prose: a homogeneous polynomial of degree 1 evaluates to ξ ↦ ⟪ξ, a⟫ with a i = coeff (single i 1) Q (Mathlib
   homogeneousSubmodule_one_eq_span_X + PiLp.inner_apply; no ready statement). Also usable for sphericalharmonic-one-eq-linear.
-- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac NO
+- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### inner-eq-integral-of-aeeq
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
@@ -770,7 +770,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   xh − λ_j•xg ∈ Kᗮ, proved by Submodule.span_induction over the generators with L2.inner_def + MemLp.coeFn_toLp turning the
   generator case into the per-generator identity. No new declaration; expansion glue compiled against the on-disk children
   (`.blueprint/stageC-sphere-dirichlet-eigencomponent.json`).
-- audit: ds NO · ac NO · gc NO
+- audit: ds YES (2026-12-14 r1) · ac YES (2026-12-14 r1) · gc NO
 
 ### harmoniccomponentsq-zero-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_zero_eq_zero
