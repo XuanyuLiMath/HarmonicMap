@@ -24,7 +24,9 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 * `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271);
 * `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410).
 
-All proofs are `sorry` at this stage. Definitions live in `HarmonicMap/Defs/`.
+The three proofs in this file are written in full and use only lemmas from the imported files.
+Some of those lemmas are still `sorry`, so `#print axioms main_n4` currently reports `sorryAx`.
+Definitions live in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory

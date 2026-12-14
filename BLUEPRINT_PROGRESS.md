@@ -322,6 +322,6 @@
 
 Phase 1 complete. Signatures + glue on disk, build green, every audit (incl. degeneracy) zero-BLOCKING, all glue
 compiled, only genuine-math leaves remain as `sorry` (73, exactly the `leaf` nodes), committed. Next: `/fill`.
-Open with the user (not gates): the stale "All proofs are `sorry` at this stage" module docstring in the frozen
-Statement.lean; the license choice; main.tex and CLAUDE.md stay untracked unless the user says otherwise.
+Statement.lean module docstring updated to the proved state (user-approved; statements untouched, build green).
+Open with the user (not gates): the license choice; main.tex and CLAUDE.md stay untracked unless the user says otherwise.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.
