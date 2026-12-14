@@ -67,7 +67,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | proven | 1 |
 | sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
 | sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
-| firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | pending | 0 |
+| firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | restated: needs [BorelSpace E] (apply after RoundHarmonics chain) | 1 |
 | continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | pending | 0 |
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
 | laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
@@ -84,9 +84,9 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | pending | 0 |
 | hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | pending | 0 |
 | sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | done-pending(evalpoly-homogeneous-zero-const) | 1 |
-| sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | pending | 0 |
-| harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | pending | 0 |
-| sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | pending | 0 |
+| sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | done-pending(upstream leaves) | 1 |
+| harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | done-pending(upstream leaves) | 1 |
+| sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | proven | 1 |
 | gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
 | exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | pending | 0 |
 | wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | pending | 0 |
@@ -113,6 +113,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `dca95ae` Calculus/HomExt.lean checkpoint: 6 leaves (homext-eqon-of-homogeneous … gradinner-homext-smul).
 - `3a1720b` Link/EqAll.lean checkpoint: 6 leaves (linktestfield-islinkvariation … sum-normsq-linktestfield-pointwise).
 - `68957b8` Sphere/Parseval.lean checkpoint: 4 leaves (sphericaleigenvalue-eq-imp … sphericalharmonic-zero-eq-span-one).
+- `af322bd` Sphere/Parseval.lean complete: +3 leaves (sphericalharmonic-one-eq-linear, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge).
 
 ## Log
 
@@ -139,6 +140,10 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
   the cache is positional and the parallel chains interleave differently on replay, so finished verify calls re-ran
   (stopped at once; only read-only verifiers had started, no file changed). Lesson: never resume this workflow
   from cache; relaunch with only the pending leaves. Full `lake build` run to refresh .olean files, then wave 2.
+- 2026-12-14: wave 2 launched (`wf_41521708-129`). RESTATEMENT on firstharmonic-apply: arbitrary `[MeasureSpace E]`
+  makes the integral identity false (non-Borel σ-algebra); fix = add `[BorelSpace E]`, to be applied when the
+  RoundHarmonics chain ends, with the agent's validated proof (scratchpad fill/firstharmonic-apply/probe2.lean).
+  Same defect found proactively in shifted-jacobi-hshift: fixed in `4473ef7` before its chain starts.
 
 ## RESUME POINTER
 
