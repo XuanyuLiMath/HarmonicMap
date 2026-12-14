@@ -387,7 +387,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - sketch: ∫gradInner(homExt W)(homExt Ku) = ∫gradInner(homExt Ku)(homExt W) (gradinner-comm) = −∫⟪Δ homExt(Ku), W⟫
   (sphere-green-identity, smoothness from contdiffon-homext-clm-comp) = ∫|∇u|²⟪Ku, W⟫ (laplacian-homext-clm-comp-link
   pointwise on S^d); integral_sub with integrability from continuity (the |∇u|² factor rewritten as gradInner(homExt u)(homExt u) by gradinner-self so continuouson-gradinner applies); real_inner_comm; sub_self.
-- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 r3) · ac YES (2026-12-14 r1) · gc NO
 
 ### shiftedjacobiform-zero-clm-comp-self
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_CLM_comp_self
@@ -854,7 +854,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   integral is 0 by definition). No integrability child is needed: case-split on CompleteSpace F (else
   integral_of_not_completeSpace) and on Integrable (else integral_undef); in the remaining case apply
   integral_eq_zero_of_forall_integral_inner_eq_zero (two auditors compiled this route from the sole child).
-- audit: ds NO · ac YES (2026-12-14 r1) · gc NO
+- audit: ds YES (2026-12-14 r3) · ac YES (2026-12-14 r1) · gc NO
 
 ### exists-radial-cutoff-pos
 - decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.exists_radial_cutoff_pos
