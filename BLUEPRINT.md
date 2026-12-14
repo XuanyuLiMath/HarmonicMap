@@ -443,3 +443,11 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: an inner-product-preserving L : ℝⁿ → ℝᵐ is toEuclideanLin M with MᵀM = 1 (REUSE gap item 7; Mathlib aids
   Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.isometryOfInner).
 - status: leaf · parents: [orthogonal-of-affine] · audit: ac NO
+
+#### Shared helpers
+
+### integrable-sphere-of-continuouson
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn_homExt
+- prose: a field on S^d with homExt continuous on {0}ᶜ is integrable for sphereMeasure (compact sphere, finite measure).
+  Declared by the orchestrator as a shared child for the wave-2 expansions (dedup across parallel agents).
+- status: leaf · parents: (to be wired by wave-2 expansions) · audit: ac NO

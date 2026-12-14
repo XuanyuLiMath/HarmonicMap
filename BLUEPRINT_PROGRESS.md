@@ -68,6 +68,7 @@
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
 - `de76ca8` Declare the top layers of the n = 4 proof tree; port polar integration.
 - `b5df9e5` Record the blueprint progress for the declared layers.
+- `bc942c3` Declare the eq:defect, eq:all, Green and rigidity subtrees for d = 3.
 
 ## RESUME POINTER
 
@@ -78,3 +79,7 @@ wf_d9307966-772/journal.jsonl`). On completion: save to `.blueprint/stageC-<node
 BLUEPRINT.md, commit. Then launch Stage C wave 2 on the new pending nodes: eq-all-sum-identity, sphere-pythagoras,
 energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, spectral-gap-scalar
 (+ any pending children from the last four). Then Stage D audits (Workflow) → Stage G glue sweep.
+UPDATE: wave 2a launched early (`wf_54d8640f-9ec`, script `.blueprint/wave2a.js`, concurrency 2) on spectral-gap-scalar
+and eq-all-sum-identity; shared leaf integrable-sphere-of-continuouson declared in Sphere/Measure.lean (build green).
+Wave 2b (sphere-pythagoras, energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero)
+waits for the firstharmonic-projection expansion (shared firstHarmonic formula/integrability helpers, dedup).

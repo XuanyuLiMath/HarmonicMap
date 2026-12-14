@@ -29,6 +29,15 @@ theorem vanish_of_integral_normSq_zero (d : ℕ) {F : Type*} [NormedAddCommGroup
     ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1, g ξ = 0 := by
   sorry
 
+/-- A field on `S^d` whose degree-0 extension is continuous off the origin is integrable for the
+normalized sphere measure (continuous on a compact space, finite measure). -/
+theorem integrable_sphere_of_continuousOn_homExt (d : ℕ) {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] (g : EuclideanSpace ℝ (Fin (d + 1)) → F)
+    (hg : ContinuousOn (homExt g) {0}ᶜ) :
+    Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
 /-- A smooth link `u : S^d → S^k` has `∫ ‖u‖² = 1` for the normalized measure. -/
 theorem sphere_integral_normSq_one (d k : ℕ)
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
