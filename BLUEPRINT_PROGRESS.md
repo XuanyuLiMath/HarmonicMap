@@ -122,9 +122,12 @@
 - `9905592`, `5b2c9a7` Progress record; glue tooling. `eb7916d` Per-vector Jacobi identity reduced.
 - `3f8af4a` Progress record. `4ec5624` Dirichlet Parseval and degree-0 component reduced.
 - `f39d12f`, `566fc4d` Progress records. `1f2035c` Degree-1 component reduced. `f796720` Orthogonality and density reduced.
+- `aedce7e` Progress record. `30f657d` Jacobi invariance and Rellich reduced.
 
 ## RESUME POINTER
 
+Iteration 17: wave 6a COMPLETE (invariance → expand/bilin-vanish/comp-self non-leaves + gradnormsq-sub,
+contdiffon-homext-clm-comp leaves; Rellich = glue) `30f657d`; 110 nodes, graph clean.
 Iteration 16. Waves 3b and 5a COMPLETE. Orthogonality → harmonicpoly-integral-orthogonal (pending, wave 7a) + L² inner
 leaf; density (route B: rebuild on the pin) → new def sphereRestrict + separates-points leaf + Fischer-membership leaf
 (sphere-restrict-tolp-mem-isup, TauCeti fischerEquiv port aid). Shared leaves declared ahead: laplacian-homext-harmonic-poly,
