@@ -6,13 +6,17 @@ import HarmonicMap.Defs.Link
 import HarmonicMap.Defs.RadialTest
 import HarmonicMap.Defs.GradInner
 import HarmonicMap.Defs.RoundHarmonics
+import HarmonicMap.Defs.LinkTestField
 import HarmonicMap.Port.Polar
 import HarmonicMap.Calculus.HomExt
 import HarmonicMap.Calculus.Harmonic
 import HarmonicMap.Calculus.GradInner
+import HarmonicMap.Calculus.Continuity
+import HarmonicMap.LinearAlgebra.Isometry
 import HarmonicMap.Analysis.RadialHardy
 import HarmonicMap.Sphere.Measure
 import HarmonicMap.Sphere.Moments
+import HarmonicMap.Sphere.Polar
 import HarmonicMap.Sphere.Green
 import HarmonicMap.Sphere.RoundHarmonics
 import HarmonicMap.Sphere.SpectralGap
@@ -22,5 +26,6 @@ import HarmonicMap.Link.Separation
 import HarmonicMap.Link.JacobiForm
 import HarmonicMap.Link.EqAll
 import HarmonicMap.Link.Defect
+import HarmonicMap.Link.AffineEnergy
 import HarmonicMap.Link.Rigidity
 import HarmonicMap.Statement

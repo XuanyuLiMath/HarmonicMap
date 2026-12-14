@@ -41,15 +41,40 @@
   energy-le-three-c-d3, second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
   radial-hardy-sharp.
 
+### 2026-12-14 — iteration 5 (Stage C wave 1: 6/10 expansions materialized)
+
+- Returned and saved (`.blueprint/stageC-*.json`): eq-affine-of-energy-le, energy-defect-ge, energy-le-three-c-d3,
+  orthogonal-of-affine, spectral-gap, sphere-green-identity. All decompose; parent glue scratch-elaborated for all but
+  spectral-gap (children elaborated, glue sketch only).
+- Orchestrator decisions:
+  - orthogonal-of-affine: on-disk statement FALSE for d = 0 (two-point S⁰ witness, see BLUEPRINT); added `hd : 1 ≤ d`.
+  - contdiffon-homext-residual merged into the general leaf contdiffon-homext-of-contdiffon (dedup).
+  - eq-all-sum-identity generalized from h = hShift d to arbitrary h (verified: the h-part is h·∑∫|W_α|² =
+    h(kc − (k−1)(B − S)) pointwise-summed, so the identity is exact for every h).
+  - firstharmonic-inner-residual-zero declared as a shared pending node (proposed by the energy-defect-ge expansion).
+  - Placement: new files Defs/LinkTestField (def linkTestField), Calculus/Continuity, Sphere/Polar (shared radial ×
+    angular splitter, general d), Link/AffineEnergy, LinearAlgebra/Isometry.
+  - Dedup re-checks: no Mathlib continuity lemma for Δ (grep Laplacian.lean, Harmonic/*); no project homExt scaling /
+    isometry-matrix lemmas (grep).
+- 26 new declarations materialized; `lake build` green (5824 jobs). First attempt hit transient olean read failures
+  (memory pressure with 4 agents compiling), then two genuine elaboration fixes (missing `open MeasureTheory`;
+  `Sphere/Polar` needed `Defs.Sphere` for the EuclideanSpace measure instance).
+- BLUEPRINT.md: 53 nodes; d3 subtree rewritten with rewired parents.
+- Still in flight in `wf_d9307966-772`: second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
+  radial-hardy-sharp.
+
 ## Commits
 
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
 - `de76ca8` Declare the top layers of the n = 4 proof tree; port polar integration.
+- `b5df9e5` Record the blueprint progress for the declared layers.
 
 ## RESUME POINTER
 
-Stage C in flight: Workflow `wf_d9307966-772` (script under
-`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/workflows/scripts/blueprint-stage-c-wave1-wf_d9307966-772.js`).
-On completion: save each expansion to `.blueprint/stageC-<node>.json`, sanity-check sketches, materialize new children
-+ defs into final files (per-batch `lake build`), update BLUEPRINT.md, commit, then expand any new pending nodes.
-If the run died, resume it with `resumeFromRunId`. Then Stage D audits (Workflow) → Stage G glue sweep.
+Stage C wave 1 partially integrated: 6/10 expansions materialized and built green (iteration 5). Workflow
+`wf_d9307966-772` still running for second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
+radial-hardy-sharp (journal under `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/
+wf_d9307966-772/journal.jsonl`). On completion: save to `.blueprint/stageC-<node>.json`, materialize, build, update
+BLUEPRINT.md, commit. Then launch Stage C wave 2 on the new pending nodes: eq-all-sum-identity, sphere-pythagoras,
+energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, spectral-gap-scalar
+(+ any pending children from the last four). Then Stage D audits (Workflow) → Stage G glue sweep.

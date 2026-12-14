@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.Defs.Sphere
 public import HarmonicMap.Defs.Calculus
+public import HarmonicMap.Calculus.GradInner
 
 /-!
 # The second spherical-harmonic eigenvalue gap
@@ -16,6 +17,18 @@ open scoped ContDiff RealInnerProductSpace
 @[expose] public section
 
 namespace HarmonicMap
+
+/-- Scalar spectral gap above the first spherical harmonics on `S^d`: a smooth real function
+orthogonal to constants and to linear forms has `∫ |∇g|² ≥ 2(d + 1) ∫ g²`. -/
+theorem spectral_gap_scalar (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
+    (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
+    (h0 : ∫ ξ, g ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0)
+    (h1 : ∀ a : EuclideanSpace ℝ (Fin (d + 1)),
+      ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • g ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0) :
+    2 * ((d : ℝ) + 1) * ∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      ≤ ∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
 
 /-- Spectral gap above the first spherical harmonics on `S^d`. -/
 theorem spectral_gap (d : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

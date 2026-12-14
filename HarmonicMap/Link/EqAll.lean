@@ -2,19 +2,55 @@ module
 
 public import HarmonicMap.Defs.Link
 public import HarmonicMap.Defs.RoundHarmonics
+public import HarmonicMap.Defs.LinkTestField
 
 /-!
-# The stability upper bound from `eq:all`, case `d = k = 3`
+# The stability upper bound from `eq:all`
 
-`main.tex` `lem:pairs` (lines 361–402) and `pr:low` (line 409): testing `H ≥ 0` on the fields
-`W_b = P b - K_b u` over an orthonormal target basis gives `E ≤ 3 c` with `c = 1 - ‖ū‖²`.
+`main.tex` `lem:pairs` (lines 361–402) and `pr:low` (line 409). For a smooth harmonic link
+`u : S^d → S^k` and an orthonormal target basis `(b_α)`, the fields `W_{b_α} = P b_α - K_{b_α} u`
+satisfy `eq:all`: `∑_α H_h(W_{b_α}) = k h c - (k - 2) E - h (k - 1) (B - ∫ ⟪ū, u⟫²)` with
+`c = 1 - ‖ū‖²`, `B = ‖ū‖²` (the paper's `B (1 - ν) = B - ∫ (ū·u)²`); the identity holds for every
+shift `h`. For `d = k = 3` (`h = 1`), stability gives `E ≤ 3 c`.
 -/
 
-open MeasureTheory
+open MeasureTheory Metric
+open scoped RealInnerProductSpace
 
 @[expose] public section
 
 namespace HarmonicMap
+
+/-- The paired fields `W_b` are admissible link variations. -/
+theorem linkTestField_isLinkVariation {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
+    IsLinkVariation u (linkTestField u b) := by
+  sorry
+
+/-- `eq:all` (general `d`, `k`, shift `h`): the sum of the shifted Jacobi forms of the paired
+fields over an orthonormal target basis. -/
+theorem shiftedJacobiForm_sum_orthonormalBasis {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (h : ℝ)
+    (b : OrthonormalBasis (Fin (k + 1)) ℝ (EuclideanSpace ℝ (Fin (k + 1)))) :
+    ∑ α, shiftedJacobiForm h u (linkTestField u (b α))
+      = (k : ℝ) * h * (1 - ‖sphereAverage u‖ ^ 2)
+        - ((k : ℝ) - 2)
+            * (∫ ξ, gradNormSq (homExt u) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        - h * ((k : ℝ) - 1)
+            * (‖sphereAverage u‖ ^ 2
+               - ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
+                   ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
+  sorry
+
+/-- Cauchy–Schwarz: `∫ ⟪ū, u⟫² ≤ ‖ū‖²` for a sphere-valued link. -/
+theorem sphere_integral_inner_average_sq_le {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) :
+    ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      ≤ ‖sphereAverage u‖ ^ 2 := by
+  sorry
 
 /-- `eq:all` for `d = k = 3`: `E ≤ 3 (1 - ‖ū‖²)`. -/
 theorem energy_le_three_c_d3 (u : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4))

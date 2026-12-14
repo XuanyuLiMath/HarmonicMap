@@ -2,6 +2,10 @@ module
 
 public import HarmonicMap.Defs.RoundHarmonics
 public import HarmonicMap.Defs.Calculus
+public import HarmonicMap.Calculus.HomExt
+public import HarmonicMap.Sphere.Measure
+public import HarmonicMap.Sphere.RoundHarmonics
+public import HarmonicMap.Sphere.SpectralGap
 
 /-!
 # The energy defect (`eq:defect`)
@@ -18,6 +22,17 @@ open scoped ContDiff
 @[expose] public section
 
 namespace HarmonicMap
+
+/-- Orthogonal energy split `E = d ∫ ‖v‖² + ∫ |∇w|²` for `u = ū + v + w`. -/
+theorem energy_split_firstHarmonic (d : ℕ) {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → F) (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) :
+    ∫ ξ, gradNormSq (homExt u) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (d : ℝ) * (∫ ξ, ‖firstHarmonic u ξ‖ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) +
+        ∫ ξ, gradNormSq (homExt (fun η => u η - sphereAverage u - firstHarmonic u η)) ξ
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
 
 /-- `eq:defect`: `(d + 2) ∫ ‖u - ū - v‖² ≤ E - d (∫ ‖u‖² - ‖ū‖²)`. -/
 theorem energy_defect_ge (d : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

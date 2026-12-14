@@ -1,6 +1,6 @@
 module
 
-public import HarmonicMap.Defs.Calculus
+public import HarmonicMap.Defs.GradInner
 
 /-!
 # Calculus of degree-0 homogeneous extensions
@@ -11,7 +11,7 @@ degree 0), and the `r⁻²` scaling of `|∇ homExt W|²`. Stated for general in
 reuse in all dimensions.
 -/
 
-open scoped ContDiff
+open scoped ContDiff Laplacian
 
 @[expose] public section
 
@@ -37,6 +37,34 @@ theorem gradNormSq_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductS
     {W : E → F} (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E}
     (hx : x ≠ 0) :
     gradNormSq (homExt W) (r • x) = (r ^ 2)⁻¹ * gradNormSq (homExt W) x := by
+  sorry
+
+/-- The degree-0 extension of a map smooth off the origin is smooth off the origin. -/
+theorem contDiffOn_homExt_of_contDiffOn {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {g : E → F} (hg : ContDiffOn ℝ ∞ g ({0}ᶜ : Set E)) :
+    ContDiffOn ℝ ∞ (homExt g) ({0}ᶜ : Set E) := by
+  sorry
+
+/-- `homExt U` is positively homogeneous of degree `0`. -/
+theorem homExt_smul_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (U : E → F) {r : ℝ} (hr : 0 < r)
+    (x : E) : homExt U (r • x) = homExt U x := by
+  sorry
+
+/-- `⟨∇ homExt f, ∇ homExt g⟩(r x) = r⁻² ⟨∇ homExt f, ∇ homExt g⟩(x)` for `r > 0`, `x ≠ 0`. -/
+theorem gradInner_homExt_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {f g : E → F} (hf : ContDiffOn ℝ ∞ (homExt f) ({0}ᶜ : Set E))
+    (hg : ContDiffOn ℝ ∞ (homExt g) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E} (hx : x ≠ 0) :
+    gradInner (homExt f) (homExt g) (r • x) = (r ^ 2)⁻¹ * gradInner (homExt f) (homExt g) x := by
+  sorry
+
+/-- `Δ (homExt f) (r x) = r⁻² Δ (homExt f) x` for `r > 0`, `x ≠ 0` (degree `-2`). -/
+theorem laplacian_homExt_smul {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {f : E → F} (hf : ContDiffOn ℝ ∞ (homExt f) ({0}ᶜ : Set E)) {r : ℝ} (hr : 0 < r) {x : E}
+    (hx : x ≠ 0) : Δ (homExt f) (r • x) = (r ^ 2)⁻¹ • Δ (homExt f) x := by
   sorry
 
 end HarmonicMap
