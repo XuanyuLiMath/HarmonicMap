@@ -118,7 +118,21 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
   (chain order: HomExt, GradInner, EqAll, Measure, Parseval, Port, RoundHarmonics, Green, RadialHardy, Defect, L2Parseval,
   AffineEnergy, Polar, Separation, JacobiForm, Continuity, Moments, Defs/Harmonics, RadialTest, Harmonic, Isometry).
 
+- 2026-12-14: PAUSED (usage limit). Workflow `wf_9107dc89-176` stopped mid-run. Committed: Sphere/Measure (7),
+  Calculus/GradInner (8), Port/RadialHardySharp (1). Verified PASS but uncommitted (files still mid-chain):
+  HomExt: homext-eqon-of-homogeneous, fderiv-homext-radial-zero, gradnormsq-homext-smul,
+  contdiffon-homext-of-contdiffon, homext-smul-eq, gradinner-homext-smul; EqAll: linktestfield-islinkvariation,
+  contdiffon-homext-proj, gradnormsq-homext-proj, normsq-proj-unit, sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis
+  (TRANSIT); Parseval: sphericaleigenvalue-eq-imp, sphere-restrict-separates-points, sphere-restrict-tolp-mem-isup
+  (TRANSIT), sphericalharmonic-zero-eq-span-one (TRANSIT). In flight when stopped (unverified, possibly partial edits):
+  sum-normsq-linktestfield-pointwise (fill returned PROVEN, verify not run) and the then-current leaves of the
+  HomExt / Parseval / RoundHarmonics / Green chains.
+
 ## RESUME POINTER
 
-Stage 2 wave 1 RUNNING: `wf_9107dc89-176`. Commit each file when its `fileaudit:` result lands. On resume: run the Stage 1
-sorry grep + the frozen-signature check on every dirty file, then read the workflow journal for per-leaf verdicts.
+Stage 2 wave 1 PAUSED. Dirty files may hold partial edits from agents killed mid-run. On resume: (1) for each dirty file
+run `sh .blueprint/filecheck.sh <file>`; any leaf whose body is non-sorry but fails (errors, warnings, sorry inside)
+→ restore that body to `sorry` (git show HEAD) before resuming; (2) resume with
+`Workflow({scriptPath: ".blueprint/fill.js", resumeFromRunId: "wf_9107dc89-176"})` (same args), which replays the
+finished agents from cache; (3) re-arm the journal watcher (`scratchpad/fill/watch.sh wf_9107dc89-176 0`) and commit
+each file when its `fileaudit:` result lands. Then the full `lake build`, Stage 3 audit.
