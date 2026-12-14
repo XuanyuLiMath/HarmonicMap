@@ -107,10 +107,30 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Analysis/RadialHardy.lean:HarmonicMap.exists_radialHardy_sharp
 - prose: for every d and c > hShift d: ∃ smooth compactly supported η, vanishing near 0, with 0 < ∫ r^d r⁻² η² and
   ∫ r^d η'² < c ∫ r^d r⁻² η² (l.267–271).
-- status: pending (Stage C: d ≥ 2 via TauCeti port, d < 2 own) · parents: [link-of-homogeneous]
-- citation (port, d ≥ 2): TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 :
-  TauCeti/Analysis/Calculus/Hardy/Radial/Sharp.lean:126 exists_smooth_radialHardy_weighted_lt (m = d − 2)
-- audit: cv NO · ds NO · ac NO · gc NO
+- status: pending (non-leaf) · parents: [link-of-homogeneous]
+- children: [radialhardy-weighted-port, radialhardy-sharp-low]
+- sketch: cases d < 2 (radialhardy-sharp-low, identical conclusion) / 2 ≤ d: radialhardy-weighted-port at m = d − 2
+  (((d−2)+1)/2)² = hShift d via Nat.cast_sub + ring); rewrite r^(d−2+2) = r^d and r^d(r²)⁻¹ = r^(d−2) on Ioi 0
+  (setIntegral_congr_fun); positivity of the mass from 0 ≤ ∫ r^d f'² < c·mass and c > hShift d ≥ 0.
+  (Stage C: glue scratch-elaborated.) Scope note: the expansion offered "add 2 ≤ d"; rejected — link_of_homogeneous
+  keeps all d (user decision 2026-12-13), so the d ∈ {0,1} leaf is required.
+- audit: cv n/a · ds NO · ac NO · gc NO
+
+### radialhardy-weighted-port
+- decl: HarmonicMap/Port/RadialHardySharp.lean:HarmonicMap.exists_smooth_radialHardy_weighted_lt
+- prose: m : ℕ, c > ((m+1)/2)² ⇒ ∃ smooth compactly supported f vanishing near 0 with ∫ r^(m+2) f'² < c ∫ r^m f².
+- status: leaf (PORT: statement verbatim, proof to be copied-with-adaptation in /fill)
+- citation (port): TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 :
+  TauCeti/Analysis/Calculus/Hardy/Radial/Sharp.lean:126 exists_smooth_radialHardy_weighted_lt (Apache-2.0; statement
+  re-verified verbatim against the local snapshot 2026-12-14). Port unit: + private radialLogProfile helpers,
+  Hardy/Radial/Basic.lean radialHardy_weighted_remainder, MeasureTheory/Integral/Dilation.lean integral_deriv_sq_comp_div.
+- parents: [radial-hardy-sharp] · audit: cv NO · ac NO
+
+### radialhardy-sharp-low
+- decl: HarmonicMap/Analysis/RadialHardy.lean:HarmonicMap.exists_radialHardy_sharp_of_lt_two
+- prose: the d ∈ {0,1} cases (negative-power mass weight r^{d−2}): log substitution r = eᵗ, η = r^{−(d−1)/2} g(log r),
+  g a dilated bump; quotient → ((d−1)/2)² (l.267).
+- status: leaf · parents: [radial-hardy-sharp] · audit: ac NO
 
 ### septestfield-admissible
 - decl: HarmonicMap/Link/RadialTest.lean:HarmonicMap.sepTestField_isAdmissibleVariation
@@ -134,12 +154,27 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradnormsq-septestfield
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.gradNormSq_sepTestField_apply
 - prose: |∇(η(‖x‖) homExt W)|²(x) = η'(‖x‖)²‖homExt W x‖² + η(‖x‖)²|∇ homExt W|²(x) for x ≠ 0 (cross term vanishes).
-- status: pending (Stage C) · parents: [second-variation-separation] · children (tentative): [fderiv-homext-radial-zero]
+- status: pending (non-leaf) · parents: [second-variation-separation]
+- children: [gradnormsq-smul-apply, gradient-comp-norm, fderiv-homext-radial-zero]
+- sketch: φ := η ∘ ‖·‖, G := homExt W (sepTestField η W = φ • G by rfl). gradnormsq-smul-apply expands |∇(φG)|²;
+  gradient-comp-norm gives ∇φ(x) = η'(‖x‖)‖x‖⁻¹x, so ‖∇φ‖² = η'(‖x‖)² and the cross term is a multiple of
+  D(homExt W)(x) x = 0 (fderiv-homext-radial-zero). (Stage C: glue scratch-elaborated.)
+- audit: ds NO · ac NO · gc NO
+
+### gradnormsq-smul-apply
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_smul_apply
+- prose: Leibniz rule |∇(φG)|² = ‖∇φ‖²‖G‖² + 2φ⟪G, DG(∇φ)⟫ + φ²|∇G|² at a point of differentiability.
+- status: leaf · parents: [gradnormsq-septestfield] · audit: ac NO
+
+### gradient-comp-norm
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradient_comp_norm
+- prose: ∇(η ∘ ‖·‖)(x) = η'(‖x‖)·‖x‖⁻¹x for x ≠ 0 (Mathlib fderiv_norm_sq_apply + chain rule).
+- status: leaf · parents: [gradnormsq-septestfield] · audit: ac NO
 
 ### fderiv-homext-radial-zero
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.fderiv_homExt_apply_self_eq_zero
 - prose: D(homExt W)(x) x = 0 for x ≠ 0 (Euler in degree 0; Mathlib HasFDerivAt.apply_self_eq_smul_of_eventuallyEq).
-- status: leaf · parents: [gradnormsq-septestfield] · audit: ac NO
+- status: leaf · parents: [gradnormsq-septestfield] · audit: ac NO (also usable by the leaf gradinner-homext-cutoff)
 
 ### gradnormsq-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_homExt_smul

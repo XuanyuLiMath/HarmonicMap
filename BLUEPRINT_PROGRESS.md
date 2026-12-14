@@ -63,18 +63,31 @@
 - Still in flight in `wf_d9307966-772`: second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
   radial-hardy-sharp.
 
+### 2026-12-14 — iteration 6 (Stage C wave 1: 8/10 materialized; wave 2a running)
+
+- Returned: gradnormsq-septestfield (decompose: gradnormsq-smul-apply, gradient-comp-norm, existing
+  fderiv-homext-radial-zero; glue elaborated), radial-hardy-sharp (decompose: TauCeti port leaf
+  radialhardy-weighted-port at m = d − 2 + own leaf radialhardy-sharp-low for d ∈ {0,1}; glue elaborated).
+- Expansion's scope option "add 2 ≤ d to radial-hardy-sharp" rejected: link_of_homogeneous keeps all d (user decision).
+- TauCeti statement re-verified verbatim (Sharp.lean:126) and declared as a port leaf in the new file
+  `HarmonicMap/Port/RadialHardySharp.lean` with attribution header (proof to be ported in /fill).
+- Build green (5848 jobs) after one import fix (Lebesgue measure instance via IntegralEqImproper).
+- Wave 2a (`wf_54d8640f-9ec`, spectral-gap-scalar + eq-all-sum-identity) running; wave 1 still running
+  second-variation-separation, firstharmonic-projection.
+
 ## Commits
 
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
 - `de76ca8` Declare the top layers of the n = 4 proof tree; port polar integration.
 - `b5df9e5` Record the blueprint progress for the declared layers.
 - `bc942c3` Declare the eq:defect, eq:all, Green and rigidity subtrees for d = 3.
+- `28cd845` Declare integrability of continuous fields on the sphere as a shared leaf.
 
 ## RESUME POINTER
 
-Stage C wave 1 partially integrated: 6/10 expansions materialized and built green (iteration 5). Workflow
-`wf_d9307966-772` still running for second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
-radial-hardy-sharp (journal under `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/
+Stage C wave 1 partially integrated: 8/10 expansions materialized and built green (iteration 6). Workflow
+`wf_d9307966-772` still running for second-variation-separation and firstharmonic-projection
+(journal under `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/
 wf_d9307966-772/journal.jsonl`). On completion: save to `.blueprint/stageC-<node>.json`, materialize, build, update
 BLUEPRINT.md, commit. Then launch Stage C wave 2 on the new pending nodes: eq-all-sum-identity, sphere-pythagoras,
 energy-split-firstharmonic, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, spectral-gap-scalar

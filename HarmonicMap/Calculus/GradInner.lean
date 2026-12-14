@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.GradInner
+public import Mathlib.Analysis.Calculus.Gradient.Basic
 
 /-!
 # Polarization of `gradNormSq`
@@ -29,6 +30,25 @@ theorem gradNormSq_homExt_eq_sum_inner {E : Type*} [NormedAddCommGroup E]
     (g : E → F) (x : E) (hx : DifferentiableAt ℝ (homExt g) x) :
     gradNormSq (homExt g) x
       = ∑ i, gradNormSq (homExt (fun y => ⟪g y, stdOrthonormalBasis ℝ F i⟫)) x := by
+  sorry
+
+/-- Leibniz rule for `gradNormSq` of a scalar times a vector field:
+`|∇(φG)|² = ‖∇φ‖²‖G‖² + 2 φ ⟪G, DG(∇φ)⟫ + φ² |∇G|²`. -/
+theorem gradNormSq_smul_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (φ : E → ℝ) (G : E → F) {x : E}
+    (hφ : DifferentiableAt ℝ φ x) (hG : DifferentiableAt ℝ G x) :
+    gradNormSq (fun y => φ y • G y) x =
+      ‖gradient φ x‖ ^ 2 * ‖G x‖ ^ 2
+        + 2 * φ x * ⟪G x, fderiv ℝ G x (gradient φ x)⟫
+        + φ x ^ 2 * gradNormSq G x := by
+  sorry
+
+/-- The gradient of a radial function: `∇(η ∘ ‖·‖)(x) = η'(‖x‖) · x / ‖x‖` for `x ≠ 0`. -/
+theorem gradient_comp_norm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] (η : ℝ → ℝ) {x : E} (hx : x ≠ 0)
+    (hη : DifferentiableAt ℝ η ‖x‖) :
+    gradient (fun y => η ‖y‖) x = deriv η ‖x‖ • (‖x‖⁻¹ • x) := by
   sorry
 
 end HarmonicMap

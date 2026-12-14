@@ -4,6 +4,7 @@ public import HarmonicMap.Defs.RadialTest
 public import HarmonicMap.Defs.TangentMap
 public import HarmonicMap.Defs.Link
 public import HarmonicMap.Calculus.HomExt
+public import HarmonicMap.Calculus.GradInner
 public import HarmonicMap.Port.Polar
 
 /-!

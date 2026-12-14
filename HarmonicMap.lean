@@ -8,6 +8,7 @@ import HarmonicMap.Defs.GradInner
 import HarmonicMap.Defs.RoundHarmonics
 import HarmonicMap.Defs.LinkTestField
 import HarmonicMap.Port.Polar
+import HarmonicMap.Port.RadialHardySharp
 import HarmonicMap.Calculus.HomExt
 import HarmonicMap.Calculus.Harmonic
 import HarmonicMap.Calculus.GradInner
