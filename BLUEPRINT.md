@@ -524,7 +524,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: leaf · parents: [spectral-gap-scalar] · audit: ac NO
+- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval] · audit: ac NO
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -532,8 +532,49 @@ Format per node: decl · status · citation · parents · children · sketch (no
   and L² completeness of spherical harmonics (TauCeti port or Stone–Weierstrass + Fischer), assembled as IsHilbertSum.
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:511
   eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero (finite Borel measure; fits sphereMeasure).
-- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar]
+- children: [memlp-sphere-of-continuouson, sphericalharmonic-orthogonal, sphericalharmonic-dense,
+  spherical-harmonic-finitedimensional, norm-sq-tolp-integral, hassum-norm-sq-orthogonalprojection]
+- sketch: f := toLp of g|_S (memlp-sphere-of-continuouson); ‖Π_j g‖² = ‖orthogonalProjectionOnto f‖² (unfold the dite);
+  ∫g² = ‖f‖² (norm-sq-tolp-integral); hassum-norm-sq-orthogonalprojection with the orthogonal family
+  (sphericalharmonic-orthogonal), dense span (sphericalharmonic-dense), completeness of each piece
+  (spherical-harmonic-finitedimensional). (Wave 3b: glue elaborated, needs maxHeartbeats 1000000 for Lp instance search.)
 - audit: ds NO · ac NO · gc NO
+
+### memlp-sphere-of-continuouson
+- decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
+- prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
+- status: leaf · parents: [sphere-l2-parseval] · audit: ac NO
+
+### sphericalharmonic-orthogonal
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
+- prose: OrthogonalFamily of the degree-j harmonic subspaces: eigenvalue bridge Δ(homExt P) = −λ_j P on S^d + symmetric
+  extrinsic Green ⇒ (λ_i − λ_j)⟪Y_i,Y_j⟫ = 0; the only coincidence λ_i = λ_j, i ≠ j is d = 0, {i,j} = {0,1}
+  (handled by ∫⟪ξ,a⟫ = 0).
+- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval]
+- audit: ds NO · ac NO · gc NO
+
+### sphericalharmonic-dense
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_iSup_dense
+- prose: (⨆_j Π_j).topologicalClosure = ⊤ in L²(S^d). Recommended route (expansion agent): rebuild on the pin —
+  Stone–Weierstrass (polynomialFunctions_closure_eq_top' / subalgebra form) dense in C(S), ContinuousMap.toLp_denseRange
+  dense in L², and the Fischer decomposition P = H + |x|²Q (|x|² = 1 on S) to write polynomial restrictions as sums of
+  harmonic restrictions — porting only the Fischer leaf from TauCeti RingTheory/MvPolynomial/Harmonic.lean if needed.
+- port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:499
+  topologicalClosure_iSup_map_toLp_harmonicSphereRestriction; RingTheory/MvPolynomial/Harmonic.lean fischerEquiv.
+- status: pending (Stage C wave 5) · parents: [sphere-l2-parseval]
+- audit: ds NO · ac NO · gc NO
+
+### norm-sq-tolp-integral
+- decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.norm_sq_toLp_eq_integral
+- prose: ‖toLp f‖² = ∫‖f‖² (L2.inner_def, MemLp.coeFn_toLp).
+- status: leaf · parents: [sphere-l2-parseval] · audit: ac NO
+
+### hassum-norm-sq-orthogonalprojection
+- decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto
+- prose: orthogonal family of complete subspaces with dense span ⇒ HasSum ‖Π_i x‖² ‖x‖² (IsHilbertSum.mkInternal,
+  linearIsometryEquiv, lp.hasSum_norm).
+- status: leaf · parents: [sphere-l2-parseval] · audit: ac NO
 
 ### sphere-dirichlet-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_parseval

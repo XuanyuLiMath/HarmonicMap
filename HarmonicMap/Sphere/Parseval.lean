@@ -2,6 +2,8 @@ module
 
 public import HarmonicMap.Defs.Harmonics
 public import HarmonicMap.Defs.Calculus
+public import HarmonicMap.Sphere.Measure
+public import HarmonicMap.Analysis.L2Parseval
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 
@@ -20,6 +22,17 @@ open scoped ContDiff RealInnerProductSpace
 @[expose] public section
 
 namespace HarmonicMap
+
+/-- Spherical harmonics of distinct degrees are `L²`-orthogonal. -/
+theorem sphericalHarmonic_orthogonalFamily (d : ℕ) :
+    OrthogonalFamily ℝ (fun j => sphericalHarmonic d j)
+      (fun j => (sphericalHarmonic d j).subtypeₗᵢ) := by
+  sorry
+
+/-- Completeness of spherical harmonics: their span is dense in `L²(S^d)`. -/
+theorem sphericalHarmonic_iSup_dense (d : ℕ) :
+    (⨆ j, sphericalHarmonic d j).topologicalClosure = ⊤ := by
+  sorry
 
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)

@@ -54,6 +54,14 @@ theorem integrable_sphere_of_continuousOn_homExt (d : ℕ) {F : Type*} [NormedAd
       (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
   sorry
 
+/-- The restriction to `S^d` of a scalar field whose degree-0 extension is continuous off the
+origin is in `L²` of the normalized sphere measure. -/
+theorem memLp_sphere_of_continuousOn_homExt (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
+    (hg : ContinuousOn (homExt g) {0}ᶜ) :
+    MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
 /-- A smooth link `u : S^d → S^k` has `∫ ‖u‖² = 1` for the normalized measure. -/
 theorem sphere_integral_normSq_one (d k : ℕ)
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))

@@ -16,6 +16,7 @@ import HarmonicMap.Calculus.GradInner
 import HarmonicMap.Calculus.Continuity
 import HarmonicMap.LinearAlgebra.Isometry
 import HarmonicMap.Analysis.RadialHardy
+import HarmonicMap.Analysis.L2Parseval
 import HarmonicMap.Sphere.Measure
 import HarmonicMap.Sphere.Moments
 import HarmonicMap.Sphere.Polar
