@@ -515,7 +515,31 @@ theorem sphericalHarmonic_one_eq (d : ℕ) :
             ∃ a : EuclideanSpace ℝ (Fin (d + 1)),
               φ =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
                 fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ } := by
-  sorry
+  rw [sphericalHarmonic]
+  apply Submodule.span_eq_span
+  · -- A harmonic degree-`1` restriction is a.e. a linear form `⟪ξ, a⟫`.
+    intro φ hφ
+    obtain ⟨P, hP, -, hae⟩ := hφ
+    obtain ⟨a, ha⟩ := evalPoly_homogeneous_one_linear d P hP
+    refine Submodule.subset_span ⟨a, hae.trans ?_⟩
+    filter_upwards with ξ
+    exact ha (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+  · -- Each linear form `⟪ξ, a⟫` is a harmonic degree-`1` restriction (take `P = ∑ aᵢ Xᵢ`).
+    intro φ hφ
+    obtain ⟨a, ha⟩ := hφ
+    have hP : (∑ i, MvPolynomial.C (a i) * MvPolynomial.X i :
+        MvPolynomial (Fin (d + 1)) ℝ).IsHomogeneous 1 :=
+      MvPolynomial.IsHomogeneous.sum Finset.univ _ 1
+        (fun i _ => MvPolynomial.isHomogeneous_C_mul_X (a i) i)
+    refine Submodule.subset_span ⟨∑ i, MvPolynomial.C (a i) * MvPolynomial.X i, hP, ?_, ?_⟩
+    · -- Degree-`1` polynomials are automatically harmonic (`Δ P = 0`).
+      rw [← mvLaplacian_apply]
+      exact mvLaplacian_eq_zero_of_isHomogeneous_le_one hP le_rfl
+    · -- `eval (ξ ·) (∑ aᵢ Xᵢ) = ∑ aᵢ ξᵢ = ⟪ξ, a⟫`.
+      refine ha.trans (Filter.Eventually.of_forall fun ξ => ?_)
+      simp only [PiLp.inner_apply, MvPolynomial.eval_sum, MvPolynomial.eval_mul,
+        MvPolynomial.eval_C, MvPolynomial.eval_X, Real.inner_apply]
+      exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
@@ -769,11 +793,20 @@ theorem harmonicComponentSq_one_eq_zero (d : ℕ) (g : EuclideanSpace ℝ (Fin (
 /-- Component energies are nonnegative. -/
 theorem harmonicComponentSq_nonneg (d j : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ) :
     0 ≤ harmonicComponentSq d j g := by
-  sorry
+  -- The energy is either a squared norm (nonnegative) or `0`.
+  unfold harmonicComponentSq
+  split_ifs with h
+  · exact sq_nonneg _
+  · exact le_refl 0
 
 /-- `λ_j ≥ λ₂ = 2(d + 1)` for `j ≥ 2`. -/
 theorem sphericalEigenvalue_ge (d : ℕ) {j : ℕ} (hj : 2 ≤ j) :
     2 * ((d : ℝ) + 1) ≤ sphericalEigenvalue d j := by
-  sorry
+  -- `λ_j − 2(d + 1) = j(j + d − 1) − 2(d + 1) = (j − 2)(j + d + 1) ≥ 0` for `j ≥ 2`.
+  unfold sphericalEigenvalue
+  have hjR : (2 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj
+  have hdR : (0 : ℝ) ≤ (d : ℝ) := by positivity
+  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ (j : ℝ) - 2)
+    (by linarith : (0 : ℝ) ≤ (j : ℝ) + (d : ℝ) + 1), hjR, hdR]
 
 end HarmonicMap
