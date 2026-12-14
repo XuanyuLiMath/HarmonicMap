@@ -217,7 +217,7 @@ Stage C COMPLETE (112 nodes). Stage D: round 1 (1 BLOCKING, fixed `519c1fc`), ro
 subtree-level D.3a sweep (2 BLOCKING: spectral-gap fixed `9af4fb3`, sphere-integral-laplacian-zero refuted by a compiled
 proof) are COMPLETE. In flight: round 3 `wf_6f73d402-b6a` (D.2 ×2 on jacobiform-zero-clm-bilin-vanish and
 sphere-integral-laplacian-zero) and round 4 `wf_204260be-2c4` (D.2 ×2 + D.3a on spectral-gap).
-Next: (1) when rounds 3–4 or the sweep return → verify witnesses, fix any BLOCKING (then round 4 on changed nodes + consumers), record
+Next: (1) when rounds 3–4 return → verify witnesses, fix any BLOCKING (then round 5 on changed nodes + consumers), record
 verdicts with `awk -v node=ID -v field=ds|ac|cv|gc -v val="YES (date rN)" -f .blueprint/setaudit.awk`; roll-up via
 `sh <scratch>/wf/rollup.sh <run-ids>`, per-mode aggregation from the workflow's task output file (`.result.results`).
 (2) (done) D.3a sweep. Any later omission finding becomes a node (Stage C) and dirties its
