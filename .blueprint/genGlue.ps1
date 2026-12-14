@@ -29,7 +29,10 @@ function File-Of($d) { if ($d -match '^([^:]+):') { $Matches[1] } else { 'n/a' }
 $groups = [ordered]@{}
 foreach ($id in $glue) { $n = $nodes[$id]; $f = File-Of $n.decl; if (-not $groups.Contains($f)) { $groups[$f] = New-Object System.Collections.ArrayList }
   $kids = @($n.children | ForEach-Object { [ordered]@{ id = $_; decl = $(if ($nodes.Contains($_)) { $nodes[$_].decl } else { '?' }) } })
-  [void]$groups[$f].Add([ordered]@{ id = $id; decl = $n.decl; sketch = $n.sketch; children = $kids }) }
+  $short = ($n.decl -split ':')[-1] -replace '^.*\.', ''
+  $hintPath = Join-Path $root ".blueprint/hints/$short.lean"
+  $hint = $(if (Test-Path $hintPath) { $hintPath } else { '' })
+  [void]$groups[$f].Add([ordered]@{ id = $id; decl = $n.decl; sketch = $n.sketch; children = $kids; hint = $hint }) }
 $context = 'PROJECT: Lean 4 project at D:\27621\lean\HarmonicMap (Windows; Git Bash + PowerShell; no python). Lean v4.36.0, Mathlib v4.36.0 (fc4f59e5) at .lake/packages/mathlib. BLUEPRINT.md indexes the proof tree of the smooth th:main, n = 4 (main.tex is the source of truth). Statement.lean statements and the Defs/* definitions are FROZEN (you may add imports and write proof bodies, never change a statement). Conventions: Mathlib Δ; gradNormSq = Σᵢ‖Df eᵢ‖²; homExt u x = u(‖x‖⁻¹•x); C^∞ = ContDiff ℝ ∞ (open scoped ContDiff); sphereMeasure normalized; [FiniteDimensional ℝ F] for F-valued integrals.'
 $obj = [ordered]@{ concurrency = $Concurrency; context = $context; groups = @($groups.Keys | ForEach-Object { [ordered]@{ file = $_; nodes = @($groups[$_]) } }) }
 $json = $obj | ConvertTo-Json -Depth 8
