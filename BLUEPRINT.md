@@ -184,7 +184,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### shifted-jacobi-hshift
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_hShift_eq
 - prose: H = Q + h‖W‖²_{L²} for smooth u, W (l.287), including integrability on the compact sphere.
-- status: leaf · parents: [link-of-homogeneous] · audit: ac NO
+- status: leaf · parents: [link-of-homogeneous, eq-all-sum-identity] · audit: ac NO
 
 ### gradnormsq-septestfield
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.gradNormSq_sepTestField_apply
@@ -304,7 +304,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### linktestfield-islinkvariation
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.linkTestField_isLinkVariation
 - prose: W_b = linkTestField u b is a link variation: homExt W_b smooth off 0, ⟪u ξ, W_b ξ⟫ = 0 on S^d (lem:pairs l.362–369).
-- status: leaf · parents: [energy-le-three-c-d3] · audit: ac NO
+- status: leaf · parents: [energy-le-three-c-d3, eq-all-sum-identity] · audit: ac NO
 
 ### eq-all-sum-identity
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_sum_orthonormalBasis
@@ -312,7 +312,26 @@ Format per node: decl · status · citation · parents · children · sketch (no
   c = 1 − B, B = ‖ū‖², S = ∫⟪ū,u⟫² (the paper's B(1−ν) = B − S). The h-part is h·∑∫|W_α|² = h(k c − (k−1)(B − S))
   (pointwise ∑|Pb_α|² = k, ∑⟪Pb_α,K u⟫ = k⟪ū,u⟫, ∑|K_{b_α}u|² = B + (k−1)⟪ū,u⟫²), so stating it for every h is exact;
   the orchestrator generalized hShift d → h (2026-12-14).
-- status: pending (Stage C wave 2) · parents: [energy-le-three-c-d3]
+- status: pending (non-leaf) · parents: [energy-le-three-c-d3]
+- children: [shifted-jacobi-hshift, linktestfield-islinkvariation, shiftedjacobiform-zero-sum-orthonormalbasis,
+  sum-integral-normsq-linktestfield-orthonormalbasis]
+- sketch: per α, shifted-jacobi-hshift (smoothness of W_α from linktestfield-islinkvariation .1) gives H_h(W_α) =
+  Q(W_α) + h∫‖W_α‖²; sum (Finset.sum_add_distrib, Finset.mul_sum); the two sum children give −(k−2)E and
+  k(1−B) − (k−1)(B−S); ring. (Stage C wave 2a: glue scratch-elaborated; generalization to arbitrary h re-derived exact.)
+- audit: ds NO · ac NO · gc NO
+
+### shiftedjacobiform-zero-sum-orthonormalbasis
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_zero_sum_orthonormalBasis
+- prose: ∑_α Q(W_{b_α}) = −(k−2)E for a harmonic link (l.380–385): Q(V − K∘u) = Q(V) for a constant CLM K
+  (−Δ(Ku) = |∇u|²Ku + Green); Rellich ∫|∇y|² = ∫|∇u|²y², y = ⟪b,u⟫; Q(Pb) = 3∫|∇u|²y² − E; ∑_α y_α² = 1.
+- status: pending (Stage C wave 3) · parents: [eq-all-sum-identity]
+- audit: ds NO · ac NO · gc NO
+
+### sum-integral-normsq-linktestfield-orthonormalbasis
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_normSq_linkTestField_orthonormalBasis
+- prose: ∑_α ∫‖W_α‖² = k(1−B) − (k−1)(B−S) (no harmonicity): pointwise ∑‖W_α‖² = k − 2k⟪ū,u⟫ + B + (k−1)⟪ū,u⟫²
+  (Parseval over the ONB, ‖u‖ = 1), then ∫1 = 1, ∫⟪ū,u⟫ = B, ∫⟪ū,u⟫² = S.
+- status: pending (Stage C wave 3) · parents: [eq-all-sum-identity]
 - audit: ds NO · ac NO · gc NO
 
 ### sphere-inner-average-sq-le

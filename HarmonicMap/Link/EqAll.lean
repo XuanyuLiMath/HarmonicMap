@@ -3,6 +3,7 @@ module
 public import HarmonicMap.Defs.Link
 public import HarmonicMap.Defs.RoundHarmonics
 public import HarmonicMap.Defs.LinkTestField
+public import HarmonicMap.Link.JacobiForm
 
 /-!
 # The stability upper bound from `eq:all`
@@ -26,6 +27,31 @@ theorem linkTestField_isLinkVariation {d k : ℕ}
     (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
     (hu : IsSmoothLink d k u) (b : EuclideanSpace ℝ (Fin (k + 1))) :
     IsLinkVariation u (linkTestField u b) := by
+  sorry
+
+/-- The Jacobi-form part of `eq:all`: `∑_α Q(W_{b_α}) = -(k - 2) E` for a harmonic link. -/
+theorem shiftedJacobiForm_zero_sum_orthonormalBasis {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
+    (b : OrthonormalBasis (Fin (k + 1)) ℝ (EuclideanSpace ℝ (Fin (k + 1)))) :
+    ∑ α, shiftedJacobiForm 0 u (linkTestField u (b α))
+      = -((k : ℝ) - 2)
+          * ∫ ξ, gradNormSq (homExt u) ξ
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- The `L²` part of `eq:all`: `∑_α ∫ ‖W_{b_α}‖² = k (1 - B) - (k - 1)(B - ∫ ⟪ū, u⟫²)`. -/
+theorem sum_integral_normSq_linkTestField_orthonormalBasis {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsSmoothLink d k u)
+    (b : OrthonormalBasis (Fin (k + 1)) ℝ (EuclideanSpace ℝ (Fin (k + 1)))) :
+    ∑ α, ∫ ξ, ‖linkTestField u (b α) ξ‖ ^ 2
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (k : ℝ) * (1 - ‖sphereAverage u‖ ^ 2)
+        - ((k : ℝ) - 1)
+            * (‖sphereAverage u‖ ^ 2
+               - ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2
+                   ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
   sorry
 
 /-- `eq:all` (general `d`, `k`, shift `h`): the sum of the shifted Jacobi forms of the paired
