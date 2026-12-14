@@ -114,3 +114,5 @@ pending non-leaf node lacks children: Stage D audits (Workflow) → D′ loop �
 UPDATE (iteration 8): eq-all-sum-identity returned and materialized (`c1f1f38`); its two new pending children
 shiftedjacobiform-zero-sum-orthonormalbasis and sum-integral-normsq-linktestfield-orthonormalbasis queue for wave 3
 (launch when wave-2 agents free memory; concurrency cap ~5 total).
+UPDATE (iteration 9): wave 3a launched (`wf_e882239f-48a`, script `.blueprint/wave3a.js`, concurrency 2) on those two eq:all
+children. In flight now: wave 2a (spectral-gap-scalar), wave 2b (4 first-harmonic nodes), wave 3a (2 eq:all sums).
