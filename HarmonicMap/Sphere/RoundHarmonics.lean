@@ -79,7 +79,119 @@ theorem sphere_pythagoras (d : ℕ) {F : Type*} [NormedAddCommGroup F] [InnerPro
       = (∫ ξ, ‖firstHarmonic u ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) +
         ∫ ξ, ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- Pointwise expansion `‖a + b + c‖² = ‖a‖²+‖b‖²+‖c‖²+2⟪a,b⟫+2⟪a,c⟫+2⟪b,c⟫`.
+  have expand : ∀ a b c : F,
+      ‖a + b + c‖ ^ 2
+        = ‖a‖ ^ 2 + ‖b‖ ^ 2 + ‖c‖ ^ 2 + 2 * ⟪a, b⟫ + 2 * ⟪a, c⟫ + 2 * ⟪b, c⟫ := by
+    intro a b c
+    rw [norm_add_sq_real (a + b) c, norm_add_sq_real a b, inner_add_left]
+    ring
+  -- Continuity of the mean, first harmonic and residual on the (compact) sphere subtype.
+  have hu_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ξ) :=
+    continuous_sphere_restrict hu.continuousOn
+  have hv_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => firstHarmonic u ξ) :=
+    (firstHarmonic u).continuous.comp continuous_subtype_val
+  have hw_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        u ξ - sphereAverage u - firstHarmonic u ξ) :=
+    (hu_cont.sub continuous_const).sub hv_cont
+  -- Integrability of each term of the expanded integrand (continuity on a finite measure).
+  have iv : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => firstHarmonic u ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ hv_cont
+  have iw : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        u ξ - sphereAverage u - firstHarmonic u ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ hw_cont
+  have if1 : Integrable
+      (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => ‖sphereAverage u‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := integrable_const _
+  have if2 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => ‖firstHarmonic u ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (hv_cont.norm.pow 2)
+  have if3 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (hw_cont.norm.pow 2)
+  have if4 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        2 * ⟪sphereAverage u, firstHarmonic u ξ⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (Integrable.const_inner (sphereAverage u) iv).const_mul 2
+  have if5 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        2 * ⟪sphereAverage u, u ξ - sphereAverage u - firstHarmonic u ξ⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (Integrable.const_inner (sphereAverage u) iw).const_mul 2
+  have if6 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        2 * ⟪firstHarmonic u ξ, u ξ - sphereAverage u - firstHarmonic u ξ⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (continuous_const.mul (hv_cont.inner hw_cont))
+  -- The constant term integrates to itself, the three cross terms to zero (via the children).
+  have I1 : (∫ _ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1, ‖sphereAverage u‖ ^ 2
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = ‖sphereAverage u‖ ^ 2 := by
+    rw [integral_const, probReal_univ, one_smul]
+  have I4 : (∫ ξ, 2 * ⟪sphereAverage u, firstHarmonic u ξ⟫
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = 0 := by
+    rw [integral_const_mul, integral_inner iv, (firstHarmonic_projection d u hu).1,
+      inner_zero_right, mul_zero]
+  have I5 : (∫ ξ, 2 * ⟪sphereAverage u, u ξ - sphereAverage u - firstHarmonic u ξ⟫
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = 0 := by
+    rw [integral_const_mul, integral_inner iw, (firstHarmonic_residual_moments d u hu).1,
+      inner_zero_right, mul_zero]
+  have I6 : (∫ ξ, 2 * ⟪firstHarmonic u ξ, u ξ - sphereAverage u - firstHarmonic u ξ⟫
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = 0 := by
+    rw [integral_const_mul, firstHarmonic_inner_residual_zero d u hu, mul_zero]
+  -- Rewrite the integrand by the pointwise expansion (`u = ū + v + w`).
+  have e1 : (∫ ξ, ‖u ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+      = ∫ ξ, (‖sphereAverage u‖ ^ 2 + ‖firstHarmonic u ξ‖ ^ 2
+          + ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2
+          + 2 * ⟪sphereAverage u, firstHarmonic u ξ⟫
+          + 2 * ⟪sphereAverage u, u ξ - sphereAverage u - firstHarmonic u ξ⟫
+          + 2 * ⟪firstHarmonic u ξ, u ξ - sphereAverage u - firstHarmonic u ξ⟫)
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    apply integral_congr_ae
+    filter_upwards with ξ
+    have h := expand (sphereAverage u) (firstHarmonic u ξ)
+      (u ξ - sphereAverage u - firstHarmonic u ξ)
+    rw [show sphereAverage u + firstHarmonic u ξ
+          + (u ξ - sphereAverage u - firstHarmonic u ξ) = u ξ from by abel] at h
+    exact h
+  -- Partial sums of the first `k` terms, kept in pointwise `fun ξ => …` form so that
+  -- `integral_add` can peel one term at a time.
+  have hS2 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ‖sphereAverage u‖ ^ 2 + ‖firstHarmonic u ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := if1.add if2
+  have hS3 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ‖sphereAverage u‖ ^ 2 + ‖firstHarmonic u ξ‖ ^ 2
+          + ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := hS2.add if3
+  have hS4 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ‖sphereAverage u‖ ^ 2 + ‖firstHarmonic u ξ‖ ^ 2
+          + ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2
+          + 2 * ⟪sphereAverage u, firstHarmonic u ξ⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := hS3.add if4
+  have hS5 : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ‖sphereAverage u‖ ^ 2 + ‖firstHarmonic u ξ‖ ^ 2
+          + ‖u ξ - sphereAverage u - firstHarmonic u ξ‖ ^ 2
+          + 2 * ⟪sphereAverage u, firstHarmonic u ξ⟫
+          + 2 * ⟪sphereAverage u, u ξ - sphereAverage u - firstHarmonic u ξ⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := hS4.add if5
+  -- Split the integral of the six-term sum and evaluate each piece.
+  rw [e1, integral_add hS5 if6, integral_add hS4 if5, integral_add hS3 if4,
+    integral_add hS2 if3, integral_add if1 if2, I1, I4, I5, I6]
+  ring
 
 
 /-- The degree-0 extension of a polynomial restricted to the sphere is smooth off the origin. -/

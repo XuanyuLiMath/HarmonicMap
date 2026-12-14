@@ -3,6 +3,7 @@ module
 public import HarmonicMap.Defs.Harmonics
 public import HarmonicMap.Defs.Calculus
 public import HarmonicMap.Sphere.Measure
+public import HarmonicMap.Calculus.GradInner
 public import HarmonicMap.Analysis.L2Parseval
 public import HarmonicMap.Sphere.RoundHarmonics
 public import HarmonicMap.Sphere.Green
@@ -132,7 +133,51 @@ theorem sphere_dirichlet_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     HasSum (fun j => sphericalEigenvalue d j * harmonicComponentSq d j g)
       (∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) := by
-  sorry
+  -- `L²` membership of `g|_{S^d}` and of `(-Δ homExt g)|_{S^d}` (continuity off `0`).
+  have hg2 : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => g ξ) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    memLp_sphere_of_continuousOn_homExt d g hg.continuousOn
+  have hΔc : ContinuousOn (fun x => -Δ (homExt g) x)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (continuousOn_laplacian_of_contDiffOn hg isOpen_compl_singleton).neg
+  have hh : MemLp (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => -Δ (homExt g) (ξ : _)) 2
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    memLp_sphere_of_continuousOn_homExt d (fun x => -Δ (homExt g) x)
+      (continuousOn_homExt_of_continuousOn hΔc)
+  -- Energy bridge: `∫ |∇ homExt g|² = ⟪toLp(-Δ homExt g), toLp g⟫` via extrinsic Green.
+  have hgreen := sphere_green_identity d g g hg hg
+  have hLHS : ∫ ξ, gradInner (homExt g) (homExt g) ξ
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    apply integral_congr_ae
+    filter_upwards with ξ
+    exact gradInner_self (homExt g) (ξ : _)
+  have hbridge : ∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ⟪hh.toLp _, hg2.toLp _⟫ := by
+    rw [← hLHS, hgreen, MeasureTheory.L2.inner_def, ← integral_neg]
+    apply integral_congr_ae
+    filter_upwards [hh.coeFn_toLp, hg2.coeFn_toLp] with ξ hhξ hg2ξ
+    rw [hhξ, hg2ξ, inner_neg_left]
+  -- Polarized Parseval over the orthogonal, dense family of spherical-harmonic subspaces.
+  have hpar := hasSum_inner_orthogonalProjectionOnto (fun j => sphericalHarmonic d j)
+    (sphericalHarmonic_orthogonalFamily d) (sphericalHarmonic_iSup_dense d)
+    (hh.toLp _) (hg2.toLp _)
+  -- Each term is `λ_j ‖Π_j g‖²` by the self-adjoint eigenvalue relation.
+  have hterm : ∀ j, ⟪(sphericalHarmonic d j).orthogonalProjectionOnto (hh.toLp _),
+                     (sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _)⟫
+      = sphericalEigenvalue d j * harmonicComponentSq d j g := by
+    intro j
+    have hval : harmonicComponentSq d j g
+        = ‖(sphericalHarmonic d j).orthogonalProjectionOnto (hg2.toLp _)‖ ^ 2 := by
+      unfold harmonicComponentSq
+      split_ifs with h
+      · rfl
+      · exact absurd hg2 h
+    rw [sphere_dirichlet_eigencomponent d j g hg hh hg2, real_inner_smul_left,
+        real_inner_self_eq_norm_sq, hval]
+  simp only [hterm] at hpar
+  rw [hbridge]
+  exact hpar
 
 /-- `Π₀ g = 0` when `∫ g = 0`. -/
 theorem harmonicComponentSq_zero_eq_zero (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)

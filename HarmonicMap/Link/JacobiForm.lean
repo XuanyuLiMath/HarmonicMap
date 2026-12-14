@@ -2,6 +2,8 @@ module
 
 public import HarmonicMap.Defs.Link
 public import HarmonicMap.Calculus.GradInner
+public import HarmonicMap.Calculus.HomExt
+public import HarmonicMap.Calculus.Continuity
 public import HarmonicMap.Sphere.Green
 public import HarmonicMap.Sphere.Measure
 
@@ -52,7 +54,148 @@ theorem shiftedJacobiForm_zero_sub_CLM_expand {d k : ℕ}
         - 2 * ∫ ξ, (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ξ
                      - gradNormSq (homExt u) ξ * ⟪V ξ, K (u ξ)⟫)
               ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- Children-derived smoothness of the degree-0 extensions off the origin.
+  have huext : ContDiffOn ℝ ∞ (homExt u)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := hu.contDiffOn
+  have hKuext : ContDiffOn ℝ ∞ (homExt (fun ζ => K (u ζ)))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := contDiffOn_homExt_CLM_comp K huext
+  -- Continuity off the origin of the three scalar gradient densities.
+  have hcV : ContinuousOn (gradNormSq (homExt V))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h := continuousOn_gradInner hV hV isOpen_compl_singleton
+    rwa [funext (fun x => gradInner_self (homExt V) x)] at h
+  have hcU : ContinuousOn (gradNormSq (homExt u))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h := continuousOn_gradInner huext huext isOpen_compl_singleton
+    rwa [funext (fun x => gradInner_self (homExt u) x)] at h
+  have hcKu : ContinuousOn (gradNormSq (homExt (fun ζ => K (u ζ))))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h := continuousOn_gradInner hKuext hKuext isOpen_compl_singleton
+    rwa [funext (fun x => gradInner_self (homExt (fun ζ => K (u ζ))) x)] at h
+  have hcVKu : ContinuousOn (gradInner (homExt V) (homExt (fun ζ => K (u ζ))))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    continuousOn_gradInner hV hKuext isOpen_compl_singleton
+  -- Restrict the densities to the (compact) sphere subtype, where they are continuous.
+  have mem0 : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (↑ξ : EuclideanSpace ℝ (Fin (d + 1))) ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun ξ => by simpa using ne_zero_of_mem_unit_sphere ξ
+  have cV : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => gradNormSq (homExt V) ↑ξ) :=
+    hcV.comp_continuous continuous_subtype_val mem0
+  have cU : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => gradNormSq (homExt u) ↑ξ) :=
+    hcU.comp_continuous continuous_subtype_val mem0
+  have cKu : Continuous (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ) :=
+    hcKu.comp_continuous continuous_subtype_val mem0
+  have cVKu : Continuous (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ) :=
+    hcVKu.comp_continuous continuous_subtype_val mem0
+  -- The raw fields restricted to the sphere are continuous (`continuous_sphere_restrict`).
+  have cVfield : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => V ↑ξ) :=
+    continuous_sphere_restrict hV.continuousOn
+  have cUfield : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ↑ξ) :=
+    continuous_sphere_restrict huext.continuousOn
+  have cKufield : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => K (u ↑ξ)) :=
+    K.continuous.comp cUfield
+  have cVnorm : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => ‖V ↑ξ‖ ^ 2) :=
+    cVfield.norm.pow 2
+  have cKunorm : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => ‖K (u ↑ξ)‖ ^ 2) :=
+    cKufield.norm.pow 2
+  have cInner : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪V ↑ξ, K (u ↑ξ)⟫ : ℝ)) :=
+    cVfield.inner cKufield
+  -- Integrability of the three densities (continuous on a finite measure space).
+  have iV : Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (cV.add ((continuous_const.sub cU).mul cVnorm))
+  have iKu : Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+        + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (cKu.add ((continuous_const.sub cU).mul cKunorm))
+  have iC : Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+        - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (cVKu.sub (cU.mul cInner))
+  -- Unfold the two self-forms on the right (defeq to their integrands with `h = 0`).
+  have eV : shiftedJacobiForm 0 u V
+      = ∫ ξ, (gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := rfl
+  have eK : shiftedJacobiForm 0 u (fun ξ => K (u ξ))
+      = ∫ ξ, (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+              + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2)
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := rfl
+  -- Expand the difference form pointwise with `gradNormSq_sub` and `norm_sub_sq_real`.
+  have eW : shiftedJacobiForm 0 u (fun ξ => V ξ - K (u ξ))
+      = ∫ ξ, ((gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+              + (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+                  + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2)
+              - 2 * (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+                      - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫))
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have hunfold : shiftedJacobiForm 0 u (fun ξ => V ξ - K (u ξ))
+        = ∫ ξ, (gradNormSq (homExt (fun ζ => V ζ - K (u ζ))) ↑ξ
+                + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ - K (u ↑ξ)‖ ^ 2)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := rfl
+    rw [hunfold]
+    refine integral_congr_ae (Filter.Eventually.of_forall (fun ξ => ?_))
+    simp only []
+    have hx : (↑ξ : EuclideanSpace ℝ (Fin (d + 1))) ≠ 0 := ne_zero_of_mem_unit_sphere ξ
+    have hdV : DifferentiableAt ℝ (homExt V) (↑ξ) :=
+      (hV.differentiableOn (by simp)).differentiableAt
+        (isOpen_compl_singleton.mem_nhds (by simpa using hx))
+    have hdKu : DifferentiableAt ℝ (homExt (fun ζ => K (u ζ))) (↑ξ) :=
+      (hKuext.differentiableOn (by simp)).differentiableAt
+        (isOpen_compl_singleton.mem_nhds (by simpa using hx))
+    have hsub : gradNormSq (homExt (fun ζ => V ζ - K (u ζ))) (↑ξ)
+        = gradNormSq (homExt V) ↑ξ
+          - 2 * gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+          + gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ :=
+      gradNormSq_sub (homExt V) (homExt (fun ζ => K (u ζ))) (↑ξ) hdV hdKu
+    rw [hsub, norm_sub_sq_real]
+    ring
+  -- Combine the three integrals by linearity.
+  rw [eW, eV, eK]
+  have h1 : ∫ ξ, ((gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+                  + (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+                      + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2)
+                  - 2 * (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+                          - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (∫ ξ, ((gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+               + (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+                   + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        - ∫ ξ, (2 * (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+                      - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_sub (iV.add iKu) (iC.const_mul 2)
+  have h2 : ∫ ξ, ((gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+                  + (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+                      + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = (∫ ξ, (gradNormSq (homExt V) ↑ξ + (0 - gradNormSq (homExt u) ↑ξ) * ‖V ↑ξ‖ ^ 2)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        + ∫ ξ, (gradNormSq (homExt (fun ζ => K (u ζ))) ↑ξ
+                + (0 - gradNormSq (homExt u) ↑ξ) * ‖K (u ↑ξ)‖ ^ 2)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_add iV iKu
+  have h3 : ∫ ξ, (2 * (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+                        - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫))
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = 2 * ∫ ξ, (gradInner (homExt V) (homExt (fun ζ => K (u ζ))) ↑ξ
+                  - gradNormSq (homExt u) ↑ξ * ⟪V ↑ξ, K (u ↑ξ)⟫)
+            ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integral_const_mul 2 _
+  rw [h1, h2, h3]
 
 /-- The polarized Jacobi form against `K ∘ u` vanishes for every smooth `W` (harmonic `u`):
 `∫ (⟨∇W, ∇(K u)⟩ - |∇u|² ⟪W, K u⟫) = 0`. -/

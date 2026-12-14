@@ -103,7 +103,22 @@ theorem shiftedJacobiForm_zero_sum_orthonormalBasis {d k : ℕ}
       = -((k : ℝ) - 2)
           * ∫ ξ, gradNormSq (homExt u) ξ
               ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  -- Each `b α` is a unit vector, so the unit child gives `Q(W_{b_α}) = 3 M_α - E` with
+  -- `M_α = ∫ |∇u|² ⟪b_α, u⟫²` and `E = ∫ |∇u|²`.
+  have hterm : ∀ α, shiftedJacobiForm 0 u (linkTestField u (b α))
+      = 3 * (∫ ξ, gradNormSq (homExt u) ξ * ⟪b α, u ξ⟫ ^ 2
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
+        - ∫ ξ, gradNormSq (homExt u) ξ
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun α => shiftedJacobiForm_zero_linkTestField_unit u hu hharm (b.norm_eq_one α)
+  simp only [hterm]
+  -- `∑_α (3 M_α - E) = 3 (∑_α M_α) - (k + 1) E = 3 E - (k + 1) E = -(k - 2) E`
+  -- (the ONB child gives `∑_α M_α = E`).
+  rw [Finset.sum_sub_distrib, ← Finset.mul_sum,
+    sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis u hu b,
+    Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  push_cast
+  ring
 
 /-- Pointwise Parseval identity for the paired fields: for an orthonormal basis `b` of `F`, a unit
 vector `y` and any `m`, `∑_α ‖(b_α - ⟪y,b_α⟫ y) - (⟪m,y⟫ b_α - ⟪b_α,y⟫ m)‖²
