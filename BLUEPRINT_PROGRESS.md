@@ -137,6 +137,7 @@
   `4587a3f` Glue: first-harmonic projection. `549674c` Glue: degree-0/degree-1 components, harmonic orthogonality.
   `18682b6` Glue: unit test-field Jacobi identity, first-harmonic/residual orthogonality.
   `4404ed5` Glue: link_of_homogeneous, link_classification_d3 (Statement.lean sorry-free).
+  `54b5381` Glue: spherical-harmonic density. `61aacf3` Glue: all remaining non-leaves (sweep complete).
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -293,21 +294,21 @@
 - Iteration 40 (09:23): glue sweep 23/37. sphericalharmonic-dense verified (all 3 children). Checkpoint: Parseval.lean.
   SESSION PAUSED (usage limit). The sweep `wf_12930faf-184` may still be running; its edits land on disk uncommitted.
 
+- Iteration 41 (12:30): STAGE G COMPLETE. Sweep `wf_12930faf-184` returned 37/37 GLUED (no BLOCKED / LEAF /
+  SIGNATURE-DEFECT). Orchestrator verification: (a) `checkChildren.sh` — every glue body cites only its BLUEPRINT children
+  (unused edges = instances resolved implicitly + the two logged surplus edges); (b) diff: only `sorry` lines removed, no
+  added sorry/axiom; (c) fresh `lake build HarmonicMap`: 6308 jobs, 0 errors, 0 warnings besides 73 `sorry` (13 style
+  warnings from the glue fixed: show→change, wrapped lines; both maxHeartbeats overrides removed as unnecessary);
+  (d) `sorryVsLeaves.sh`: the 73 sorry declarations are exactly the 73 leaf nodes; (e) `reachFromHeadline.lean`:
+  all 112 nodes lie in the transitive closure of constants used by main_n4 compiled proof term (import all +
+  allowOpaque). gc YES + ds YES recorded on all 37 non-leaves. Committed `61aacf3`. Final whole-tree D.3a on the final
+  structure launched: `wf_e6ab5645-3c0` (7 batches, 37 nodes). Note: Statement.lean module docstring still says "All
+  proofs are sorry at this stage" (frozen file; left for the user).
+
 ## RESUME POINTER
 
-STAGE G IN PROGRESS: 23/37 non-leaf glues on disk; all VERIFIED ones committed (last checkpoint in this commit). On resume:
-(1) check `wf_12930faf-184` (journal: subagents/workflows/wf_12930faf-184/journal.jsonl); if it died, relaunch
-`.blueprint/stageG.js` with `.blueprint/stageG-args.json` restricted to the nodes `sh .blueprint/verifyGlue.sh` reports as
-SORRY (14 at pause: energy-defect-ge, energy-split-firstharmonic, gradnormsq-septestfield, harmonicpoly-integral-orthogonal,
-integral-radial-angular-tosphere, orthogonal-of-affine, radial-hardy-sharp, rellich-inner-link, second-variation-separation,
-spectral-gap, spectral-gap-scalar, sphere-dirichlet-eigencomponent, sphere-green-identity, sphere-integral-laplacian-zero).
-(2) Any uncommitted .lean diff: verify per node (children used ⊆ BLUEPRINT list, only `sorry` lines removed, no added
-sorry/axiom, snapshot `lake env lean` exit 0, staged == compiled) before committing.
-Next: (1) when the sweep returns: run `lake build HarmonicMap` (full, fresh) — zero errors/warnings except `sorry` on
-leaf declarations; `sh .blueprint/verifyGlue.sh` must report each GLUED node with no `sorry` in its body; spot-check
-`#print axioms` (only propext, Classical.choice, Quot.sound, sorryAx); diff each glued file for hypothesis packaging (no
-signature change: compare `git diff` hunks touch proof bodies and imports only). Then set gc YES + ds YES for verified
-nodes. (2) Exits: BLOCKED → dedup-check, add child node, materialise, audit, re-glue; LEAF → reclassify; SIGNATURE
-DEFECT → fix child signature + call sites, re-audit, re-glue. (3) Reachability / orphan check; final whole-tree D.3a on
-the final structure; then Stage E gates (leaf count = sorry count).
+STAGE G COMPLETE (37/37 glue compiled, verified, committed `61aacf3`; build clean; sorry set = leaf set; all 112 nodes
+reachable from main_n4 compiled term). IN FLIGHT: final whole-tree D.3a `wf_e6ab5645-3c0`. On return: zero BLOCKING →
+Stage E gates (all already green: statuses, cv/ds/ac/gc YES, graph, build, sorry=leaves, reachability, commit) → final
+report and recommend /fill. Any BLOCKING → fix, re-audit changed nodes, re-glue, re-verify, re-check gates.
 Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.
