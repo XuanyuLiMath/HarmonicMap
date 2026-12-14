@@ -129,7 +129,8 @@
   `f15a5d8` gradinner-self edge for the Jacobi bilinear vanishing lemma; one parent link repaired. `caa3ca7` Round-2 record.
   `9af4fb3` Integrability children for the vector spectral gap. `242864a`, `9928ab3` Laplacian glue hint; resume note.
   `5479811` Round-3 record + Jacobi glue hint. `c3b043d` Glue-sweep tooling (hints, olean-based checks).
-  `66ae58a` Round-4 record; headline glue hints.
+  `66ae58a` Round-4 record; headline glue hints. `52f3dc9` Glue-sweep launch + checker.
+  `35d3ab0` Glue: energy bound (d = 3), summed eq:all identity, Jacobi invariance, L2 Parseval.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -233,6 +234,12 @@
   top-down), 4 files at a time, longest chains first (Parseval 8, EqAll 6, JacobiForm 4, RoundHarmonics 4, ...). Workers
   read the sketch and children from BLUEPRINT.md, use hints where present (4 nodes), and check with `lake env lean` on a
   scratch copy. New `.blueprint/verifyGlue.sh` (body-level sorry check per non-leaf node): baseline 0/37 glued.
+
+- Iteration 31 (08:36): glue sweep at 4/37 GLUED — jacobiform-zero-sub-clm-invariance, energy-le-three-c-d3,
+  eq-all-sum-identity, sphere-l2-parseval. Verified per node: body sorry-free (verifyGlue.sh), only `sorry` lines removed in
+  the diff (no statement or import change), reported children = exactly the BLUEPRINT child list, axioms = standard
+  three + sorryAx. The three changed files elaborate (exit 0) and were committed on request as `35d3ab0`; gc/ds fields
+  are set after the full build at the end of the sweep.
 
 ## RESUME POINTER
 
