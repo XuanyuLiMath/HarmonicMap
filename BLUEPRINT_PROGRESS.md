@@ -131,6 +131,7 @@
   `5479811` Round-3 record + Jacobi glue hint. `c3b043d` Glue-sweep tooling (hints, olean-based checks).
   `66ae58a` Round-4 record; headline glue hints. `52f3dc9` Glue-sweep launch + checker.
   `35d3ab0` Glue: energy bound (d = 3), summed eq:all identity, Jacobi invariance, L2 Parseval.
+  `c999c66` Progress record. `d04d1f1` Glue: Jacobi expansion, zero-shift basis sum, Pythagoras, Dirichlet Parseval.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -240,6 +241,13 @@
   the diff (no statement or import change), reported children = exactly the BLUEPRINT child list, axioms = standard
   three + sorryAx. The three changed files elaborate (exit 0) and were committed on request as `35d3ab0`; gc/ds fields
   are set after the full build at the end of the sweep.
+
+- Iteration 32 (08:45): glue sweep at 8/37 bodies sorry-free on disk, 7 reported GLUED (new: zero-shift basis sum,
+  sphere-pythagoras, sphere-dirichlet-parseval; children used = exactly the BLUEPRINT lists: 2, 6, 10). Diff scan: only
+  `sorry` lines removed, no added sorry/axiom/admit/native_decide, no new top-level declarations; JacobiForm.lean and
+  Parseval.lean gained imports of Calculus/{HomExt,Continuity,GradInner} (those import only Defs, so no cycle).
+  Snapshot-compile-stage-compare checkpoint committed as `d04d1f1` (includes the expansion body, whose worker had not
+  yet reported).
 
 ## RESUME POINTER
 
