@@ -90,6 +90,19 @@
   route for the last: v linear ⇒ ∫⟪v,w⟫ = ∑ᵢ⟪v eᵢ, ∫⟪ξ,eᵢ⟫•w⟫ = 0 from residual moments part 2).
 - Wave 2a (`wf_54d8640f-9ec`: spectral-gap-scalar, eq-all-sum-identity) still running.
 
+### 2026-12-14 — iterations 8–10 (wave 2a done; wave 2b partial; wave 3a running)
+
+- eq-all-sum-identity → children shiftedjacobiform-zero-sum-orthonormalbasis, sum-integral-normsq-linktestfield-
+  orthonormalbasis (both pending, wave 3a running `wf_e882239f-48a`); h-generalization re-verified exact (`c1f1f38`).
+- spectral-gap-scalar → new Defs/Harmonics.lean (sphericalEigenvalue, sphericalHarmonic, instFiniteDimensional leaf,
+  harmonicComponentSq) + Sphere/Parseval.lean (2 Parseval + 2 low-degree pending nodes, 2 trivial leaves); glue
+  elaborated with no own sorry. Design route B (own API on the pinned Mathlib; port-vs-rebuild of L² completeness
+  deferred to sphere-l2-parseval). (`e9e17fa`)
+- firstharmonic-residual-moments → pure glue over existing nodes (no new decls).
+- D.4 graph checker added (`.blueprint/graph.awk`); one missing parent link fixed (`98cee39`); graph clean at 74 nodes.
+- Wave 3b script ready (`.blueprint/wave3b.js`: sphere-l2-parseval, sphere-dirichlet-parseval,
+  harmoniccomponentsq-zero/one-eq-zero, with pre-agreed shared helper ids for dedup); launch when ≤2 agents remain.
+
 ## Commits
 
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
@@ -101,18 +114,14 @@
 - `2c856b2` Declare the separation-of-variables and first-harmonic projection subtrees.
 - `332334d` Record progress on the expansion of the d = 3 tree.
 - `c1f1f38` Split the eq:all identity into its Jacobi-form and L2 parts.
+- `2e4b47e`, `997801e`, `98cee39` Progress records; graph-link fix and checker.
+- `e9e17fa` Declare the spherical-harmonic API and the scalar spectral-gap decomposition.
 
 ## RESUME POINTER
 
-Stage C wave 2 in flight: wave 2a `wf_54d8640f-9ec` (spectral-gap-scalar, eq-all-sum-identity; script
-`.blueprint/wave2a.js`) and wave 2b `wf_994e86ec-dc6` (sphere-pythagoras, energy-split-firstharmonic,
-firstharmonic-residual-moments, firstharmonic-inner-residual-zero; script `.blueprint/wave2b.js`). Journals under
-`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`. On each return: save to
-`.blueprint/stageC-<node>.json`, dedup against on-disk nodes, materialize, `lake build`, update BLUEPRINT.md, commit.
-Then expand any new pending nodes (wave 3, likely the spectral-harmonic engine children and eq:all children). When no
-pending non-leaf node lacks children: Stage D audits (Workflow) → D′ loop → Stage G glue sweep → Stage E.
-UPDATE (iteration 8): eq-all-sum-identity returned and materialized (`c1f1f38`); its two new pending children
-shiftedjacobiform-zero-sum-orthonormalbasis and sum-integral-normsq-linktestfield-orthonormalbasis queue for wave 3
-(launch when wave-2 agents free memory; concurrency cap ~5 total).
-UPDATE (iteration 9): wave 3a launched (`wf_e882239f-48a`, script `.blueprint/wave3a.js`, concurrency 2) on those two eq:all
-children. In flight now: wave 2a (spectral-gap-scalar), wave 2b (4 first-harmonic nodes), wave 3a (2 eq:all sums).
+Stage C, waves in flight: wave 2b `wf_994e86ec-dc6` (sphere-pythagoras, energy-split-firstharmonic,
+firstharmonic-inner-residual-zero still running; residual-moments done & recorded) and wave 3a `wf_e882239f-48a`
+(two eq:all sums). Next: launch wave 3b (`Workflow({scriptPath: <scratch>/wf/wave3b.js})`, copy in `.blueprint/wave3b.js`)
+when ≤2 agents remain running. On each return: save `.blueprint/stageC-<node>.json`, dedup (shared helper ids listed in
+wave3b.js), materialize, `lake build`, update BLUEPRINT.md, run `.blueprint/graph.awk` checks, commit. When no pending
+non-leaf lacks children: Stage D audits (Workflow) → D′ → Stage G glue sweep → Stage E.
