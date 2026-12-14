@@ -76,7 +76,38 @@ theorem sphereRestrict_toLp_mem_iSup (d : ℕ) (P : MvPolynomial (Fin (d + 1)) �
 /-- Completeness of spherical harmonics: their span is dense in `L²(S^d)`. -/
 theorem sphericalHarmonic_iSup_dense (d : ℕ) :
     (⨆ j, sphericalHarmonic d j).topologicalClosure = ⊤ := by
-  sorry
+  -- Stone–Weierstrass: the polynomial restrictions are dense in `C(S^d, ℝ)`.
+  have hdense : ((sphereRestrict d).range).topologicalClosure = ⊤ :=
+    ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints _
+      (sphereRestrict_range_separatesPoints d)
+  -- Reread the density as a statement about the underlying submodule.
+  have hs : (((sphereRestrict d).range).toSubmodule).topologicalClosure = ⊤ := by
+    rw [SetLike.ext'_iff] at hdense ⊢
+    simpa only [Submodule.topologicalClosure_coe, Submodule.top_coe,
+      Subalgebra.topologicalClosure_coe, Algebra.coe_top, Subalgebra.coe_toSubmodule]
+      using hdense
+  -- `toLp` has dense range on the finite-measure compact sphere.
+  have hT_dense : DenseRange
+      (ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ) :=
+    ContinuousMap.toLp_denseRange
+      (𝕜 := ℝ) (E := ℝ) (μ := sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) (by simp)
+  -- The image of a dense submodule under a map with dense range is dense.
+  have hmap := hT_dense.topologicalClosure_map_submodule hs
+  -- That image lands inside `⨆_j Π_j` (Fischer decomposition, via the child).
+  have hle : (((sphereRestrict d).range).toSubmodule).map
+        (ContinuousMap.toLp (E := ℝ) 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) ℝ :
+          _ →ₗ[ℝ] _)
+      ≤ ⨆ j, sphericalHarmonic d j := by
+    rw [Submodule.map_le_iff_le_comap]
+    intro x hx
+    rw [Subalgebra.mem_toSubmodule, AlgHom.mem_range] at hx
+    obtain ⟨P, rfl⟩ := hx
+    rw [Submodule.mem_comap, ContinuousLinearMap.coe_coe]
+    exact sphereRestrict_toLp_mem_iSup d P
+  -- Conclude by monotonicity of the topological closure.
+  have hmono := Submodule.topologicalClosure_mono hle
+  rw [hmap] at hmono
+  exact top_le_iff.mp hmono
 
 /-- Degree-0 spherical harmonics are the constants. -/
 theorem sphericalHarmonic_zero_eq (d : ℕ) :

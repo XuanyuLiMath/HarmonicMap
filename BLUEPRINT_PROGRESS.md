@@ -136,6 +136,7 @@
   `2afc935` Glue: main_n4 (Statement.lean reordered, statements unchanged), L2 basis sum of eq:all.
   `4587a3f` Glue: first-harmonic projection. `549674c` Glue: degree-0/degree-1 components, harmonic orthogonality.
   `18682b6` Glue: unit test-field Jacobi identity, first-harmonic/residual orthogonality.
+  `4404ed5` Glue: link_of_homogeneous, link_classification_d3 (Statement.lean sorry-free).
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -289,12 +290,19 @@
   sorryAx only through leaves in other files). Seven imports added (Defs/Calculus/Analysis/Link layers; only the root
   aggregate imports Statement.lean, so no cycle). Checkpoint committed.
 
+- Iteration 40 (09:23): glue sweep 23/37. sphericalharmonic-dense verified (all 3 children). Checkpoint: Parseval.lean.
+  SESSION PAUSED (usage limit). The sweep `wf_12930faf-184` may still be running; its edits land on disk uncommitted.
+
 ## RESUME POINTER
 
-Stage C COMPLETE (112 nodes). Stage D′ CONVERGED on the current state (rounds 1–4 + subtree D.3a sweep; last rounds 0
-BLOCKING; every ds/ac/cv field YES). STAGE G IN FLIGHT: `wf_12930faf-184` (37 non-leaves, 12 files). If interrupted, resume
-with Workflow({scriptPath: ".blueprint/stageG.js", resumeFromRunId: "wf_12930faf-184"}) or relaunch with the args in
-`.blueprint/stageG-args.json` restricted to the nodes verifyGlue.sh still reports as SORRY.
+STAGE G IN PROGRESS: 23/37 non-leaf glues on disk; all VERIFIED ones committed (last checkpoint in this commit). On resume:
+(1) check `wf_12930faf-184` (journal: subagents/workflows/wf_12930faf-184/journal.jsonl); if it died, relaunch
+`.blueprint/stageG.js` with `.blueprint/stageG-args.json` restricted to the nodes `sh .blueprint/verifyGlue.sh` reports as
+SORRY (14 at pause: energy-defect-ge, energy-split-firstharmonic, gradnormsq-septestfield, harmonicpoly-integral-orthogonal,
+integral-radial-angular-tosphere, orthogonal-of-affine, radial-hardy-sharp, rellich-inner-link, second-variation-separation,
+spectral-gap, spectral-gap-scalar, sphere-dirichlet-eigencomponent, sphere-green-identity, sphere-integral-laplacian-zero).
+(2) Any uncommitted .lean diff: verify per node (children used ⊆ BLUEPRINT list, only `sorry` lines removed, no added
+sorry/axiom, snapshot `lake env lean` exit 0, staged == compiled) before committing.
 Next: (1) when the sweep returns: run `lake build HarmonicMap` (full, fresh) — zero errors/warnings except `sorry` on
 leaf declarations; `sh .blueprint/verifyGlue.sh` must report each GLUED node with no `sorry` in its body; spot-check
 `#print axioms` (only propext, Classical.choice, Quot.sound, sorryAx); diff each glued file for hypothesis packaging (no
