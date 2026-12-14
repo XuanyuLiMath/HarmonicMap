@@ -307,7 +307,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### linktestfield-islinkvariation
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.linkTestField_isLinkVariation
 - prose: W_b = linkTestField u b is a link variation: homExt W_b smooth off 0, ⟪u ξ, W_b ξ⟫ = 0 on S^d (lem:pairs l.362–369).
-- status: leaf · parents: [energy-le-three-c-d3, eq-all-sum-identity] · audit: ac NO
+- status: leaf · parents: [energy-le-three-c-d3, eq-all-sum-identity, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
 
 ### eq-all-sum-identity
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_sum_orthonormalBasis
@@ -352,8 +352,25 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_normSq_linkTestField_orthonormalBasis
 - prose: ∑_α ∫‖W_α‖² = k(1−B) − (k−1)(B−S) (no harmonicity): pointwise ∑‖W_α‖² = k − 2k⟪ū,u⟫ + B + (k−1)⟪ū,u⟫²
   (Parseval over the ONB, ‖u‖ = 1), then ∫1 = 1, ∫⟪ū,u⟫ = B, ∫⟪ū,u⟫² = S.
-- status: pending (Stage C wave 3) · parents: [eq-all-sum-identity]
+- status: pending (non-leaf) · parents: [eq-all-sum-identity]
+- children: [sum-normsq-linktestfield-pointwise, integral-inner-sphereaverage, integrable-sphere-of-continuous,
+  linktestfield-islinkvariation, continuous-sphere-restrict, isprobability-spheremeasure]
+- sketch: swap ∑/∫ (integrands continuous on the compact sphere via continuous-sphere-restrict + linktestfield-islinkvariation
+  .1 ⇒ integrable-sphere-of-continuous; integral_finsetSum); pointwise sum-normsq-linktestfield-pointwise with y = u ξ
+  (‖u ξ‖ = 1), m = ū, card = k+1; integral linearity; σ.real univ = 1, ∫⟪ū,u⟫ = ‖ū‖² (integral-inner-sphereaverage);
+  ring. (Wave 3a: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
+
+### sum-normsq-linktestfield-pointwise
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_normSq_linkTestField_pointwise
+- prose: finite-dimensional Parseval identity for ∑_α‖Pb_α − K_α y‖² (general F, ONB, unit y): (N−1) − 2(N−1)⟪m,y⟫ + ‖m‖² +
+  (N−2)⟪m,y⟫², N = dim F.
+- status: leaf · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
+
+### integral-inner-sphereaverage
+- decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.integral_inner_sphereAverage
+- prose: ∫⟪ū,u⟫ dσ = ‖ū‖² (integral_inner, def of sphereAverage).
+- status: leaf · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
 
 ### sphere-inner-average-sq-le
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sphere_integral_inner_average_sq_le
@@ -377,7 +394,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -431,7 +448,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -465,7 +482,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add

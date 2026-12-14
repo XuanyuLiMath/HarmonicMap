@@ -4,6 +4,8 @@ public import HarmonicMap.Defs.Link
 public import HarmonicMap.Defs.RoundHarmonics
 public import HarmonicMap.Defs.LinkTestField
 public import HarmonicMap.Link.JacobiForm
+public import HarmonicMap.Sphere.Measure
+public import HarmonicMap.Calculus.HomExt
 
 /-!
 # The stability upper bound from `eq:all`
@@ -62,6 +64,25 @@ theorem shiftedJacobiForm_zero_sum_orthonormalBasis {d k : ℕ}
       = -((k : ℝ) - 2)
           * ∫ ξ, gradNormSq (homExt u) ξ
               ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+  sorry
+
+/-- Pointwise Parseval identity for the paired fields: for an orthonormal basis `b` of `F`, a unit
+vector `y` and any `m`, `∑_α ‖(b_α - ⟪y,b_α⟫ y) - (⟪m,y⟫ b_α - ⟪b_α,y⟫ m)‖²
+= (N - 1) - 2(N - 1)⟪m,y⟫ + ‖m‖² + (N - 2)⟪m,y⟫²` with `N = dim F`. -/
+theorem sum_normSq_linkTestField_pointwise {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ F)
+    {y : F} (hy : ‖y‖ = 1) (m : F) :
+    ∑ α, ‖(b α - ⟪y, b α⟫ • y) - (⟪m, y⟫ • b α - ⟪b α, y⟫ • m)‖ ^ 2
+      = ((Fintype.card ι : ℝ) - 1) - 2 * ((Fintype.card ι : ℝ) - 1) * ⟪m, y⟫
+        + ‖m‖ ^ 2 + ((Fintype.card ι : ℝ) - 2) * ⟪m, y⟫ ^ 2 := by
+  sorry
+
+/-- `∫ ⟪ū, u⟫ = ‖ū‖²` for the normalized sphere measure. -/
+theorem integral_inner_sphereAverage {d k : ℕ}
+    (u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : ContinuousOn (homExt u) {0}ᶜ) :
+    ∫ ξ, ⟪sphereAverage u, u ξ⟫ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ‖sphereAverage u‖ ^ 2 := by
   sorry
 
 /-- The `L²` part of `eq:all`: `∑_α ∫ ‖W_{b_α}‖² = k (1 - B) - (k - 1)(B - ∫ ⟪ū, u⟫²)`. -/
