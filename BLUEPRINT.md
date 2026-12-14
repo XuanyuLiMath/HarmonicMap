@@ -565,7 +565,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
+- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac NO
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -585,7 +585,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
 - prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
-- status: leaf · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero] · audit: ac NO
+- status: leaf · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac NO
 
 ### sphericalharmonic-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
@@ -670,8 +670,17 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### harmoniccomponentsq-one-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_one_eq_zero
 - prose: ∫⟪ξ,a⟫g = 0 ∀a ⇒ Π₁g = 0 (Π₁ = linear forms).
-- status: pending (Stage C wave 3) · parents: [spectral-gap-scalar]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar]
+- children: [memlp-sphere-of-continuouson, sphericalharmonic-one-eq-linear, spherical-harmonic-finitedimensional]
+- sketch: MemLp from continuity; unfold the dite; ‖Π₁f‖² = 0 ⇔ f ∈ (Π₁)ᗮ; sphericalharmonic-one-eq-linear + span_induction
+  reduce to ⟪⟪·,a⟫, f⟫ = ∫⟪ξ,a⟫ g = 0 (h1; L2.inner_def, coeFn_toLp). (Wave 3b: glue elaborated green.)
 - audit: ds NO · ac NO · gc NO
+
+### sphericalharmonic-one-eq-linear
+- decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_one_eq
+- prose: sphericalHarmonic d 1 = span of the a.e.-classes of the linear forms ξ ↦ ⟪ξ,a⟫ (degree-1 homogeneous polynomials are
+  linear forms, automatically harmonic).
+- status: leaf · parents: [harmoniccomponentsq-one-eq-zero] · audit: ac NO
 
 ### harmoniccomponentsq-nonneg
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_nonneg

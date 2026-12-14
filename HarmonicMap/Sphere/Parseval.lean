@@ -42,6 +42,16 @@ theorem sphericalHarmonic_zero_eq (d : ℕ) :
             (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (1 : ℝ))} := by
   sorry
 
+/-- Degree-1 spherical harmonics are the restrictions of linear forms `ξ ↦ ⟪ξ, a⟫`. -/
+theorem sphericalHarmonic_one_eq (d : ℕ) :
+    sphericalHarmonic d 1 =
+      Submodule.span ℝ
+        { φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) |
+            ∃ a : EuclideanSpace ℝ (Fin (d + 1)),
+              φ =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+                fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ } := by
+  sorry
+
 /-- `L²` Parseval on `S^d`: the component energies sum to `∫ g²`. -/
 theorem sphere_l2_parseval (d : ℕ) (g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
