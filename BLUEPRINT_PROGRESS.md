@@ -117,14 +117,17 @@
 - `2e4b47e`, `997801e`, `98cee39` Progress records; graph-link fix and checker.
 - `e9e17fa` Declare the spherical-harmonic API and the scalar spectral-gap decomposition.
 - `16eb3e5` Progress record. `4ca44e5` Split the Jacobi-form sum of eq:all.
+- `8a753e5` Progress record. `b0b622a` Wire Pythagoras, the energy split and first-harmonic orthogonality.
 
 ## RESUME POINTER
 
-UPDATE (iteration 11): wave 3b launched (`wf_2f68869b-f48`, concurrency 2); wave 3a returned the Jacobi-sum split
-(`4ca44e5`: new pending shiftedjacobiform-zero-linktestfield-unit → queue for wave 4, + 1 leaf); 76 nodes.
-Stage C, waves in flight: wave 2b `wf_994e86ec-dc6` (sphere-pythagoras, energy-split-firstharmonic,
-firstharmonic-inner-residual-zero still running; residual-moments done & recorded) and wave 3a `wf_e882239f-48a`
-(two eq:all sums). Next: launch wave 3b (`Workflow({scriptPath: <scratch>/wf/wave3b.js})`, copy in `.blueprint/wave3b.js`)
-when ≤2 agents remain running. On each return: save `.blueprint/stageC-<node>.json`, dedup (shared helper ids listed in
-wave3b.js), materialize, `lake build`, update BLUEPRINT.md, run `.blueprint/graph.awk` checks, commit. When no pending
-non-leaf lacks children: Stage D audits (Workflow) → D′ → Stage G glue sweep → Stage E.
+Iteration 12. Wave 2b COMPLETE (pythagoras, energy-split, inner-residual-zero, residual-moments all pure glue; new leaves
+integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density, gradinner-self, gradnormsq-const-add;
+`b0b622a`). Graph clean at 80 nodes (50 leaf, 28 pending, 2 infra). Orphan candidate: integrable-sphere-of-continuouson
+(superseded; decide at Stage G orphan check). In flight: wave 3a `wf_e882239f-48a` (sum-integral-normsq-linktestfield-
+orthonormalbasis), wave 3b `wf_2f68869b-f48` (sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero/one-
+eq-zero), wave 4a `wf_2438933e-861` (shiftedjacobiform-zero-linktestfield-unit; script `.blueprint/wave4a.js`).
+Journals: `~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/subagents/workflows/<run>/journal.jsonl`.
+On each return: save `.blueprint/stageC-<node>.json`, dedup, materialize, `lake build`, update BLUEPRINT.md, graph check
+(`.blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`), commit. When no pending node lacks children:
+Stage D audits (Workflow) → D′ → Stage G glue sweep → Stage E.
