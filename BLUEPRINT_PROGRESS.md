@@ -23,14 +23,33 @@
   and gradnormsq-septestfield marked pending for Stage C expansion.
 - Waiting: reconciler for `link-classification-d3`.
 
+### 2026-12-14 — iteration 4 (Stage B persisted, layers materialized, Stage C launched)
+
+- link-classification-d3 reconciler returned (`.blueprint/stageB-link-classification-d3.json`): 14 children + defs
+  gradInner, sphereAverage, firstHarmonic; full glue elaborated in scratch.
+- Orchestrator fixes: (1) `[FiniteDimensional ℝ F]` added to lemmas integrating F-valued maps (spectral_gap,
+  firstHarmonic_projection, energy_defect_ge, eq_affine_of_energy_le) — without a complete target the Bochner
+  integral is 0 and spectral_gap would be FALSE (constant g); (2) eq:defect assembly promoted from d = 3 glue to the
+  general-d nodes energy-defect-ge / eq-affine-of-energy-le (reused by d = 4).
+- Ported DG polar integration verbatim to `HarmonicMap/Port/Polar.lean` (namespace HarmonicMap; compiles, no sorry)
+  → integral-polar / integral-ioipow are `infra`.
+- Materialized all layer-2 signatures (25 declarations) + 4 defs in final files; `lake build` green.
+  Note: first build attempt OOM'd (bad_alloc) on parallel elaboration; a rerun succeeded.
+- Commit `de76ca8`.
+- Stage C launched: Workflow run `wf_d9307966-772` (task `w6214ltt0`), 10 expansion lean-workers (concurrency 5) on
+  spectral-gap, sphere-green-identity, energy-defect-ge, eq-affine-of-energy-le, orthogonal-of-affine,
+  energy-le-three-c-d3, second-variation-separation, gradnormsq-septestfield, firstharmonic-projection,
+  radial-hardy-sharp.
+
 ## Commits
 
 - `4e842d9` State the smooth classification for n = 4 and its link-level reduction.
+- `de76ca8` Declare the top layers of the n = 4 proof tree; port polar integration.
 
 ## RESUME POINTER
 
-Stage A done. Stage B in flight: Workflow run `wf_9604ffb4-c1f` (task `wq1sesvdz`; script
-`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/workflows/scripts/blueprint-stage-b-wf_9604ffb4-c1f.js`) decomposing `link-of-homogeneous` and
-`link-classification-d3` (3 independent `lean-worker` decomposers + 1 reconciler per node). On resume:
-if the Workflow result is not recorded below, re-run Stage B; otherwise persist the reconciled children
-into BLUEPRINT.md and start Stage C.
+Stage C in flight: Workflow `wf_d9307966-772` (script under
+`~/.claude/projects/D--27621-lean-HarmonicMap/6d0d2482-…/workflows/scripts/blueprint-stage-c-wave1-wf_d9307966-772.js`).
+On completion: save each expansion to `.blueprint/stageC-<node>.json`, sanity-check sketches, materialize new children
++ defs into final files (per-batch `lake build`), update BLUEPRINT.md, commit, then expand any new pending nodes.
+If the run died, resume it with `resumeFromRunId`. Then Stage D audits (Workflow) → Stage G glue sweep.
