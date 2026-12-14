@@ -69,4 +69,11 @@ theorem gradInner_comm {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ
     (f g : E → F) (x : E) : gradInner f g x = gradInner g f x := by
   sorry
 
+/-- Pointwise polarization of `gradNormSq` for a difference. -/
+theorem gradNormSq_sub {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (f g : E → F) (x : E) (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) :
+    gradNormSq (f - g) x = gradNormSq f x - 2 * gradInner f g x + gradNormSq g x := by
+  sorry
+
 end HarmonicMap

@@ -89,4 +89,12 @@ theorem continuousOn_homExt_of_continuousOn {E : Type*} [NormedAddCommGroup E]
     ContinuousOn (homExt φ) ({0}ᶜ : Set E) := by
   sorry
 
+/-- Composing with a continuous linear map preserves smoothness of the degree-0 extension. -/
+theorem contDiffOn_homExt_CLM_comp {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] (K : F →L[ℝ] G) {u : E → F}
+    (hu : ContDiffOn ℝ ∞ (homExt u) ({0}ᶜ : Set E)) :
+    ContDiffOn ℝ ∞ (homExt (fun ζ => K (u ζ))) ({0}ᶜ : Set E) := by
+  sorry
+
 end HarmonicMap

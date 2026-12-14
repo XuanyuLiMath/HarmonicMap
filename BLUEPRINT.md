@@ -354,13 +354,65 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_sub_CLM_comp
 - prose: general (any d, k, constant CLM K, smooth harmonic link u, smooth V): Q(V − K∘u) = Q(V); the polarized form
   B(V, Ku) vanishes by Green + laplacian-homext-clm-comp-link; expand Q(V − Ku) = Q(V) − 2B(V,Ku) + Q(Ku).
-- status: pending (Stage C wave 6) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- children: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, shiftedjacobiform-zero-clm-comp-self]
+- sketch: rw [expand (A), bilin-vanish at W := V (B), comp-self (C)]; ring. (Wave 6a: glue elaborated, no own sorry.)
 - audit: ds NO · ac NO · gc NO
+
+### shiftedjacobiform-zero-sub-clm-expand
+- decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_sub_CLM_expand
+- prose: Q(V − K u) = Q(V) + Q(K u) − 2B(V, K u) (no harmonicity): pointwise gradnormsq-sub and norm_sub_sq_real, then
+  integral additivity.
+- status: pending (non-leaf) · parents: [jacobiform-zero-sub-clm-invariance]
+- children: [gradnormsq-sub, contdiffon-homext-clm-comp, continuouson-gradinner, gradinner-self, continuous-sphere-restrict,
+  integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density]
+- sketch: homExt(V − Ku) = homExt V − homExt(Ku) (rfl); differentiability off 0 (hV, contdiffon-homext-clm-comp on
+  hu.contDiffOn); gradnormsq-sub + norm_sub_sq_real pointwise; integrability of each density (continuity off 0 via
+  continuouson-gradinner + gradinner-self; restrictions via continuous-sphere-restrict) ⇒ integral_add/sub; unfold
+  shiftedJacobiForm; ring. (Route from the wave-6a expansion; glue to be compiled in Stage G.)
+- audit: ds NO · ac NO · gc NO
+
+### jacobiform-zero-clm-bilin-vanish
+- decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.jacobiForm_zero_CLM_bilin_vanish
+- prose: ∫(⟨∇W, ∇(Ku)⟩ − |∇u|²⟪W, Ku⟫) = 0 for every smooth W (harmonic u): Green (f = Ku, g = W) +
+  laplacian-homext-clm-comp-link + gradinner-comm.
+- status: pending (non-leaf) · parents: [jacobiform-zero-sub-clm-invariance, shiftedjacobiform-zero-clm-comp-self]
+- children: [sphere-green-identity, laplacian-homext-clm-comp-link, gradinner-comm, contdiffon-homext-clm-comp,
+  continuouson-gradinner, integrable-sphere-of-continuouson-density, continuous-sphere-restrict,
+  integrable-sphere-of-continuous]
+- sketch: ∫gradInner(homExt W)(homExt Ku) = ∫gradInner(homExt Ku)(homExt W) (gradinner-comm) = −∫⟪Δ homExt(Ku), W⟫
+  (sphere-green-identity, smoothness from contdiffon-homext-clm-comp) = ∫|∇u|²⟪Ku, W⟫ (laplacian-homext-clm-comp-link
+  pointwise on S^d); integral_sub with integrability from continuity; real_inner_comm; sub_self.
+- audit: ds NO · ac NO · gc NO
+
+### shiftedjacobiform-zero-clm-comp-self
+- decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_zero_CLM_comp_self
+- prose: Q(K∘u) = 0: bilin-vanish at W := K∘u, gradinner-self, real_inner_self_eq_norm_sq (integrand congruence).
+- status: pending (non-leaf) · parents: [jacobiform-zero-sub-clm-invariance]
+- children: [jacobiform-zero-clm-bilin-vanish, gradinner-self, contdiffon-homext-clm-comp]
+- sketch: unfold shiftedJacobiForm (h = 0); integral_congr_ae to the bilin-vanish integrand at W = Ku (gradinner-self,
+  ⟪x,x⟫ = ‖x‖²); the latter is 0.
+- audit: ds NO · ac NO · gc NO
+
+### gradnormsq-sub
+- decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_sub
+- prose: |∇(f − g)|² = |∇f|² − 2⟨∇f,∇g⟩ + |∇g|² at a point of differentiability.
+- status: leaf · parents: [shiftedjacobiform-zero-sub-clm-expand] · audit: ac NO
+
+### contdiffon-homext-clm-comp
+- decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_CLM_comp
+- prose: homExt u C^∞ off 0 ⇒ homExt(K∘u) C^∞ off 0 (homExt(K∘u) = K∘homExt u; ContDiff.comp_contDiffOn).
+- status: leaf · parents: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish,
+  shiftedjacobiform-zero-clm-comp-self] · audit: ac NO
 
 ### rellich-inner-link
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.rellich_inner_link
 - prose: ∫|∇⟪b,u⟫|² = ∫|∇u|²⟪b,u⟫² (Green with f = g = y, gradinner-self, laplacian-homext-clm-comp-link with K = innerSL b).
-- status: pending (Stage C wave 6) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- children: [sphere-green-identity, gradinner-self, laplacian-homext-clm-comp-link]
+- sketch: y := ⟪b, u⟫; homExt y = innerSL b ∘ homExt u (smooth: CLM ∘ hu.contDiffOn); Green (f = g = y) + gradinner-self:
+  ∫|∇y|² = −∫ Δ(homExt y)·y; laplacian-homext-clm-comp-link (K = innerSL b): Δ homExt y = −|∇u|² y on S^d; integral_neg;
+  ring. (Wave 6a: glue compiled EXIT 0, no warnings.)
 - audit: ds NO · ac NO · gc NO
 
 ### laplacian-homext-clm-comp-link
@@ -368,7 +420,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: smooth harmonic link u, constant CLM K into any G: on S^d, Δ(homExt(K∘u)) = −|∇u|² • K u
   (homExt(K∘u) = K∘homExt u; ContDiffAt.laplacian_CLM_comp_left; harmonic eq; homExt u = u on S^d). Shared by
   jacobiform-zero-sub-clm-invariance and rellich-inner-link (declared ahead by the orchestrator, per the wave-4a expansion).
-- status: leaf · parents: (to be wired by wave 6) · audit: ac NO
+- status: leaf · parents: [rellich-inner-link, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
 
 ### contdiffon-homext-proj
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.contDiffOn_homExt_proj
@@ -436,7 +488,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -460,12 +512,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval] · audit: ac NO
+- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link] · audit: ac NO
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
-- status: leaf · parents: [energy-split-firstharmonic] · audit: ac NO
+- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
@@ -524,7 +576,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -743,7 +795,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_green_identity
 - prose: ∫ gradInner (homExt f)(homExt g) dσ = −∫ ⟪Δ(homExt f), g⟫ dσ on S^d (extrinsic Green, general d, ℝ-valued
   integrands so no completeness of F needed).
-- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link]
 - children: [exists-radial-cutoff-pos, wholespace-green-cutoff, gradinner-homext-cutoff,
   integral-radial-smul-homogeneous-negtwo, continuouson-gradinner, gradinner-homext-smul,
   continuouson-laplacian-contdiffon, laplacian-homext-smul, homext-smul-eq]
@@ -789,7 +841,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit] · audit: ac NO
+- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish] · audit: ac NO
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn
@@ -856,4 +908,4 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 ### gradinner-comm
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_comm
 - prose: gradInner f g = gradInner g f (real_inner_comm termwise).
-- status: leaf · parents: (to be wired) · audit: ac NO
+- status: leaf · parents: [jacobiform-zero-clm-bilin-vanish] · audit: ac NO
