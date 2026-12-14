@@ -60,7 +60,72 @@ theorem firstHarmonic_residual_moments (d : ℕ) {F : Type*} [NormedAddCommGroup
       ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ •
           (u ξ - sphereAverage u - firstHarmonic u ξ)
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0) := by
-  sorry
+  -- Continuity of `u` and `v = firstHarmonic u` on the compact sphere subtype.
+  have hu_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ξ) :=
+    continuous_sphere_restrict hu.continuousOn
+  have hv_cont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => firstHarmonic u ξ) :=
+    (firstHarmonic u).continuous.comp continuous_subtype_val
+  -- Integrability of `u`, the constant mean `ū`, and `v` for the finite sphere measure.
+  have iu : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        u (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ hu_cont
+  have ic : Integrable
+      (fun _ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => sphereAverage u)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := integrable_const _
+  have iv : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => firstHarmonic u ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ hv_cont
+  -- `∫ u = ū` by definition of `sphereAverage`.
+  have hbar : (∫ ξ, u (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = sphereAverage u := rfl
+  refine ⟨?_, ?_⟩
+  · -- Part 1: `∫ (u − ū − v) = ū − ū − 0 = 0`.
+    have iuc : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          u (ξ : EuclideanSpace ℝ (Fin (d + 1))) - sphereAverage u)
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := iu.sub ic
+    rw [integral_sub iuc iv, integral_sub iu ic, integral_const, probReal_univ, one_smul, hbar,
+      (firstHarmonic_projection d u hu).1]
+    abel
+  · -- Part 2: `∫ ⟪ξ,a⟫•(u − ū − v) = X − 0 − X = 0`.
+    intro a
+    have cont_inner : Continuous
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫) :=
+      continuous_subtype_val.inner continuous_const
+    have iwu : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • u (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      integrable_sphere_of_continuous d _ (cont_inner.smul hu_cont)
+    have iwc : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • sphereAverage u)
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      integrable_sphere_of_continuous d _ (cont_inner.smul continuous_const)
+    have iwv : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ •
+            firstHarmonic u (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      integrable_sphere_of_continuous d _ (cont_inner.smul hv_cont)
+    have iwuc : Integrable
+        (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+          ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • u (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+            - ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • sphereAverage u)
+        (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := iwu.sub iwc
+    -- The constant-weighted term vanishes: `∫ ⟪ξ,a⟫•ū = (∫ ⟪ξ,a⟫)•ū = 0•ū = 0`.
+    have hconst : (∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ • sphereAverage u
+        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) = (0 : F) := by
+      rw [integral_smul_const, sphere_inner_mean_zero d a, zero_smul]
+    simp only [smul_sub]
+    rw [integral_sub iwuc iwv, integral_sub iwu iwc, hconst, (firstHarmonic_projection d u hu).2 a]
+    abel
 
 /-- The first harmonic `v` is `L²`-orthogonal to the residual `w = u - ū - v`. -/
 theorem firstHarmonic_inner_residual_zero (d : ℕ) {F : Type*} [NormedAddCommGroup F]

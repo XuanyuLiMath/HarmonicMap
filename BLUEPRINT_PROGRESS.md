@@ -132,6 +132,7 @@
   `66ae58a` Round-4 record; headline glue hints. `52f3dc9` Glue-sweep launch + checker.
   `35d3ab0` Glue: energy bound (d = 3), summed eq:all identity, Jacobi invariance, L2 Parseval.
   `c999c66` Progress record. `d04d1f1` Glue: Jacobi expansion, zero-shift basis sum, Pythagoras, Dirichlet Parseval.
+  `207f004` Progress record.
 
 ## Iterations 16–17 (archived from the resume pointer)
 
@@ -248,6 +249,16 @@
   Parseval.lean gained imports of Calculus/{HomExt,Continuity,GradInner} (those import only Defs, so no cycle).
   Snapshot-compile-stage-compare checkpoint committed as `d04d1f1` (includes the expansion body, whose worker had not
   yet reported).
+
+- Iteration 33 (08:47): glue sweep 9/37. New: jacobiform-zero-clm-bilin-vanish (all 9 listed children used, incl. the
+  iteration-24 gradinner-self edge). shiftedjacobiform-zero-sub-clm-expand reported (in `d04d1f1`): uses 6 of its 7 listed
+  children — integrable-sphere-of-continuouson-density unused (ADVISORY: surplus edge; that leaf stays reachable through
+  other parents). Diff: only `sorry` lines removed, no added sorry/axiom.
+
+- Iteration 34 (08:51): glue sweep 12/37 bodies sorry-free. JacobiForm.lean COMPLETE (4/4: invariance, expand,
+  bilin-vanish, comp-self — comp-self uses all 3 children). firstharmonic-residual-moments GLUED (5 of 6 listed children;
+  gradinner-self unused — ADVISORY surplus edge). main_n4 body written from the hint (statement unchanged), worker not yet
+  reported, left out of this checkpoint. Checkpoint: JacobiForm.lean + RoundHarmonics.lean snapshot-compiled (exit 0).
 
 ## RESUME POINTER
 
