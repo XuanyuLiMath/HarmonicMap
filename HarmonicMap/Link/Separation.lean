@@ -5,7 +5,9 @@ public import HarmonicMap.Defs.TangentMap
 public import HarmonicMap.Defs.Link
 public import HarmonicMap.Calculus.HomExt
 public import HarmonicMap.Calculus.GradInner
+public import HarmonicMap.Calculus.Continuity
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.Deriv.Support
 public import HarmonicMap.Port.Polar
 public import HarmonicMap.Sphere.Polar
 public import HarmonicMap.Sphere.Measure
@@ -71,7 +73,57 @@ theorem integrable_sepTestField_radialTerm {d k : ℕ}
     (hη0 : ∃ ε > 0, Set.EqOn η 0 (Set.Iio ε)) :
     Integrable (fun x => deriv η ‖x‖ ^ 2 * ‖homExt W x‖ ^ 2)
       (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  obtain ⟨ε, hε, hηeq⟩ := hη0
+  -- `η'` is continuous and compactly supported.
+  have hderivcont : Continuous (deriv η) := hη.continuous_deriv (by simp)
+  have hderivcs : HasCompactSupport (deriv η) := HasCompactSupport.deriv hηc
+  -- `η'` vanishes below `ε`, because `η` is locally `0` there.
+  have hderivzero : ∀ t : ℝ, t < ε → deriv η t = 0 := by
+    intro t ht
+    have hmem : Set.Iio ε ∈ nhds t := isOpen_Iio.mem_nhds ht
+    have heq : η =ᶠ[nhds t] (0 : ℝ → ℝ) := by
+      filter_upwards [hmem] with s hs using hηeq hs
+    rw [heq.deriv_eq]; simp
+  -- The integrand is continuous: a product of continuous factors away from `0`, and
+  -- identically `0` on the ball of radius `ε` around `0`.
+  have hFcont : Continuous
+      (fun x : EuclideanSpace ℝ (Fin (d + 1)) => deriv η ‖x‖ ^ 2 * ‖homExt W x‖ ^ 2) := by
+    rw [continuous_iff_continuousAt]
+    intro x
+    by_cases hx : x = 0
+    · subst hx
+      have heventually :
+          (fun y : EuclideanSpace ℝ (Fin (d + 1)) => deriv η ‖y‖ ^ 2 * ‖homExt W y‖ ^ 2)
+            =ᶠ[nhds (0 : EuclideanSpace ℝ (Fin (d + 1)))] (fun _ => 0) := by
+        filter_upwards [Metric.ball_mem_nhds (0 : EuclideanSpace ℝ (Fin (d + 1))) hε] with y hy
+        rw [Metric.mem_ball, dist_zero_right] at hy
+        rw [hderivzero ‖y‖ hy]; ring
+      exact continuousAt_const.congr heventually.symm
+    · have hopen : ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) ∈ nhds x :=
+        isOpen_compl_singleton.mem_nhds hx
+      have hg : ContinuousAt
+          (fun y : EuclideanSpace ℝ (Fin (d + 1)) => deriv η ‖y‖ ^ 2) x :=
+        ((hderivcont.comp continuous_norm).continuousAt).pow 2
+      have hhon : ContinuousOn
+          (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖homExt W y‖ ^ 2)
+          ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+        (hW.continuousOn.norm).pow 2
+      exact hg.mul (hhon.continuousAt hopen)
+  -- The integrand has compact support: `η' ∘ ‖·‖` vanishes outside a closed ball.
+  have hFcs : HasCompactSupport
+      (fun x : EuclideanSpace ℝ (Fin (d + 1)) => deriv η ‖x‖ ^ 2 * ‖homExt W x‖ ^ 2) := by
+    obtain ⟨R, hR⟩ := hderivcs.isCompact.isBounded.subset_closedBall (0 : ℝ)
+    refine HasCompactSupport.intro
+      (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (d + 1))) R) (fun x hx => ?_)
+    rw [Metric.mem_closedBall, dist_zero_right, not_le] at hx
+    have hz : deriv η ‖x‖ = 0 := by
+      apply image_eq_zero_of_notMem_tsupport
+      intro hmem
+      have hmem' := hR hmem
+      rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg x)] at hmem'
+      linarith
+    rw [hz]; ring
+  exact hFcont.integrable_of_hasCompactSupport hFcs
 
 /-- Integrability of the angular (Jacobi) term
 `η(‖x‖)² (|∇ homExt W|² - |∇ homExt U|² ‖homExt W‖²)`. -/
@@ -84,7 +136,66 @@ theorem integrable_sepTestField_angularTerm {d k : ℕ}
     Integrable (fun x => η ‖x‖ ^ 2 *
         (gradNormSq (homExt W) x - gradNormSq (homExt U) x * ‖homExt W x‖ ^ 2))
       (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  obtain ⟨ε, hε, hηeq⟩ := hη0
+  -- `η` vanishes below `ε`, because it is locally `0` there.
+  have hηzero : ∀ t : ℝ, t < ε → η t = 0 := fun t ht => by
+    simpa using hηeq (Set.mem_Iio.mpr ht)
+  -- Continuity off the origin of the angular density: the two Dirichlet densities are
+  -- continuous where the extensions are smooth (`continuousOn_gradInner` + `gradInner_self`).
+  have hA : ContinuousOn
+      (fun y : EuclideanSpace ℝ (Fin (d + 1)) => η ‖y‖ ^ 2)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    ((hη.continuous.comp continuous_norm).continuousOn).pow 2
+  have hB : ContinuousOn (gradNormSq (homExt W))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h := continuousOn_gradInner hW hW isOpen_compl_singleton
+    rwa [funext (fun y => gradInner_self (homExt W) y)] at h
+  have hC : ContinuousOn (gradNormSq (homExt U))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have h := continuousOn_gradInner hU hU isOpen_compl_singleton
+    rwa [funext (fun y => gradInner_self (homExt U) y)] at h
+  have hD : ContinuousOn
+      (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖homExt W y‖ ^ 2)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    (hW.continuousOn.norm).pow 2
+  have hcProd : ContinuousOn
+      (fun y : EuclideanSpace ℝ (Fin (d + 1)) => η ‖y‖ ^ 2 *
+        (gradNormSq (homExt W) y - gradNormSq (homExt U) y * ‖homExt W y‖ ^ 2))
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    hA.mul (hB.sub (hC.mul hD))
+  -- The integrand is continuous everywhere: continuous off `0`, and identically `0` near `0`.
+  have hFcont : Continuous
+      (fun x : EuclideanSpace ℝ (Fin (d + 1)) => η ‖x‖ ^ 2 *
+        (gradNormSq (homExt W) x - gradNormSq (homExt U) x * ‖homExt W x‖ ^ 2)) := by
+    rw [continuous_iff_continuousAt]
+    intro x
+    by_cases hx : x = 0
+    · subst hx
+      have heventually :
+          (fun y : EuclideanSpace ℝ (Fin (d + 1)) => η ‖y‖ ^ 2 *
+              (gradNormSq (homExt W) y - gradNormSq (homExt U) y * ‖homExt W y‖ ^ 2))
+            =ᶠ[nhds (0 : EuclideanSpace ℝ (Fin (d + 1)))] (fun _ => 0) := by
+        filter_upwards [Metric.ball_mem_nhds (0 : EuclideanSpace ℝ (Fin (d + 1))) hε] with y hy
+        rw [Metric.mem_ball, dist_zero_right] at hy
+        rw [hηzero ‖y‖ hy]; ring
+      exact continuousAt_const.congr heventually.symm
+    · exact hcProd.continuousAt (isOpen_compl_singleton.mem_nhds hx)
+  -- The integrand has compact support: the factor `η ∘ ‖·‖` vanishes outside a closed ball.
+  have hFcs : HasCompactSupport
+      (fun x : EuclideanSpace ℝ (Fin (d + 1)) => η ‖x‖ ^ 2 *
+        (gradNormSq (homExt W) x - gradNormSq (homExt U) x * ‖homExt W x‖ ^ 2)) := by
+    obtain ⟨R, hR⟩ := hηc.isCompact.isBounded.subset_closedBall (0 : ℝ)
+    refine HasCompactSupport.intro
+      (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin (d + 1))) R) (fun x hx => ?_)
+    rw [Metric.mem_closedBall, dist_zero_right, not_le] at hx
+    have hz : η ‖x‖ = 0 := by
+      apply image_eq_zero_of_notMem_tsupport
+      intro hmem
+      have hmem' := hR hmem
+      rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg x)] at hmem'
+      linarith
+    rw [hz]; ring
+  exact hFcont.integrable_of_hasCompactSupport hFcs
 
 /-- Separation of variables for `Q_U` on the separated test field. -/
 theorem secondVariation_sepTestField_eq {d k : ℕ}
