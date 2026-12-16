@@ -18,15 +18,17 @@ public import HarmonicMap.Sphere.Measure
 /-!
 # Headline statements
 
-Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), case `n = 4`,
-`k = 3`, and the two intermediate statements it is proved from:
+Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), cases `n = 4`,
+`k = 3` (`main_n4`) and `n = 5`, `k = 4` (`main_n5`), and the intermediate statements:
 
-* `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271);
-* `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410).
+* `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271), for every `d`;
+* `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410);
+* `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435).
 
-The three proofs in this file are written in full and use only lemmas from the imported files.
-`#print axioms main_n4` reports only `propext`, `Classical.choice` and `Quot.sound`.
-Definitions live in `HarmonicMap/Defs/`.
+The proofs of `link_of_homogeneous`, `link_classification_d3` and `main_n4` are written in full
+and use only lemmas from the imported files; `#print axioms main_n4` reports only `propext`,
+`Classical.choice` and `Quot.sound`. The proofs of `link_classification_d4` and `main_n5` are
+`sorry`. Definitions live in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -155,5 +157,24 @@ theorem main_n4 (U : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4))
   intro z hz
   rw [← hhom z hz]
   exact hAeq _ (hmem z hz)
+
+/-- **`pr:low`, `d = k = 4`.** A nonconstant smooth link `u : S⁴ → S⁴` satisfying `eq:link` is
+the restriction of an orthogonal map. -/
+theorem link_classification_d4 (u : EuclideanSpace ℝ (Fin 5) → EuclideanSpace ℝ (Fin 5))
+    (hu : IsStableLink 4 4 u)
+    (hnc : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1, u ξ ≠ u η) :
+    ∃ A : Matrix (Fin 5) (Fin 5) ℝ, Aᵀ * A = 1 ∧
+      ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1, u ξ = toEuclideanLin A ξ := by
+  sorry
+
+/-- **Smooth `th:main`, `n = 5`, `k = 4`.** A nonconstant smooth stable harmonic map
+`U : ℝ⁵ \ {0} → S⁴`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. -/
+theorem main_n5 (U : EuclideanSpace ℝ (Fin 5) → EuclideanSpace ℝ (Fin 5))
+    (hU : IsStableTangentMap 5 4 U)
+    (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
+    ∃ A : Matrix (Fin 5) (Fin 5) ℝ, Aᵀ * A = 1 ∧
+      ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
+  sorry
 
 end HarmonicMap
