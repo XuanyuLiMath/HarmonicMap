@@ -45,7 +45,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
 | fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | proven | 1 |
 | gradnormsq-homext-smul | HarmonicMap/Calculus/HomExt.lean:40 | HarmonicMap.gradNormSq_homExt_smul | proven | 1 |
-| defect-pos | HarmonicMap/Link/Defect.lean:25 | HarmonicMap.defect_pos | pending | 0 |
+| defect-pos | HarmonicMap/Link/Defect.lean:25 | HarmonicMap.defect_pos | proven | 1 |
 | sphere-integral-normsq-one | HarmonicMap/Sphere/Measure.lean:61 | HarmonicMap.sphere_integral_normSq_one | proven | 1 |
 | vanish-of-integral-normsq-zero | HarmonicMap/Sphere/Measure.lean:30 | HarmonicMap.vanish_of_integral_normSq_zero | proven | 1 |
 | contdiffon-homext-of-contdiffon | HarmonicMap/Calculus/HomExt.lean:47 | HarmonicMap.contDiffOn_homExt_of_contDiffOn | proven | 1 |
@@ -67,7 +67,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | proven | 1 |
 | sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
 | sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
-| firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | restated: needs [BorelSpace E] (apply after RoundHarmonics chain) | 1 |
+| firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | proven (signature + [BorelSpace E]) | 1 |
 | continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | proven | 1 |
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
 | laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
@@ -90,15 +90,15 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
 | exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | pending | 0 |
 | wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | pending | 0 |
-| gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | pending | 0 |
+| gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | proven | 1 |
 | integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | pending | 0 |
 | continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
 | continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | pending | 0 |
 | gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | proven | 1 |
 | laplacian-homext-smul | HarmonicMap/Calculus/HomExt.lean:68 | HarmonicMap.laplacian_homExt_smul | proven | 1 |
 | homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | proven | 1 |
-| normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | pending | 0 |
-| inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | pending | 0 |
+| normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | proven | 1 |
+| inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | proven | 1 |
 | gradnormsq-homext-affine | HarmonicMap/Link/AffineEnergy.lean:42 | HarmonicMap.gradNormSq_homExt_affine | pending | 0 |
 | exists-transpose-mul-self-of-isometry | HarmonicMap/LinearAlgebra/Isometry.lean:24 | HarmonicMap.exists_transpose_mul_self_of_isometry | pending | 0 |
 | laplacian-homext-harmonic-poly | HarmonicMap/Sphere/RoundHarmonics.lean:401 | HarmonicMap.laplacian_homExt_harmonicPoly | pending | 0 |
@@ -116,6 +116,10 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `af322bd` Sphere/Parseval.lean complete: +3 leaves (sphericalharmonic-one-eq-linear, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge).
 - `f0f0866` Analysis/L2Parseval.lean: 4 leaves.
 - `93f2bd3` Calculus/HomExt.lean complete: +5 leaves (laplacian-homext-smul … contdiffon-homext-clm-comp).
+- `5a52b5c` Link/Defect.lean: 1 leaf (defect-pos; agent cut off before reporting, checked by the orchestrator).
+- `48f9039` Link/AffineEnergy.lean partial: 2 leaves (normsq-apply-of-affine-unit, inner-apply-of-normsq-sphere).
+- `a3582f2` Sphere/Green.lean partial: 1 leaf (gradinner-homext-cutoff).
+- `3652c7a` Sphere/RoundHarmonics.lean partial: 1 leaf (firstharmonic-apply, corrected statement).
 
 ## Log
 
@@ -147,9 +151,19 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
   RoundHarmonics chain ends, with the agent's validated proof (scratchpad fill/firstharmonic-apply/probe2.lean).
   Same defect found proactively in shifted-jacobi-hshift: fixed in `4473ef7` before its chain starts.
 
+- 2026-12-14/16: wave 2 (`wf_41521708-129`) ended when the weekly usage limit cut off its remaining agents: the 26
+  "FAILED" leaves in its return are agents that never ran or died, NOT rejected proofs. On disk it left three dirty
+  files, all clean under filecheck.sh: defect-pos complete (its agent died before reporting), inner-apply-of-normsq-sphere
+  complete, gradinner-homext-cutoff complete; committed after the orchestrator read both unverified proofs.
+  firstharmonic-apply applied with the corrected statement ([BorelSpace E]). Full `lake build` green: 24 sorry
+  warnings = 24 pending leaves, no other warning; both [BorelSpace E] corrections fit their callers.
+- 2026-12-16: wave 3 = the 24 pending leaves (args `.blueprint/fill-args-wave3.json`; two leaves carry a pointer to the
+  cut-off agents' scratch files).
+
 ## RESUME POINTER
 
-Stage 2 wave 2: 41 pending leaves in 18 file chains, args `.blueprint/fill-args-wave2.json` (≤5 concurrent).
-On interruption: do NOT resume from the workflow cache; run `sh .blueprint/filecheck.sh` on each dirty file, commit
-clean verified leaves as checkpoints (restore any broken body to `sorry`), rebuild, and relaunch `.blueprint/fill.js`
-with only the still-pending leaves. Commit each file when its `fileaudit:` result lands.
+Stage 2 wave 3 running or about to launch (24 pending leaves). On interruption: do NOT resume from the workflow cache;
+run `sh .blueprint/filecheck.sh` on each dirty file (a cut-off agent may have left a COMPLETE proof: read it, commit it
+if clean; restore broken bodies to `sorry`), rebuild, relaunch `.blueprint/fill.js` with only the still-pending leaves.
+Commit each file when its `fileaudit:` result lands. After the last leaf: full build, Stage 3 audit (sorry sweep,
+`#print axioms` for every blueprint node and the headline, packaging sweep), mark `leaf` nodes `proven`.
