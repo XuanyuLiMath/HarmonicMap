@@ -382,7 +382,9 @@ theorem sphere_green_identity (d : ℕ) {F : Type*} [NormedAddCommGroup F] [Inne
   simp only [integral_smul_measure]
   rw [hAB, hB2B, smul_neg]
 
-/-- `∫_{S^d} Δ g = 0` for smooth `g` (the closed-manifold divergence identity). -/
+/-- `∫_{S^d} Δ g = 0` for smooth `g` (the closed-manifold divergence identity). For a target `F`
+that is not complete the Bochner integral is `0` by convention, so the content is in the complete
+case. -/
 theorem sphere_integral_laplacian_zero (d : ℕ) {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (g : EuclideanSpace ℝ (Fin (d + 1)) → F)
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :

@@ -23,8 +23,9 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasureSpace E]
 
 /-- The normalized surface measure on the unit sphere of `E`: Mathlib's `volume.toSphere`
-divided by its total mass `dim E * volume (ball 0 1)`, so that it has total mass `1` when
-`E` is nontrivial. -/
+divided by its total mass. For `E` nontrivial with its canonical (Lebesgue) volume, that mass is
+`dim E * volume (ball 0 1)`, positive and finite, so the result has total mass `1`; for an
+arbitrary `[MeasureSpace E]` with total mass `0` or `∞` it is the zero measure. -/
 noncomputable def sphereMeasure : Measure (sphere (0 : E) 1) :=
   ((volume : Measure E).toSphere Set.univ)⁻¹ • (volume : Measure E).toSphere
 

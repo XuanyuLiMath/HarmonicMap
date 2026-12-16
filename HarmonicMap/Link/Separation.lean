@@ -28,7 +28,7 @@ open scoped ContDiff
 
 namespace HarmonicMap
 
-/-- Pointwise gradient of the separated field: the cross term vanishes
+/-- Pointwise squared gradient norm `|∇Ψ|²` of the separated field: the cross term vanishes
 (`main.tex` lines 264–269). -/
 theorem gradNormSq_sepTestField_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
