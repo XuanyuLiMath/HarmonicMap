@@ -40,7 +40,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | proven | 1 |
 | integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | done-pending(upstream leaves) | 1 |
-| shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | pending | 0 |
+| shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | done-pending(continuouson-gradinner) | 1 |
 | gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | proven | 1 |
 | gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
 | fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | proven | 1 |
@@ -52,7 +52,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | linktestfield-islinkvariation | HarmonicMap/Link/EqAll.lean:32 | HarmonicMap.linkTestField_isLinkVariation | proven | 1 |
 | gradnormsq-sub | HarmonicMap/Calculus/GradInner.lean:77 | HarmonicMap.gradNormSq_sub | proven | 1 |
 | contdiffon-homext-clm-comp | HarmonicMap/Calculus/HomExt.lean:98 | HarmonicMap.contDiffOn_homExt_CLM_comp | proven | 1 |
-| laplacian-homext-clm-comp-link | HarmonicMap/Link/JacobiForm.lean:42 | HarmonicMap.laplacian_homExt_CLM_comp_link | pending | 0 |
+| laplacian-homext-clm-comp-link | HarmonicMap/Link/JacobiForm.lean:42 | HarmonicMap.laplacian_homExt_CLM_comp_link | proven | 1 |
 | contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | proven | 1 |
 | gradnormsq-homext-proj | HarmonicMap/Link/EqAll.lean:90 | HarmonicMap.gradNormSq_homExt_proj | proven | 1 |
 | normsq-proj-unit | HarmonicMap/Link/EqAll.lean:99 | HarmonicMap.normSq_proj_unit | proven | 1 |
@@ -92,8 +92,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | proven | 1 |
 | gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | proven | 1 |
 | integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | proven | 1 |
-| continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
-| continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | pending | 0 |
+| continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | proven | 1 |
+| continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | proven | 1 |
 | gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | proven | 1 |
 | laplacian-homext-smul | HarmonicMap/Calculus/HomExt.lean:68 | HarmonicMap.laplacian_homExt_smul | proven | 1 |
 | homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | proven | 1 |
@@ -125,6 +125,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `0a6d53d` Sphere/Polar.lean: 2 leaves (integral-radial-smul-homogeneous-negtwo, exists-radial-cutoff-pos).
 - `0142ca4` Sphere/Green.lean complete: +1 leaf (wholespace-green-cutoff).
 - `9d71507` Link/EqAll.lean complete: +2 leaves (integral-inner-sphereaverage, sphere-inner-average-sq-le).
+- `057811f` Link/JacobiForm.lean: 2 leaves (shifted-jacobi-hshift [TRANSIT], laplacian-homext-clm-comp-link).
+- `a2e5d29` Calculus/Continuity.lean: 2 leaves.
 
 ## Log
 
