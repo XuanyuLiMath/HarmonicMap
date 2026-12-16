@@ -458,7 +458,16 @@ theorem integral_inner_sphereAverage {d k : ℕ}
     (hu : ContinuousOn (homExt u) {0}ᶜ) :
     ∫ ξ, ⟪sphereAverage u, u ξ⟫ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
       = ‖sphereAverage u‖ ^ 2 := by
-  sorry
+  -- `u` restricted to the (compact) sphere is continuous, hence integrable for the finite measure.
+  have hint : Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ↑ξ)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (continuous_sphere_restrict hu)
+  -- Pull the constant `ū` out of the integral (`integral_inner`); `∫ u = ū` by definition.
+  calc ∫ ξ, ⟪sphereAverage u, u ξ⟫ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      = ⟪sphereAverage u, ∫ ξ, u ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))⟫ :=
+        integral_inner (𝕜 := ℝ) hint (sphereAverage u)
+    _ = ⟪sphereAverage u, sphereAverage u⟫ := rfl
+    _ = ‖sphereAverage u‖ ^ 2 := real_inner_self_eq_norm_sq _
 
 /-- The `L²` part of `eq:all`: `∑_α ∫ ‖W_{b_α}‖² = k (1 - B) - (k - 1)(B - ∫ ⟪ū, u⟫²)`. -/
 theorem sum_integral_normSq_linkTestField_orthonormalBasis {d k : ℕ}
@@ -588,7 +597,33 @@ theorem sphere_integral_inner_average_sq_le {d k : ℕ}
     (hu : IsSmoothLink d k u) :
     ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
       ≤ ‖sphereAverage u‖ ^ 2 := by
-  sorry
+  -- `ξ ↦ ⟪ū, u ξ⟫` is continuous on the (compact) sphere subtype, so its square is integrable.
+  have hscont : Continuous
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => (⟪sphereAverage u, u ↑ξ⟫ : ℝ)) :=
+    continuous_const.inner (continuous_sphere_restrict hu.contDiffOn.continuousOn)
+  have hint : Integrable
+      (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        (⟪sphereAverage u, u ↑ξ⟫ : ℝ) ^ 2)
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    integrable_sphere_of_continuous d _ (hscont.pow 2)
+  -- Pointwise Cauchy–Schwarz with `‖u ξ‖ = 1` on the sphere: `⟪ū, u ξ⟫² ≤ ‖ū‖²`.
+  have hpt : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (⟪sphereAverage u, u ↑ξ⟫ : ℝ) ^ 2 ≤ ‖sphereAverage u‖ ^ 2 := by
+    intro ξ
+    have hnorm : ‖u (↑ξ : EuclideanSpace ℝ (Fin (d + 1)))‖ = 1 :=
+      mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ↑ξ ξ.2)
+    have hcs : |(⟪sphereAverage u, u ↑ξ⟫ : ℝ)| ≤ ‖sphereAverage u‖ * ‖u ↑ξ‖ :=
+      abs_real_inner_le_norm _ _
+    have hsq : (⟪sphereAverage u, u ↑ξ⟫ : ℝ) ^ 2 ≤ (‖sphereAverage u‖ * ‖u ↑ξ‖) ^ 2 := by
+      have hpow := pow_le_pow_left₀ (abs_nonneg (⟪sphereAverage u, u ↑ξ⟫ : ℝ)) hcs 2
+      rwa [sq_abs] at hpow
+    rwa [hnorm, mul_one] at hsq
+  -- Integrate the pointwise bound against the probability measure.
+  calc ∫ ξ, ⟪sphereAverage u, u ξ⟫ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
+      ≤ ∫ _ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1, ‖sphereAverage u‖ ^ 2
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+        integral_mono hint (integrable_const (‖sphereAverage u‖ ^ 2)) hpt
+    _ = ‖sphereAverage u‖ ^ 2 := by rw [integral_const, probReal_univ, one_smul]
 
 /-- `eq:all` for `d = k = 3`: `E ≤ 3 (1 - ‖ū‖²)`. -/
 theorem energy_le_three_c_d3 (u : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4))
