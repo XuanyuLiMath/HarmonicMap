@@ -32,7 +32,75 @@ theorem gradInner_homExt_cutoff {d : ℕ} {F : Type*} [NormedAddCommGroup F]
     (hη : ContDiff ℝ ∞ η) {x : EuclideanSpace ℝ (Fin (d + 1))} (hx : x ≠ 0) :
     gradInner (homExt f) (fun y => η ‖y‖ • homExt g y) x
       = η ‖x‖ * gradInner (homExt f) (homExt g) x := by
-  sorry
+  -- `homExt g` is differentiable at `x` (the complement of the origin is open).
+  have hgx : DifferentiableAt ℝ (homExt g) x :=
+    (hg.differentiableOn (by simp)).differentiableAt
+      (isOpen_compl_singleton.mem_nhds (by simpa using hx))
+  -- The radial derivative of `homExt f` vanishes (Euler's identity, degree `0`).
+  have hrad : fderiv ℝ (homExt f) x x = 0 := fderiv_homExt_apply_self_eq_zero hf hx
+  -- Derivative of `y ↦ η ‖y‖` at `x` is a scalar multiple of `innerSL ℝ x` (radial gradient).
+  have hx2 : ‖x‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hx)
+  have hnorm : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖y‖)
+      ((1 / (2 * Real.sqrt (‖x‖ ^ 2))) • (2 • innerSL ℝ x)) x := by
+    have h := (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sqrt hx2
+    have efun : (fun y : EuclideanSpace ℝ (Fin (d + 1)) => Real.sqrt (‖y‖ ^ 2))
+        = fun y => ‖y‖ := funext fun y => Real.sqrt_sq (norm_nonneg y)
+    rwa [efun] at h
+  have hηd : HasDerivAt η (deriv η ‖x‖) ‖x‖ :=
+    (hη.differentiable (by simp)).differentiableAt.hasDerivAt
+  -- Product rule for the `fderiv` of `y ↦ η ‖y‖ • homExt g y`.
+  have hG : HasFDerivAt (fun y => η ‖y‖ • homExt g y)
+      (η ‖x‖ • fderiv ℝ (homExt g) x
+        + (deriv η ‖x‖ • ((1 / (2 * Real.sqrt (‖x‖ ^ 2))) • (2 • innerSL ℝ x))).smulRight
+            (homExt g x)) x := by
+    have hcomp : HasFDerivAt (fun y : EuclideanSpace ℝ (Fin (d + 1)) => η ‖y‖)
+        (deriv η ‖x‖ • ((1 / (2 * Real.sqrt (‖x‖ ^ 2))) • (2 • innerSL ℝ x))) x :=
+      hηd.comp_hasFDerivAt x hnorm
+    exact hcomp.smul hgx.hasFDerivAt
+  have hGfd := hG.fderiv
+  -- Expand `gradInner` and substitute the product-rule derivative.
+  simp only [gradInner]
+  rw [hGfd]
+  -- Abbreviations for the two derivatives, the cutoff gradient, the value and the basis.
+  set A := fderiv ℝ (homExt f) x with hAdef
+  set Dg := fderiv ℝ (homExt g) x with hDgdef
+  set D := deriv η ‖x‖ • ((1 / (2 * Real.sqrt (‖x‖ ^ 2))) • (2 • innerSL ℝ x)) with hDdef
+  set bvec := homExt g x with hbvec
+  set b := stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin (d + 1))) with hbdef
+  -- Per summand: split the cutoff term off from the main `gradInner` term.
+  have hterm : ∀ i, ⟪A (b i), (η ‖x‖ • Dg + D.smulRight bvec) (b i)⟫
+      = η ‖x‖ * ⟪A (b i), Dg (b i)⟫ + D (b i) * ⟪A (b i), bvec⟫ := by
+    intro i
+    simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, inner_add_right,
+      real_inner_smul_right]
+  -- `D` is a scalar multiple of `innerSL ℝ x`, so `D v = c * ⟪x, v⟫`.
+  have hDv : ∀ v, D v = deriv η ‖x‖ * (1 / (2 * Real.sqrt (‖x‖ ^ 2))) * 2 * ⟪x, v⟫ := by
+    intro v
+    rw [hDdef]
+    simp only [smul_apply, innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat]
+    ring
+  -- Reconstruct `A x` from the orthonormal basis.
+  have hrecon : ∑ i, ⟪x, b i⟫ * ⟪A (b i), bvec⟫ = ⟪A x, bvec⟫ := by
+    have hxrepr : A x = ∑ i, ⟪b i, x⟫ • A (b i) := by
+      conv_lhs => rw [← b.sum_repr' x]
+      rw [map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [map_smul]
+    rw [hxrepr, sum_inner]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [real_inner_smul_left, real_inner_comm (b i) x]
+  -- The cutoff cross term vanishes: it factors through the radial derivative `A x = 0`.
+  have hcross : ∑ i, D (b i) * ⟪A (b i), bvec⟫ = 0 := by
+    have hstep : ∑ i, D (b i) * ⟪A (b i), bvec⟫
+        = deriv η ‖x‖ * (1 / (2 * Real.sqrt (‖x‖ ^ 2))) * 2
+            * ∑ i, ⟪x, b i⟫ * ⟪A (b i), bvec⟫ := by
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [hDv]; ring
+    rw [hstep, hrecon, hrad, inner_zero_left, mul_zero]
+  -- Assemble: the main term is `η ‖x‖` times the `gradInner`, the cross term is `0`.
+  simp_rw [hterm]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, hcross, add_zero]
 
 /-- Whole-space Green identity on `ℝ^{d+1}` against a radial cutoff supported away from `0`. -/
 theorem wholeSpace_green_cutoff {d : ℕ} {F : Type*} [NormedAddCommGroup F]
