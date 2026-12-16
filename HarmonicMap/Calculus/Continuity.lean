@@ -21,13 +21,22 @@ theorem continuousOn_gradInner {E : Type*} [NormedAddCommGroup E] [InnerProductS
     {f g : E → F} {s : Set E} (hf : ContDiffOn ℝ ∞ f s) (hg : ContDiffOn ℝ ∞ g s)
     (hs : IsOpen s) :
     ContinuousOn (gradInner f g) s := by
-  sorry
+  have hDf : ContinuousOn (fderiv ℝ f) s :=
+    hf.continuousOn_fderiv_of_isOpen hs (by exact_mod_cast le_top)
+  have hDg : ContinuousOn (fderiv ℝ g) s :=
+    hg.continuousOn_fderiv_of_isOpen hs (by exact_mod_cast le_top)
+  exact continuousOn_finsetSum Finset.univ fun i _ =>
+    (hDf.clm_apply continuousOn_const).inner (hDg.clm_apply continuousOn_const)
 
 /-- The Laplacian of a map smooth on an open set is continuous there. -/
 theorem continuousOn_laplacian_of_contDiffOn {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] {f : E → F} {s : Set E} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s) :
     ContinuousOn (Δ f) s := by
-  sorry
+  rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
+  have hcont : ContinuousOn (iteratedFDeriv ℝ 2 f) s :=
+    ContinuousOn.continuousOn_iteratedFDeriv hf hs (by simp)
+  exact continuousOn_finsetSum Finset.univ fun i _ =>
+    hcont.eval_const ![stdOrthonormalBasis ℝ E i, stdOrthonormalBasis ℝ E i]
 
 end HarmonicMap
