@@ -32,7 +32,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | id | decl (file:line) | name | status | attempts |
 |---|---|---|---|---|
 | homext-eqon-of-homogeneous | HarmonicMap/Calculus/HomExt.lean:25 | HarmonicMap.homExt_eqOn_of_homogeneous | proven | 1 |
-| isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | pending | 0 |
+| isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | proven | 1 |
 | radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | proven | 1 |
 | septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
@@ -70,11 +70,11 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | proven (signature + [BorelSpace E]) | 1 |
 | continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | proven | 1 |
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
-| laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | pending | 0 |
-| spherical-harmonic-finitedimensional | HarmonicMap/Defs/Harmonics.lean:50 | HarmonicMap.sphericalHarmonic.instFiniteDimensional | pending | 0 |
+| laplacian-homext-linear | HarmonicMap/Sphere/RoundHarmonics.lean:39 | HarmonicMap.laplacian_homExt_linear | proven | 1 |
+| spherical-harmonic-finitedimensional | HarmonicMap/Defs/Harmonics.lean:50 | HarmonicMap.sphericalHarmonic.instFiniteDimensional | proven | 1 |
 | memlp-sphere-of-continuouson | HarmonicMap/Sphere/Measure.lean:54 | HarmonicMap.memLp_sphere_of_continuousOn_homExt | proven | 1 |
-| evalpoly-homogeneous-zero-const | HarmonicMap/Sphere/RoundHarmonics.lean:408 | HarmonicMap.evalPoly_homogeneous_zero_const | pending | 0 |
-| evalpoly-homogeneous-one-linear | HarmonicMap/Sphere/RoundHarmonics.lean:415 | HarmonicMap.evalPoly_homogeneous_one_linear | pending | 0 |
+| evalpoly-homogeneous-zero-const | HarmonicMap/Sphere/RoundHarmonics.lean:408 | HarmonicMap.evalPoly_homogeneous_zero_const | proven | 1 |
+| evalpoly-homogeneous-one-linear | HarmonicMap/Sphere/RoundHarmonics.lean:415 | HarmonicMap.evalPoly_homogeneous_one_linear | proven | 1 |
 | inner-eq-integral-of-aeeq | HarmonicMap/Analysis/L2Parseval.lean:57 | HarmonicMap.inner_eq_integral_of_aeeq | proven | 1 |
 | sphericaleigenvalue-eq-imp | HarmonicMap/Sphere/Parseval.lean:35 | HarmonicMap.sphericalEigenvalue_eq_imp | proven | 1 |
 | sphere-restrict-separates-points | HarmonicMap/Sphere/Parseval.lean:166 | HarmonicMap.sphereRestrict_range_separatesPoints | proven | 1 |
@@ -99,10 +99,10 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | homext-smul-eq | HarmonicMap/Calculus/HomExt.lean:53 | HarmonicMap.homExt_smul_eq | proven | 1 |
 | normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | proven | 1 |
 | inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | proven | 1 |
-| gradnormsq-homext-affine | HarmonicMap/Link/AffineEnergy.lean:42 | HarmonicMap.gradNormSq_homExt_affine | pending | 0 |
+| gradnormsq-homext-affine | HarmonicMap/Link/AffineEnergy.lean:42 | HarmonicMap.gradNormSq_homExt_affine | proven | 1 |
 | exists-transpose-mul-self-of-isometry | HarmonicMap/LinearAlgebra/Isometry.lean:24 | HarmonicMap.exists_transpose_mul_self_of_isometry | pending | 0 |
-| laplacian-homext-harmonic-poly | HarmonicMap/Sphere/RoundHarmonics.lean:401 | HarmonicMap.laplacian_homExt_harmonicPoly | pending | 0 |
-| contdiffon-homext-evalpoly | HarmonicMap/Sphere/RoundHarmonics.lean:391 | HarmonicMap.contDiffOn_homExt_evalPoly | pending | 0 |
+| laplacian-homext-harmonic-poly | HarmonicMap/Sphere/RoundHarmonics.lean:401 | HarmonicMap.laplacian_homExt_harmonicPoly | proven | 1 |
+| contdiffon-homext-evalpoly | HarmonicMap/Sphere/RoundHarmonics.lean:391 | HarmonicMap.contDiffOn_homExt_evalPoly | proven | 1 |
 | gradinner-comm | HarmonicMap/Calculus/GradInner.lean:70 | HarmonicMap.gradInner_comm | proven | 1 |
 
 ## Commits
@@ -127,6 +127,10 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `9d71507` Link/EqAll.lean complete: +2 leaves (integral-inner-sphereaverage, sphere-inner-average-sq-le).
 - `057811f` Link/JacobiForm.lean: 2 leaves (shifted-jacobi-hshift [TRANSIT], laplacian-homext-clm-comp-link).
 - `a2e5d29` Calculus/Continuity.lean: 2 leaves.
+- `39973d0` Defs/Harmonics.lean: 1 leaf (the FiniteDimensional instance; definitions untouched).
+- `d19f01d` Calculus/Harmonic.lean: 1 leaf.
+- `6332e8c` Link/AffineEnergy.lean complete: +1 leaf (gradnormsq-homext-affine; DG-derived helpers).
+- `0c0a69c` Sphere/RoundHarmonics.lean complete: +5 leaves (laplacian-homext-linear … evalpoly-homogeneous-one-linear).
 
 ## Log
 
