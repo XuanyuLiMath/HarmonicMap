@@ -14,6 +14,10 @@ general-d lemmas for reuse in d = 4, 5, 6.
 
 **Started:** 2026-12-13. Pin: Lean v4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
+**Phase 2 complete:** 2026-12-16. All 73 leaves proven; no `sorry` in `HarmonicMap/`; `#print axioms` of `main_n4` and of every
+node shows only `propext`, `Classical.choice`, `Quot.sound` (`.blueprint/axiomsAll.lean`). Two leaf statements gained
+`[BorelSpace E]` (shifted-jacobi-hshift, firstharmonic-apply); no other statement changed (`.blueprint/sigSweep.sh`).
+
 **Phase 1 complete:** 2026-12-14. 112 nodes (2 infra, 73 leaf, 37 non-leaf with glue compiled); the 73 `sorry`s on
 disk are exactly the leaves. Final whole-tree completeness audit `wf_e6ab5645-3c0`: 37/37 non-leaves, 0 BLOCKING.
 Next: `/fill`.
@@ -106,13 +110,13 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### homext-eqon-of-homogeneous
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.homExt_eqOn_of_homogeneous
 - prose: a positively degree-0 homogeneous U equals homExt U on {0}ᶜ.
-- status: leaf · parents: [link-of-homogeneous, second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-of-homogeneous, second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### isharmonicmapon-congr-open
 - decl: HarmonicMap/Calculus/Harmonic.lean:HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen
 - prose: IsHarmonicMapOn transfers between maps agreeing on an open superset (Mathlib laplacian_congr_nhds,
   Filter.EventuallyEq.fderiv_eq).
-- status: leaf · parents: [link-of-homogeneous] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-of-homogeneous] · audit: ac YES (2026-12-14 r1)
 
 ### radial-hardy-sharp
 - decl: HarmonicMap/Analysis/RadialHardy.lean:HarmonicMap.exists_radialHardy_sharp
@@ -130,7 +134,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### radialhardy-weighted-port
 - decl: HarmonicMap/Port/RadialHardySharp.lean:HarmonicMap.exists_smooth_radialHardy_weighted_lt
 - prose: m : ℕ, c > ((m+1)/2)² ⇒ ∃ smooth compactly supported f vanishing near 0 with ∫ r^(m+2) f'² < c ∫ r^m f².
-- status: leaf (PORT: statement verbatim, proof to be copied-with-adaptation in /fill)
+- status: proven (PORT: statement verbatim, proof to be copied-with-adaptation in /fill)
 - citation (port): TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 :
   TauCeti/Analysis/Calculus/Hardy/Radial/Sharp.lean:126 exists_smooth_radialHardy_weighted_lt (Apache-2.0; statement
   re-verified verbatim against the local snapshot 2026-12-14). Port unit: + private radialLogProfile helpers,
@@ -141,14 +145,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Analysis/RadialHardy.lean:HarmonicMap.exists_radialHardy_sharp_of_lt_two
 - prose: the d ∈ {0,1} cases (negative-power mass weight r^{d−2}): log substitution r = eᵗ, η = r^{−(d−1)/2} g(log r),
   g a dilated bump; quotient → ((d−1)/2)² (l.267).
-- status: leaf · parents: [radial-hardy-sharp] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [radial-hardy-sharp] · audit: ac YES (2026-12-14 r1)
 
 ### septestfield-admissible
 - decl: HarmonicMap/Link/RadialTest.lean:HarmonicMap.sepTestField_isAdmissibleVariation
 - prose: sepTestField η W is an admissible variation of a degree-0 homogeneous U for a link variation W and η smooth,
   compactly supported, vanishing near 0. Requires [FiniteDimensional ℝ E] (D.3b round 1: without it HasCompactSupport
   fails — a closed bounded shell is not compact in infinite dimension; Lean-refuted at ℓ²). Added 2026-12-14.
-- status: leaf · parents: [link-of-homogeneous] · audit: ac YES (2026-12-14 r2)
+- status: proven · parents: [link-of-homogeneous] · audit: ac YES (2026-12-14 r2)
 
 ### second-variation-separation
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.secondVariation_sepTestField_eq
@@ -168,7 +172,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradnormsq-eqon-homext
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous
 - prose: degree-0 homogeneous U ⇒ |∇U|² = |∇ homExt U|² on {0}ᶜ (homext-eqon + Filter.EventuallyEq.fderiv_eq on an open set).
-- status: leaf · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### integral-radial-angular-tosphere
 - decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.integral_radialAngular_toSphere
@@ -183,20 +187,20 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure
 - prose: ∫ f d(volume.toSphere) = M ∫ f dσ, M = volume.toSphere.real univ (unfold sphereMeasure, integral_smul_measure,
   toSphere univ ∈ (0, ∞)).
-- status: leaf · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-septestfield-radial-term
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.integrable_sepTestField_radialTerm
-- status: leaf · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-septestfield-angular-term
 - decl: HarmonicMap/Link/Separation.lean:HarmonicMap.integrable_sepTestField_angularTerm
-- status: leaf · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### shifted-jacobi-hshift
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_hShift_eq
 - prose: H = Q + h‖W‖²_{L²} for smooth u, W (l.287), including integrability on the compact sphere.
-- status: leaf · parents: [link-of-homogeneous, eq-all-sum-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-of-homogeneous, eq-all-sum-identity] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### gradnormsq-septestfield
@@ -212,22 +216,22 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradnormsq-smul-apply
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_smul_apply
 - prose: Leibniz rule |∇(φG)|² = ‖∇φ‖²‖G‖² + 2φ⟪G, DG(∇φ)⟫ + φ²|∇G|² at a point of differentiability.
-- status: leaf · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
 
 ### gradient-comp-norm
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradient_comp_norm
 - prose: ∇(η ∘ ‖·‖)(x) = η'(‖x‖)·‖x‖⁻¹x for x ≠ 0 (Mathlib fderiv_norm_sq_apply + chain rule).
-- status: leaf · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
 
 ### fderiv-homext-radial-zero
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.fderiv_homExt_apply_self_eq_zero
 - prose: D(homExt W)(x) x = 0 for x ≠ 0 (Euler in degree 0; Mathlib HasFDerivAt.apply_self_eq_smul_of_eventuallyEq).
-- status: leaf · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_homExt_smul
 - prose: |∇ homExt W|²(r x) = r⁻²|∇ homExt W|²(x) for r > 0, x ≠ 0 (Mathlib fderiv_comp_smul).
-- status: leaf · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 ### integral-polar
 - decl: n/a (ported infra) · citation: HarmonicMap/Port/Polar.lean:HarmonicMap.integral_polar, ported verbatim from
@@ -245,7 +249,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### defect-pos
 - decl: HarmonicMap/Link/Defect.lean:HarmonicMap.defect_pos
 - prose: a nonconstant smooth link has 1 − ‖ū‖² > 0 (l.346). General d, k.
-- status: leaf · parents: [link-classification-d3] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-classification-d3] · audit: ac YES (2026-12-14 r1)
 
 ### energy-le-three-c-d3
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.energy_le_three_c_d3
@@ -261,7 +265,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-integral-normsq-one
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.sphere_integral_normSq_one
 - prose: ∫‖u‖² dσ = 1 for a smooth link (normalized measure).
-- status: leaf · parents: [link-classification-d3] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-classification-d3] · audit: ac YES (2026-12-14 r1)
 
 ### eq-affine-of-energy-le
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.eq_affine_of_energy_le
@@ -304,20 +308,20 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### vanish-of-integral-normsq-zero
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.vanish_of_integral_normSq_zero
-- status: leaf · parents: [eq-affine-of-energy-le] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [eq-affine-of-energy-le] · audit: ac YES (2026-12-14 r1)
 
 ### contdiffon-homext-of-contdiffon
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_of_contDiffOn
 - prose: g C^∞ on {0}ᶜ ⇒ homExt g C^∞ on {0}ᶜ (x ↦ ‖x‖⁻¹x is C^∞ off 0 and maps into the sphere ⊆ {0}ᶜ).
 - citation aid: DG@260d78bd Radial.lean fderiv_normalize_apply (REUSE §2.1); Mathlib contDiffAt_norm, ContDiffOn.comp.
-- status: leaf · parents: [eq-affine-of-energy-le, energy-defect-ge, energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [eq-affine-of-energy-le, energy-defect-ge, energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
 
 #### eq:all subtree (energy-le-three-c-d3)
 
 ### linktestfield-islinkvariation
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.linkTestField_isLinkVariation
 - prose: W_b = linkTestField u b is a link variation: homExt W_b smooth off 0, ⟪u ξ, W_b ξ⟫ = 0 on S^d (lem:pairs l.362–369).
-- status: leaf · parents: [energy-le-three-c-d3, eq-all-sum-identity, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-le-three-c-d3, eq-all-sum-identity, sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
 
 ### eq-all-sum-identity
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_sum_orthonormalBasis
@@ -406,12 +410,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradnormsq-sub
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_sub
 - prose: |∇(f − g)|² = |∇f|² − 2⟨∇f,∇g⟩ + |∇g|² at a point of differentiability.
-- status: leaf · parents: [shiftedjacobiform-zero-sub-clm-expand] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-sub-clm-expand] · audit: ac YES (2026-12-14 r1)
 
 ### contdiffon-homext-clm-comp
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_CLM_comp
 - prose: homExt u C^∞ off 0 ⇒ homExt(K∘u) C^∞ off 0 (homExt(K∘u) = K∘homExt u; ContDiff.comp_contDiffOn).
-- status: leaf · parents: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish,
+- status: proven · parents: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish,
   shiftedjacobiform-zero-clm-comp-self] · audit: ac YES (2026-12-14 r1)
 
 ### rellich-inner-link
@@ -429,27 +433,27 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: smooth harmonic link u, constant CLM K into any G: on S^d, Δ(homExt(K∘u)) = −|∇u|² • K u
   (homExt(K∘u) = K∘homExt u; ContDiffAt.laplacian_CLM_comp_left; harmonic eq; homExt u = u on S^d). Shared by
   jacobiform-zero-sub-clm-invariance and rellich-inner-link (declared ahead by the orchestrator, per the wave-4a expansion).
-- status: leaf · parents: [rellich-inner-link, jacobiform-zero-clm-bilin-vanish] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [rellich-inner-link, jacobiform-zero-clm-bilin-vanish] · audit: ac YES (2026-12-14 r1)
 
 ### contdiffon-homext-proj
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.contDiffOn_homExt_proj
 - prose: homExt(b − ⟪u,b⟫u) is C^∞ off 0 (ContDiffOn algebra over hu.contDiffOn).
-- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-proj
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.gradNormSq_homExt_proj
 - prose: on S^d, |∇(Pb)|² = |∇⟪b,u⟫|² + ⟪b,u⟫²|∇u|² (Leibniz; ⟪u, Du⟫ = 0 since ‖homExt u‖ = 1 off 0).
-- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
 
 ### normsq-proj-unit
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.normSq_proj_unit
 - prose: ‖b‖ = 1 ⇒ ‖b − ⟪u,b⟫u‖² = 1 − ⟪b,u⟫² on S^d.
-- status: leaf · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
 
 ### sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis
 - prose: ∑_α ∫|∇u|²⟪b_α,u⟫² = E (integral_finsetSum, Parseval OrthonormalBasis.sum_sq_inner_right, ‖u‖ = 1).
-- status: leaf · parents: [shiftedjacobiform-zero-sum-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-sum-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
 
 ### sum-integral-normsq-linktestfield-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_normSq_linkTestField_orthonormalBasis
@@ -468,17 +472,17 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_normSq_linkTestField_pointwise
 - prose: finite-dimensional Parseval identity for ∑_α‖Pb_α − K_α y‖² (general F, ONB, unit y): (N−1) − 2(N−1)⟪m,y⟫ + ‖m‖² +
   (N−2)⟪m,y⟫², N = dim F.
-- status: leaf · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
 
 ### integral-inner-sphereaverage
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.integral_inner_sphereAverage
 - prose: ∫⟪ū,u⟫ dσ = ‖ū‖² (integral_inner, def of sphereAverage).
-- status: leaf · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-average-sq-le
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sphere_integral_inner_average_sq_le
 - prose: ∫⟪ū,u⟫² dσ ≤ ‖ū‖² for a sphere-valued link (Cauchy–Schwarz, ‖u‖ = 1, probability measure).
-- status: leaf · parents: [energy-le-three-c-d3] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-le-three-c-d3] · audit: ac YES (2026-12-14 r1)
 
 #### eq:defect subtree (energy-defect-ge)
 
@@ -497,7 +501,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -516,17 +520,17 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradnormsq-const-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_const_add
 - prose: |∇(c + f)|² = |∇f|² (fderiv_const_add).
-- status: leaf · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
 
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
-- status: leaf · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
@@ -552,18 +556,18 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: leaf · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
 - prose: ∫⟪ξ,a⟫ dσ = 0. Port aid: roos-j/lean-spherical@f0dde64dcef87118c1d1dc9253e039da8f3f0482 :
   LeanSpherical/Auto/RadialFourierTransform.lean:154 map_unitSurfaceMeasure_linearIsometry (O(d)-invariance).
-- status: leaf · parents: [firstharmonic-residual-moments, firstharmonic-projection, harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-residual-moments, firstharmonic-projection, harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
 - prose: ∫⟪ξ,a⟫⟪ξ,b⟫ dσ = ⟪a,b⟫/(d+1). Same port aid as sphere-inner-mean-zero.
-- status: leaf · parents: [firstharmonic-projection] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
@@ -580,23 +584,23 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
 - prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
-- status: leaf · parents: [firstharmonic-projection] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### continuous-sphere-restrict
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: leaf · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
-- status: leaf · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
 
 ### laplacian-homext-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_linear
 - prose: Δ(homExt L) ξ = −(dim E − 1) L ξ on the unit sphere (λ₁ = d, l.303).
-- status: leaf · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic] · audit: ac YES (2026-12-14 r1)
 
 #### spectral-gap subtree
 
@@ -634,7 +638,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: leaf · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -654,7 +658,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
 - prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
-- status: leaf · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
 
 ### sphericalharmonic-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
@@ -687,23 +691,23 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
 - prose: a homogeneous polynomial of degree 0 evaluates to a constant (Mathlib totalDegree_zero_iff_isHomogeneous +
   totalDegree_eq_zero_iff_eq_C + eval_C; no single Mathlib lemma). Also usable for sphericalharmonic-zero-eq-span-one.
-- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### evalpoly-homogeneous-one-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_one_linear
 - prose: a homogeneous polynomial of degree 1 evaluates to ξ ↦ ⟪ξ, a⟫ with a i = coeff (single i 1) Q (Mathlib
   homogeneousSubmodule_one_eq_span_X + PiLp.inner_apply; no ready statement). Also usable for sphericalharmonic-one-eq-linear.
-- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### inner-eq-integral-of-aeeq
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
 - prose: ⟪u, v⟫_{L²} = ∫ f g for a.e. representatives f, g (L2.inner_def + integral_congr_ae).
-- status: leaf · parents: [sphericalharmonic-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphericalharmonic-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### sphericaleigenvalue-eq-imp
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_eq_imp
 - prose: i ≠ j, λ_i = λ_j ⇒ d = 0 ∧ i + j = 1 ((i−j)(i+j+d−1) = 0).
-- status: leaf · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
 
 ### sphericalharmonic-dense
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_iSup_dense
@@ -724,7 +728,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-restrict-separates-points
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphereRestrict_range_separatesPoints
 - prose: the coordinate restrictions separate points of S^d.
-- status: leaf · parents: [sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-restrict-tolp-mem-isup
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphereRestrict_toLp_mem_iSup
@@ -732,18 +736,18 @@ Format per node: decl · status · citation · parents · children · sketch (no
   same degree; |x|² = 1 on S^d; induction on degree. Genuine leaf (Fischer may be ported).
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : RingTheory/MvPolynomial/Harmonic.lean fischerEquiv;
   Homogeneous/Basic.lean homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow.
-- status: leaf · parents: [sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
 
 ### norm-sq-tolp-integral
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.norm_sq_toLp_eq_integral
 - prose: ‖toLp f‖² = ∫‖f‖² (L2.inner_def, MemLp.coeFn_toLp).
-- status: leaf · parents: [sphere-l2-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval] · audit: ac YES (2026-12-14 r1)
 
 ### hassum-norm-sq-orthogonalprojection
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto
 - prose: orthogonal family of complete subspaces with dense span ⇒ HasSum ‖Π_i x‖² ‖x‖² (IsHilbertSum.mkInternal,
   linearIsometryEquiv, lp.hasSum_norm).
-- status: leaf · parents: [sphere-l2-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-dirichlet-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_parseval
@@ -763,13 +767,13 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### continuouson-homext-of-continuouson
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuousOn_homExt_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ homExt φ continuous on {0}ᶜ.
-- status: leaf · parents: [sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
 
 ### hassum-inner-orthogonalprojection
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_inner_orthogonalProjectionOnto
 - prose: polarized Parseval: ⟪x,y⟫ = ∑ᵢ⟪Πᵢx, Πᵢy⟫ for an orthogonal family of complete subspaces with dense span
   (general 𝕜). Advisory: hassum-norm-sq-orthogonalprojection is its diagonal.
-- status: leaf · parents: [sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-dirichlet-eigencomponent
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_eigencomponent
@@ -802,7 +806,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_zero_eq
 - prose: sphericalHarmonic d 0 = span{toLp 1} (degree-0 homogeneous polynomials are constants, automatically harmonic).
   The expansion's [IsFiniteMeasure σ] binder was dropped: isProbabilityMeasure_sphereMeasure is now a global instance.
-- status: leaf · parents: [harmoniccomponentsq-zero-eq-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmoniccomponentsq-zero-eq-zero] · audit: ac YES (2026-12-14 r1)
 
 ### harmoniccomponentsq-one-eq-zero
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_one_eq_zero
@@ -817,21 +821,21 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_one_eq
 - prose: sphericalHarmonic d 1 = span of the a.e.-classes of the linear forms ξ ↦ ⟪ξ,a⟫ (degree-1 homogeneous polynomials are
   linear forms, automatically harmonic).
-- status: leaf · parents: [harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
 
 ### harmoniccomponentsq-nonneg
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_nonneg
-- status: leaf · parents: [spectral-gap-scalar] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap-scalar] · audit: ac YES (2026-12-14 r1)
 
 ### sphericaleigenvalue-ge
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_ge
 - prose: 2(d+1) ≤ j(j+d−1) for j ≥ 2 (nlinarith; equality at j = 2).
-- status: leaf · parents: [spectral-gap-scalar] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap-scalar] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-component-sum
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_homExt_eq_sum_inner
 - prose: |∇ homExt g|²(x) = ∑ᵢ |∇ homExt ⟪g, bᵢ⟫|²(x) for b = stdOrthonormalBasis ℝ F, where homExt g is differentiable.
-- status: leaf · parents: [spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 #### Green subtree (sphere-green-identity)
 
@@ -865,74 +869,74 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### exists-radial-cutoff-pos
 - decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.exists_radial_cutoff_pos
 - prose: ∃ η smooth, compactly supported in (0,∞), with ∫_{r>0} r^d r⁻² η(r) dr > 0 (a ContDiffBump on [1,2]).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### wholespace-green-cutoff
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.wholeSpace_green_cutoff
 - prose: whole-space Green on ℝ^{d+1} against η(‖x‖)•homExt g, η supported away from 0 (Mathlib
   integral_bilinear_fderiv_right_eq_neg_left_of_integrable per direction + laplacian_eq_iteratedFDeriv_stdOrthonormalBasis).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### gradinner-homext-cutoff
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.gradInner_homExt_cutoff
 - prose: gradInner (homExt f)(η‖·‖•homExt g) x = η‖x‖·gradInner (homExt f)(homExt g) x for x ≠ 0 (cross term has
   D(homExt f)(x) x = 0; uses fderiv-homext-radial-zero).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### integral-radial-smul-homogeneous-negtwo
 - decl: HarmonicMap/Sphere/Polar.lean:HarmonicMap.integral_radial_smul_homogeneousNegTwo
 - prose: ∫ η(‖x‖)H(x) dx = (∫_{r>0} r^d r⁻² η) · ∫_{S^d} H d(volume.toSphere) for H continuous on {0}ᶜ and homogeneous of
   degree −2 (general d; shared polar splitter, intended also for second-variation-separation).
 - citation aid: HarmonicMap/Port/Polar.lean integral_polar, integral_ioiPow, integrable_polar_prod (ported, proven).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: leaf · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn
 - prose: Δf continuous on an open set where f is C^∞ (no Mathlib lemma at the pin: grep of Laplacian.lean / Harmonic/*).
-- status: leaf · parents: [sphere-green-identity, sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity, sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
 
 ### gradinner-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradInner_homExt_homExt_smul
 - prose: polarized r⁻² scaling of gradInner for degree-0 extensions (companion of gradnormsq-homext-smul).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### laplacian-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.laplacian_homExt_smul
 - prose: Δ(homExt f)(r x) = r⁻² Δ(homExt f)(x) (dilation law; Mathlib PR #43604 laplacian_comp_smul is unmerged at the pin).
-- status: leaf · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity] · audit: ac YES (2026-12-14 r1)
 
 ### homext-smul-eq
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.homExt_smul_eq
 - prose: homExt U (r•x) = homExt U x for r > 0.
-- status: leaf · parents: [sphere-green-identity, second-variation-separation] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity, second-variation-separation] · audit: ac YES (2026-12-14 r1)
 
 #### Rigidity subtree (orthogonal-of-affine)
 
 ### normsq-apply-of-affine-unit
 - decl: HarmonicMap/Link/AffineEnergy.lean:HarmonicMap.normSq_apply_of_affine_unit
 - prose: ‖b + Aξ‖ = 1 on the sphere ⇒ ‖Aξ‖² = 1 − ‖b‖² there (antipodal + parallelogram law, l.351).
-- status: leaf · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
 
 ### inner-apply-of-normsq-sphere
 - decl: HarmonicMap/Link/AffineEnergy.lean:HarmonicMap.inner_apply_of_normSq_sphere
 - prose: ‖Aξ‖² = c on the unit sphere ⇒ ⟪Ax,Ay⟫ = c⟪x,y⟫ (homogeneity + polarization).
-- status: leaf · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-affine
 - decl: HarmonicMap/Link/AffineEnergy.lean:HarmonicMap.gradNormSq_homExt_affine
 - prose: u = b + Aξ on S^d with A c-conformal ⇒ |∇u|² = c(dim E − 1) on S^d (l.351–352).
 - citation aid: DG@260d78bd Radial.lean fderiv_normalize_apply.
-- status: leaf · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
 
 ### exists-transpose-mul-self-of-isometry
 - decl: HarmonicMap/LinearAlgebra/Isometry.lean:HarmonicMap.exists_transpose_mul_self_of_isometry
 - prose: an inner-product-preserving L : ℝⁿ → ℝᵐ is toEuclideanLin M with MᵀM = 1 (REUSE gap item 7; Mathlib aids
   Matrix.toEuclideanLin_conjTranspose_eq_adjoint, LinearMap.isometryOfInner).
-- status: leaf · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [orthogonal-of-affine] · audit: ac YES (2026-12-14 r1)
 
 #### Shared helpers
 
@@ -944,15 +948,15 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_harmonicPoly
 - prose: eigenvalue bridge: P harmonic homogeneous of degree j ⇒ Δ(homExt P)(ξ) = −λ_j P(ξ) on S^d (homExt P = r^{−j}P off 0,
   Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P by Euler; main.tex l.327–329). j = 1 case is laplacian-homext-linear.
-- status: leaf · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent]
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent]
   · audit: ac YES (2026-12-14 r1)
 
 ### contdiffon-homext-evalpoly
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.contDiffOn_homExt_evalPoly
 - prose: homExt of a polynomial restriction is C^∞ off 0 (contdiffon-homext-of-contdiffon ∘ polynomial smoothness).
-- status: leaf · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
 
 ### gradinner-comm
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_comm
 - prose: gradInner f g = gradInner g f (real_inner_comm termwise).
-- status: leaf · parents: [jacobiform-zero-clm-bilin-vanish, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [jacobiform-zero-clm-bilin-vanish, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)

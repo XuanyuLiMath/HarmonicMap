@@ -39,8 +39,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | proven | 1 |
 | integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | proven | 1 |
-| integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | done-pending(upstream leaves) | 1 |
-| shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | done-pending(continuouson-gradinner) | 1 |
+| integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | proven | 1 |
+| shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | proven | 1 |
 | gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | proven | 1 |
 | gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
 | fderiv-homext-radial-zero | HarmonicMap/Calculus/HomExt.lean:32 | HarmonicMap.fderiv_homExt_apply_self_eq_zero | proven | 1 |
@@ -56,7 +56,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | contdiffon-homext-proj | HarmonicMap/Link/EqAll.lean:79 | HarmonicMap.contDiffOn_homExt_proj | proven | 1 |
 | gradnormsq-homext-proj | HarmonicMap/Link/EqAll.lean:90 | HarmonicMap.gradNormSq_homExt_proj | proven | 1 |
 | normsq-proj-unit | HarmonicMap/Link/EqAll.lean:99 | HarmonicMap.normSq_proj_unit | proven | 1 |
-| sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis | HarmonicMap/Link/EqAll.lean:214 | HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis | done-pending(continuouson-gradinner, continuous-sphere-restrict) | 1 |
+| sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis | HarmonicMap/Link/EqAll.lean:214 | HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis | proven | 1 |
 | sum-normsq-linktestfield-pointwise | HarmonicMap/Link/EqAll.lean:251 | HarmonicMap.sum_normSq_linkTestField_pointwise | proven | 1 |
 | integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | proven | 1 |
 | sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | proven | 1 |
@@ -83,9 +83,9 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | hassum-norm-sq-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:37 | HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto | proven | 1 |
 | continuouson-homext-of-continuouson | HarmonicMap/Calculus/HomExt.lean:90 | HarmonicMap.continuousOn_homExt_of_continuousOn | proven | 1 |
 | hassum-inner-orthogonalprojection | HarmonicMap/Analysis/L2Parseval.lean:49 | HarmonicMap.hasSum_inner_orthogonalProjectionOnto | proven | 1 |
-| sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | done-pending(evalpoly-homogeneous-zero-const) | 1 |
-| sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | done-pending(upstream leaves) | 1 |
-| harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | done-pending(upstream leaves) | 1 |
+| sphericalharmonic-zero-eq-span-one | HarmonicMap/Sphere/Parseval.lean:218 | HarmonicMap.sphericalHarmonic_zero_eq | proven | 1 |
+| sphericalharmonic-one-eq-linear | HarmonicMap/Sphere/Parseval.lean:228 | HarmonicMap.sphericalHarmonic_one_eq | proven | 1 |
+| harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | proven | 1 |
 | sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | proven | 1 |
 | gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
 | exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | proven | 1 |
@@ -100,7 +100,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | normsq-apply-of-affine-unit | HarmonicMap/Link/AffineEnergy.lean:26 | HarmonicMap.normSq_apply_of_affine_unit | proven | 1 |
 | inner-apply-of-normsq-sphere | HarmonicMap/Link/AffineEnergy.lean:33 | HarmonicMap.inner_apply_of_normSq_sphere | proven | 1 |
 | gradnormsq-homext-affine | HarmonicMap/Link/AffineEnergy.lean:42 | HarmonicMap.gradNormSq_homExt_affine | proven | 1 |
-| exists-transpose-mul-self-of-isometry | HarmonicMap/LinearAlgebra/Isometry.lean:24 | HarmonicMap.exists_transpose_mul_self_of_isometry | pending | 0 |
+| exists-transpose-mul-self-of-isometry | HarmonicMap/LinearAlgebra/Isometry.lean:24 | HarmonicMap.exists_transpose_mul_self_of_isometry | proven | 1 |
 | laplacian-homext-harmonic-poly | HarmonicMap/Sphere/RoundHarmonics.lean:401 | HarmonicMap.laplacian_homExt_harmonicPoly | proven | 1 |
 | contdiffon-homext-evalpoly | HarmonicMap/Sphere/RoundHarmonics.lean:391 | HarmonicMap.contDiffOn_homExt_evalPoly | proven | 1 |
 | gradinner-comm | HarmonicMap/Calculus/GradInner.lean:70 | HarmonicMap.gradInner_comm | proven | 1 |
@@ -133,6 +133,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `0c0a69c` Sphere/RoundHarmonics.lean complete: +5 leaves (laplacian-homext-linear … evalpoly-homogeneous-one-linear).
 - `a614be0` Link/RadialTest.lean: 1 leaf (septestfield-admissible).
 - `382a498` Sphere/Moments.lean: 2 leaves (TauCeti-derived isometry invariance).
+- `ee303ac` LinearAlgebra/Isometry.lean: 1 leaf.
 
 ## Log
 
@@ -173,10 +174,30 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - 2026-12-16: wave 3 = the 24 pending leaves (args `.blueprint/fill-args-wave3.json`; two leaves carry a pointer to the
   cut-off agents' scratch files).
 
+- 2026-12-16: wave 3 (`wf_3d5f1ab7-d4f`) COMPLETE: 24/24 leaves proven on the first attempt, no FAIL, BLOCKED or
+  RESTATEMENT. A first full build crashed (Lean exit 3221226505, toolchain files unreadable) because free commit memory
+  was 3.9 GB; with `LEAN_NUM_THREADS=2` it finished: 6330 jobs, 0 errors, 0 warnings. Final audit (Stage 3):
+  sorry sweep 0 matches; `.blueprint/axiomsAll.lean`: main_n4 + all 110 node declarations + both ported lemmas
+  (113 lines) show exactly [propext, Classical.choice, Quot.sound]; `.blueprint/sigSweep.sh` against the pre-fill commit
+  a323a35: only shiftedJacobiForm_hShift_eq and firstHarmonic_apply changed ([BorelSpace E]), no removal, no new public
+  declaration (so no packaging). Independent review of all proofs: `wf_1453569e-4a6`.
+
+- 2026-12-16: independent review `wf_1453569e-4a6` (6 lean-auditor groups): 0 BLOCKING, 11 ADVISORY. Headline group:
+  main_n4 states main.tex's smooth case n = 4, k = 3 faithfully; hypotheses non-vacuous (x ↦ x/|x| satisfies them,
+  stable with equality); nonconstancy is used (defect_pos); no scope restriction along the chain.
+  Applied (docstrings only): sphereMeasure (mass-1 claim holds for the canonical volume, zero measure otherwise),
+  gradNormSq_sepTestField_apply ("squared gradient norm"), sphere_integral_laplacian_zero (incomplete-target caveat).
+  Refuted: the TauCeti citation `map_toSphere` is correct (HaarToSphere.lean:550 of the snapshot).
+  Not applied (no effect on correctness): unused hypotheses kept in gradNormSq_homExt_smul, gradInner_homExt_homExt_smul,
+  exists_radialHardy_sharp_of_lt_two (frozen interfaces); duplicate log-profile helpers in RadialHardy / RadialHardySharp
+  (could move to one shared Port file); no bridge lemma firstHarmonic ↔ sphericalHarmonic d 1; harmonicComponentSq is 0
+  off L² by design. Open with the user: a LICENSE file. The repo has none; the copied code is Apache-2.0, which requires
+  shipping the license text (and NOTICE entries) once the project is distributed.
+
 ## RESUME POINTER
 
-Stage 2 wave 3 running or about to launch (24 pending leaves). On interruption: do NOT resume from the workflow cache;
-run `sh .blueprint/filecheck.sh` on each dirty file (a cut-off agent may have left a COMPLETE proof: read it, commit it
-if clean; restore broken bodies to `sorry`), rebuild, relaunch `.blueprint/fill.js` with only the still-pending leaves.
-Commit each file when its `fileaudit:` result lands. After the last leaf: full build, Stage 3 audit (sorry sweep,
-`#print axioms` for every blueprint node and the headline, packaging sweep), mark `leaf` nodes `proven`.
+Phase 2 complete. All genuine-math leaves substantively proven; cleanliness propagated to the headline; build clean;
+headline `#print axioms` clean: [propext, Classical.choice, Quot.sound]. Evidence scripts: `.blueprint/axiomsAll.lean`,
+`.blueprint/sigSweep.sh`, `.blueprint/filecheck.sh`. On this machine build with `LEAN_NUM_THREADS=2` (a default-parallel
+full rebuild ran out of commit memory). Next headline per CLAUDE.md: d = 4 (`pr:low`, k = 4).
+Open with the user: choose a license and add LICENSE/NOTICE before distributing the project.
