@@ -24,12 +24,42 @@ namespace HarmonicMap
 
 /-- Pointwise formula for the first harmonic: `v y = (dim E) ∫ ⟪ξ, y⟫ u ξ`. -/
 theorem firstHarmonic_apply {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasureSpace E] {F : Type*} [NormedAddCommGroup F]
+    [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] (u : E → F)
     (hu : Continuous (fun ξ : sphere (0 : E) 1 => u (ξ : E))) (y : E) :
     firstHarmonic u y
       = (Module.finrank ℝ E : ℝ) • ∫ ξ, ⟪(ξ : E), y⟫ • u (ξ : E) ∂(sphereMeasure E) := by
-  sorry
+  -- The sphere subtype is compact (`E` finite-dimensional).
+  have hcs : CompactSpace (sphere (0 : E) 1) :=
+    isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+  -- `sphereMeasure E` is a finite measure: its total mass is `a⁻¹ * a ≤ 1`.
+  have hfin : IsFiniteMeasure (sphereMeasure E) := by
+    refine ⟨?_⟩
+    rw [sphereMeasure, smul_apply, smul_eq_mul]
+    refine lt_of_le_of_lt ?_ ENNReal.one_lt_top
+    rcases eq_or_ne ((volume : Measure E).toSphere Set.univ) 0 with h0 | h0
+    · rw [h0]; simp
+    · rcases eq_or_ne ((volume : Measure E).toSphere Set.univ) ⊤ with ht | ht
+      · rw [ht]; simp
+      · rw [ENNReal.inv_mul_cancel h0 ht]
+  -- Continuity of the CLM-valued integrand `φ ξ = (innerSL ℝ ξ).smulRight (u ξ)`.
+  have h1 : Continuous (fun ξ : sphere (0 : E) 1 => innerSL ℝ (ξ : E)) :=
+    (innerSL ℝ).continuous.comp continuous_subtype_val
+  have hφ_cont : Continuous
+      (fun ξ : sphere (0 : E) 1 => (innerSL ℝ (ξ : E)).smulRight (u (ξ : E))) := by
+    have h2 : Continuous (fun ξ : sphere (0 : E) 1 =>
+        (ContinuousLinearMap.smulRightL ℝ E F) (innerSL ℝ (ξ : E))) :=
+      (ContinuousLinearMap.smulRightL ℝ E F).continuous.comp h1
+    simpa only [ContinuousLinearMap.smulRightL_apply_apply] using h2.clm_apply hu
+  -- Integrability from continuity + compact support + finite measure.
+  have hφ_int : Integrable
+      (fun ξ : sphere (0 : E) 1 => (innerSL ℝ (ξ : E)).smulRight (u (ξ : E)))
+      (sphereMeasure E) :=
+    hφ_cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  -- Unfold `firstHarmonic`, apply the CLM at `y`, and swap application past the integral.
+  unfold firstHarmonic
+  rw [smul_apply, ContinuousLinearMap.integral_apply hφ_int]
+  simp only [ContinuousLinearMap.smulRight_apply, innerSL_apply_apply]
 
 /-- `Δ (homExt L) ξ = -(dim E - 1) • L ξ` on the unit sphere, for a continuous linear map `L`. -/
 theorem laplacian_homExt_linear {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
