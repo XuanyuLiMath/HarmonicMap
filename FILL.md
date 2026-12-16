@@ -34,12 +34,12 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | homext-eqon-of-homogeneous | HarmonicMap/Calculus/HomExt.lean:25 | HarmonicMap.homExt_eqOn_of_homogeneous | proven | 1 |
 | isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | pending | 0 |
 | radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
-| radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | pending | 0 |
+| radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | proven | 1 |
 | septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
 | gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | proven | 1 |
 | integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
-| integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | pending | 0 |
-| integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | pending | 0 |
+| integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | proven | 1 |
+| integrable-septestfield-angular-term | HarmonicMap/Link/Separation.lean:87 | HarmonicMap.integrable_sepTestField_angularTerm | done-pending(upstream leaves) | 1 |
 | shifted-jacobi-hshift | HarmonicMap/Link/JacobiForm.lean:31 | HarmonicMap.shiftedJacobiForm_hShift_eq | pending | 0 |
 | gradnormsq-smul-apply | HarmonicMap/Calculus/GradInner.lean:57 | HarmonicMap.gradNormSq_smul_apply | proven | 1 |
 | gradient-comp-norm | HarmonicMap/Calculus/GradInner.lean:64 | HarmonicMap.gradient_comp_norm | proven | 1 |
@@ -88,10 +88,10 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | harmoniccomponentsq-nonneg | HarmonicMap/Sphere/Parseval.lean:482 | HarmonicMap.harmonicComponentSq_nonneg | done-pending(upstream leaves) | 1 |
 | sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | proven | 1 |
 | gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
-| exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | pending | 0 |
+| exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | proven | 1 |
 | wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | pending | 0 |
 | gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | proven | 1 |
-| integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | pending | 0 |
+| integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | proven | 1 |
 | continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
 | continuouson-laplacian-contdiffon | HarmonicMap/Calculus/Continuity.lean:31 | HarmonicMap.continuousOn_laplacian_of_contDiffOn | pending | 0 |
 | gradinner-homext-smul | HarmonicMap/Calculus/HomExt.lean:61 | HarmonicMap.gradInner_homExt_homExt_smul | proven | 1 |
@@ -120,6 +120,9 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `48f9039` Link/AffineEnergy.lean partial: 2 leaves (normsq-apply-of-affine-unit, inner-apply-of-normsq-sphere).
 - `a3582f2` Sphere/Green.lean partial: 1 leaf (gradinner-homext-cutoff).
 - `3652c7a` Sphere/RoundHarmonics.lean partial: 1 leaf (firstharmonic-apply, corrected statement).
+- `54d53e8` Analysis/RadialHardy.lean: 1 leaf (radialhardy-sharp-low; TauCeti-derived helpers).
+- `2fff9c0` Link/Separation.lean: 2 leaves (integrable-septestfield-radial-term, …-angular-term).
+- `0a6d53d` Sphere/Polar.lean: 2 leaves (integral-radial-smul-homogeneous-negtwo, exists-radial-cutoff-pos).
 
 ## Log
 
