@@ -58,8 +58,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | normsq-proj-unit | HarmonicMap/Link/EqAll.lean:99 | HarmonicMap.normSq_proj_unit | proven | 1 |
 | sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis | HarmonicMap/Link/EqAll.lean:214 | HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis | done-pending(continuouson-gradinner, continuous-sphere-restrict) | 1 |
 | sum-normsq-linktestfield-pointwise | HarmonicMap/Link/EqAll.lean:251 | HarmonicMap.sum_normSq_linkTestField_pointwise | proven | 1 |
-| integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | pending | 0 |
-| sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | pending | 0 |
+| integral-inner-sphereaverage | HarmonicMap/Link/EqAll.lean:259 | HarmonicMap.integral_inner_sphereAverage | proven | 1 |
+| sphere-inner-average-sq-le | HarmonicMap/Link/EqAll.lean:389 | HarmonicMap.sphere_integral_inner_average_sq_le | proven | 1 |
 | integrable-sphere-of-continuous | HarmonicMap/Sphere/Measure.lean:37 | HarmonicMap.integrable_sphere_of_continuous | proven | 1 |
 | gradnormsq-const-add | HarmonicMap/Calculus/GradInner.lean:28 | HarmonicMap.gradNormSq_const_add | proven | 1 |
 | gradinner-self | HarmonicMap/Calculus/GradInner.lean:22 | HarmonicMap.gradInner_self | proven | 1 |
@@ -89,7 +89,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | sphericaleigenvalue-ge | HarmonicMap/Sphere/Parseval.lean:487 | HarmonicMap.sphericalEigenvalue_ge | proven | 1 |
 | gradnormsq-homext-component-sum | HarmonicMap/Calculus/GradInner.lean:45 | HarmonicMap.gradNormSq_homExt_eq_sum_inner | proven | 1 |
 | exists-radial-cutoff-pos | HarmonicMap/Sphere/Polar.lean:41 | HarmonicMap.exists_radial_cutoff_pos | proven | 1 |
-| wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | pending | 0 |
+| wholespace-green-cutoff | HarmonicMap/Sphere/Green.lean:46 | HarmonicMap.wholeSpace_green_cutoff | proven | 1 |
 | gradinner-homext-cutoff | HarmonicMap/Sphere/Green.lean:35 | HarmonicMap.gradInner_homExt_cutoff | proven | 1 |
 | integral-radial-smul-homogeneous-negtwo | HarmonicMap/Sphere/Polar.lean:35 | HarmonicMap.integral_radial_smul_homogeneousNegTwo | proven | 1 |
 | continuouson-gradinner | HarmonicMap/Calculus/Continuity.lean:24 | HarmonicMap.continuousOn_gradInner | pending | 0 |
@@ -123,6 +123,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `54d53e8` Analysis/RadialHardy.lean: 1 leaf (radialhardy-sharp-low; TauCeti-derived helpers).
 - `2fff9c0` Link/Separation.lean: 2 leaves (integrable-septestfield-radial-term, …-angular-term).
 - `0a6d53d` Sphere/Polar.lean: 2 leaves (integral-radial-smul-homogeneous-negtwo, exists-radial-cutoff-pos).
+- `0142ca4` Sphere/Green.lean complete: +1 leaf (wholespace-green-cutoff).
+- `9d71507` Link/EqAll.lean complete: +2 leaves (integral-inner-sphereaverage, sphere-inner-average-sq-le).
 
 ## Log
 
