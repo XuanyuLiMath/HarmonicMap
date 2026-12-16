@@ -28,7 +28,61 @@ theorem shiftedJacobiForm_hShift_eq {E : Type*} [NormedAddCommGroup E] [InnerPro
     (hU : ContDiffOn ℝ ∞ (homExt U) ({0}ᶜ : Set E))
     (hW : ContDiffOn ℝ ∞ (homExt W) ({0}ᶜ : Set E)) :
     shiftedJacobiForm h U W = shiftedJacobiForm 0 U W + h * ∫ ξ, ‖W ξ‖ ^ 2 ∂(sphereMeasure E) := by
-  sorry
+  -- `sphereMeasure E` is a finite measure (a scalar multiple of the finite `volume.toSphere`),
+  -- so continuous integrands over the compact sphere are integrable and the integral is additive.
+  have hfin : IsFiniteMeasure (sphereMeasure E) := by
+    constructor
+    simp only [sphereMeasure, smul_apply, smul_eq_mul]
+    -- `(volume.toSphere univ)⁻¹ * volume.toSphere univ ≤ 1 < ⊤` for any total mass in `[0, ⊤]`
+    -- (`volume` is an arbitrary `MeasureSpace` measure here, not assumed Haar, so `toSphere` need
+    -- not be finite; the normalisation yields the zero measure in the degenerate cases).
+    rcases eq_or_ne ((volume : Measure E).toSphere Set.univ) ⊤ with hT | hT
+    · rw [hT, ENNReal.inv_top, zero_mul]; exact ENNReal.zero_lt_top
+    · rcases eq_or_ne ((volume : Measure E).toSphere Set.univ) 0 with h0 | h0
+      · simp [h0]
+      · rw [ENNReal.inv_mul_cancel h0 hT]; exact ENNReal.one_lt_top
+  -- The unit sphere of a finite-dimensional (hence proper) space is compact.
+  have hcompact : CompactSpace (sphere (0 : E) 1) :=
+    isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+  -- Every point of the unit sphere lies off the origin.
+  have mem0 : ∀ ξ : sphere (0 : E) 1, (↑ξ : E) ∈ ({0}ᶜ : Set E) :=
+    fun ξ => by simpa using ne_zero_of_mem_unit_sphere ξ
+  -- Continuity off the origin of the two Dirichlet densities (`continuousOn_gradInner`).
+  have hcU : ContinuousOn (gradNormSq (homExt U)) ({0}ᶜ : Set E) := by
+    have hg := continuousOn_gradInner hU hU isOpen_compl_singleton
+    rwa [funext (fun x => gradInner_self (homExt U) x)] at hg
+  have hcW : ContinuousOn (gradNormSq (homExt W)) ({0}ᶜ : Set E) := by
+    have hg := continuousOn_gradInner hW hW isOpen_compl_singleton
+    rwa [funext (fun x => gradInner_self (homExt W) x)] at hg
+  -- Restrict the densities and the field norm to the (compact) sphere subtype.
+  have cU : Continuous (fun ξ : sphere (0 : E) 1 => gradNormSq (homExt U) ↑ξ) :=
+    hcU.comp_continuous continuous_subtype_val mem0
+  have cW : Continuous (fun ξ : sphere (0 : E) 1 => gradNormSq (homExt W) ↑ξ) :=
+    hcW.comp_continuous continuous_subtype_val mem0
+  have cN : Continuous (fun ξ : sphere (0 : E) 1 => ‖W ↑ξ‖ ^ 2) :=
+    (continuous_sphere_restrict hW.continuousOn).norm.pow 2
+  -- Integrability of the Jacobi integrand (`h = 0`) and of the shift density.
+  have if0 : Integrable (fun ξ : sphere (0 : E) 1 =>
+      gradNormSq (homExt W) ↑ξ + (0 - gradNormSq (homExt U) ↑ξ) * ‖W ↑ξ‖ ^ 2) (sphereMeasure E) :=
+    (cW.add ((continuous_const.sub cU).mul cN)).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have ihN : Integrable (fun ξ : sphere (0 : E) 1 => h * ‖W ↑ξ‖ ^ 2) (sphereMeasure E) :=
+    (continuous_const.mul cN).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  -- Unfold both forms (defeq to their integrands) and split off the shift term by linearity.
+  have eLHS : shiftedJacobiForm h U W
+      = ∫ ξ, (gradNormSq (homExt W) ↑ξ + (h - gradNormSq (homExt U) ↑ξ) * ‖W ↑ξ‖ ^ 2)
+          ∂(sphereMeasure E) := rfl
+  have eRHS : shiftedJacobiForm 0 U W
+      = ∫ ξ, (gradNormSq (homExt W) ↑ξ + (0 - gradNormSq (homExt U) ↑ξ) * ‖W ↑ξ‖ ^ 2)
+          ∂(sphereMeasure E) := rfl
+  rw [eLHS, eRHS]
+  have step : (fun ξ : sphere (0 : E) 1 =>
+        gradNormSq (homExt W) ↑ξ + (h - gradNormSq (homExt U) ↑ξ) * ‖W ↑ξ‖ ^ 2)
+      = (fun ξ : sphere (0 : E) 1 =>
+        (gradNormSq (homExt W) ↑ξ + (0 - gradNormSq (homExt U) ↑ξ) * ‖W ↑ξ‖ ^ 2)
+          + h * ‖W ↑ξ‖ ^ 2) := by
+    funext ξ; ring
+  rw [step, integral_add if0 ihN, integral_const_mul]
 
 /-- For a smooth harmonic link `u` and a constant continuous linear map `K`, on the sphere
 `Δ (homExt (K ∘ u)) = -|∇u|² • K u` (`homExt (K ∘ u) = K ∘ homExt u` and the harmonic equation). -/
@@ -39,7 +93,23 @@ theorem laplacian_homExt_CLM_comp_link {d k : ℕ} {G : Type*} [NormedAddCommGro
     (K : EuclideanSpace ℝ (Fin (k + 1)) →L[ℝ] G) :
     ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
       Δ (homExt (fun ζ => K (u ζ))) ξ = -(gradNormSq (homExt u) ξ) • K (u ξ) := by
-  sorry
+  intro ξ hξ
+  -- `ξ` lies on the unit sphere, hence off the origin.
+  have hξ1 : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := fun h => by rw [h, norm_zero] at hξ1; exact one_ne_zero hξ1.symm
+  -- On the unit sphere the degree-0 extension of `u` is `u` itself.
+  have hue : homExt u ξ = u ξ := by simp only [homExt, hξ1, inv_one, one_smul]
+  -- `homExt u` is `C^∞` off the origin, hence `C^2` at `ξ` (what `laplacian_CLM_comp_left` needs).
+  have hcda : ContDiffAt ℝ 2 (homExt u) ξ :=
+    (hu.contDiffOn.contDiffAt (isOpen_compl_singleton.mem_nhds (by simpa using hξ0))).of_le
+      (by simp)
+  -- `homExt (K ∘ u) = K ∘ homExt u` definitionally.
+  have hcomp : homExt (fun ζ => K (u ζ)) = ⇑K ∘ homExt u := rfl
+  -- The harmonic-map equation at `ξ`, with the sign folded into the scalar.
+  have hDu : Δ (homExt u) ξ = (-(gradNormSq (homExt u) ξ)) • homExt u ξ := by
+    rw [eq_neg_of_add_eq_zero_left (hharm ξ hξ), neg_smul]
+  -- `Δ` commutes with the continuous linear map `K`; then unfold the harmonic equation.
+  rw [hcomp, hcda.laplacian_CLM_comp_left, Function.comp_apply, hDu, map_smul, hue]
 
 /-- Polarized expansion of the Jacobi form of a difference (no harmonicity):
 `Q(V - K u) = Q(V) + Q(K u) - 2 B(V, K u)`, `B(X, Y) = ∫ (⟨∇X, ∇Y⟩ - |∇u|² ⟪X, Y⟫)`. -/
