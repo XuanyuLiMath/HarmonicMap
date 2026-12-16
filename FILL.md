@@ -35,7 +35,7 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | isharmonicmapon-congr-open | HarmonicMap/Calculus/Harmonic.lean:21 | HarmonicMap.isHarmonicMapOn_congr_of_eqOn_isOpen | proven | 1 |
 | radialhardy-weighted-port | HarmonicMap/Port/RadialHardySharp.lean:36 | HarmonicMap.exists_smooth_radialHardy_weighted_lt | proven | 1 |
 | radialhardy-sharp-low | HarmonicMap/Analysis/RadialHardy.lean:30 | HarmonicMap.exists_radialHardy_sharp_of_lt_two | proven | 1 |
-| septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | pending | 0 |
+| septestfield-admissible | HarmonicMap/Link/RadialTest.lean:29 | HarmonicMap.sepTestField_isAdmissibleVariation | proven | 1 |
 | gradnormsq-eqon-homext | HarmonicMap/Calculus/HomExt.lean:83 | HarmonicMap.gradNormSq_eqOn_homExt_of_homogeneous | proven | 1 |
 | integral-tosphere-smul-spheremeasure | HarmonicMap/Sphere/Measure.lean:70 | HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure | proven | 1 |
 | integrable-septestfield-radial-term | HarmonicMap/Link/Separation.lean:74 | HarmonicMap.integrable_sepTestField_radialTerm | proven | 1 |
@@ -65,8 +65,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 | gradinner-self | HarmonicMap/Calculus/GradInner.lean:22 | HarmonicMap.gradInner_self | proven | 1 |
 | integrable-sphere-of-continuouson-density | HarmonicMap/Sphere/Measure.lean:46 | HarmonicMap.integrable_sphere_of_continuousOn | proven | 1 |
 | isprobability-spheremeasure | HarmonicMap/Sphere/Measure.lean:22 | HarmonicMap.isProbabilityMeasure_sphereMeasure | proven | 1 |
-| sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | pending | 0 |
-| sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | pending | 0 |
+| sphere-inner-mean-zero | HarmonicMap/Sphere/Moments.lean:23 | HarmonicMap.sphere_inner_mean_zero | proven | 1 |
+| sphere-inner-moment | HarmonicMap/Sphere/Moments.lean:30 | HarmonicMap.sphere_inner_moment | proven | 1 |
 | firstharmonic-apply | HarmonicMap/Sphere/RoundHarmonics.lean:32 | HarmonicMap.firstHarmonic_apply | proven (signature + [BorelSpace E]) | 1 |
 | continuous-sphere-restrict | HarmonicMap/Calculus/HomExt.lean:76 | HarmonicMap.continuous_sphere_restrict | proven | 1 |
 | gradnormsq-add | HarmonicMap/Calculus/GradInner.lean:35 | HarmonicMap.gradNormSq_add | proven | 1 |
@@ -131,6 +131,8 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
 - `d19f01d` Calculus/Harmonic.lean: 1 leaf.
 - `6332e8c` Link/AffineEnergy.lean complete: +1 leaf (gradnormsq-homext-affine; DG-derived helpers).
 - `0c0a69c` Sphere/RoundHarmonics.lean complete: +5 leaves (laplacian-homext-linear … evalpoly-homogeneous-one-linear).
+- `a614be0` Link/RadialTest.lean: 1 leaf (septestfield-admissible).
+- `382a498` Sphere/Moments.lean: 2 leaves (TauCeti-derived isometry invariance).
 
 ## Log
 
