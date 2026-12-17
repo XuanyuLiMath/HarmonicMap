@@ -81,7 +81,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Statement.lean:HarmonicMap.link_of_homogeneous
 - prose: smooth half of pr:link (l.258–271): U smooth, degree-0 homogeneous, harmonic, stable on ℝ^{d+1}\{0}
   ⇒ IsStableLink d k U. All d (user decision 2026-12-13).
-- status: pending · parents: [main-n4, main-n5]
+- status: pending · parents: [main-n4, main-n5, main-n6]
 - children: [homext-eqon-of-homogeneous, isharmonicmapon-congr-open, radial-hardy-sharp, septestfield-admissible,
   second-variation-separation, shifted-jacobi-hshift]
 - sketch: contDiffOn via ContDiffOn.congr + homext-eqon-of-homogeneous; mapsTo via sphere ⊆ {0}ᶜ; harmonic via
@@ -200,7 +200,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### shifted-jacobi-hshift
 - decl: HarmonicMap/Link/JacobiForm.lean:HarmonicMap.shiftedJacobiForm_hShift_eq
 - prose: H = Q + h‖W‖²_{L²} for smooth u, W (l.287), including integrability on the compact sphere.
-- status: proven · parents: [link-of-homogeneous, eq-all-sum-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-of-homogeneous, eq-all-sum-identity, shiftedjacobiform-linktestfield-le] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### gradnormsq-septestfield
@@ -249,7 +249,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### defect-pos
 - decl: HarmonicMap/Link/Defect.lean:HarmonicMap.defect_pos
 - prose: a nonconstant smooth link has 1 − ‖ū‖² > 0 (l.346). General d, k.
-- status: proven · parents: [link-classification-d3, link-classification-d4] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-classification-d3, link-classification-d4, link-classification-d5] · audit: ac YES (2026-12-14 r1)
 
 ### energy-le-three-c-d3
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.energy_le_three_c_d3
@@ -265,12 +265,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-integral-normsq-one
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.sphere_integral_normSq_one
 - prose: ∫‖u‖² dσ = 1 for a smooth link (normalized measure).
-- status: proven · parents: [link-classification-d3, energy-le-four-c-d4, link-classification-d4] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [link-classification-d3, energy-le-four-c-d4, link-classification-d4, link-classification-d5, fivespheredata-of-frames, moment-master-identity] · audit: ac YES (2026-12-14 r1)
 
 ### eq-affine-of-energy-le
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.eq_affine_of_energy_le
 - prose: equality case of eq:defect, general d, finite-dim target: E ≤ d(∫‖u‖² − ‖ū‖²) ⇒ u = ū + v on S^d (l.351).
-- status: pending (non-leaf) · parents: [link-classification-d3, link-classification-d4]
+- status: pending (non-leaf) · parents: [link-classification-d3, link-classification-d4, link-classification-d5]
 - children: [energy-defect-ge, vanish-of-integral-normsq-zero, contdiffon-homext-of-contdiffon]
 - sketch: w := u − ū − v. energy-defect-ge + hE: (d+2)∫‖w‖² ≤ 0, so ∫‖w‖² = 0 (integral_nonneg, d+2 > 0).
   homExt w = homExt u − ū − homExt v by rfl; smooth by (hu.sub contDiffOn_const).sub
@@ -296,7 +296,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: equality argument (l.351–354), general d ≥ 1, k: affine harmonic link with c > 0 ⇒ ū = 0, AᵀA = 1.
   SIGNATURE FIX (Stage C, 2026-12-14): added `hd : 1 ≤ d` — the statement is false on S⁰ (d = 0: every map on
   {±1} is ū + v, e.g. u(1) = e₁, u(−1) = e₂ into S¹, but no matrix gives u(−1) = −u(1)). Not frozen; harmless at d = 3.
-- status: pending (non-leaf) · parents: [link-classification-d3, link-classification-d4]
+- status: pending (non-leaf) · parents: [link-classification-d3, link-classification-d4, link-classification-d5]
 - children: [normsq-apply-of-affine-unit, inner-apply-of-normsq-sphere, gradnormsq-homext-affine,
   sphere-integral-laplacian-zero, exists-transpose-mul-self-of-isometry]
 - sketch: b := ū, L := firstHarmonic u, c := 1 − ‖b‖². ‖b + Lξ‖ = 1 on S^d (hu.mapsTo_sphere, haff);
@@ -321,7 +321,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### linktestfield-islinkvariation
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.linkTestField_isLinkVariation
 - prose: W_b = linkTestField u b is a link variation: homExt W_b smooth off 0, ⟪u ξ, W_b ξ⟫ = 0 on S^d (lem:pairs l.362–369).
-- status: proven · parents: [energy-le-three-c-d3, eq-all-sum-identity, sum-integral-normsq-linktestfield-orthonormalbasis, energy-le-four-c-d4, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-le-three-c-d3, eq-all-sum-identity, sum-integral-normsq-linktestfield-orthonormalbasis, energy-le-four-c-d4, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4, fivespheredata-of-frames, jacobi-gram-le-d5, shiftedjacobiform-linktestfield-le, integral-normsq-linktestfield-le] · audit: ac YES (2026-12-14 r1)
 
 ### eq-all-sum-identity
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.shiftedJacobiForm_sum_orthonormalBasis
@@ -329,7 +329,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   c = 1 − B, B = ‖ū‖², S = ∫⟪ū,u⟫² (the paper's B(1−ν) = B − S). The h-part is h·∑∫|W_α|² = h(k c − (k−1)(B − S))
   (pointwise ∑|Pb_α|² = k, ∑⟪Pb_α,K u⟫ = k⟪ū,u⟫, ∑|K_{b_α}u|² = B + (k−1)⟪ū,u⟫²), so stating it for every h is exact;
   the orchestrator generalized hShift d → h (2026-12-14).
-- status: pending (non-leaf) · parents: [energy-le-three-c-d3, energy-le-four-c-d4]
+- status: pending (non-leaf) · parents: [energy-le-three-c-d3, energy-le-four-c-d4, fivespheredata-of-frames]
 - children: [shifted-jacobi-hshift, linktestfield-islinkvariation, shiftedjacobiform-zero-sum-orthonormalbasis,
   sum-integral-normsq-linktestfield-orthonormalbasis]
 - sketch: per α, shifted-jacobi-hshift (smoothness of W_α from linktestfield-islinkvariation .1) gives H_h(W_α) =
@@ -354,7 +354,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - prose: unit b, harmonic link: Q(W_b) = 3∫|∇u|²⟪b,u⟫² − E (l.380–385): (a) Jacobi invariance Q(V − K∘u) = Q(V) for a
   constant CLM K (−Δ(K∘homExt u) = |∇u|² K u on S^d + Green); (b) Rellich ∫|∇y|² = ∫|∇u|²y², y = ⟪b,u⟫; (c) pointwise
   |∇(Pb)|² = |∇y|² + y²|∇u|², ‖Pb‖² = 1 − y².
-- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-sum-orthonormalbasis]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-sum-orthonormalbasis, shiftedjacobiform-linktestfield-le]
 - children: [jacobiform-zero-sub-clm-invariance, rellich-inner-link, contdiffon-homext-proj, gradnormsq-homext-proj,
   normsq-proj-unit, continuous-sphere-restrict, continuouson-gradinner, gradinner-self, integrable-sphere-of-continuous]
 - sketch: K_b := (innerSL ū).smulRight b − (innerSL b).smulRight ū (inline, K_b x = ⟪ū,x⟫b − ⟪b,x⟫ū); W_b = Pb − K_b∘u
@@ -420,7 +420,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### rellich-inner-link
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.rellich_inner_link
 - prose: ∫|∇⟪b,u⟫|² = ∫|∇u|²⟪b,u⟫² (Green with f = g = y, gradinner-self, laplacian-homext-clm-comp-link with K = innerSL b).
-- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit, integral-gradnormsq-mul-inner-sq]
 - children: [sphere-green-identity, gradinner-self, laplacian-homext-clm-comp-link]
 - sketch: y := ⟪b, u⟫; homExt y = innerSL b ∘ homExt u (smooth: CLM ∘ hu.contDiffOn); Green (f = g = y) + gradinner-self:
   ∫|∇y|² = −∫ Δ(homExt y)·y; laplacian-homext-clm-comp-link (K = innerSL b): Δ homExt y = −|∇u|² y on S^d; integral_neg;
@@ -447,7 +447,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### normsq-proj-unit
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.normSq_proj_unit
 - prose: ‖b‖ = 1 ⇒ ‖b − ⟪u,b⟫u‖² = 1 − ⟪b,u⟫² on S^d.
-- status: proven · parents: [shiftedjacobiform-zero-linktestfield-unit] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-linktestfield-unit, normsq-linktestfield-le] · audit: ac YES (2026-12-14 r1)
 
 ### sum-integral-gradnormsq-mul-inner-sq-orthonormalbasis
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sum_integral_gradNormSq_mul_inner_sq_orthonormalBasis
@@ -476,7 +476,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### integral-inner-sphereaverage
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.integral_inner_sphereAverage
 - prose: ∫⟪ū,u⟫ dσ = ‖ū‖² (integral_inner, def of sphereAverage).
-- status: proven · parents: [sum-integral-normsq-linktestfield-orthonormalbasis] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sum-integral-normsq-linktestfield-orthonormalbasis, integral-normsq-linktestfield-le] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-average-sq-le
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.sphere_integral_inner_average_sq_le
@@ -488,7 +488,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-pythagoras
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.sphere_pythagoras
 - prose: ∫‖u‖² − ‖ū‖² = ∫‖v‖² + ∫‖w‖² for u = ū + v + w (the paper's c = s + (c − s)).
-- status: pending (non-leaf) · parents: [energy-defect-ge, energy-le-four-c-d4]
+- status: pending (non-leaf) · parents: [energy-defect-ge, energy-le-four-c-d4, fivespheredata-of-frames, moment-master-identity]
 - children: [isprobability-spheremeasure, firstharmonic-projection, firstharmonic-residual-moments,
   firstharmonic-inner-residual-zero, continuous-sphere-restrict, integrable-sphere-of-continuous]
 - sketch: pointwise ‖ū+v+w‖² = ‖ū‖²+‖v‖²+‖w‖²+2⟪ū,v⟫+2⟪ū,w⟫+2⟪v,w⟫ (norm_add_sq_real, inner_add_left); every term
@@ -500,12 +500,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
 - prose: E = d∫‖v‖² + ∫|∇w|² (ū constant; ∫|∇v|² = d∫‖v‖² and ∫⟨∇v,∇w⟩ = d∫⟪v,w⟫ = 0 via Green + λ₁ = d).
-- status: pending (non-leaf) · parents: [energy-defect-ge]
+- status: pending (non-leaf) · parents: [energy-defect-ge, integral-gradnormsq-mul-inner-sq]
 - children: [gradnormsq-const-add, gradnormsq-add, gradinner-self, continuouson-gradinner,
   integrable-sphere-of-continuouson-density, sphere-green-identity, laplacian-homext-linear,
   firstharmonic-inner-residual-zero, contdiffon-homext-of-contdiffon]
@@ -524,7 +524,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap, shiftedjacobibilin-self] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap, shiftedjacobibilin-self, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
@@ -555,7 +555,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -566,7 +566,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
 - prose: ∫⟪ξ,a⟫⟪ξ,b⟫ dσ = ⟪a,b⟫/(d+1). Same port aid as sphere-inner-mean-zero.
-- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral, sphere-cubic-moment-sq-le-of-orthogonal, integral-inner-clm-sq, moment-master-identity, exists-linear-mem, sphere-inner-sq-mul-inner-sq] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
@@ -583,14 +583,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
 - prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
-- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner, firstharmonic-inner] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### continuous-sphere-restrict
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: proven · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, integral-gradnormsq-mul-inner-firstharmonic, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sq-integral-normsq-firstharmonic-le] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, integral-gradnormsq-mul-inner-firstharmonic, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sq-integral-normsq-firstharmonic-le, energy-gram-le, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -622,7 +622,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### spectral-gap-scalar
 - decl: HarmonicMap/Sphere/SpectralGap.lean:HarmonicMap.spectral_gap_scalar
 - prose: scalar λ₂ gap, general d — THE spherical-harmonic engine.
-- status: pending (non-leaf) · parents: [spectral-gap]
+- status: pending (non-leaf) · parents: [spectral-gap, residualexcess-nonneg]
 - children: [spherical-harmonic-finitedimensional, sphere-l2-parseval, sphere-dirichlet-parseval,
   harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, harmoniccomponentsq-nonneg, sphericaleigenvalue-ge]
 - sketch: a j := ‖Π_j g‖². sphere-l2-parseval: HasSum a (∫g²); sphere-dirichlet-parseval: HasSum (λ_j a j) (∫|∇g|²);
@@ -657,14 +657,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
 - prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
-- status: proven · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, exists-class-with-moments] · audit: ac YES (2026-12-14 r1)
 
 ### sphericalharmonic-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
 - prose: OrthogonalFamily of the degree-j harmonic subspaces: eigenvalue bridge Δ(homExt P) = −λ_j P on S^d + symmetric
   extrinsic Green ⇒ (λ_i − λ_j)⟪Y_i,Y_j⟫ = 0; the only coincidence λ_i = λ_j, i ≠ j is d = 0, {i,j} = {0,1}
   (handled by ∫⟪ξ,a⟫ = 0).
-- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, sphere-harmonicladder]
 - children: [harmonicpoly-integral-orthogonal, inner-eq-integral-of-aeeq]
 - sketch: orthogonalFamily_iff_pairwise; Submodule.isOrtho_span reduces to generators u =ᵐ P|_S, v =ᵐ Q|_S;
   inner-eq-integral-of-aeeq turns ⟪u,v⟫ into ∫PQ dσ; harmonicpoly-integral-orthogonal. (Wave 5a: glue elaborated.)
@@ -674,7 +674,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicPoly_integral_orthogonal
 - prose: P, Q harmonic homogeneous of degrees i ≠ j ⇒ ∫_{S^d} PQ dσ = 0: Green both ways + eigenvalue bridge give
   (λ_i − λ_j)∫PQ = 0; λ_i = λ_j forces d = 0, {i,j} = {0,1} (sphericaleigenvalue-eq-imp), where ∫ const·⟪ξ,a⟫ = 0.
-- status: pending (non-leaf) · parents: [sphericalharmonic-orthogonal]
+- status: pending (non-leaf) · parents: [sphericalharmonic-orthogonal, sphere-ladder-identity]
 - children: [contdiffon-homext-evalpoly, laplacian-homext-harmonic-poly, sphere-green-identity, gradinner-comm,
   sphericaleigenvalue-eq-imp, sphere-inner-mean-zero, evalpoly-homogeneous-zero-const, evalpoly-homogeneous-one-linear]
 - sketch: P̂, Q̂ := eval of P, Q; homExt P̂, homExt Q̂ are C^∞ off 0 (contdiffon-homext-evalpoly). Green (sphere-green-identity)
@@ -690,18 +690,18 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
 - prose: a homogeneous polynomial of degree 0 evaluates to a constant (Mathlib totalDegree_zero_iff_isHomogeneous +
   totalDegree_eq_zero_iff_eq_C + eval_C; no single Mathlib lemma). Also usable for sphericalharmonic-zero-eq-span-one.
-- status: proven · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, sphere-inner-sq-mul-inner-sq, inner-tolp-eq-zero-of-zero] · audit: ac YES (2026-12-14 r1)
 
 ### evalpoly-homogeneous-one-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_one_linear
 - prose: a homogeneous polynomial of degree 1 evaluates to ξ ↦ ⟪ξ, a⟫ with a i = coeff (single i 1) Q (Mathlib
   homogeneousSubmodule_one_eq_span_X + PiLp.inner_apply; no ready statement). Also usable for sphericalharmonic-one-eq-linear.
-- status: proven · parents: [harmonicpoly-integral-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, inner-tolp-eq-zero-of-one] · audit: ac YES (2026-12-14 r1)
 
 ### inner-eq-integral-of-aeeq
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
 - prose: ⟪u, v⟫_{L²} = ∫ f g for a.e. representatives f, g (L2.inner_def + integral_congr_ae).
-- status: proven · parents: [sphericalharmonic-orthogonal] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphericalharmonic-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, exists-linear-mem, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, exists-class-with-moments, inner-tolp-eq-zero-of-zero] · audit: ac YES (2026-12-14 r1)
 
 ### sphericaleigenvalue-eq-imp
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_eq_imp
@@ -740,7 +740,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### norm-sq-tolp-integral
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.norm_sq_toLp_eq_integral
 - prose: ‖toLp f‖² = ∫‖f‖² (L2.inner_def, MemLp.coeFn_toLp).
-- status: proven · parents: [sphere-l2-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval, sphere-bessel-one, exists-class-with-moments] · audit: ac YES (2026-12-14 r1)
 
 ### hassum-norm-sq-orthogonalprojection
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_norm_sq_orthogonalProjectionOnto
@@ -820,7 +820,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_one_eq
 - prose: sphericalHarmonic d 1 = span of the a.e.-classes of the linear forms ξ ↦ ⟪ξ,a⟫ (degree-1 homogeneous polynomials are
   linear forms, automatically harmonic).
-- status: proven · parents: [harmoniccomponentsq-one-eq-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmoniccomponentsq-one-eq-zero, exists-linear-mem] · audit: ac YES (2026-12-14 r1)
 
 ### harmoniccomponentsq-nonneg
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_nonneg
@@ -842,7 +842,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_green_identity
 - prose: ∫ gradInner (homExt f)(homExt g) dσ = −∫ ⟪Δ(homExt f), g⟫ dσ on S^d (extrinsic Green, general d, ℝ-valued
   integrands so no completeness of F needed).
-- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, integral-gradnormsq-mul-inner-mul-inner, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, sphere-integral-fderiv-homext-apply]
+- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, integral-gradnormsq-mul-inner-mul-inner, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, sphere-integral-fderiv-homext-apply, sphere-ladder-identity]
 - children: [exists-radial-cutoff-pos, wholespace-green-cutoff, gradinner-homext-cutoff,
   integral-radial-smul-homogeneous-negtwo, continuouson-gradinner, gradinner-homext-smul,
   continuouson-laplacian-contdiffon, laplacian-homext-smul, homext-smul-eq]
@@ -947,13 +947,13 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_harmonicPoly
 - prose: eigenvalue bridge: P harmonic homogeneous of degree j ⇒ Δ(homExt P)(ξ) = −λ_j P(ξ) on S^d (homExt P = r^{−j}P off 0,
   Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P by Euler; main.tex l.327–329). j = 1 case is laplacian-homext-linear.
-- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent]
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, sphere-ladder-identity]
   · audit: ac YES (2026-12-14 r1)
 
 ### contdiffon-homext-evalpoly
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.contDiffOn_homExt_evalPoly
 - prose: homExt of a polynomial restriction is C^∞ off 0 (contdiffon-homext-of-contdiffon ∘ polynomial smoothness).
-- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
 
 ### gradinner-comm
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_comm
@@ -1027,7 +1027,7 @@ draft and is not counted).
 ### shiftedjacobibilin-self
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.shiftedJacobiBilin_self
 - prose: The diagonal of the polarized form is shiftedJacobiForm.
-- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
+- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5]
 - children: [gradinner-self]
 - sketch: gradInner f f = gradNormSq f and ⟪v,v⟫ = |v|² under the integral.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1041,7 +1041,7 @@ draft and is not counted).
 ### sq-sum-shiftedjacobibilin-le
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.sq_sum_shiftedJacobiBilin_le
 - prose: Cauchy–Schwarz on finite families of tangent fields, at any shift h at which the form is nonnegative on tangent fields.
-- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
+- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5]
 - children: [shiftedjacobiform-add-smul]
 - sketch: 0 ≤ ΣH(W_i + tV_i) is a quadratic in t (shiftedjacobiform-add-smul); its discriminant is ≤ 0.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1055,7 +1055,7 @@ draft and is not counted).
 ### conformalfield-islinkvariation
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.conformalField_isLinkVariation
 - prose: Z_a is an admissible link variation.
-- status: pending · parents: [shiftedjacobibilin-conformalfield, integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, integral-normsq-conformalfield, sq-integral-normsq-firstharmonic-le-pairing-d4]
+- status: pending · parents: [shiftedjacobibilin-conformalfield, integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, integral-normsq-conformalfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5, sum-normsq-quadraticmoment-le]
 - children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon, inner-conformalfield-eq-zero]
 - sketch: Smoothness of the degree-0 extension from that of Z_a; tangency from inner-conformalfield-eq-zero.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1071,7 +1071,7 @@ draft and is not counted).
 ### shiftedjacobibilin-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.shiftedJacobiBilin_conformalField
 - prose: eq:conformal, first identity, any shift h, all d: H_h(Z_a,V) = (h − d + 2)∫Z_a·V for tangent V.
-- status: pending · parents: [integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4]
+- status: pending · parents: [integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5]
 - children: [conformalfield-islinkvariation, contdiffon-gradnormsq, continuouson-gradinner, continuouson-laplacian-contdiffon, continuous-sphere-restrict, integrable-sphere-of-continuous, laplacian-homext-conformalfield, sphere-green-identity]
 - sketch: Green moves the gradient pairing to −∫ΔZ_a·V; insert the linearized equation; the u-component dies against V.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1095,7 +1095,7 @@ draft and is not counted).
 ### shiftedjacobibilin-conformalfield-linktestfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.shiftedJacobiBilin_conformalField_linkTestField
 - prose: eq:conformal, second identity, any shift h, d ≠ 2: H_h(Z_a,W_b) = (h − d + 2)d/(d+1)⟨Aa,b⟩.
-- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
+- status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5]
 - children: [conformalfield-islinkvariation, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-inner-conformalfield, integral-inner-conformalfield-clm-comp, linktestfield-islinkvariation, shiftedjacobibilin-conformalfield]
 - sketch: First identity with V = W_b; W_b = Pb − K_b u; the normal part of Pb and K_b u are orthogonal to Z_a; then ∫Z_a·b.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1119,7 +1119,7 @@ draft and is not counted).
 ### conformalfield-stress
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.conformalField_stress
 - prose: eq:stress, first identity, arbitrary direction a, all d.
-- status: pending · parents: [conformalfield-stress-sum]
+- status: pending · parents: [conformalfield-stress-sum, fivespheredata-of-frames]
 - children: [integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield]
 - sketch: Combine the two previous integral identities (ring).
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1127,7 +1127,7 @@ draft and is not counted).
 ### integral-gradnormsq-mul-inner-mul-inner
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_gradNormSq_mul_inner_mul_inner
 - prose: eq:stress, second identity: ∫|∇u|²⟨u,b⟩⟨ξ,a⟩ = d/(d+1)⟨Aa,b⟩.
-- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic]
+- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, energy-gram-le]
 - children: [contdiffon-homext-clm-comp, contdiffon-homext-of-contdiffon, gradinner-comm, laplacian-homext-clm-comp-link, laplacian-homext-linear, sphere-green-identity, sphere-integral-inner-mul-inner]
 - sketch: Green twice for ⟨b,u⟩ and ⟨a,ξ⟩: −Δ gives |∇u|²⟨b,u⟩ on one side and d⟨a,ξ⟩ on the other; first moment of u.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1175,7 +1175,7 @@ draft and is not counted).
 ### sum-normsq-adjoint-eq-sphere-integral
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sum_normSq_adjoint_eq_sphere_integral
 - prose: Σ_α|Aᵗb_α|² = (d+1)∫|Aξ|² for a linear A and an orthonormal target basis.
-- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le-pairing-d4, energy-le-four-c-d4]
+- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le-pairing-d4, energy-le-four-c-d4, fivespheredata-of-frames, moment-master-identity]
 - children: [integrable-sphere-of-continuous, sphere-inner-moment]
 - sketch: |Aξ|² = Σ⟨ξ,Aᵗb_α⟩²; second moments of the sphere.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1253,7 +1253,7 @@ draft and is not counted).
 ### contdiffon-gradnormsq
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.contDiffOn_gradNormSq
 - prose: LEAF. |∇f|² is C^∞ on an open set where f is.
-- status: proven · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le]
+- status: proven · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le, energy-gram-le]
 - audit: ac YES (2026-12-16 r1)
 
 ### isharmonicmapon-homext-compl-zero
@@ -1261,4 +1261,1247 @@ draft and is not counted).
 - prose: LEAF. The harmonic equation on S^d holds off 0 for a degree-0 extension.
 - status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
+
+
+---
+
+# Headline 3 — smooth `th:main`, n = 6
+
+**Goal (verbatim):** Prove `main_n6` in HarmonicMap/Statement.lean (frozen) via `link_of_homogeneous` and `link_classification_d5` (main.tex
+pr:five, chapters I.3–I.5: diagonal frames, eq:single, lem:gram, the regime near equality, eq:reserve, lem:moment, eq:etaaxis, the finite
+box check with kernel-checked arithmetic, no native_decide). Reuse the existing d-general infrastructure and the inventory in STATEMENT_PLAN.md.
+
+**Headline:** `decl: HarmonicMap/Statement.lean:HarmonicMap.main_n6` (frozen; so is `HarmonicMap/Statement.lean:HarmonicMap.link_classification_d5`,
+both approved 2026-12-17). **Started:** 2026-12-17, branch `n5-statements`, same pin, conventions as pinned above.
+
+**Phase 1 complete:** 2026-12-17. 168 new nodes, of which 24 are leaves (the 24 `sorry`s on disk); everything else is proved from them. The node
+list, children and parents are generated from the compiled proofs (`.blueprint/edges.lean`, `.blueprint/mkTree.awk`), the prose from the docstrings.
+Nodes of the first two trees are reused as children. The 109 kernel pieces `clear_part1 … clear_part109` are not listed (they are children of `fivebox-clear-root`).
+
+New definitions (in `HarmonicMap/Defs/`): `FiveSphereData` (the finite list of real inequalities, I.3–I.4), `gramCoeff` (A_τ(N), τ = z²/2),
+`FiveBox` … `FiveBox.clear` (the box test in ℕ arithmetic), `linkResidual` (w), `residualMass` (c ρ_i), `residualExcess` (c f_i), `quadraticMoment`,
+`cubicMoment`, `sphereMul` (multiplication by ⟨ξ,e⟩ on L²), `HarmonicLadder` (the structure used in place of the basis Y_l).
+
+Decisions (all internal; no statement of the paper is changed):
+* The geometry delivers `FiveSphereData`; the rest of pr:five is about real numbers. `a_i > 0` is not used, only `a_i ≥ 0`.
+* `ω = (|ū|² − ∫⟨ū,u⟩²)/c = (1−ν)η` replaces ν, so nothing is divided by |ū|².
+* lem:moment is proved from two facts on multiplication by x = ⟨ξ,e⟩: degree l goes to degrees l ± 1, and
+  (2l+d+1)‖up φ‖² = ‖φ‖² + (2l+d−3)‖down φ‖². No basis Y_l, no parity splitting; the constants 23/200, 89/50, 1/10, 18, 252/5, 59 are the paper's.
+* The fourth moments of a unit vector follow from the same two facts.
+* Box test: ℕ arithmetic with unit 1/(240·2²⁴); quantities affine in r evaluated at both ends; N₀H₀ bounded at the left end; the last test uses
+  the actual K (`le_of_moment_bound`) instead of K ≥ 8; four passes; split weights 5, 5, 3. 3446 boxes, depth 25 (the paper: 10519 boxes, depth 28).
+  Kernel time about 6 CPU minutes; peak memory 1.4 GB per file.
+
+Provenance: Stage B run `wf_0b1faa3a-14c`, 3 independent decompositions of pr:five and 3 of lem:moment; all agree on frames, real-data interface,
+near-equality case and box exclusion, and on every constant; the ladder route is the orchestrator's. Audit run `wf_8ce4f6d7-bb2` (10 tasks, 118
+verdicts, all PASS) and one separate field-by-field comparison of `FiveSphereData` with the paper (19 of 19 fields agree; the first task for that
+scope was stopped by a content filter and returned nothing). "ac n/a (proved helper)": lemma added after the audit, with a complete proof.
+
+### main-n6
+- decl: HarmonicMap/Statement.lean:HarmonicMap.main_n6
+- prose: Smooth `th:main`, `n = 6`, `k = 5`. A nonconstant smooth stable harmonic map `U : ℝ⁶ \ {0} → S⁵`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`.
+- status: pending · parents: []
+- children: [link-classification-d5, link-of-homogeneous]
+- sketch: link_of_homogeneous 5 5 gives IsStableLink 5 5 U; rescale by ‖x‖⁻¹ between ℝ⁶\{0} and S⁵; apply link_classification_d5.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### link-classification-d5
+- decl: HarmonicMap/Statement.lean:HarmonicMap.link_classification_d5
+- prose: `pr:five`. A nonconstant smooth link `u : S⁵ → S⁵` satisfying `eq:link` is the restriction of an orthogonal map. For `d = 5` the shift is `h = 4`, so `H(W) ≥ 0` says that the first Jacobi eigenvalue of `u` is at least `-4`, as in the paper.
+- status: pending · parents: [main-n6]
+- children: [defect-pos, energy-le-five-c-d5, eq-affine-of-energy-le, orthogonal-of-affine, sphere-integral-normsq-one]
+- sketch: c > 0 (defect_pos), E ≤ 5c (energy_le_five_c_d5), ∫|u|² = 1; equality in eq:defect gives u = ū + Aξ; orthogonal_of_affine gives A.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### energy-le-five-c-d5
+- decl: HarmonicMap/Link/FiveSphere.lean:HarmonicMap.energy_le_five_c_d5
+- prose: The energy bound of `pr:five`: `E ≤ 5 (1 - |ū|²)` for a stable link `S⁵ → S⁵` with `|ū| < 1` (`main.tex` lines 828–830).
+- status: pending · parents: [link-classification-d5]
+- children: [fivespheredata-r-nonpos, exists-singular-frames, fivespheredata-of-frames]
+- sketch: Singular frames of A = firstHarmonic u (exists_singular_frames); fiveSphereData_of_frames; r = E/c − 5 ≤ 0 (FiveSphereData.r_nonpos).
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-r-nonpos
+- decl: HarmonicMap/FiveSphere/Exclusion.lean:HarmonicMap.FiveSphereData.r_nonpos
+- prose: The exclusion for `pr:five`: the inequalities of `FiveSphereData` force `r = 0`, that is `E ≤ 5 c`.
+- status: pending · parents: [energy-le-five-c-d5]
+- children: [fivebox-clear-root, fivespheredata-clear-eq-false, fivespheredata-mem-root, fivespheredata-r-nonpos-of-le]
+- sketch: r ≤ 1/80: r_nonpos_of_le. r ≥ 1/80: the root box contains the parameters, so clear_eq_false contradicts clear_root.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### exists-singular-frames
+- decl: HarmonicMap/LinearAlgebra/SingularFrames.lean:HarmonicMap.exists_singular_frames
+- prose: LEAF. Singular value decomposition with ordered entries: `A e_i = s_i b_i` and `Aᵗ b_i = s_i e_i` for orthonormal bases `e`, `b` and `0 ≤ s_0 ≤ s_1 ≤ ⋯`.
+- status: leaf · parents: [energy-le-five-c-d5]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-of-frames
+- decl: HarmonicMap/Link/FiveSphere.lean:HarmonicMap.fiveSphereData_of_frames
+- prose: The geometric half of `pr:five` (`main.tex` lines 447–519, 553–661 and 740–746): the normalized energies of a stable link in singular frames satisfy all the inequalities of `FiveSphereData`.
+- status: pending · parents: [energy-le-five-c-d5]
+- children: [conformalfield-stress, cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, energy-gram-le, integral-gradnormsq-mul-inner-sq, integral-inner-sub-average-sq, jacobi-gram-le-d5, linktestfield-islinkvariation, moment-of-raw, perp-mass-ge, raw-moment-le, residualexcess-nonneg, residualmass-nonneg, shiftedjacobiform-linktestfield-le, eq-all-sum-identity, sphere-integral-normsq-one, sphere-pythagoras, sum-integral-normsq-conformalfield, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, sum-residualexcess, sum-residualmass]
+- sketch: Each field is one of the general identities divided by c: totals (conformal fields, eq:all), the two Gram inequalities, eq:single with the height energy, perp_mass_ge for ω, sum_normSq_quadraticMoment_le for y, raw_moment_le and moment_of_raw for eq:momentfive.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivebox-clear-root
+- decl: HarmonicMap/FiveSphere/BoxCheck.lean:HarmonicMap.FiveBox.clear_root
+- prose: The finite evaluation of `main.tex` lines 799–822: the subdivision rejects every box.
+- status: pending · parents: [fivespheredata-r-nonpos]
+- children: [clear-of-halves]
+- sketch: 109 subtrees of the subdivision, each evaluated by the kernel (decide +kernel, ℕ arithmetic), joined by clear_of_halves. 3446 boxes, depth 25.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-clear-eq-false
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.clear_eq_false
+- prose: Soundness of the subdivision (`main.tex` lines 823–828).
+- status: pending · parents: [fivespheredata-r-nonpos]
+- children: [fivebox-mem-halves, fivespheredata-reject-eq-false, boxunit-pos]
+- sketch: Induction on the depth: a box with a point is not rejected (reject_eq_false) and one half contains the point (FiveBox.Mem.halves).
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-mem-root
+- decl: HarmonicMap/FiveSphere/Exclusion.lean:HarmonicMap.FiveSphereData.mem_root
+- prose: The root box contains all parameters with `1 / 80 ≤ r` (`main.tex` line 807).
+- status: pending · parents: [fivespheredata-r-nonpos]
+- children: [fivespheredata-rho-nonneg, fivespheredata-seven-rho-le, fivespheredata-three-r-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-r-nonpos-of-le
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.FiveSphereData.r_nonpos_of_le
+- prose: The regime near equality (`main.tex` lines 521–538): `r ≤ 1 / 80` forces `r = 0`.
+- status: pending · parents: [fivespheredata-r-nonpos]
+- children: [fivespheredata-omega-nonneg, fivespheredata-r-nonneg, fivespheredata-seven-rho-le, fivespheredata-sigma-five-le, fivespheredata-sigma-zero-ge, fivespheredata-sq-sum-sqrt-le, sqrt-ge-quadratic]
+- sketch: τ = 2: σ_1 ≥ 1 − 15r/2, σ_6 ≤ 1 + 11r/2, √(1+y) ≥ 1 + y/2 − y²/6, against (6/5)√((5+r)(5−3r)).
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### cubicmoment-self-sq-le
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.cubicMoment_self_sq_le
+- prose: The cubic coupling in the direction `e` itself (`main.tex` lines 639–647): `9 · 128 (∫ x³ (b · w))² ≤ excess`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [contdiffon-homext-inner-linkresidual, cubiccomponent-le, inner-linkresidual-moments, sphere-cubic-moment-sq-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### cubicmoment-sq-le-of-orthogonal
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.cubicMoment_sq_le_of_orthogonal
+- prose: The cubic coupling in a direction `a ⊥ e` (`main.tex` lines 637–648): `9 · (1920 / 7) (∫ x² ⟨ξ, a⟩ (b · w))² ≤ excess` and, with `59 = 32 + 3 · 9`, `59 · (1920 / 7) (∫ x² ⟨ξ, a⟩ (b · w))² ≤ 32 mass + 3 excess`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [contdiffon-homext-inner-linkresidual, cubiccomponent-le, inner-linkresidual-moments, sphere-cubic-moment-sq-le-of-orthogonal]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### energy-gram-le
+- decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.energy_gram_le
+- prose: The Gram determinant of `⟨ξ, a⟩, b · u` for the weight `|∇u|²` (`main.tex` lines 496–502).
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [contdiffon-gradnormsq, continuous-sphere-restrict, integral-gradnormsq-mul-inner-mul-inner, sphere-sq-integral-mul-mul-le]
+- sketch: Weighted Cauchy–Schwarz and the second identity of eq:stress.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### integral-gradnormsq-mul-inner-sq
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.integral_gradNormSq_mul_inner_sq
+- prose: The height energy `T_i` of `eq:diagfive` (`main.tex` lines 511–513): `∫ |∇u|² (b · u)² = d |Aᵗ b|² / (d + 1) + 2 (d + 1) ∫ (b · w)² + excess`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [energy-split-firstharmonic, firstharmonic-inner, gradnormsq-congr-simp, integral-inner-clm-sq, rellich-inner-link, sphereaverage-inner]
+- sketch: The height equation (rellich_inner_link) and the energy splitting of the scalar function b · u.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### integral-inner-sub-average-sq
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.integral_inner_sub_average_sq
+- prose: LEAF. The component `b · (u - ū)` splits into `b · A ξ` and `b · w`: `∫ (b · (u - ū))² = |Aᵗ b|² / (d + 1) + ∫ (b · w)²`.
+- status: leaf · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### jacobi-gram-le-d5
+- decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.jacobi_gram_le_d5
+- prose: The Gram determinant of `Z_a, W_b` for `H` on `S⁵`, where `δ = h - d + 2 = 1` (`main.tex` lines 447 and 495–500).
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [conformalfield-islinkvariation, linktestfield-islinkvariation, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, shiftedjacobibilin-self, sq-sum-shiftedjacobibilin-le]
+- sketch: Cauchy–Schwarz for H and both forms of eq:conformal, δ = 1.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### moment-of-raw
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.moment_of_raw
+- prose: LEAF. The normalization in `eq:momentfive` (`main.tex` lines 636–660): real numbers only. The Cauchy–Schwarz inequality for the last five components and `2304 / 128 = 18`, `2304 · 7 / 1920 · 6 = 252 / 5` turn `raw_moment_le`, divided by `c`, into `eq:momentfive`.
+- status: leaf · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### perp-mass-ge
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.perp_mass_ge
+- prose: LEAF. The mass in the hyperplane `⊥ m` (`main.tex` lines 743–746): the degree-one part of the projection of the link to `m^⊥` has at most the mass of the projection, `|m|² ∫ |A ξ|² - |Aᵗ m|² / (d + 1) ≤ |m|² - ∫ ⟨m, u⟩²`.
+- status: leaf · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### raw-moment-le
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.raw_moment_le
+- prose: `lem:moment` before division by `c` (`main.tex` lines 602–660): in singular frames `Aᵗ b_i = s_i e_i`, with `Q = ∑ |∫ x (b_i · w) ξ|²` and `x = ⟨ξ, e_0⟩`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [abs-mean-coupling-le, integral-sq-mul-normsq-linkresidual-le, mixed-coupling-eq, moment-master-identity]
+- sketch: Master identity; quadratic moment summed over the target basis; mean coupling; mixed term in frames.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### residualexcess-nonneg
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.residualExcess_nonneg
+- prose: `f_i ≥ 0`: the spectral gap for `b · w` (`main.tex` line 468).
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [contdiffon-homext-inner-linkresidual, inner-linkresidual-moments, spectral-gap-scalar]
+- sketch: The spectral gap λ₂ = 2(d+1) for b · w.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### residualmass-nonneg
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.residualMass_nonneg
+- prose: `ρ_i ≥ 0`.
+- status: proven · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### shiftedjacobiform-linktestfield-le
+- decl: HarmonicMap/Link/SingleField.lean:HarmonicMap.shiftedJacobiForm_linkTestField_le
+- prose: `eq:single` (`main.tex` lines 371–372): for a unit target vector `b` and `h ≥ 0`, `H(W_b) ≤ 3 ∫ |∇u|² (b · u)² - E + h (c - ∫ (b · (u - ū))²)`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [integral-normsq-linktestfield-le, linktestfield-islinkvariation, shifted-jacobi-hshift, shiftedjacobiform-zero-linktestfield-unit]
+- sketch: H = Q + h∫|W|², the identity for Q(W_b) and integral_normSq_linkTestField_le.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sum-integral-normsq-conformalfield
+- decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.sum_integral_normSq_conformalField
+- prose: LEAF. The first identity of `eq:totals` (`main.tex` line 472): `∑ ∫ |Z_{e_i}|² = E` over an orthonormal source basis.
+- status: leaf · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### sum-normsq-quadraticmoment-le
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.sum_normSq_quadraticMoment_le
+- prose: The first claim of `lem:moment` (`36 y ≤ a_1`, `main.tex` lines 565 and 599–600), in every dimension: `(d + 1)³ ∑ |∫ x (b_i · w) ξ|² ≤ ∫ |Z_e|²`.
+- status: pending · parents: [fivespheredata-of-frames]
+- children: [conformalfield-islinkvariation, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-inner-conformalfield-smul, sphere-bessel-one]
+- sketch: ∫⟨b,Z_e⟩ξ = (d+1)∫x(b·w)ξ and Bessel in degree one, summed over b_i.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sum-residualexcess
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.sum_residualExcess
+- prose: LEAF. `∑ f_i = f` (`main.tex` lines 453 and 459): the excess of `w` over an orthonormal target basis is `E - d s - 2 (d + 1) ∫ |w|²`, where `s = ∫ |A ξ|²`.
+- status: leaf · parents: [fivespheredata-of-frames]
+- audit: ac YES (2026-12-17 r1)
+
+### sum-residualmass
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.sum_residualMass
+- prose: LEAF. `∑ ρ_i = ρ`: the mass of `w` over an orthonormal target basis.
+- status: leaf · parents: [fivespheredata-of-frames, integral-sq-mul-normsq-linkresidual-le]
+- audit: ac YES (2026-12-17 r1)
+
+### clear-of-halves
+- decl: HarmonicMap/FiveSphere/BoxCheck/Basic.lean:HarmonicMap.clear_of_halves
+- prose: If both halves are cleared, so is the box.
+- status: proven · parents: [fivebox-clear-root]
+- audit: ac YES (2026-12-17 r1)
+
+### fivebox-mem-halves
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveBox.Mem.halves
+- prose: The two halves of a box cover it (`main.tex` lines 811–813 and 827).
+- status: proven · parents: [fivespheredata-clear-eq-false]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-reject-eq-false
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.reject_eq_false
+- prose: A box that contains the parameters of some data is not rejected.
+- status: pending · parents: [fivespheredata-clear-eq-false]
+- children: [fivespheredata-pass-sound]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### boxunit-pos
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.boxUnit_pos
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [fivespheredata-clear-eq-false, fivespheredata-pass-sound, fivespheredata-eta-axis-box, fivespheredata-last-test-box, fivespheredata-massall-le, fivespheredata-massrest-le, fivespheredata-moment-box, fivespheredata-range-box, fivespheredata-reserve-le-box, fivespheredata-sums-below, fivespheredata-toolarge-eq-false, massof-le, rootlo-sub-le, fivespheredata-le-loss, fivespheredata-rholo-le, fivespheredata-rho-le-rhohi, fivespheredata-restrow-le, fivespheredata-totalrow-le, fivespheredata-le-fhi, sqrt-le-roothi, fiverow-bound-le, boxcoeff-aux]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-rho-nonneg
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.rho_nonneg
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [fivespheredata-mem-root, fivespheredata-r-nonneg, fivespheredata-sigma-five-le, fivespheredata-rholo-le, fivespheredata-rho-le-rhohi, fivespheredata-restrow-le, fivespheredata-totalrow-le]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-seven-rho-le
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.seven_rho_le
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [fivespheredata-mem-root, fivespheredata-r-nonpos-of-le, fivespheredata-r-nonneg, fivespheredata-expense-two-le, fivespheredata-le-loss, fivespheredata-sum-rest-pos]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-three-r-le
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.three_r_le
+- prose: Helper lemma, see the declaration.
+- status: pending · parents: [fivespheredata-mem-root, fivespheredata-range-box, fivespheredata-sum-rest-pos]
+- children: [fivespheredata-omega-nonneg]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-omega-nonneg
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.omega_nonneg
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [fivespheredata-r-nonpos-of-le, fivespheredata-three-r-le, fivespheredata-one-add-eta-mul-mass-le, fivespheredata-eta-axis, fivespheredata-t-zero-lt]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-r-nonneg
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.r_nonneg
+- prose: Helper lemma, see the declaration.
+- status: pending · parents: [fivespheredata-r-nonpos-of-le, fivespheredata-sigma-five-le, fivespheredata-sigma-zero-ge, fivespheredata-gramcoeff-mul-sigma-ge, fivespheredata-one-add-eta-mul-mass-le, fivespheredata-rholo-le, fivespheredata-le-fhi]
+- children: [fivespheredata-rho-nonneg, fivespheredata-seven-rho-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sigma-five-le
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.FiveSphereData.sigma_five_le
+- prose: The largest singular value near equality: `σ_6 ≤ 1 + 11 r / 2` (`main.tex` line 528).
+- status: pending · parents: [fivespheredata-r-nonpos-of-le]
+- children: [fivespheredata-expense-two-le, fivespheredata-gramcoeff-mul-sum-ge, fivespheredata-gramcoeff-two-le, fivespheredata-r-nonneg, fivespheredata-rho-nonneg]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sigma-zero-ge
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.FiveSphereData.sigma_zero_ge
+- prose: The smallest singular value near equality: `σ_1 ≥ 1 - 15 r / 2` (`main.tex` line 527).
+- status: pending · parents: [fivespheredata-r-nonpos-of-le]
+- children: [fivespheredata-expense-two-le, fivespheredata-gramcoeff-mul-sigma-ge, fivespheredata-gramcoeff-two-le, fivespheredata-r-nonneg]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sq-sum-sqrt-le
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.sq_sum_sqrt_le
+- prose: `eq:rootfive` (`main.tex` lines 483–485): the sum of the first Gram matrices over `J`.
+- status: proven · parents: [fivespheredata-r-nonpos-of-le, fivespheredata-one-add-eta-mul-mass-le, fivespheredata-sum-rest]
+- audit: ac YES (2026-12-17 r1)
+
+### sqrt-ge-quadratic
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.sqrt_ge_quadratic
+- prose: `√(1 + y) ≥ 1 + y / 2 - y² / 6` for `|y| ≤ 15 / 160` (`main.tex` line 530).
+- status: proven · parents: [fivespheredata-r-nonpos-of-le]
+- audit: ac YES (2026-12-17 r1)
+
+### contdiffon-homext-inner-linkresidual
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.contDiffOn_homExt_inner_linkResidual
+- prose: LEAF. The components of `w` are smooth.
+- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
+- audit: ac YES (2026-12-17 r1)
+
+### cubiccomponent-le
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.cubicComponent_le
+- prose: LEAF. The cubic harmonics cost `λ₃ - λ₂ = 9` and have mass at most `∫ g²` (`main.tex` lines 629 and 647–648).
+- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal]
+- audit: ac YES (2026-12-17 r1)
+
+### inner-linkresidual-moments
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.inner_linkResidual_moments
+- prose: LEAF. The components of `w` have no harmonics of degree zero and one.
+- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
+- audit: ac YES (2026-12-17 r1)
+
+### sphere-cubic-moment-sq-le
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphere_cubic_moment_sq_le
+- prose: The cubic coupling (`main.tex` lines 636–647): `(∫ x² ⟨ξ, a⟩ g)² ≤ |a|² ‖Π₃ g‖² / 128`, where `1 / 128 = (3 / 64) / 6`.
+- status: pending · parents: [cubicmoment-self-sq-le]
+- children: [harmonicladder-cubic-le, cubic-aux-moment, exists-linear-mem, inner-tolp-eq-zero-of-one, memlp-sphere-of-continuouson, norm-sq-proj-tolp, sphere-harmonicladder]
+- sketch: HarmonicLadder.cubic_le for v = ⟨ξ,a⟩, ‖v‖² = |a|²/6.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sphere-cubic-moment-sq-le-of-orthogonal
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphere_cubic_moment_sq_le_of_orthogonal
+- prose: The cubic coupling for a direction `a ⊥ e`: the constant is `7 / 1920 = (7 / 320) / 6` (`main.tex` lines 637–640).
+- status: pending · parents: [cubicmoment-sq-le-of-orthogonal]
+- children: [harmonicladder-cubic-le-of-orthogonal, coefn-spheremul, cubic-aux-moment, evalpoly-homogeneous-zero-const, exists-harmonicpoly-of-mem, exists-linear-mem, inner-eq-integral-of-aeeq, inner-tolp-eq-zero-of-one, memlp-sphere-of-continuouson, norm-sq-proj-tolp, sphere-harmonicladder, sphere-inner-moment]
+- sketch: As above with cubic_le_of_orthogonal: x v has mean ⟨a,e⟩/6 = 0.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sphere-sq-integral-mul-mul-le
+- decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.sphere_sq_integral_mul_mul_le
+- prose: LEAF. Weighted Cauchy–Schwarz on the sphere for two functions.
+- status: leaf · parents: [energy-gram-le]
+- audit: ac YES (2026-12-17 r1)
+
+### firstharmonic-inner
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.firstHarmonic_inner
+- prose: The first harmonic of a component.
+- status: pending · parents: [integral-gradnormsq-mul-inner-sq]
+- children: [continuous-sphere-restrict, firstharmonic-apply, integrable-sphere-of-continuous]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### gradnormsq-congr-simp
+- decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.gradNormSq.congr_simp
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [integral-gradnormsq-mul-inner-sq]
+- audit: ac n/a (proved helper)
+
+### integral-inner-clm-sq
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.integral_inner_CLM_sq
+- prose: `∫ ⟨b, L ξ⟩² = |Lᵗ b|² / (d + 1)` for a linear map `L`.
+- status: pending · parents: [integral-gradnormsq-mul-inner-sq]
+- children: [sphere-inner-moment]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### sphereaverage-inner
+- decl: HarmonicMap/Link/Residual.lean:HarmonicMap.sphereAverage_inner
+- prose: The mean of a component.
+- status: pending · parents: [integral-gradnormsq-mul-inner-sq]
+- children: [continuous-sphere-restrict, integrable-sphere-of-continuous]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### abs-mean-coupling-le
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.abs_mean_coupling_le
+- prose: LEAF. Only the degree-two part couples with the mean (`main.tex` lines 614–615): `|∫ x² m · w| ≤ |m| (∑ |∫ x (b_i · w) ξ|²)^{1/2}` for a unit vector `e`.
+- status: leaf · parents: [raw-moment-le]
+- audit: ac YES (2026-12-17 r1)
+
+### integral-sq-mul-normsq-linkresidual-le
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.integral_sq_mul_normSq_linkResidual_le
+- prose: The quadratic moment of `w` on `S⁵` (`main.tex` lines 616–634), summed over a target basis.
+- status: pending · parents: [raw-moment-le]
+- children: [contdiffon-homext-inner-linkresidual, continuous-sphere-restrict, inner-linkresidual-moments, integrable-sphere-of-continuous, sphere-quadratic-moment-le, sum-residualmass]
+- sketch: sphere_quadratic_moment_le for each component b_i · w, summed.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### mixed-coupling-eq
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.mixed_coupling_eq
+- prose: LEAF. The mixed term in diagonal frames (`main.tex` lines 636–646): if `Aᵗ b_i = s_i a_i`, then `∫ x² v · w = ∑ s_i ∫ x² ⟨ξ, a_i⟩ (b_i · w)`.
+- status: leaf · parents: [raw-moment-le]
+- audit: ac YES (2026-12-17 r1)
+
+### moment-master-identity
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.moment_master_identity
+- prose: The expansion of `∫ x² |u|² = 1 / (d + 1)` (`main.tex` lines 650–658), in every dimension: `2 c + (d + 1) ∫ |w|² - 2 |A e|² = (d + 1) (d + 3) ∫ x² (|w|² + 2 ū · w + 2 v · w)`.
+- status: pending · parents: [raw-moment-le]
+- children: [continuous-sphere-restrict, integrable-sphere-of-continuous, integral-add-six, sphere-inner-moment, sphere-inner-sq-mul-inner-sq, sphere-integral-eq-zero-of-odd, sphere-integral-normsq-one, sphere-pythagoras, sum-normsq-adjoint-eq-sphere-integral]
+- sketch: Expand x²|u|² with u = ū + Aξ + w; fourth moments of a unit vector; the term x² ū·Aξ is odd; Pythagoras.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### integral-normsq-linktestfield-le
+- decl: HarmonicMap/Link/SingleField.lean:HarmonicMap.integral_normSq_linkTestField_le
+- prose: The `L²` norm of the field `W_b` (`main.tex` lines 384–386): `∫ |W_b|² ≤ c - ∫ (b · (u - ū))²` for a unit vector `b`, `c = 1 - |ū|²`.
+- status: pending · parents: [shiftedjacobiform-linktestfield-le]
+- children: [continuous-sphere-restrict, integrable-sphere-of-continuous, integral-inner-sphereaverage, isprobability-spheremeasure, linktestfield-islinkvariation, normsq-linktestfield-le]
+- sketch: Pointwise bound with the rotation K_b u, then ∫u = ū.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### integral-inner-conformalfield-smul
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.integral_inner_conformalField_smul
+- prose: LEAF. The first moments of a conformal derivative (`Π₁ Z_1 = 6 Π₁(x Π₂ p)`, `main.tex` line 599): `∫ ⟨b, Z_e⟩ ξ = (d + 1) ∫ x (b · w) ξ`.
+- status: leaf · parents: [sum-normsq-quadraticmoment-le]
+- audit: ac YES (2026-12-17 r1)
+
+### sphere-bessel-one
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphere_bessel_one
+- prose: Bessel's inequality in degree one: `(d + 1) |∫ f ξ|² ≤ ∫ f²`.
+- status: pending · parents: [sum-normsq-quadraticmoment-le]
+- children: [isprobability-spheremeasure, norm-sq-proj-one, norm-sq-tolp-integral]
+- sketch: The projection to degree one does not increase the norm.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-pass-sound
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.pass_sound
+- prose: Soundness of one pass (`main.tex` lines 703–777). If the parameters of some data lie in the box `X` and `s` is a lower bound for `t₁`, the pass does not reject `X`, and it returns a lower bound for `t₁`.
+- status: pending · parents: [fivespheredata-reject-eq-false]
+- children: [fivespheredata-eta-axis-box, fivespheredata-last-test-box, fivespheredata-massall-le, fivespheredata-massrest-le, fivespheredata-moment-box, fivespheredata-one-add-eta-mul-mass-le, fivespheredata-range-box, fivespheredata-reserve-le-box, fivespheredata-sums-below, fivespheredata-t-zero-ge, fivespheredata-toolarge-eq-false, fivesums-below-p1, fivesums-below-p5, boxunit-pos, natdiv-le-div]
+- sketch: Each alternative of the rejection test is refuted by one bound (range_box, reserve_le_box, tooLarge_eq_false, massAll_le, eta_axis_box, last_test_box); the new lower bound for t₁ is t_zero_ge.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-expense-two-le
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.FiveSphereData.expense_two_le
+- prose: The expense in `eq:subset` at `τ = 2` is at most `56 ρ + 5 f ≤ 8 r` (`main.tex` line 523).
+- status: pending · parents: [fivespheredata-sigma-five-le, fivespheredata-sigma-zero-ge]
+- children: [fivespheredata-seven-rho-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-gramcoeff-mul-sum-ge
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.gramCoeff_mul_sum_ge
+- prose: `eq:subset` (`main.tex` lines 486–488) with `τ = z² / 2`.
+- status: pending · parents: [fivespheredata-sigma-five-le, fivespheredata-restrow-le, fivespheredata-totalrow-le]
+- children: [fivespheredata-gramcoeff-mul-sigma-ge]
+- sketch: Sum over J of the one-index bound: t_i + τT_i ≥ 2(1+z)²β²/N₀ (two_gram_le) combined with eq:diagfive, τ = z²/2.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-gramcoeff-two-le
+- decl: HarmonicMap/FiveSphere/NearEquality.lean:HarmonicMap.FiveSphereData.gramCoeff_two_le
+- prose: `A_2(5 + r) ≤ 1 + r / 2` (`main.tex` line 524).
+- status: proven · parents: [fivespheredata-sigma-five-le, fivespheredata-sigma-zero-ge]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-gramcoeff-mul-sigma-ge
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.gramCoeff_mul_sigma_ge
+- prose: The lower bound of `lem:gram` for `t_i + τ T_i`, combined with `eq:diagfive` (`main.tex` lines 505–517), for one index and `τ = z² / 2`.
+- status: pending · parents: [fivespheredata-sigma-zero-ge, fivespheredata-gramcoeff-mul-sum-ge]
+- children: [fivespheredata-r-nonneg, two-gram-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-cubic-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.cubic_le
+- prose: The cubic coupling (`main.tex` lines 636–647): `⟨x² v, g⟩² ≤ (3 / 64) ‖v‖² ‖Π₃ g‖²` for `v` of degree one and `g` orthogonal to degree one.
+- status: pending · parents: [sphere-cubic-moment-sq-le]
+- children: [harmonicladder-cubic-aux, harmonicladder-up-one-le, harmonicladder-up-two-le]
+- sketch: Only the degree-three part of x²v pairs with g: 3/64 = (5/24)(9/40).
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### cubic-aux-moment
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.cubic_aux_moment
+- prose: The pairing `⟨x² v, g⟩` for the coordinate function `v = ⟨ξ, a⟩`.
+- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal]
+- children: [coefn-spheremul, inner-eq-integral-of-aeeq]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### exists-linear-mem
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.exists_linear_mem
+- prose: The coordinate function of `a` as an element of degree one, with its norm.
+- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, sphere-inner-sq-mul-inner-sq]
+- children: [inner-eq-integral-of-aeeq, isprobability-spheremeasure, memlp-top-inner-sphere, sphere-inner-moment, sphericalharmonic-one-eq-linear]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### inner-tolp-eq-zero-of-one
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.inner_toLp_eq_zero_of_one
+- prose: A function with vanishing first moments is orthogonal to degree one.
+- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, exists-class-with-moments]
+- children: [evalpoly-homogeneous-one-linear, exists-harmonicpoly-of-mem, inner-eq-integral-of-aeeq]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### norm-sq-proj-tolp
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.norm_sq_proj_toLp
+- prose: `harmonicComponentSq` is the squared norm of the projection of the `L²` class.
+- status: proven · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, exists-class-with-moments]
+- audit: ac n/a (proved helper)
+
+### sphere-harmonicladder
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphere_harmonicLadder
+- prose: Multiplication by `x = ⟨ξ, e⟩` is a ladder for the spherical harmonics of `S^d` (`main.tex` lines 576–599).
+- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, sphere-quadratic-moment-le, sphere-inner-sq-mul-inner-sq]
+- children: [norm-spheremul-le, spheremul-mem-of-succ, spheremul-mem-of-zero, spheremul-symm, sphericalharmonic-orthogonal]
+- sketch: Orthogonality of degrees, symmetry, |x| ≤ 1, degree zero and degree l+1.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-cubic-le-of-orthogonal
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.cubic_le_of_orthogonal
+- prose: The cubic coupling, transverse case (`main.tex` lines 637–640): if `x v` has no constant part, the constant improves to `7 / 320`.
+- status: pending · parents: [sphere-cubic-moment-sq-le-of-orthogonal]
+- children: [harmonicladder-cubic-aux, harmonicladder-identity, harmonicladder-identity-polar, harmonicladder-inner-eq-zero, harmonicladder-sq-le-of-adjoint]
+- sketch: No constant part: the downward part of p has norm ≤ ‖v‖/8, hence 7/320.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### coefn-spheremul
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.coeFn_sphereMul
+- prose: LEAF. `sphereMul` multiplies by `⟨ξ, e⟩`.
+- status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp]
+- audit: ac YES (2026-12-17 r1)
+
+### exists-harmonicpoly-of-mem
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_harmonicPoly_of_mem
+- prose: LEAF. A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial.
+- status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero]
+- audit: ac YES (2026-12-17 r1)
+
+### sphere-quadratic-moment-le
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphere_quadratic_moment_le
+- prose: The quadratic moment (`main.tex` lines 614–634): for `g` without harmonics of degree zero and one, `∫ x² g² ≤ (23/200) ∫ g² + (89/50) · 6 |∫ x g ξ|² + (1/10) (∫ |∇g|² - 12 ∫ g²)`.
+- status: pending · parents: [integral-sq-mul-normsq-linkresidual-le]
+- children: [harmonicladder-quadratic-le-of-eq, exists-class-with-moments, sphere-harmonicladder, weighted-tail-le]
+- sketch: Pass to the L² class of g; HarmonicLadder.quadratic_le for sphere_harmonicLadder with the Parseval tail.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### integral-add-six
+- decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.integral_add_six
+- prose: Additivity of the integral for six summands, in the grouping used below.
+- status: proven · parents: [moment-master-identity]
+- audit: ac n/a (proved helper)
+
+### sphere-inner-sq-mul-inner-sq
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphere_inner_sq_mul_inner_sq
+- prose: Fourth moments (`main.tex` lines 650–653) in every dimension: `(d + 1) (d + 3) ∫ ⟨ξ, e⟩² ⟨ξ, a⟩² = |a|² + 2 ⟨a, e⟩²` for `|e| = 1`. For `d = 5` this contains `∫ x⁴ = 1 / 16` and `∫ x² ξ_i² = 1 / 48`.
+- status: pending · parents: [moment-master-identity]
+- children: [coefn-spheremul, evalpoly-homogeneous-zero-const, exists-harmonicpoly-of-mem, exists-linear-mem, exists-mem-of-harmonicpoly, inner-eq-integral-of-aeeq, isprobability-spheremeasure, sphere-harmonicladder, sphere-inner-moment]
+- sketch: ‖x v‖² = ‖p‖² + ‖q‖² for v = ⟨ξ,a⟩, the ladder identity in degree one, and q = ⟨a,e⟩/(d+1).
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sphere-integral-eq-zero-of-odd
+- decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_integral_eq_zero_of_odd
+- prose: The integral of an odd function over `S^d` vanishes.
+- status: proven · parents: [moment-master-identity]
+- audit: ac YES (2026-12-17 r1)
+
+### normsq-linktestfield-le
+- decl: HarmonicMap/Link/SingleField.lean:HarmonicMap.normSq_linkTestField_le
+- prose: `|W_b|²` pointwise on the sphere, with `normSq_rotation_le` for the rotation `K_b u`.
+- status: pending · parents: [integral-normsq-linktestfield-le]
+- children: [normsq-proj-unit, normsq-rotation-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### norm-sq-proj-one
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.norm_sq_proj_one
+- prose: LEAF. `‖Π₁ f‖² = (d + 1) |∫ f ξ|²`: the degree-one projection on `L²(S^d)`.
+- status: leaf · parents: [sphere-bessel-one, exists-class-with-moments]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-eta-axis-box
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.eta_axis_box
+- prose: `eq:etaaxis` for the numbers of the test: with `L = V boxUnit / D` and `K` as in `FiveBox.pass`, `L ≤ N` and `a_1 + K η ≤ Y = N - L`, in units `1 / boxUnit`.
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivespheredata-eta-axis, boxunit-pos, natdiv-le-div]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-last-test-box
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.last_test_box
+- prose: The last test never succeeds on a box that contains the parameters of some data.
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [boxunit-pos, le-of-moment-bound]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-massall-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.massAll_le
+- prose: `𝓑(p) ≤ (25 / 36) (∑ √σ_i)²` (`main.tex` lines 669–687).
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivesums-below-p1, fivesums-below-p2, fivesums-below-p3, fivesums-below-p4, fivesums-below-p5, fivesums-below-p6, fivesums-below-p-mono, boxunit-pos, massof-le, rootlo-sub-le, sum-sqrt-sub-le-sum-sqrt]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-massrest-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.massRest_le
+- prose: `𝓑(v) ≤ (25 / 36) (∑_{i ≥ 2} √σ_i)²` (`main.tex` lines 669–687).
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivesums-below-v1, fivesums-below-v2, fivesums-below-v3, fivesums-below-v4, fivesums-below-v5, fivesums-below-v-mono, boxunit-pos, massof-le, rootlo-sub-le, sum-sqrt-sub-le-sum-sqrt]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-moment-box
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.moment_box
+- prose: The left side of `eq:momentfive` is at least `W` (`main.tex` lines 756–770).
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivespheredata-le-loss, fivespheredata-rholo-le, boxunit-pos, natdiv-le-div, natsub-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-one-add-eta-mul-mass-le
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.one_add_eta_mul_mass_le
+- prose: `c ≥ B_* / (N₀ H₀)`, in the form `(1 + η) B_* ≤ N₀ H₀` (`main.tex` lines 733–734).
+- status: pending · parents: [fivespheredata-pass-sound, fivespheredata-eta-axis]
+- children: [fivespheredata-omega-nonneg, fivespheredata-r-nonneg, fivespheredata-sq-sum-sqrt-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-range-box
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.range_box
+- prose: The numbers `H₀`, `N₀ H₀` and `H₀ - t₁` of the test (`main.tex` lines 691–697), in units `1 / boxUnit`.
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivespheredata-t-zero-lt, fivespheredata-three-r-le, boxunit-pos]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-reserve-le-box
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.reserve_le_box
+- prose: `M₀` is at most its bound at the right end of the `r`-interval (`main.tex` lines 707–709).
+- status: pending · parents: [fivespheredata-pass-sound, fivespheredata-le-loss]
+- children: [fivespheredata-reserve-le, fivespheredata-rho-le-rhohi, boxunit-pos, div-le-ceildiv]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sums-below
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.sums_below
+- prose: The two lists of the test bound the partial sums (`main.tex` lines 724–728).
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivespheredata-restrow-le, fivespheredata-rho-le-one, fivespheredata-rho-le-rhohi, fivespheredata-totalrow-le, boxunit-pos, natsub-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-t-zero-ge
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.t_zero_ge
+- prose: The improved lower bound for `t₁` (`main.tex` lines 773–777).
+- status: proven · parents: [fivespheredata-pass-sound]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-toolarge-eq-false
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.tooLarge_eq_false
+- prose: No partial sum exceeds the average bound (`main.tex` lines 729–731).
+- status: pending · parents: [fivespheredata-pass-sound]
+- children: [fivespheredata-rholo-le, fivesums-below-p1, fivesums-below-p2, fivesums-below-p3, fivesums-below-p4, fivesums-below-p5, fivesums-below-p6, boxunit-pos, sub-le-natsub]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivesums-below-p1
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p1
+- prose: bound for the first entry
+- status: proven · parents: [fivespheredata-pass-sound, fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-p5
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p5
+- prose: bound for the first five entries
+- status: proven · parents: [fivespheredata-pass-sound, fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### natdiv-le-div
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.natDiv_le_div
+- prose: A quotient of natural numbers is at most the real quotient.
+- status: proven · parents: [fivespheredata-pass-sound, fivespheredata-eta-axis-box, fivespheredata-moment-box, massof-le, fivespheredata-rholo-le, rootlo-le, fiverow-bound-le, boxcoeff-aux]
+- audit: ac YES (2026-12-17 r1)
+
+### two-gram-le
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.two_gram_le
+- prose: The determinant step of `lem:gram` (`main.tex` lines 505–510): if `β² ≤ a t`, `β² ≤ K T` and `a + 2 K = N / 2`, then `2 (1 + z)² β² ≤ N (t + (z² / 2) T)`, where `τ = z² / 2`.
+- status: proven · parents: [fivespheredata-gramcoeff-mul-sigma-ge]
+- audit: ac YES (2026-12-17 r1)
+
+### harmonicladder-cubic-aux
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.cubic_aux
+- prose: Only the degree-three part of `x² v` pairs with `g` (`main.tex` line 637).
+- status: pending · parents: [harmonicladder-cubic-le, harmonicladder-cubic-le-of-orthogonal]
+- children: [harmonicladder-abs-inner-le-proj]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-up-one-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.up_one_le
+- prose: `‖up φ‖² ≤ (5 / 24) ‖φ‖²` on degree one (`b_1² ≤ 5 / 24`, `main.tex` line 607).
+- status: pending · parents: [harmonicladder-cubic-le, harmonicladder-down-two-le, harmonicladder-up-up-two-le]
+- children: [harmonicladder-down-one-le, harmonicladder-identity]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-up-two-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.up_two_le
+- prose: `‖up φ‖² ≤ (9 / 40) ‖φ‖²` on degree two (`b_2² ≤ 9 / 40`, `main.tex` line 607).
+- status: pending · parents: [harmonicladder-cubic-le, harmonicladder-down-three-le]
+- children: [harmonicladder-down-two-le, harmonicladder-identity]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### memlp-top-inner-sphere
+- decl: HarmonicMap/Defs/HarmonicLadder.lean:HarmonicMap.memLp_top_inner_sphere
+- prose: The coordinate `ξ ↦ ⟨ξ, e⟩` is bounded on the sphere.
+- status: proven · parents: [exists-linear-mem]
+- audit: ac YES (2026-12-17 r1)
+
+### norm-spheremul-le
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.norm_sphereMul_le
+- prose: LEAF. `sphereMul` is a contraction for a unit vector.
+- status: leaf · parents: [sphere-harmonicladder]
+- audit: ac YES (2026-12-17 r1)
+
+### spheremul-mem-of-succ
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphereMul_mem_of_succ
+- prose: Degree `l + 1` of the ladder.
+- status: pending · parents: [sphere-harmonicladder]
+- children: [coefn-spheremul, exists-harmonicpoly-of-mem, exists-inner-mul-harmonicpoly, exists-mem-of-harmonicpoly, inner-eq-integral-of-aeeq, sphere-ladder-identity]
+- sketch: Represent φ by a polynomial P, write xP = G + |x|²Q, take the classes of G and Q; sphere_ladder_identity.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### spheremul-mem-of-zero
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphereMul_mem_of_zero
+- prose: LEAF. Degree zero of the ladder: `x · const` is a linear form and `(d + 1) ∫ x² = 1`.
+- status: leaf · parents: [sphere-harmonicladder]
+- audit: ac YES (2026-12-17 r1)
+
+### spheremul-symm
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphereMul_symm
+- prose: `sphereMul` is symmetric.
+- status: pending · parents: [sphere-harmonicladder]
+- children: [coefn-spheremul, inner-eq-integral-of-aeeq]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-identity
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.identity
+- prose: The energy identity for given parts, `d = 5`.
+- status: pending · parents: [harmonicladder-cubic-le-of-orthogonal, harmonicladder-up-one-le, harmonicladder-up-two-le, harmonicladder-identity-polar, harmonicladder-norm-sq-three-le, harmonicladder-up-up-two-le]
+- children: [harmonicladder-parts-unique]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-identity-polar
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.identity_polar
+- prose: Polarization of the energy identity on degree one.
+- status: pending · parents: [harmonicladder-cubic-le-of-orthogonal]
+- children: [harmonicladder-identity]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-inner-eq-zero
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.inner_eq_zero
+- prose: Orthogonality of different degrees, with the degrees inferred.
+- status: proven · parents: [harmonicladder-cubic-le-of-orthogonal, harmonicladder-down-one-le, harmonicladder-down-two-le, harmonicladder-parts-unique, harmonicladder-quadratic-le, harmonicladder-norm-sq-add, harmonicladder-quadratic-core, harmonicladder-up-up-two-le, harmonicladder-down-three-le]
+- audit: ac n/a (proved helper)
+
+### harmonicladder-sq-le-of-adjoint
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.sq_le_of_adjoint
+- prose: A bound for the upward part gives the same bound for the downward part, its adjoint.
+- status: proven · parents: [harmonicladder-cubic-le-of-orthogonal, harmonicladder-down-one-le, harmonicladder-down-two-le, harmonicladder-down-three-le]
+- audit: ac n/a (proved helper)
+
+### harmonicladder-quadratic-le-of-eq
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.quadratic_le_of_eq
+- prose: `quadratic_le` with names for all the numbers, for use with concrete projections.
+- status: pending · parents: [sphere-quadratic-moment-le]
+- children: [harmonicladder-quadratic-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### exists-class-with-moments
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.exists_class_with_moments
+- prose: From functions to `L²` classes: the class `γ` of `g` with all quantities that enter `HarmonicLadder.quadratic_le`.
+- status: pending · parents: [sphere-quadratic-moment-le]
+- children: [inner-eq-integral-of-aeeq, inner-tolp-eq-zero-of-one, inner-tolp-eq-zero-of-zero, memlp-sphere-of-continuouson, norm-sq-proj-one, norm-sq-proj-tolp, norm-sq-tolp-integral, spheremul-tolp]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### weighted-tail-le
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.weighted_tail_le
+- prose: LEAF. The weighted tail of the Parseval series of `∫ |∇g|² - 12 ∫ g²`: the eigenvalues of `S⁵` are `12, 21, 32, 45, 60, …` in degrees `2, 3, 4, 5, 6, …` (`main.tex` lines 616 and 629–630).
+- status: leaf · parents: [sphere-quadratic-moment-le]
+- audit: ac YES (2026-12-17 r1)
+
+### exists-mem-of-harmonicpoly
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_mem_of_harmonicPoly
+- prose: LEAF. The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of `sphericalHarmonic d j`.
+- status: leaf · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ]
+- audit: ac YES (2026-12-17 r1)
+
+### normsq-rotation-le
+- decl: HarmonicMap/Link/SingleField.lean:HarmonicMap.normSq_rotation_le
+- prose: LEAF. `|K_b x|² ≤ (|m|² - ⟨b, m⟩²) |x|²` for `K_b = b mᵗ - m bᵗ` and a unit vector `b` (`main.tex` lines 384–385, the operator norm).
+- status: leaf · parents: [normsq-linktestfield-le]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-eta-axis
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.eta_axis
+- prose: `eq:etaaxis` (`main.tex` lines 736–754) with arbitrary lower bounds `v ≤ 𝓑(σ_2, …, σ_6)`, `b ≤ 𝓑(σ_1, …, σ_6)`, `q ≤ σ_1 + ⋯ + σ_5` and upper bounds `D ≥ H₀ - t₁`, `M ≥ N₀ H₀`.
+- status: pending · parents: [fivespheredata-eta-axis-box]
+- children: [fivespheredata-omega-nonneg, fivespheredata-one-add-eta-mul-mass-le, fivespheredata-rest-factors-pos, fivespheredata-sum-rest]
+- sketch: (1+η)v ≤ (N₀−a₁)(D−16ω) (sum_rest), 16ω ≥ xηD with x = 16bq/(6MD), then (1+(1+x)η)(1−xη) ≤ 1+η.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### le-of-moment-bound
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.le_of_moment_bound
+- prose: The last test (`main.tex` lines 761–770), with the actual `K` in place of `K ≥ 8`: if `36 y + K η ≤ Y` and `W ≤ 24 (89 y / 50 + √(2 η y / 3))`, then `K W (75 W - 89 Y) ≤ 200 Y²` as soon as `89 Y < 75 W`.
+- status: proven · parents: [fivespheredata-last-test-box]
+- audit: ac YES (2026-12-17 r1)
+
+### fivesums-below-p2
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p2
+- prose: bound for the first two entries
+- status: proven · parents: [fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-p3
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p3
+- prose: bound for the first three entries
+- status: proven · parents: [fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-p4
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p4
+- prose: bound for the first four entries
+- status: proven · parents: [fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-p6
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p6
+- prose: bound for all entries
+- status: proven · parents: [fivespheredata-massall-le, fivespheredata-toolarge-eq-false]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-p-mono
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.p_mono
+- prose: the list `p` increases
+- status: proven · parents: [fivespheredata-massall-le]
+- audit: ac n/a (proved helper)
+
+### massof-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.massOf_le
+- prose: `massOf` is at most `(25 / 36) S²` in units `1 / boxUnit`.
+- status: pending · parents: [fivespheredata-massall-le, fivespheredata-massrest-le]
+- children: [boxunit-pos, natdiv-le-div]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### rootlo-sub-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.rootLo_sub_le
+- prose: One step of a list of the test: `rootLo (n' - n)` is at most the root of the increment.
+- status: pending · parents: [fivespheredata-massall-le, fivespheredata-massrest-le]
+- children: [boxunit-pos, rootlo-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### sum-sqrt-sub-le-sum-sqrt
+- decl: HarmonicMap/FiveSphere/RootSum.lean:HarmonicMap.sum_sqrt_sub_le_sum_sqrt
+- prose: Lower bounds from partial sums (`main.tex` lines 670–678). If `0 ≤ z_0 ≤ z_1 ≤ ⋯`, `0 = P_0 ≤ P_1 ≤ ⋯` and `P_i ≤ z_0 + ⋯ + z_{i-1}`, then `∑ √(P_{i+1} - P_i) ≤ ∑ √z_i`. The increments of `P` need no ordering.
+- status: proven · parents: [fivespheredata-massall-le, fivespheredata-massrest-le]
+- audit: ac YES (2026-12-17 r1)
+
+### fivesums-below-v1
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v1
+- prose: bound for the second entry
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-v2
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v2
+- prose: bound for entries two and three
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-v3
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v3
+- prose: bound for entries two to four
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-v4
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v4
+- prose: bound for entries two to five
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-v5
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v5
+- prose: bound for entries two to six
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivesums-below-v-mono
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSums.Below.v_mono
+- prose: the list `v` increases
+- status: proven · parents: [fivespheredata-massrest-le]
+- audit: ac n/a (proved helper)
+
+### fivespheredata-le-loss
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.le_loss
+- prose: The quantities subtracted in `eq:momentfive` are at most `loss` (`main.tex` lines 756–760).
+- status: pending · parents: [fivespheredata-moment-box]
+- children: [fivespheredata-le-fhi, fivespheredata-reserve-le-box, fivespheredata-rholo-le, fivespheredata-rho-le-one, fivespheredata-seven-rho-le, boxunit-pos, div-le-ceildiv, sqrt-le-roothi, sub-le-natsub]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-rholo-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.rhoLo_le
+- prose: `R ≤ ρ` (`main.tex` line 696).
+- status: pending · parents: [fivespheredata-moment-box, fivespheredata-toolarge-eq-false, fivespheredata-le-loss]
+- children: [fivespheredata-r-nonneg, fivespheredata-rho-nonneg, boxunit-pos, natdiv-le-div]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### natsub-le
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.natSub_le
+- prose: A truncated difference is at most any nonnegative number that bounds the real difference.
+- status: proven · parents: [fivespheredata-moment-box, fivespheredata-sums-below, fiverow-bound-le]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-t-zero-lt
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.t_zero_lt
+- prose: `H₀ - t₁ > 0` (`main.tex` lines 709–711).
+- status: pending · parents: [fivespheredata-range-box]
+- children: [fivespheredata-omega-nonneg, fivespheredata-rest-factors-pos]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-reserve-le
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.reserve_le
+- prose: `eq:reserve` (`main.tex` lines 543–546): the expense of the last five coordinates.
+- status: proven · parents: [fivespheredata-reserve-le-box, fivespheredata-restrow-le]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-rho-le-rhohi
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.rho_le_rhoHi
+- prose: `ρ ≤ r (1 - j) / 7 ≤ S` at the right end of the `r`-interval.
+- status: pending · parents: [fivespheredata-reserve-le-box, fivespheredata-sums-below]
+- children: [fivespheredata-rho-nonneg, boxunit-pos, div-le-ceildiv]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### div-le-ceildiv
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.div_le_ceilDiv
+- prose: `ceilDiv` is an upper bound for the quotient.
+- status: proven · parents: [fivespheredata-reserve-le-box, fivespheredata-le-loss, fivespheredata-rho-le-rhohi, fivespheredata-restrow-le, fivespheredata-totalrow-le, fivespheredata-le-fhi, boxcoeff-aux]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-restrow-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.restRow_le
+- prose: The rows with the expense `M₀` bound `σ_2 + ⋯ + σ_{i+1}` (`main.tex` lines 718–728).
+- status: pending · parents: [fivespheredata-sums-below]
+- children: [fiverow-bound-le, fivespheredata-gramcoeff-mul-sum-ge, fivespheredata-reserve-le, fivespheredata-rho-nonneg, boxunit-pos, div-le-ceildiv, gramcoeff-le-boxcoeff, one-le-gramcoeff, sub-le-natsub]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-rho-le-one
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.FiveSphereData.rho_le_one
+- prose: Helper lemma, see the declaration.
+- status: proven · parents: [fivespheredata-sums-below, fivespheredata-le-loss]
+- audit: ac YES (2026-12-17 r1)
+
+### fivespheredata-totalrow-le
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.totalRow_le
+- prose: The rows with the total expense bound `σ_1 + ⋯ + σ_i` (`main.tex` lines 713–728).
+- status: pending · parents: [fivespheredata-sums-below]
+- children: [fiverow-bound-le, fivespheredata-gramcoeff-mul-sum-ge, fivespheredata-rho-nonneg, boxunit-pos, div-le-ceildiv, gramcoeff-le-boxcoeff, one-le-gramcoeff]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sub-le-natsub
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.sub_le_natSub
+- prose: A truncated difference is at least the real difference.
+- status: proven · parents: [fivespheredata-toolarge-eq-false, fivespheredata-le-loss, fivespheredata-restrow-le, boxcoeff-aux]
+- audit: ac YES (2026-12-17 r1)
+
+### harmonicladder-abs-inner-le-proj
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.abs_inner_le_proj
+- prose: Cauchy–Schwarz against the component of the same degree.
+- status: pending · parents: [harmonicladder-cubic-aux, harmonicladder-quadratic-le]
+- children: [harmonicladder-inner-eq-inner-proj]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-down-one-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.down_one_le
+- prose: `‖down φ‖² ≤ (1 / 6) ‖φ‖²` on degree one (`x` against constants).
+- status: pending · parents: [harmonicladder-up-one-le]
+- children: [harmonicladder-inner-eq-zero, harmonicladder-sq-le-of-adjoint]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-down-two-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.down_two_le
+- prose: `‖down φ‖² ≤ (5 / 24) ‖φ‖²` on degree two, the adjoint of `up_one_le`.
+- status: pending · parents: [harmonicladder-up-two-le]
+- children: [harmonicladder-inner-eq-zero, harmonicladder-sq-le-of-adjoint, harmonicladder-up-one-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### exists-inner-mul-harmonicpoly
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_inner_mul_harmonicPoly
+- prose: LEAF. `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of degree `l + 1` (`main.tex` lines 328–339 and 586–592).
+- status: leaf · parents: [spheremul-mem-of-succ]
+- audit: ac YES (2026-12-17 r1)
+
+### sphere-ladder-identity
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphere_ladder_identity
+- prose: The energy identity of the ladder (`main.tex` lines 593–598, summed over the basis): if `x P = G + Q` on the sphere with `P`, `G`, `Q` harmonic of degrees `l + 1`, `l + 2`, `l`, then `(2 l + d + 3) ∫ G² = ∫ P² + (2 l + d - 1) ∫ Q²`.
+- status: pending · parents: [spheremul-mem-of-succ]
+- children: [contdiffon-homext-evalpoly, continuous-sphere-restrict, gradinner-self, gradnormsq-homext-congr, harmonicpoly-integral-orthogonal, integrable-sphere-of-continuous, laplacian-homext-harmonic-poly, sphere-energy-inner-mul, sphere-green-identity]
+- sketch: The energy of G + Q by Green and the eigenvalue equation, and the energy of xP by sphere_energy_inner_mul.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-parts-unique
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.parts_unique
+- prose: The two parts of `m φ` are unique.
+- status: pending · parents: [harmonicladder-identity]
+- children: [harmonicladder-inner-eq-zero]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-quadratic-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.quadratic_le
+- prose: The quadratic moment (`main.tex` lines 614–634, even and odd parts together). For `g` orthogonal to degrees zero and one, with the weighted tail `9 W₃ + 20 W₄ + 33 W₅ + 48 W_{≥ 6} ≤ F`, `W_j = ‖Π_j g‖²`: `‖x g‖² ≤ (23 / 200) ‖g‖² + (89 / 50) ‖Π₁(x g)‖² + F / 10`.
+- status: pending · parents: [harmonicladder-quadratic-le-of-eq]
+- children: [harmonicladder-abs-inner-le-proj, harmonicladder-inner-eq-inner-proj, harmonicladder-inner-eq-zero, harmonicladder-norm-sq-add, harmonicladder-quadratic-core]
+- sketch: g = g₂ + g₃ + k; quadratic_core; the costs 9, 20, 33, 48.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### inner-tolp-eq-zero-of-zero
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.inner_toLp_eq_zero_of_zero
+- prose: A function with mean zero is orthogonal to degree zero.
+- status: pending · parents: [exists-class-with-moments]
+- children: [evalpoly-homogeneous-zero-const, exists-harmonicpoly-of-mem, inner-eq-integral-of-aeeq]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### spheremul-tolp
+- decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.sphereMul_toLp
+- prose: `sphereMul` of the class of `g` is represented by `x g`.
+- status: pending · parents: [exists-class-with-moments]
+- children: [coefn-spheremul]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-rest-factors-pos
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.rest_factors_pos
+- prose: The two factors in `sum_rest` (`main.tex` line 753).
+- status: pending · parents: [fivespheredata-eta-axis, fivespheredata-t-zero-lt]
+- children: [fivespheredata-sum-rest, fivespheredata-sum-rest-pos]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sum-rest
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.sum_rest
+- prose: `eq:rootfive` for the last five coordinates with `eq:totals` (`main.tex` lines 747–752).
+- status: pending · parents: [fivespheredata-eta-axis, fivespheredata-rest-factors-pos]
+- children: [fivespheredata-sq-sum-sqrt-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### rootlo-le
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.rootLo_le
+- prose: `rootLo x ≤ boxUnit √(x / boxUnit)`.
+- status: pending · parents: [rootlo-sub-le]
+- children: [le-roothi, natdiv-le-div, sqrtup-pos]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-le-fhi
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.FiveSphereData.le_fHi
+- prose: `f ≤ F_*` (`main.tex` line 696).
+- status: pending · parents: [fivespheredata-le-loss]
+- children: [fivespheredata-r-nonneg, boxunit-pos, div-le-ceildiv]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sqrt-le-roothi
+- decl: HarmonicMap/FiveSphere/BoxBounds.lean:HarmonicMap.sqrt_le_rootHi
+- prose: `rootHi` bounds a square root from above, in units `1 / boxUnit`.
+- status: pending · parents: [fivespheredata-le-loss]
+- children: [boxunit-pos, le-roothi]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fiverow-bound-le
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.FiveRow.bound_le
+- prose: One row of the box test. If the expense is affine, `κ x + μ` at `x = boxUnit · r`, and is bounded by `da`, `db` at the two ends of the interval, and if `i (1 + r) - expense ≤ A S`, then the row is a lower bound for `S`.
+- status: pending · parents: [fivespheredata-restrow-le, fivespheredata-totalrow-le]
+- children: [boxunit-pos, natdiv-le-div, natsub-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### gramcoeff-le-boxcoeff
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.gramCoeff_le_boxCoeff
+- prose: The four rows: `boxCoeff` bounds `A_τ(N₀)` from above for `τ = 0, 1/2, 9/8, 2`, that is `z = 0, 1, 3/2, 2`.
+- status: pending · parents: [fivespheredata-restrow-le, fivespheredata-totalrow-le]
+- children: [boxcoeff-aux]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### one-le-gramcoeff
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.one_le_gramCoeff
+- prose: `A_τ(N) ≥ 1` for `N ≥ 5` (`main.tex` lines 490 and 516–518).
+- status: pending · parents: [fivespheredata-restrow-le, fivespheredata-totalrow-le]
+- children: [gramcoeff-mono]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-inner-eq-inner-proj
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.inner_eq_inner_proj
+- prose: For `φ` of degree `j`, `⟨φ, g⟩ = ⟨φ, Π_j g⟩`.
+- status: proven · parents: [harmonicladder-abs-inner-le-proj, harmonicladder-quadratic-le]
+- audit: ac n/a (proved helper)
+
+### gradnormsq-homext-congr
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.gradNormSq_homExt_congr
+- prose: Two functions that agree on the sphere have the same Dirichlet density on the sphere.
+- status: proven · parents: [sphere-ladder-identity]
+- audit: ac n/a (proved helper)
+
+### sphere-energy-inner-mul
+- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphere_energy_inner_mul
+- prose: LEAF. The energy of `⟨ξ, e⟩ g` (the product rule behind the diagonal term of `[X, x] = 1 - x²`, `main.tex` line 593): `∫ |∇(x g)|² = -∫ x² g Δg + ∫ (1 - x²) g²` for a unit vector `e`.
+- status: leaf · parents: [sphere-ladder-identity]
+- audit: ac YES (2026-12-17 r1)
+
+### harmonicladder-norm-sq-add
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.norm_sq_add
+- prose: `‖p + q‖² = ‖p‖² + ‖q‖²` for parts of different degree.
+- status: pending · parents: [harmonicladder-quadratic-le, harmonicladder-quadratic-core, harmonicladder-norm-sq-three-le, harmonicladder-up-up-two-le]
+- children: [harmonicladder-inner-eq-zero]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-quadratic-core
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.quadratic_core
+- prose: The core of `quadratic_le`: `g = g₂ + g₃ + k` with `k` orthogonal to degrees `≤ 3` and pairing with degrees four and five through `n₄`, `n₅`.
+- status: pending · parents: [harmonicladder-quadratic-le]
+- children: [harmonicladder-inner-eq-zero, harmonicladder-norm-sq-add, harmonicladder-norm-sq-three-le, harmonicladder-up-up-two-le]
+- sketch: Cross terms: ⟨xg₂,xg₃⟩ = 0, ⟨xg₂,xk⟩ only through degree four, ⟨xg₃,xk⟩ only through degree five.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### fivespheredata-sum-rest-pos
+- decl: HarmonicMap/FiveSphere/BoxSound.lean:HarmonicMap.FiveSphereData.sum_rest_pos
+- prose: The last five singular values do not all vanish (`main.tex` lines 709–711).
+- status: pending · parents: [fivespheredata-rest-factors-pos]
+- children: [fivespheredata-seven-rho-le, fivespheredata-three-r-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### le-roothi
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.le_rootHi
+- prose: `rootHi x ≥ boxUnit √(x / boxUnit)`.
+- status: pending · parents: [rootlo-le, sqrt-le-roothi]
+- children: [sqrt-le-sqrtup]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sqrtup-pos
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.sqrtUp_pos
+- prose: Helper lemma, see the declaration.
+- status: pending · parents: [rootlo-le]
+- children: [sqrtup-aux]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### boxcoeff-aux
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.boxCoeff_aux
+- prose: A coefficient `A - B / N₀` rounded up, as in `boxCoeff0`, …, `boxCoeff3`.
+- status: pending · parents: [gramcoeff-le-boxcoeff]
+- children: [boxunit-pos, div-le-ceildiv, natdiv-le-div, sub-le-natsub]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### gramcoeff-mono
+- decl: HarmonicMap/FiveSphere/Gram.lean:HarmonicMap.gramCoeff_mono
+- prose: `A_τ(N)` increases with `N` (`main.tex` line 517).
+- status: proven · parents: [one-le-gramcoeff]
+- audit: ac YES (2026-12-17 r1)
+
+### harmonicladder-norm-sq-three-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.norm_sq_three_le
+- prose: `‖x φ‖² ≤ (11 / 24) ‖φ‖²` on degree three (`main.tex` line 628).
+- status: pending · parents: [harmonicladder-quadratic-core]
+- children: [harmonicladder-down-three-le, harmonicladder-identity, harmonicladder-norm-sq-add]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-up-up-two-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.up_up_two_le
+- prose: The degree-two facts of `main.tex` lines 611–612: with `x φ = p + q`, `q` of degree one, `‖x φ‖² = ‖φ‖² / 10 + 8 ‖q‖² / 5`, and the degree-four part `p'` of `x² φ` satisfies `‖p'‖² ≤ (3 / 200) ‖φ‖² + (9 / 50) ‖q‖²`.
+- status: pending · parents: [harmonicladder-quadratic-core]
+- children: [harmonicladder-identity, harmonicladder-inner-eq-zero, harmonicladder-norm-sq-add, harmonicladder-up-one-le]
+- sketch: Polarized identity on degree two gives 10q' = φ + 6g, g the upward part of q; hence the norms.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sqrt-le-sqrtup
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.sqrt_le_sqrtUp
+- prose: `sqrtUp n ≥ √n`: one Newton step, rounded up, stays above the root.
+- status: pending · parents: [le-roothi]
+- children: [sqrtup-aux]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
+
+### sqrtup-aux
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.sqrtUp_aux
+- prose: The starting value of `sqrtUp` is at least the root, and so is the result.
+- status: pending · parents: [sqrtup-pos, sqrt-le-sqrtup]
+- children: [newtonsqrt-ge]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### harmonicladder-down-three-le
+- decl: HarmonicMap/Analysis/HarmonicLadder.lean:HarmonicMap.HarmonicLadder.down_three_le
+- prose: `‖down φ‖² ≤ (9 / 40) ‖φ‖²` on degree three, the adjoint of `up_two_le`.
+- status: pending · parents: [harmonicladder-norm-sq-three-le]
+- children: [harmonicladder-inner-eq-zero, harmonicladder-sq-le-of-adjoint, harmonicladder-up-two-le]
+- sketch: see the compiled proof.
+- audit: cv n/a · ds YES (2026-12-17 compiled) · ac n/a (proved helper) · gc YES (2026-12-17 compiled)
+
+### newtonsqrt-ge
+- decl: HarmonicMap/FiveSphere/Rounding.lean:HarmonicMap.newtonSqrt_ge
+- prose: Every Newton step, rounded up, stays above the root.
+- status: proven · parents: [sqrtup-aux]
+- audit: ac n/a (proved helper)
 

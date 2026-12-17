@@ -406,6 +406,33 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   `reachFromHeadline.lean` (now for both headlines) 38 of 38 new nodes in the compiled proof term of main_n5; `#print axioms` standard
   axioms plus sorryAx, main_n4 and link_of_homogeneous clean; no native_decide / axiom / admit. Phase 1 COMPLETE for main_n5.
 
+## Third headline: `main_n6` (n = 6, k = 5)
+
+### 2026-12-17 — Phase 1
+
+- Stage A: `main_n6` and `link_classification_d5` are frozen in `HarmonicMap/Statement.lean` (commit `58c45c8`). Conventions unchanged.
+- Stage B: run `wf_0b1faa3a-14c`, three independent decompositions of `link_classification_d5` and three of lem:moment. No MATH CHOICE. All
+  found the same interface (a finite list of real inequalities) and confirmed every constant by hand. Observations used: lem:moment needs no
+  harmonicity; ν should be avoided. One agent reported a dropped cross term in main.tex l.632; checked by the orchestrator: the bound
+  (11/(24·9) + 1/33) f_q already contains it by Cauchy–Schwarz with the weights 9 and 33, so the paper is correct there.
+- Box check experiments (scratch, natively compiled): paper's test in ℕ arithmetic 10482 boxes; last test with the actual K 5007; affine
+  quantities at both ends 4429; N₀H₀ at the left end 4098; split weights 5,5,3 about 3400. Final form 3446 boxes, depth 25. One pass only does
+  not terminate. Kernel: about 0.05 s per tested box, no axioms beyond the standard ones; pieces of at most 70 boxes keep the peak at 1.4 GB
+  (pieces of 250 boxes needed 3.9 GB and one parallel build ran out of memory).
+- Stage C: signatures in final files, commit `ace4147` (65 `sorry`s, all top-level glue compiled).
+- Stage D: run `wf_8ce4f6d7-bb2`, 11 tasks, concurrency 4. Ten returned 118 verdicts, all PASS, 0 BLOCKING, 0 ADVISORY (five with a Lean run).
+  The task on `FiveSphereData` was stopped by the provider's content filter before returning; a new agent with a plain field-by-field
+  comparison request was used instead: 19 of 19 fields and `gramCoeff` agree with main.tex, the point r = 0, σ = 1, a = t = 5/6 satisfies all.
+- Stage G: glue written by the orchestrator. Commit `a9bebc4`: all of `HarmonicMap/FiveSphere/` proved (`FiveSphereData.r_nonpos` has only the
+  standard axioms). Commit `8ec2b52`: ladder estimates, energy identity, moment lemmas, link-level glue. 24 `sorry`s = 24 leaves.
+- The only statement changed after the audit is `HarmonicLadder.down_one_le` (an unused hypothesis dropped; it is proved).
+- Scratch lesson: file names that differ only in case overwrite each other on this machine (one proof had to be recovered from the log).
+- Exit gates (after the last Lean edit): rebuild of all project modules from scratch EXIT 0 (6414 jobs), 24 warnings, all `sorry`;
+  `sorryVsLeaves.sh` 24 = 24; `graphcheck.sh` 318 nodes, no problem; every new node is reachable from `main_n6` (the tree is generated from its compiled
+  proof); no unused new lemma; frozen statements unchanged (`sigSweep.sh 58c45c8`); axioms: standard three plus sorryAx for main_n6, standard three only
+  for `FiveSphereData.r_nonpos`, `FiveBox.clear_root` and the ladder estimates; no native_decide / axiom / implemented_by / admit. Phase 1 COMPLETE.
+
 ## RESUME POINTER
 
-Both headlines (n = 4, n = 5) are proved: blueprint and fill complete, see FILL.md. Next headline per CLAUDE.md: d = 5 (`pr:five`).
+Phase 1 is complete for `main_n6`: signatures and glue on disk, build green, one audit round with zero BLOCKING, only the 24 genuine leaves of
+"Headline 3" in BLUEPRINT.md remain as `sorry`. Next: `/fill` on these 24 leaves. `main_n4` and `main_n5` are proved. After n = 6: d = 6, k ≥ 7 (`pr:high`).

@@ -8,8 +8,9 @@ Pin: Lean `v4.36.0`, Mathlib `v4.36.0` = `fc4f59e577feb1a4956671bc04ac18aaaf8cd8
 `HarmonicMap/Defs/` definitions they use. These five are proved (2026-12-17). Also FROZEN
 (approved as stated and proved 2026-12-17): `radial_projection_satisfies_hypotheses`, the
 non-vacuity certificate for the headline hypotheses (square `A`, `4 ≤ n ≤ 7`; smooth converse of
-`th:main` (1)). Also FROZEN (approved as stated 2026-12-17, proofs still `sorry`):
-`link_classification_d5` (`pr:five`) and `main_n6`. Proofs may change, statements may not.
+`th:main` (1)). Also FROZEN (approved as stated 2026-12-17):
+`link_classification_d5` (`pr:five`) and `main_n6`. Since 2026-12-17 their proofs are written
+and rest on 24 lemmas that are still `sorry` (BLUEPRINT.md, Headline 3). Proofs may change, statements may not.
 
 Inventory for d = 5 (2026-12-17; main.tex I.3–I.5, lines 437–831):
 
