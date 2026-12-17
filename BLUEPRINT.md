@@ -1790,13 +1790,13 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
 
 ### coefn-spheremul
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.coeFn_sphereMul
+- decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.coeFn_sphereMul
 - prose: LEAF. `sphereMul` multiplies by `⟨ξ, e⟩`.
 - status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp]
 - audit: ac YES (2026-12-17 r1)
 
 ### exists-harmonicpoly-of-mem
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_harmonicPoly_of_mem
+- decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_harmonicPoly_of_mem
 - prose: LEAF. A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial.
 - status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero]
 - audit: ac YES (2026-12-17 r1)
@@ -1984,7 +1984,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: ac YES (2026-12-17 r1)
 
 ### norm-spheremul-le
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.norm_sphereMul_le
+- decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.norm_sphereMul_le
 - prose: LEAF. `sphereMul` is a contraction for a unit vector.
 - status: leaf · parents: [sphere-harmonicladder]
 - audit: ac YES (2026-12-17 r1)
@@ -1998,13 +1998,13 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
 
 ### spheremul-mem-of-zero
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphereMul_mem_of_zero
+- decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.sphereMul_mem_of_zero
 - prose: LEAF. Degree zero of the ladder: `x · const` is a linear form and `(d + 1) ∫ x² = 1`.
 - status: leaf · parents: [sphere-harmonicladder]
 - audit: ac YES (2026-12-17 r1)
 
 ### spheremul-symm
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphereMul_symm
+- decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.sphereMul_symm
 - prose: `sphereMul` is symmetric.
 - status: pending · parents: [sphere-harmonicladder]
 - children: [coefn-spheremul, inner-eq-integral-of-aeeq]
@@ -2062,7 +2062,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: ac YES (2026-12-17 r1)
 
 ### exists-mem-of-harmonicpoly
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_mem_of_harmonicPoly
+- decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_mem_of_harmonicPoly
 - prose: LEAF. The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of `sphericalHarmonic d j`.
 - status: leaf · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ]
 - audit: ac YES (2026-12-17 r1)
@@ -2278,7 +2278,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
 
 ### exists-inner-mul-harmonicpoly
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.exists_inner_mul_harmonicPoly
+- decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_inner_mul_harmonicPoly
 - prose: LEAF. `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of degree `l + 1` (`main.tex` lines 328–339 and 586–592).
 - status: leaf · parents: [spheremul-mem-of-succ]
 - audit: ac YES (2026-12-17 r1)
@@ -2400,7 +2400,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - audit: ac n/a (proved helper)
 
 ### sphere-energy-inner-mul
-- decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphere_energy_inner_mul
+- decl: HarmonicMap/Sphere/EnergyProduct.lean:HarmonicMap.sphere_energy_inner_mul
 - prose: LEAF. The energy of `⟨ξ, e⟩ g` (the product rule behind the diagonal term of `[X, x] = 1 - x²`, `main.tex` line 593): `∫ |∇(x g)|² = -∫ x² g Δg + ∫ (1 - x²) g²` for a unit vector `e`.
 - status: leaf · parents: [sphere-ladder-identity]
 - audit: ac YES (2026-12-17 r1)

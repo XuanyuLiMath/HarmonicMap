@@ -49,6 +49,9 @@ import HarmonicMap.Defs.FiveSphereData
 import HarmonicMap.Defs.FiveSphereBox
 import HarmonicMap.LinearAlgebra.SingularFrames
 import HarmonicMap.Analysis.HarmonicLadder
+import HarmonicMap.Sphere.SphereMul
+import HarmonicMap.Sphere.HarmonicPoly
+import HarmonicMap.Sphere.EnergyProduct
 import HarmonicMap.Sphere.Ladder
 import HarmonicMap.Sphere.QuadraticMoment
 import HarmonicMap.Link.SingleField

@@ -4,6 +4,9 @@ public import HarmonicMap.Defs.HarmonicLadder
 public import HarmonicMap.Analysis.L2Parseval
 public import HarmonicMap.Sphere.Parseval
 public import HarmonicMap.Sphere.Moments
+public import HarmonicMap.Sphere.SphereMul
+public import HarmonicMap.Sphere.HarmonicPoly
+public import HarmonicMap.Sphere.EnergyProduct
 
 /-!
 # Multiplication by a coordinate moves the degree of a spherical harmonic by one
@@ -20,48 +23,6 @@ open scoped ContDiff Laplacian RealInnerProductSpace ENNReal
 @[expose] public section
 
 namespace HarmonicMap
-
-/-- `sphereMul` multiplies by `⟨ξ, e⟩`. -/
-theorem coeFn_sphereMul (d : ℕ) (e : EuclideanSpace ℝ (Fin (d + 1)))
-    (φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
-    ⇑(sphereMul d e φ) =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
-      fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), e⟫ * φ ξ := by
-  sorry
-
-/-- A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial. -/
-theorem exists_harmonicPoly_of_mem {d j : ℕ}
-    {φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))}
-    (hφ : φ ∈ sphericalHarmonic d j) :
-    ∃ P : MvPolynomial (Fin (d + 1)) ℝ, P.IsHomogeneous j ∧
-      (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0 ∧
-      φ =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
-        fun ξ => MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P := by
-  sorry
-
-/-- `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of
-degree `l + 1` (`main.tex` lines 328–339 and 586–592). -/
-theorem exists_inner_mul_harmonicPoly {d l : ℕ} (e : EuclideanSpace ℝ (Fin (d + 1)))
-    {P : MvPolynomial (Fin (d + 1)) ℝ} (hP : P.IsHomogeneous (l + 1))
-    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) :
-    ∃ G Q : MvPolynomial (Fin (d + 1)) ℝ, G.IsHomogeneous (l + 2) ∧
-      (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) G)) = 0 ∧ Q.IsHomogeneous l ∧
-      (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) Q)) = 0 ∧
-      ∀ x : EuclideanSpace ℝ (Fin (d + 1)),
-        ⟪x, e⟫ * MvPolynomial.eval (fun i => x i) P
-          = MvPolynomial.eval (fun i => x i) G + ‖x‖ ^ 2 * MvPolynomial.eval (fun i => x i) Q := by
-  sorry
-
-/-- The energy of `⟨ξ, e⟩ g` (the product rule behind the diagonal term of `[X, x] = 1 - x²`,
-`main.tex` line 593): `∫ |∇(x g)|² = -∫ x² g Δg + ∫ (1 - x²) g²` for a unit vector `e`. -/
-theorem sphere_energy_inner_mul {d : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))} (he : ‖e‖ = 1)
-    {g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
-    ∫ ξ, gradNormSq (homExt fun ζ => ⟪ζ, e⟫ * g ζ) ξ
-        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
-      = -(∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), e⟫ ^ 2 * (g ξ * Δ (homExt g) ξ)
-          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
-        + ∫ ξ, (1 - ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), e⟫ ^ 2) * g ξ ^ 2
-          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
 
 /-- Two functions that agree on the sphere have the same Dirichlet density on the sphere. -/
 theorem gradNormSq_homExt_congr {d : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -250,39 +211,6 @@ theorem sphere_ladder_identity {d l : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))
   unfold sphericalEigenvalue at e3
   push_cast at e3
   linarith
-
-/-- `sphereMul` is symmetric. -/
-theorem sphereMul_symm (d : ℕ) (e : EuclideanSpace ℝ (Fin (d + 1)))
-    (φ ψ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
-    ⟪sphereMul d e φ, ψ⟫ = ⟪φ, sphereMul d e ψ⟫ := by
-  rw [inner_eq_integral_of_aeeq _ _ (coeFn_sphereMul d e φ) Filter.EventuallyEq.rfl,
-    inner_eq_integral_of_aeeq _ _ Filter.EventuallyEq.rfl (coeFn_sphereMul d e ψ)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
-  simp only
-  ring
-
-/-- `sphereMul` is a contraction for a unit vector. -/
-theorem norm_sphereMul_le {d : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))} (he : ‖e‖ = 1)
-    (φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
-    ‖sphereMul d e φ‖ ≤ ‖φ‖ := by
-  sorry
-
-/-- Degree zero of the ladder: `x · const` is a linear form and `(d + 1) ∫ x² = 1`. -/
-theorem sphereMul_mem_of_zero {d : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))} (he : ‖e‖ = 1)
-    {φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))}
-    (hφ : φ ∈ sphericalHarmonic d 0) :
-    sphereMul d e φ ∈ sphericalHarmonic d 1 ∧
-      ((d : ℝ) + 1) * ‖sphereMul d e φ‖ ^ 2 = ‖φ‖ ^ 2 := by
-  sorry
-
-/-- The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of
-`sphericalHarmonic d j`. -/
-theorem exists_mem_of_harmonicPoly {d j : ℕ} {P : MvPolynomial (Fin (d + 1)) ℝ}
-    (hP : P.IsHomogeneous j)
-    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) :
-    ∃ φ ∈ sphericalHarmonic d j, φ =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
-      fun ξ => MvPolynomial.eval (fun i => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i) P := by
-  sorry
 
 /-- Degree `l + 1` of the ladder. -/
 theorem sphereMul_mem_of_succ {d : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))} (he : ‖e‖ = 1) (l : ℕ)
