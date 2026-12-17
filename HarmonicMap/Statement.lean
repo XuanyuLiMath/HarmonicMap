@@ -22,18 +22,21 @@ public import HarmonicMap.Sphere.Measure
 # Headline statements
 
 Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), cases `n = 4`,
-`k = 3` (`main_n4`) and `n = 5`, `k = 4` (`main_n5`), and the intermediate statements:
+`k = 3` (`main_n4`), `n = 5`, `k = 4` (`main_n5`) and `n = 6`, `k = 5` (`main_n6`), and the
+intermediate statements:
 
 * `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271), for every `d`;
 * `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410);
-* `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435).
+* `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435);
+* `link_classification_d5`: `pr:five`, `d = k = 5` (`main.tex` lines 438–831).
 
 `radial_projection_satisfies_hypotheses` shows that the maps `x ↦ A (x / |x|)` satisfy the
 hypotheses of the headlines, so these are not vacuous.
 
-The proofs in this file are written in full and use only lemmas from the imported files;
-`#print axioms` of every theorem here reports only `propext`, `Classical.choice` and `Quot.sound`.
-Definitions live in `HarmonicMap/Defs/`.
+The proofs of `link_classification_d5` and `main_n6` are `sorry`. All other proofs in this file are
+written in full and use only lemmas from the imported files; `#print axioms` of those theorems
+reports only `propext`, `Classical.choice` and `Quot.sound`. Definitions live in
+`HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -211,13 +214,33 @@ theorem main_n5 (U : EuclideanSpace ℝ (Fin 5) → EuclideanSpace ℝ (Fin 5))
   rw [← hhom z hz]
   exact hAeq _ (hmem z hz)
 
+/-- **`pr:five`.** A nonconstant smooth link `u : S⁵ → S⁵` satisfying `eq:link` is the restriction
+of an orthogonal map. For `d = 5` the shift is `h = 4`, so `H(W) ≥ 0` says that the first Jacobi
+eigenvalue of `u` is at least `-4`, as in the paper. -/
+theorem link_classification_d5 (u : EuclideanSpace ℝ (Fin 6) → EuclideanSpace ℝ (Fin 6))
+    (hu : IsStableLink 5 5 u)
+    (hnc : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1, u ξ ≠ u η) :
+    ∃ A : Matrix (Fin 6) (Fin 6) ℝ, Aᵀ * A = 1 ∧
+      ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1, u ξ = toEuclideanLin A ξ := by
+  sorry
+
+/-- **Smooth `th:main`, `n = 6`, `k = 5`.** A nonconstant smooth stable harmonic map
+`U : ℝ⁶ \ {0} → S⁵`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. -/
+theorem main_n6 (U : EuclideanSpace ℝ (Fin 6) → EuclideanSpace ℝ (Fin 6))
+    (hU : IsStableTangentMap 6 5 U)
+    (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
+    ∃ A : Matrix (Fin 6) (Fin 6) ℝ, Aᵀ * A = 1 ∧
+      ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
+  sorry
+
 -- `hn7` is not used: the maps are stable for every `n ≥ 4`. The statement is frozen with `n ≤ 7`.
 set_option linter.unusedVariables false in
 /-- **The headline hypotheses are satisfiable** (smooth converse of `th:main` (1), from `lem:model`
 and the converse in `pr:link`). For `n = k + 1` with `4 ≤ n ≤ 7` and an orthogonal `A`, the map
-`x ↦ A (x / |x|)` satisfies both hypotheses of `main_n4` and `main_n5`: it is smooth on `ℝⁿ \ {0}`,
-`Sᵏ`-valued, homogeneous of degree zero, harmonic and stable (`IsStableTangentMap`), and it is
-nonconstant. The matrix is square: for `n ≤ 6` and a target sphere of larger dimension the
+`x ↦ A (x / |x|)` satisfies both hypotheses of `main_n4`, `main_n5` and `main_n6`: it is smooth on
+`ℝⁿ \ {0}`, `Sᵏ`-valued, homogeneous of degree zero, harmonic and stable (`IsStableTangentMap`),
+and it is nonconstant. The matrix is square: for `n ≤ 6` and a target sphere of larger dimension the
 corresponding maps are unstable. -/
 theorem radial_projection_satisfies_hypotheses (k : ℕ) (hn4 : 4 ≤ k + 1) (hn7 : k + 1 ≤ 7)
     (A : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ) (hA : Aᵀ * A = 1) :

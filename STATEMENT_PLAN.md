@@ -8,7 +8,23 @@ Pin: Lean `v4.36.0`, Mathlib `v4.36.0` = `fc4f59e577feb1a4956671bc04ac18aaaf8cd8
 `HarmonicMap/Defs/` definitions they use. These five are proved (2026-12-17). Also FROZEN
 (approved as stated and proved 2026-12-17): `radial_projection_satisfies_hypotheses`, the
 non-vacuity certificate for the headline hypotheses (square `A`, `4 ≤ n ≤ 7`; smooth converse of
-`th:main` (1)). Proofs may change, statements may not.
+`th:main` (1)). Also FROZEN (approved as stated 2026-12-17, proofs still `sorry`):
+`link_classification_d5` (`pr:five`) and `main_n6`. Proofs may change, statements may not.
+
+Inventory for d = 5 (2026-12-17; main.tex I.3–I.5, lines 437–831):
+
+* Covered at d = k = 5 (checked in Lean): `7(c − s) ≤ E − 5c`, `0 ≤ 20c − 3E`, eq:conformal, eq:stress, Cauchy–Schwarz for H
+  on families, scalar Parseval, second moments, the equality case.
+* Missing, I.3: frames diagonalizing A (Mathlib has `LinearMap.singularValues` and `eigenvectorBasis`, no full SVD; an eigenbasis
+  `b_i` of `A Aᵗ` with the directions `Aᵗ b_i` may be enough); eq:single as an inequality for one `b`; lem:gram; the case
+  0 < r ≤ 1/80; eq:reserve.
+* Missing, I.4: lem:moment. Only finitely many matrix elements of multiplication by `x` (degree ≤ 4, transverse degree ≤ 2) are
+  used; they can be computed from fourth moments (`∫x⁴ = 1/16`, `∫x²ξ_i² = 1/48`), which avoids the basis `Y_l` and keeps the
+  constants. Fourth moments are not on disk. Coarser bounds will not do: the box test closes with a margin of a few percent.
+* Missing, I.5: the partial-sum inequality for square roots, soundness of the rational root bounds, eq:etaaxis, and the theorem
+  that the box check implies the exclusion. The check itself is ported in `.blueprint/hints/five_sphere_box_check.lean`: same counts
+  as the paper; `decide +kernel` works (22 s for 50 boxes, standard axioms only) but needs integer arithmetic to be practical.
+* Possibly not needed: `a_i > 0` (main.tex l.468–470); the argument seems to use only `a_i ≥ 0` (if `a_1 = 0` then `σ_1 = 0`).
 
 Proof of the link inequality in `lem:model` without the Bochner formula (`Sphere/TangentField.lean`; used in
 `Model/RadialProjection.lean`): for smooth `W` on `S^d` with `W · ξ = 0` split `W = c + W₁ + W₂` (mean, first harmonic, rest).
@@ -23,7 +39,7 @@ Files:
 | `HarmonicMap/Defs/Sphere.lean` | `sphereMeasure` (normalized surface measure) |
 | `HarmonicMap/Defs/TangentMap.lean` | `IsAdmissibleVariation`, `secondVariation`, `IsSmoothTangentMap`, `IsStableTangentMap` |
 | `HarmonicMap/Defs/Link.lean` | `hShift`, `shiftedJacobiForm`, `IsLinkVariation`, `IsSmoothLink`, `IsStableLink` |
-| `HarmonicMap/Statement.lean` | `main_n4`, `link_of_homogeneous`, `link_classification_d3`, `link_classification_d4`, `main_n5`, `radial_projection_satisfies_hypotheses` |
+| `HarmonicMap/Statement.lean` | `main_n4`, `link_of_homogeneous`, `link_classification_d3`, `link_classification_d4`, `main_n5`, `link_classification_d5`, `main_n6`, `radial_projection_satisfies_hypotheses` |
 
 All files use the Lean module system (`module` / `public import` / `@[expose] public section`)
 like Mathlib, so definition bodies stay unfoldable downstream. `lakefile.toml` now sets
