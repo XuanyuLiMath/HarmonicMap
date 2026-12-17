@@ -37,6 +37,21 @@ theorem isHarmonicMapOn_homExt_compl_zero {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ F] {u : E → F} (hu : ContDiffOn ℝ ∞ (homExt u) ({0}ᶜ : Set E))
     (hharm : IsHarmonicMapOn (homExt u) (Metric.sphere 0 1)) :
     IsHarmonicMapOn (homExt u) ({0}ᶜ : Set E) := by
-  sorry
+  intro x hx
+  rw [Set.mem_compl_iff, Set.mem_singleton_iff] at hx
+  -- Write `x = ‖x‖ • ξ` with `ξ = ‖x‖⁻¹ • x` on the unit sphere; both terms of the equation are
+  -- homogeneous of degree `-2`, so the sphere equation at `ξ` gives the equation at `x`.
+  have hr : (0 : ℝ) < ‖x‖ := norm_pos_iff.mpr hx
+  set ξ : E := ‖x‖⁻¹ • x with hξ_def
+  have hξ : ξ ≠ 0 := by
+    rw [hξ_def]; exact smul_ne_zero (inv_ne_zero hr.ne') hx
+  have hmem : ξ ∈ Metric.sphere 0 1 := by
+    rw [mem_sphere_zero_iff_norm, hξ_def, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos hr,
+      inv_mul_cancel₀ hr.ne']
+  have hxrξ : x = ‖x‖ • ξ := by
+    rw [hξ_def, smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
+  have harm := hharm ξ hmem
+  rw [hxrξ, laplacian_homExt_smul hu hr hξ, gradNormSq_homExt_smul hu hr hξ,
+    homExt_smul_eq u hr ξ, mul_smul, ← smul_add, harm, smul_zero]
 
 end HarmonicMap
