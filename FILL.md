@@ -227,6 +227,12 @@ chains, one fill agent and one independent verifier per leaf, one correction, fi
   headlines and every node) only [propext, Classical.choice, Quot.sound]; `.blueprint/sigSweep.sh 96b6ffa` no header changed or removed
   and no new public declaration (so no packaging).
 
+- 2026-12-17: independent review `wf_342ab55f-f7d` (3 lean-auditor groups: headline, pairs, calculus): 0 BLOCKING, 3 ADVISORY. main_n5 states
+  main.tex's smooth case n = 5, k = 4 faithfully; nonconstancy is used (defect_pos); no hypothesis is added along the chain.
+  Not applied (no effect on correctness): (1) no Lean term inhabits IsStableTangentMap 5 4 — x/|x| does by lem:model, which is the
+  optional converse direction; (2) the private helper fderiv_fderiv_apply_eq_aux (Calculus/Laplacian) is a special case of
+  fderiv_clm_apply_const in the same file; (3) sphere_sq_integral_mul_le holds for any finite measure.
+
 ## RESUME POINTER
 
 main_n4 and main_n5: Phase 2 complete, both headlines `[propext, Classical.choice, Quot.sound]`. Next headline per CLAUDE.md: d = 5
