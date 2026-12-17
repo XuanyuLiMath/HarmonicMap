@@ -4,6 +4,7 @@ public import HarmonicMap.Defs.Calculus
 public import HarmonicMap.Calculus.GradInner
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Pointwise rules for the Laplacian
@@ -142,14 +143,110 @@ theorem laplacian_norm {x : E} (hx : x ≠ 0) :
   rw [eq_div_iff hxn]
   linarith [hprod, mul_comm ‖x‖ (Δ (fun y : E => ‖y‖) x)]
 
+omit [FiniteDimensional ℝ E] in
+/-- Derivative of a pointwise-evaluated continuous-linear-map-valued function:
+`∂_v (y ↦ K y w) = (∂_v K) w`. This generalises `fderiv_fderiv_apply_eq_aux` from `fderiv ℝ f`
+to an arbitrary differentiable `K`. -/
+private theorem fderiv_clm_apply_const {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (K : E → E →L[ℝ] G) {x : E} (hK : DifferentiableAt ℝ K x) (v w : E) :
+    fderiv ℝ K x v w = fderiv ℝ (fun y => K y w) x v := by
+  have hdir : HasFDerivAt (fun y => (K y) w) ((fderiv ℝ K x).flip w) x := by
+    have h := hK.hasFDerivAt.clm_apply (hasFDerivAt_const w x)
+    simpa only [ContinuousLinearMap.comp_zero, zero_add] using h
+  rw [hdir.fderiv, ContinuousLinearMap.flip_apply]
+
+omit [FiniteDimensional ℝ E] in
+/-- A single-direction third derivative, evaluated on two further directions, equals the full
+third `fderiv` applied to the three directions:
+`∂_u (z ↦ D²f(z)(v)(w)) = D³f(x)(u)(v)(w)`. -/
+private theorem third_deriv_eval {f : E → F} {x : E}
+    (hC : DifferentiableAt ℝ (fderiv ℝ (fderiv ℝ f)) x) (u v w : E) :
+    fderiv ℝ (fun z => fderiv ℝ (fderiv ℝ f) z v w) x u
+      = fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x u v w := by
+  have hBv : DifferentiableAt ℝ (fun z => fderiv ℝ (fderiv ℝ f) z v) x :=
+    hC.clm_apply (differentiableAt_const v)
+  calc
+    fderiv ℝ (fun z => fderiv ℝ (fderiv ℝ f) z v w) x u
+        = fderiv ℝ (fun z => fderiv ℝ (fderiv ℝ f) z v) x u w :=
+          (fderiv_clm_apply_const (fun z => fderiv ℝ (fderiv ℝ f) z v) hBv u w).symm
+    _ = fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x u v w := by
+          rw [fderiv_clm_apply_const (fderiv ℝ (fderiv ℝ f)) hC u v]
+
 /-- `Δ` commutes with a directional derivative: `Δ(∂_a f) = ∂_a(Δf)` for `f` of class `C³`. -/
 theorem laplacian_fderiv_apply {f : E → F} {x : E} (hf : ContDiffAt ℝ 3 f x) (a : E) :
     Δ (fun y => fderiv ℝ f y a) x = fderiv ℝ (Δ f) x a := by
-  sorry
+  -- Smoothness bookkeeping: `f` is `C²`, `fderiv f` is `C²`, `D²f` is differentiable at `x`.
+  have hf2 : ContDiffAt ℝ 2 f x := hf.of_le (by norm_num)
+  have hDf2 : ContDiffAt ℝ 2 (fderiv ℝ f) x := hf.fderiv_right (m := 2) (by norm_num)
+  have hC : DifferentiableAt ℝ (fderiv ℝ (fderiv ℝ f)) x :=
+    (hDf2.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hga : ContDiffAt ℝ 2 (fun y => fderiv ℝ f y a) x := hDf2.clm_apply contDiffAt_const
+  have hev2 : ∀ᶠ y in nhds x, ContDiffAt ℝ 2 f y := hf2.eventually (by simp)
+  -- `Δ f` agrees near `x` with the sum of single-direction second derivatives.
+  have hΔev : (Δ f) =ᶠ[nhds x]
+      fun y => ∑ i, fderiv ℝ (fderiv ℝ f) y (stdOrthonormalBasis ℝ E i)
+        (stdOrthonormalBasis ℝ E i) := by
+    filter_upwards [hev2] with y hy2
+    have hdfy : DifferentiableAt ℝ (fderiv ℝ f) y :=
+      (hy2.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+    rw [laplacian_eq_sum_dir f y hy2]
+    exact Finset.sum_congr rfl fun i _ =>
+      (fderiv_fderiv_apply_eq_aux f y hdfy (stdOrthonormalBasis ℝ E i)
+        (stdOrthonormalBasis ℝ E i)).symm
+  -- RHS: differentiate that sum in direction `a`, giving `∑ᵢ D³f(x)(a)(eᵢ)(eᵢ)`.
+  have hRHS : fderiv ℝ (Δ f) x a
+      = ∑ i, fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x a (stdOrthonormalBasis ℝ E i)
+        (stdOrthonormalBasis ℝ E i) := by
+    have hdiff : ∀ i ∈ (Finset.univ : Finset (Fin (Module.finrank ℝ E))),
+        DifferentiableAt ℝ (fun y => fderiv ℝ (fderiv ℝ f) y (stdOrthonormalBasis ℝ E i)
+          (stdOrthonormalBasis ℝ E i)) x :=
+      fun i _ => (hC.clm_apply (differentiableAt_const _)).clm_apply (differentiableAt_const _)
+    rw [hΔev.fderiv_eq, fderiv_fun_sum hdiff, sum_apply]
+    exact Finset.sum_congr rfl fun i _ =>
+      third_deriv_eval hC a (stdOrthonormalBasis ℝ E i) (stdOrthonormalBasis ℝ E i)
+  -- LHS: expand `Δ(∂_a f)` directly, giving `∑ᵢ D³f(x)(eᵢ)(eᵢ)(a)`.
+  have hLHS : Δ (fun y => fderiv ℝ f y a) x
+      = ∑ i, fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x (stdOrthonormalBasis ℝ E i)
+        (stdOrthonormalBasis ℝ E i) a := by
+    rw [laplacian_eq_sum_dir (fun y => fderiv ℝ f y a) x hga]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hee : (fun z => fderiv ℝ (fun y => fderiv ℝ f y a) z (stdOrthonormalBasis ℝ E i))
+        =ᶠ[nhds x] fun z => fderiv ℝ (fderiv ℝ f) z (stdOrthonormalBasis ℝ E i) a := by
+      filter_upwards [hev2] with z hz2
+      have hdfz : DifferentiableAt ℝ (fderiv ℝ f) z :=
+        (hz2.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+      exact (fderiv_fderiv_apply_eq_aux f z hdfz (stdOrthonormalBasis ℝ E i) a).symm
+    rw [hee.fderiv_eq, third_deriv_eval hC (stdOrthonormalBasis ℝ E i)
+      (stdOrthonormalBasis ℝ E i) a]
+  -- Combine: the two sums are equal term by term by symmetry of the third derivative.
+  rw [hLHS, hRHS]
+  have hsym1 : IsSymmSndFDerivAt ℝ (fderiv ℝ f) x := hDf2.isSymmSndFDerivAt (by simp)
+  refine Finset.sum_congr rfl fun i _ => ?_
+  -- Swap the last two slots (symmetry of `D²f` on a neighbourhood).
+  have heeB : (fun z => fderiv ℝ (fderiv ℝ f) z (stdOrthonormalBasis ℝ E i) a)
+      =ᶠ[nhds x] fun z => fderiv ℝ (fderiv ℝ f) z a (stdOrthonormalBasis ℝ E i) := by
+    filter_upwards [hev2] with z hz2
+    exact (hz2.isSymmSndFDerivAt (by simp)).eq (stdOrthonormalBasis ℝ E i) a
+  have hswap23 : fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x (stdOrthonormalBasis ℝ E i)
+        (stdOrthonormalBasis ℝ E i) a
+      = fderiv ℝ (fderiv ℝ (fderiv ℝ f)) x (stdOrthonormalBasis ℝ E i) a
+        (stdOrthonormalBasis ℝ E i) := by
+    rw [← third_deriv_eval hC (stdOrthonormalBasis ℝ E i) (stdOrthonormalBasis ℝ E i) a,
+        ← third_deriv_eval hC (stdOrthonormalBasis ℝ E i) a (stdOrthonormalBasis ℝ E i),
+        heeB.fderiv_eq]
+  -- Swap the first two slots (symmetry of the second derivative of `fderiv f`).
+  rw [hswap23, hsym1.eq (stdOrthonormalBasis ℝ E i) a]
 
 /-- `|∇f|²` is smooth where `f` is. -/
 theorem contDiffOn_gradNormSq {f : E → F} {s : Set E} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s) :
     ContDiffOn ℝ ∞ (gradNormSq f) s := by
-  sorry
+  -- `fderiv ℝ f` is `C^∞` on the open set `s`.
+  have hDf : ContDiffOn ℝ ∞ (fderiv ℝ f) s :=
+    ((contDiffOn_infty_iff_fderiv_of_isOpen hs).1 hf).2
+  unfold gradNormSq
+  refine ContDiffOn.sum fun i _ => ?_
+  -- Each summand `x ↦ ‖Df(x) eᵢ‖²` is `C^∞`: evaluate the smooth `Df` at the constant `eᵢ`,
+  -- then take the squared norm.
+  exact (hDf.clm_apply contDiffOn_const).norm_sq ℝ
 
 end HarmonicMap
