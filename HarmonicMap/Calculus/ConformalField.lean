@@ -6,6 +6,8 @@ public import HarmonicMap.Calculus.HomExt
 public import HarmonicMap.Calculus.Laplacian
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 /-!
 # Pointwise calculus of the conformal fields
@@ -170,7 +172,114 @@ theorem gradInner_inner_smul_conformalField {u : E → F}
     gradInner (homExt u) (fun y => (⟪y, a⟫ : ℝ) • conformalField u a y) x
       = ‖conformalField u a x‖ ^ 2
         + 1 / 2 * (⟪x, a⟫ * fderiv ℝ (gradNormSq (homExt u)) x a) := by
-  sorry
+  -- Membership and smoothness facts.
+  have hxc : x ∈ ({0}ᶜ : Set E) := by
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]; exact hx
+  have hxnhds : ({0}ᶜ : Set E) ∈ nhds x := isOpen_compl_singleton.mem_nhds hxc
+  set e := stdOrthonormalBasis ℝ E with he
+  -- `Z_b = conformalField u b` is `C^∞` off the origin, hence differentiable at `x`.
+  have hZdiff : ∀ b : E, DifferentiableAt ℝ (conformalField u b) x := fun b =>
+    ((contDiffOn_conformalField hu b).differentiableOn (by simp)).differentiableAt hxnhds
+  -- The linear coordinate `⟨·, a⟩` has derivative `innerSL ℝ a`.
+  have hP : HasFDerivAt (fun y : E => (⟪y, a⟫ : ℝ)) (innerSL ℝ a) x := by
+    have hfe : (fun y : E => (⟪y, a⟫ : ℝ)) = ⇑(innerSL ℝ a) := by
+      funext y; rw [innerSL_apply_apply]; exact real_inner_comm a y
+    rw [hfe]; exact (innerSL ℝ a).hasFDerivAt
+  -- Product rule for the test field `⟨y, a⟩ • Z_a(y)`, evaluated on each basis vector.
+  have hDeriv : ∀ i, fderiv ℝ (fun y => (⟪y, a⟫ : ℝ) • conformalField u a y) x (e i)
+      = (⟪x, a⟫ : ℝ) • fderiv ℝ (conformalField u a) x (e i)
+        + (⟪a, e i⟫ : ℝ) • conformalField u a x := by
+    intro i
+    rw [fderiv_fun_smul hP.differentiableAt (hZdiff a), hP.fderiv]
+    simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, innerSL_apply_apply]
+  -- The second derivative is symmetric at `x`.
+  have hfdOn : ContDiffOn ℝ ∞ (fderiv ℝ (homExt u)) ({0}ᶜ : Set E) :=
+    ((contDiffOn_infty_iff_fderiv_of_isOpen isOpen_compl_singleton).mp hu).2
+  have hfd2 : DifferentiableAt ℝ (fderiv ℝ (homExt u)) x :=
+    (hfdOn.differentiableOn (by simp)).differentiableAt hxnhds
+  have hCA : ∀ b : E, HasFDerivAt (conformalField u b)
+      ((fderiv ℝ (fderiv ℝ (homExt u)) x).flip b) x := by
+    intro b
+    have h := hfd2.hasFDerivAt.clm_apply (hasFDerivAt_const (𝕜 := ℝ) b x)
+    simp only [ContinuousLinearMap.comp_zero, zero_add] at h
+    exact h
+  have hWC : ContDiffAt ℝ ∞ (homExt u) x := hu.contDiffAt hxnhds
+  have hSymm : IsSymmSndFDerivAt ℝ (homExt u) x := hWC.isSymmSndFDerivAt (by simp)
+  have hvw : ∀ v w : E, fderiv ℝ (conformalField u v) x w
+      = fderiv ℝ (conformalField u w) x v := by
+    intro v w
+    rw [(hCA v).fderiv, (hCA w).fderiv, ContinuousLinearMap.flip_apply,
+      ContinuousLinearMap.flip_apply]
+    exact hSymm.eq w v
+  -- Rewrite `|∇U|²` as a sum of inner products for differentiation.
+  have hgns_eq : gradNormSq (homExt u)
+      = fun y => ∑ i, (⟪conformalField u (e i) y, conformalField u (e i) y⟫ : ℝ) := by
+    funext y
+    change ∑ i, ‖fderiv ℝ (homExt u) y (e i)‖ ^ 2
+        = ∑ i, (⟪conformalField u (e i) y, conformalField u (e i) y⟫ : ℝ)
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact (real_inner_self_eq_norm_sq _).symm
+  -- The directional derivative of `|∇U|²` splits over the basis.
+  have hgns_fderiv_sum : fderiv ℝ (gradNormSq (homExt u)) x a
+      = ∑ i, ((⟪conformalField u (e i) x, fderiv ℝ (conformalField u (e i)) x a⟫ : ℝ)
+          + ⟪fderiv ℝ (conformalField u (e i)) x a, conformalField u (e i) x⟫) := by
+    have happ : (∑ i, fderiv ℝ (fun y =>
+          (⟪conformalField u (e i) y, conformalField u (e i) y⟫ : ℝ)) x) a
+        = ∑ i, fderiv ℝ (fun y =>
+          (⟪conformalField u (e i) y, conformalField u (e i) y⟫ : ℝ)) x a :=
+      map_sum (ContinuousLinearMap.apply ℝ ℝ a)
+        (fun i => fderiv ℝ (fun y =>
+          (⟪conformalField u (e i) y, conformalField u (e i) y⟫ : ℝ)) x) Finset.univ
+    rw [hgns_eq, fderiv_fun_sum (fun i _ => (hZdiff (e i)).inner (𝕜 := ℝ) (hZdiff (e i))), happ]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    exact fderiv_inner_apply (𝕜 := ℝ) (hZdiff (e i)) (hZdiff (e i)) a
+  -- Hence `½ ∂_a |∇U|²` equals the Hilbert–Schmidt pairing of `∇U` with `∇Z`.
+  have hhalf : (1 / 2 : ℝ) * fderiv ℝ (gradNormSq (homExt u)) x a
+      = ∑ i, (⟪conformalField u (e i) x, fderiv ℝ (conformalField u (e i)) x a⟫ : ℝ) := by
+    rw [hgns_fderiv_sum, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [real_inner_comm (fderiv ℝ (conformalField u (e i)) x a) (conformalField u (e i) x)]
+    ring
+  -- Identify the `|∇Z|`-pairing sum with `½ ∂_a |∇U|²` via symmetry of the second derivative.
+  have hS1 : (∑ i, (⟪fderiv ℝ (homExt u) x (e i),
+        fderiv ℝ (conformalField u a) x (e i)⟫ : ℝ))
+      = 1 / 2 * fderiv ℝ (gradNormSq (homExt u)) x a := by
+    rw [hhalf]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    change (⟪fderiv ℝ (homExt u) x (e i), fderiv ℝ (conformalField u a) x (e i)⟫ : ℝ)
+        = ⟪fderiv ℝ (homExt u) x (e i), fderiv ℝ (conformalField u (e i)) x a⟫
+    rw [hvw a (e i)]
+  -- The radial sum reconstructs `|Z_a|²`.
+  have hS2 : (∑ i, (⟪a, e i⟫ : ℝ) * ⟪fderiv ℝ (homExt u) x (e i), conformalField u a x⟫)
+      = ‖conformalField u a x‖ ^ 2 := by
+    have hTa : conformalField u a x
+        = ∑ i, (⟪a, e i⟫ : ℝ) • fderiv ℝ (homExt u) x (e i) := by
+      change fderiv ℝ (homExt u) x a
+          = ∑ i, (⟪a, e i⟫ : ℝ) • fderiv ℝ (homExt u) x (e i)
+      conv_lhs => rw [← e.sum_repr' a, map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [map_smul, real_inner_comm (e i) a]
+    calc (∑ i, (⟪a, e i⟫ : ℝ) * ⟪fderiv ℝ (homExt u) x (e i), conformalField u a x⟫)
+        = ∑ i, (⟪(⟪a, e i⟫ : ℝ) • fderiv ℝ (homExt u) x (e i), conformalField u a x⟫ : ℝ) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [real_inner_smul_left]
+      _ = (⟪∑ i, (⟪a, e i⟫ : ℝ) • fderiv ℝ (homExt u) x (e i), conformalField u a x⟫ : ℝ) := by
+          rw [sum_inner]
+      _ = (⟪conformalField u a x, conformalField u a x⟫ : ℝ) := by rw [← hTa]
+      _ = ‖conformalField u a x‖ ^ 2 := real_inner_self_eq_norm_sq _
+  -- Expand the gradient inner product using the product rule.
+  have main : gradInner (homExt u) (fun y => (⟪y, a⟫ : ℝ) • conformalField u a y) x
+      = (⟪x, a⟫ : ℝ) * (∑ i, (⟪fderiv ℝ (homExt u) x (e i),
+            fderiv ℝ (conformalField u a) x (e i)⟫ : ℝ))
+        + ∑ i, (⟪a, e i⟫ : ℝ) * ⟪fderiv ℝ (homExt u) x (e i), conformalField u a x⟫ := by
+    have hdef : gradInner (homExt u) (fun y => (⟪y, a⟫ : ℝ) • conformalField u a y) x
+        = ∑ i, (⟪fderiv ℝ (homExt u) x (e i),
+            fderiv ℝ (fun y => (⟪y, a⟫ : ℝ) • conformalField u a y) x (e i)⟫ : ℝ) := rfl
+    rw [hdef, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hDeriv i, inner_add_right, real_inner_smul_right, real_inner_smul_right]
+  rw [main, hS1, hS2]
+  ring
 
 /-- The derivative in direction `a` of the degree-0 extension of `⟨x, a⟩ |∇U|²`, on the sphere. -/
 theorem fderiv_homExt_inner_mul_gradNormSq {u : E → F}
@@ -178,6 +287,60 @@ theorem fderiv_homExt_inner_mul_gradNormSq {u : E → F}
     fderiv ℝ (homExt (fun x => (⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)) ξ a
       = ‖a‖ ^ 2 * gradNormSq (homExt u) ξ + ⟪ξ, a⟫ * fderiv ℝ (gradNormSq (homExt u)) ξ a
         + gradNormSq (homExt u) ξ * ⟪ξ, a⟫ ^ 2 := by
-  sorry
+  -- `ξ` lies on the unit sphere.
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := norm_pos_iff.mp (by rw [hξn]; norm_num)
+  have hξmem : ξ ∈ ({0}ᶜ : Set E) := by
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff]; exact hξ0
+  have hnhds : ({0}ᶜ : Set E) ∈ nhds ξ := isOpen_compl_singleton.mem_nhds hξmem
+  -- Off the origin the degree-0 extension of `⟨x, a⟩ |∇U|²` equals `‖x‖ * (⟨x, a⟩ |∇U|²)`, since
+  -- `|∇U|²` is degree `-2` homogeneous (`gradNormSq_homExt_smul`).
+  have hEqOn : Set.EqOn (homExt fun x => (⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)
+      (fun x => ‖x‖ * ((⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)) ({0}ᶜ : Set E) := by
+    intro x hx
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hx
+    have hxpos : 0 < ‖x‖⁻¹ := inv_pos.mpr (norm_pos_iff.mpr hx)
+    have hxn : ‖x‖ ≠ 0 := (norm_pos_iff.mpr hx).ne'
+    change (⟪(‖x‖⁻¹ • x : E), a⟫ : ℝ) * gradNormSq (homExt u) (‖x‖⁻¹ • x)
+        = ‖x‖ * ((⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)
+    rw [real_inner_smul_left, gradNormSq_homExt_smul hu hxpos hx]
+    field_simp
+  -- Equal functions near `ξ` have equal Fréchet derivatives.
+  have hEvent : (homExt fun x => (⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)
+      =ᶠ[nhds ξ] fun x => ‖x‖ * ((⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x) :=
+    Filter.eventually_of_mem hnhds fun x hx => hEqOn hx
+  rw [hEvent.fderiv_eq]
+  -- Derivative of the norm at the unit vector `ξ`: `D‖·‖(ξ) = ⟪ξ, ·⟫`.
+  have hNsq : HasFDerivAt (fun x : E => ‖x‖ ^ 2) (2 • innerSL ℝ ξ) ξ :=
+    (hasStrictFDerivAt_norm_sq ξ).hasFDerivAt
+  have hsqne : ‖ξ‖ ^ 2 ≠ 0 := by rw [hξn]; norm_num
+  have hNsqrt : HasFDerivAt (fun x : E => Real.sqrt (‖x‖ ^ 2))
+      ((1 / (2 * Real.sqrt (‖ξ‖ ^ 2))) • (2 • innerSL ℝ ξ)) ξ := hNsq.sqrt hsqne
+  have hN : HasFDerivAt (fun x : E => ‖x‖) (innerSL ℝ ξ) ξ := by
+    have h1 : (1 / (2 * Real.sqrt (‖ξ‖ ^ 2))) • (2 • innerSL ℝ ξ) = innerSL ℝ ξ := by
+      rw [Real.sqrt_sq (norm_nonneg ξ), hξn]
+      ext y
+      simp only [smul_apply, two_smul, add_apply, innerSL_apply_apply, smul_eq_mul]
+      ring
+    rw [h1] at hNsqrt
+    exact hNsqrt.congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun y => (Real.sqrt_sq (norm_nonneg y)).symm)
+  -- Derivative of the linear coordinate `⟨·, a⟩`.
+  have hP : HasFDerivAt (fun y : E => (⟪y, a⟫ : ℝ)) (innerSL ℝ a) ξ := by
+    have hfe : (fun y : E => (⟪y, a⟫ : ℝ)) = ⇑(innerSL ℝ a) := by
+      funext y; rw [innerSL_apply_apply]; exact real_inner_comm a y
+    rw [hfe]; exact (innerSL ℝ a).hasFDerivAt
+  -- `|∇U|²` is differentiable off the origin (via `contDiffOn_gradNormSq`).
+  have hGcd : ContDiffOn ℝ ∞ (gradNormSq (homExt u)) ({0}ᶜ : Set E) :=
+    contDiffOn_gradNormSq hu isOpen_compl_singleton
+  have hG : HasFDerivAt (gradNormSq (homExt u)) (fderiv ℝ (gradNormSq (homExt u)) ξ) ξ :=
+    ((hGcd.differentiableOn (by simp)).differentiableAt hnhds).hasFDerivAt
+  -- Triple product rule, then evaluate the resulting map at `a` and use `‖ξ‖ = 1`.
+  have hF : HasFDerivAt (fun x => ‖x‖ * ((⟪x, a⟫ : ℝ) * gradNormSq (homExt u) x)) _ ξ :=
+    hN.mul (hP.mul hG)
+  rw [hF.fderiv]
+  simp only [add_apply, smul_apply, innerSL_apply_apply, smul_eq_mul]
+  rw [hξn, real_inner_self_eq_norm_sq a]
+  ring
 
 end HarmonicMap
