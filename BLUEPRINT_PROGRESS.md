@@ -318,10 +318,80 @@
   zero BLOCKING on every node changed since round 2; glue sweep 37/37 with no signature change; final D.3a zero BLOCKING
   after the last fix. Phase 1 COMPLETE.
 
+## Second headline: `main_n5` (n = 5, k = 4)
+
+### 2026-12-16 — iteration 1 (Stage A done, Stage B launched)
+
+- Branch `n5-statements` (user decision: keep the branch). Headline `main_n5` and `link_classification_d4` are declared and
+  frozen in `HarmonicMap/Statement.lean` (commit `036bd4e`), both `sorry`; build green. `link_of_homogeneous` is proved for
+  every d. Conventions: unchanged (BLUEPRINT.md, "Pinned conventions").
+- Scratch checks before this phase: `link_of_homogeneous 4 4` has exactly the hypothesis type of `link_classification_d4`;
+  `6(c − s) ≤ E − 4c` and `0 ≤ 9c − 2E` follow from existing nodes at d = k = 4.
+- Stage B launched: Workflow run `wf_0a48a193-09b` (task `w6bm263n3`), 3 independent decomposers for each of
+  link-classification-d4, eq:conformal, eq:stress, then one reconciler per target. Concurrency 5 (16 GB machine).
+
+- Orchestrator candidate (independent of the Stage B agents), compiled in scratch with zero errors and saved as
+  `.blueprint/hints/n5_candidate_orchestrator.lean`: defs `conformalField`, `shiftedJacobiBilin`; general-(d,k) children for
+  eq:conformal (first form all d, second form d ≠ 2), eq:stress (arbitrary direction a), Cauchy–Schwarz for H on finite
+  families, summed stress, weighted Cauchy–Schwarz; glue of `energy_le_four_c_d4` and `link_classification_d4` written and
+  compiled from those children. The directions a = Aᵗ b_α replace the paper's singular bases. The final polynomial
+  inequality is fully proved (`.blueprint/hints/energy_defect_polynomial_d4.lean`).
+
+
+### 2026-12-16 — iteration 2 (orchestrator candidate completed while Stage B runs)
+
+- Lower half of the orchestrator candidate compiled in scratch (`.blueprint/hints/n5_candidate_orchestrator_lower.lean`): glue
+  written for the linearized equation of Z_a, both forms of eq:conformal, both forms of eq:stress (Green's identity
+  only, no tensor divergence theorem), Cauchy–Schwarz for H on finite families, Σ‖Aᵗb_α‖² = (d+1)s. The remaining
+  leaves are single facts: Δ product rule, Δ‖x‖, Δ∂_a = ∂_aΔ, Euler for ∂_a U, homogeneity/smoothness of Z_a, harmonicity off 0,
+  smoothness of |∇u|², four pointwise gradInner identities, the weighted first moment, the expansion of H along a line.
+- The external clones listed in REUSE.md (§2) are no longer on disk; DG `laplacian_fderiv` / `laplacian_fun_smul`
+  must be re-fetched or proved directly in /fill.
+
+- Iteration 3: the remaining composites of the candidate compiled too (summed stress, ∫|∇u|²⟨u,v⟩ = d·s, weighted
+  Cauchy–Schwarz on the sphere, (d·s)² ≤ E∫|∇u|²|v|²); same hint file. One scratch run failed on an unreadable .olean (memory
+  pressure with five agents compiling) and passed on retry with one thread.
+
+- Iteration 6 (20:25): Stage B 2/9 returned, both for eq:conformal. Both agree with the orchestrator candidate (constant
+  h − d + 2, linearized equation with d − 2, second form excludes exactly d = 2). Orchestrator decisions: hypothesis `d ≠ 2`
+  (minimal), and a public def `shiftedJacobiBilin` (the earlier n = 4 advice against it applied when only the diagonal was
+  used; pr:low d = 4, pr:five, pr:high, pr:self all use H(V,W) off the diagonal).
+
+- Iteration 9 (20:34): Stage B 3/9. eq:stress #1 found the same Green-only route independently (same constants, checked on
+  u = id). Adopted from it: ⟨x,a⟩Z_a(x) is already degree 0, so one pointwise identity `gradInner_inner_smul_conformalField`
+  replaces three; with ∫D(homExt g)a = d∫⟨ξ,a⟩g applied to g = ⟨x,a⟩|∇u|² the Laplacian of ⟨x,a⟩² is not needed.
+  Draft final files (signatures, some glue) are being written under the session scratchpad `orch/files/HarmonicMap/`:
+  Defs/{ConformalField,JacobiBilin}, Calculus/{Laplacian,ConformalField}, Sphere/FirstMoment; next Link/{JacobiBilin,Conformal,
+  Stress,LowD4}. They move into the project after the reconcilers return (Stage C).
+
+(withheld note, 20:49) Draft final files with all glue compile merged: `orch/glued/HarmonicMap/**`, `orch/Merged2.lean`. 14 leaves: laplacian_fun_smul,
+laplacian_norm, laplacian_fderiv_apply, contDiffOn_gradNormSq, isHarmonicMapOn_homExt_compl_zero, conformalField_smul, contDiffOn_conformalField,
+fderiv_conformalField_apply_self, gradInner_homExt_inner_right, gradInner_inner_smul_conformalField, fderiv_homExt_inner_mul_gradNormSq,
+shiftedJacobiForm_add_smul, inner_conformalField_eq_zero, energy_le_of_pairing_d4 (proof in hand: orch/hints).
+
+(withheld note, 21:01) Route of eq:stress (1). stress #2 (independent) uses the ambient stress tensor plus a new sphere divergence theorem and
+claims a Green-only route is impossible; its evidence is four pairings built from u and φ = ⟨·,a⟩ only. The adopted pairing is
+(u, φ Z_a), which contains du and is not on that list; stress #1 found the same pairing. Rechecked by hand: both pointwise leaves, and
+∫|Z_a|² = −½∫φ ∂_a|∇U|² on U = x/|x| (both sides |a|² d/(d+1)). Decision: Green-only route; no linkStressField, no divergence theorem.
+link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 independent versions.
+
+### 2026-12-16 — Stage B closed, Stages C and G on disk
+
+- Independence audit (20:41, from the agents' transcripts): link-d4 #3 read and copied the orchestrator's draft, then saved
+  inside the repository; not counted. The drafts were moved out of the repository until the last decomposer returned (21:08).
+  Independent versions: eq:conformal 3, eq:stress 3, link-classification-d4 2 + orchestrator.
+- Reconciler link-d4: same tree; adopted from it the Cauchy–Schwarz lemma at an arbitrary shift. Reconcilers conformal and
+  stress still running; their outputs are a cross-check only (all three versions of each target were compared by hand).
+- Materialized: Defs/{ConformalField,JacobiBilin}, Calculus/{Laplacian,ConformalField}, Sphere/FirstMoment,
+  Link/{JacobiBilin,Conformal,Stress,LowFour}, one leaf in Calculus/Harmonic, bodies of link_classification_d4 and main_n5.
+  First real build caught three imports hidden by the merged scratch (GradInner, Adjoint, QuadraticDiscriminant).
+- Glue of all 24 non-leaves written by the orchestrator and compiled in place. `lake build` green, 14 sorry = 14 leaves
+  (`sorryVsLeaves.sh`); `graphcheck.sh` 150 nodes, no problem; `sigSweep.sh 036bd4e`: no header changed or removed;
+  `#print axioms`: standard axioms plus sorryAx only, main_n4 clean.
+
 ## RESUME POINTER
 
-Phase 1 complete. Signatures + glue on disk, build green, every audit (incl. degeneracy) zero-BLOCKING, all glue
-compiled, only genuine-math leaves remain as `sorry` (73, exactly the `leaf` nodes), committed. Next: `/fill`.
-Statement.lean module docstring updated to the proved state (user-approved; statements untouched, build green).
-Open with the user (not gates): the license choice; main.tex and CLAUDE.md stay untracked unless the user says otherwise.
-Graph check: `tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk`; parent repairs via `.blueprint/fixparents.awk`.
+n = 4: both phases complete. n = 5: signatures and glue on disk and committed; next the audit workflow (script
+`orch/stageD_n5.js` in the session scratchpad, modes adversarial / degeneracy / citation / completeness), then fixes and
+re-audit until a round has zero BLOCKING findings, then the exit gates. Hints for /fill: `orch/hints/` and the proof of
+energy_le_of_pairing_d4 there.
