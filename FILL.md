@@ -204,15 +204,15 @@ chains, one fill agent and one independent verifier per leaf, one correction, fi
 |---|---|---|---|
 | laplacian-fun-smul | Calculus/Laplacian | proven | `03b717e` |
 | laplacian-norm | Calculus/Laplacian | proven | `03b717e` |
-| laplacian-fderiv-apply | Calculus/Laplacian | pending | |
-| contdiffon-gradnormsq | Calculus/Laplacian | pending | |
+| laplacian-fderiv-apply | Calculus/Laplacian | proven | `9e97531` |
+| contdiffon-gradnormsq | Calculus/Laplacian | proven | `9e97531` |
 | isharmonicmapon-homext-compl-zero | Calculus/Harmonic | proven | `f3647c0` |
 | conformalfield-smul | Calculus/ConformalField | proven | `9285a62` |
 | contdiffon-conformalfield | Calculus/ConformalField | proven | `9285a62` |
 | fderiv-conformalfield-apply-self | Calculus/ConformalField | proven | `9285a62` |
 | gradinner-homext-inner-right | Calculus/ConformalField | proven | `9285a62` |
-| gradinner-inner-smul-conformalfield | Calculus/ConformalField | pending | |
-| fderiv-homext-inner-mul-gradnormsq | Calculus/ConformalField | pending | |
+| gradinner-inner-smul-conformalfield | Calculus/ConformalField | proven | `18fc76b` |
+| fderiv-homext-inner-mul-gradnormsq | Calculus/ConformalField | proven | `18fc76b` |
 | shiftedjacobiform-add-smul | Link/JacobiBilin | proven | `b125034` |
 | inner-conformalfield-eq-zero | Link/Conformal | proven | `f5d4271` |
 | energy-le-of-pairing-d4 | Link/LowFour | proven | `047de04` |
@@ -220,10 +220,15 @@ chains, one fill agent and one independent verifier per leaf, one correction, fi
 - 2026-12-17: run `wf_15101313-cbd` stopped by the orchestrator at the usage limit, after 21 agents; every leaf it finished passed its
   independent verifier (9 of 9, first attempt). The two agents running at that moment had not written to the project files.
 
+- 2026-12-17: run `wf_575d1462-ded` (the four pending leaves): 4 of 4 on the first attempt, all verifiers PASS. The last leaf was
+  reported TRANSIT only because the verifier's .olean of Calculus/Laplacian predated its proof; after a rebuild of every project
+  module from scratch (6354 jobs, 0 errors, 0 warnings) it is clean.
+- Final audit (Stage 3), after the last Lean edit: build 0 errors / 0 warnings; sorry sweep 0 matches; `.blueprint/axiomsAll.lean` (both
+  headlines and every node) only [propext, Classical.choice, Quot.sound]; `.blueprint/sigSweep.sh 96b6ffa` no header changed or removed
+  and no new public declaration (so no packaging).
+
 ## RESUME POINTER
 
-main_n4: Phase 2 complete. main_n5: 10 of 14 leaves proven and committed; 4 pending, all `sorry` on disk, tree clean:
-Calculus/Laplacian.lean: laplacian_fderiv_apply, contDiffOn_gradNormSq; Calculus/ConformalField.lean: gradInner_inner_smul_conformalField,
-fderiv_homExt_inner_mul_gradNormSq. Next: relaunch the fill workflow (`.blueprint/fill.js`, session paths adapted; hints are in the
-BLUEPRINT.md prose of each leaf) with ONLY these four leaves, not from cache. Then full `LEAN_NUM_THREADS=2 lake build` (not run
-since the fill began) and the final audit: sorry sweep, `#print axioms` of every node, sigSweep against `96b6ffa`, clean status.
+main_n4 and main_n5: Phase 2 complete, both headlines `[propext, Classical.choice, Quot.sound]`. Next headline per CLAUDE.md: d = 5
+(`pr:five`). eq:conformal, eq:stress, the Cauchy–Schwarz lemma for H and the first-moment lemmas are stated for general d and k.
+Open with the user: a LICENSE file (copied Apache-2.0 code from the n = 4 work).

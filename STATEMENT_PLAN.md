@@ -5,7 +5,7 @@ proofs `sorry`; `lake build` green (the only warnings are the three `declaration
 Pin: Lean `v4.36.0`, Mathlib `v4.36.0` = `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 **`Statement.lean` is approved and FROZEN**: `link_of_homogeneous`, `link_classification_d3`,
 `main_n4`, and (approved 2026-12-16) `link_classification_d4`, `main_n5`, together with the
-`HarmonicMap/Defs/` definitions they use. The last two still have `sorry` proofs; proofs may
+`HarmonicMap/Defs/` definitions they use. All five are proved (2026-12-17); proofs may
 change, statements may not.
 
 Files:

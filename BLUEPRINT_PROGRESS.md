@@ -408,7 +408,4 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 
 ## RESUME POINTER
 
-n = 4: both phases complete. n = 5: Phase 1 complete. Signatures and glue on disk, build green, audit zero-BLOCKING, all glue
-compiled, only the 14 genuine leaves remain as `sorry`, committed. Next: `/fill` on the leaves of "Headline 2" in BLUEPRINT.md.
-A compiled proof of energy_le_of_pairing_d4 is in `.blueprint/hints/`. The external clones of REUSE.md §2 are no longer on disk
-(DG `laplacian_fderiv`, `laplacian_fun_smul` would have to be fetched again, or proved directly).
+Both headlines (n = 4, n = 5) are proved: blueprint and fill complete, see FILL.md. Next headline per CLAUDE.md: d = 5 (`pr:five`).

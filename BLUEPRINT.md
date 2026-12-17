@@ -967,7 +967,10 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 inequality). Reuse the existing d-general infrastructure.
 
 **Phase 1 complete:** 2026-12-16. 38 new nodes (14 leaf, 24 non-leaf with compiled glue); the 14 `sorry`s on disk are exactly the
-leaves. One audit round, 96 verdicts, 0 BLOCKING, 0 ADVISORY (`wf_70586c11-e49`). Next: `/fill`.
+leaves. One audit round, 96 verdicts, 0 BLOCKING, 0 ADVISORY (`wf_70586c11-e49`).
+
+**Phase 2 complete:** 2026-12-17. All 14 leaves proven, no `sorry` in `HarmonicMap/`; `#print axioms` of `main_n5` and of every node shows
+only `propext`, `Classical.choice`, `Quot.sound` (`.blueprint/axiomsAll.lean`). No statement changed (`.blueprint/sigSweep.sh 96b6ffa`).
 
 **Headline:** `decl: HarmonicMap/Statement.lean:HarmonicMap.main_n5` (frozen; so is
 `HarmonicMap/Statement.lean:HarmonicMap.link_classification_d4`, approved 2026-12-16). **Started:** 2026-12-16, branch
@@ -1010,7 +1013,7 @@ draft and is not counted).
 ### energy-le-of-pairing-d4
 - decl: HarmonicMap/Link/LowFour.lean:HarmonicMap.energy_le_of_pairing_d4
 - prose: LEAF. Real inequality closing pr:low, d = 4 (main.tex l.425–434): with 0 < c ≤ 1, s ≤ c, 6(c−s) ≤ E−4c, 0 ≤ H ≤ 9c−2E, N ≥ 0, 2N+3M = 5sE, (4s)² ≤ EM, s² ≤ (N/4)H one has E ≤ 4c. Compiled proof kept for /fill.
-- status: leaf · parents: [energy-le-four-c-d4]
+- status: proven · parents: [energy-le-four-c-d4]
 - audit: ac YES (2026-12-16 r1)
 
 ### sq-integral-normsq-firstharmonic-le-pairing-d4
@@ -1032,7 +1035,7 @@ draft and is not counted).
 ### shiftedjacobiform-add-smul
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.shiftedJacobiForm_add_smul
 - prose: LEAF. H_h(W + tV) = H_h(W) + 2tH_h(V,W) + t²H_h(V) for smooth u, V, W.
-- status: leaf · parents: [sq-sum-shiftedjacobibilin-le]
+- status: proven · parents: [sq-sum-shiftedjacobibilin-le]
 - audit: ac YES (2026-12-16 r1)
 
 ### sq-sum-shiftedjacobibilin-le
@@ -1046,7 +1049,7 @@ draft and is not counted).
 ### inner-conformalfield-eq-zero
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.inner_conformalField_eq_zero
 - prose: LEAF. u · Z_a = 0 on S^d (differentiate |homExt u|² = 1).
-- status: leaf · parents: [conformalfield-islinkvariation]
+- status: proven · parents: [conformalfield-islinkvariation]
 - audit: ac YES (2026-12-16 r1)
 
 ### conformalfield-islinkvariation
@@ -1188,7 +1191,7 @@ draft and is not counted).
 ### conformalfield-smul
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.conformalField_smul
 - prose: LEAF. Z_a(rx) = r⁻¹Z_a(x) for r > 0 (derivative of a degree-0 map).
-- status: leaf · parents: [homext-conformalfield, integral-normsq-conformalfield]
+- status: proven · parents: [homext-conformalfield, integral-normsq-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### homext-conformalfield
@@ -1202,60 +1205,60 @@ draft and is not counted).
 ### contdiffon-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.contDiffOn_conformalField
 - prose: LEAF. Z_a is C^∞ off 0.
-- status: leaf · parents: [conformalfield-islinkvariation, laplacian-homext-conformalfield, integral-normsq-conformalfield]
+- status: proven · parents: [conformalfield-islinkvariation, laplacian-homext-conformalfield, integral-normsq-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### fderiv-conformalfield-apply-self
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.fderiv_conformalField_apply_self
 - prose: LEAF. Euler: DZ_a(x)x = −Z_a(x) off 0.
-- status: leaf · parents: [laplacian-homext-conformalfield]
+- status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### gradinner-homext-inner-right
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.gradInner_homExt_inner_right
 - prose: LEAF. ⟨∇g,∇⟨ξ,a⟩⟩ = D(homExt g)(ξ)a on S^d for a scalar g.
-- status: leaf · parents: [sphere-integral-fderiv-homext-apply]
+- status: proven · parents: [sphere-integral-fderiv-homext-apply]
 - audit: ac YES (2026-12-16 r1)
 
 ### gradinner-inner-smul-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.gradInner_inner_smul_conformalField
 - prose: LEAF. ⟨∇U,∇(⟨x,a⟩Z_a)⟩ = |Z_a|² + ½⟨x,a⟩∂_a|∇U|² off 0 (product rule, symmetric second derivative).
-- status: leaf · parents: [integral-normsq-conformalfield]
+- status: proven · parents: [integral-normsq-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### fderiv-homext-inner-mul-gradnormsq
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.fderiv_homExt_inner_mul_gradNormSq
 - prose: LEAF. D(homExt(⟨x,a⟩|∇U|²))(ξ)a = |a|²|∇U|² + ⟨ξ,a⟩∂_a|∇U|² + |∇U|²⟨ξ,a⟩² on S^d.
-- status: leaf · parents: [integral-inner-mul-fderiv-gradnormsq]
+- status: proven · parents: [integral-inner-mul-fderiv-gradnormsq]
 - audit: ac YES (2026-12-16 r1)
 
 ### laplacian-fun-smul
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_fun_smul
 - prose: LEAF. Δ(φG) = φΔG + 2DG(∇φ) + (Δφ)G for C² φ, G.
-- status: leaf · parents: [laplacian-homext-conformalfield]
+- status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### laplacian-norm
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_norm
 - prose: LEAF. Δ|x| = (dim E − 1)/|x| off 0.
-- status: leaf · parents: [laplacian-homext-conformalfield]
+- status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### laplacian-fderiv-apply
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_fderiv_apply
 - prose: LEAF. Δ(∂_a f) = ∂_a(Δf) for C³ f.
-- status: leaf · parents: [laplacian-homext-conformalfield]
+- status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### contdiffon-gradnormsq
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.contDiffOn_gradNormSq
 - prose: LEAF. |∇f|² is C^∞ on an open set where f is.
-- status: leaf · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le]
+- status: proven · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le]
 - audit: ac YES (2026-12-16 r1)
 
 ### isharmonicmapon-homext-compl-zero
 - decl: HarmonicMap/Calculus/Harmonic.lean:HarmonicMap.isHarmonicMapOn_homExt_compl_zero
 - prose: LEAF. The harmonic equation on S^d holds off 0 for a degree-0 extension.
-- status: leaf · parents: [laplacian-homext-conformalfield]
+- status: proven · parents: [laplacian-homext-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
