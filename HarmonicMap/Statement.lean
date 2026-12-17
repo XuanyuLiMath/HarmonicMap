@@ -26,9 +26,11 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 * `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410);
 * `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435).
 
-The proofs in this file are written in full and use only lemmas from the imported files.
-`#print axioms main_n4` and `#print axioms main_n5` report only `propext`, `Classical.choice` and
-`Quot.sound`. Definitions live in `HarmonicMap/Defs/`.
+`radial_projection_satisfies_hypotheses` states that the maps `x ↦ A (x / |x|)` satisfy the
+hypotheses of the headlines, so these are not vacuous. Its proof is `sorry`; nothing else in this
+file uses it. All other proofs in this file are written in full and use only lemmas from the
+imported files: `#print axioms main_n4` and `#print axioms main_n5` report only `propext`,
+`Classical.choice` and `Quot.sound`. Definitions live in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -205,5 +207,18 @@ theorem main_n5 (U : EuclideanSpace ℝ (Fin 5) → EuclideanSpace ℝ (Fin 5))
   intro z hz
   rw [← hhom z hz]
   exact hAeq _ (hmem z hz)
+
+/-- **The headline hypotheses are satisfiable** (smooth converse of `th:main` (1), from `lem:model`
+and the converse in `pr:link`). For `n = k + 1` with `4 ≤ n ≤ 7` and an orthogonal `A`, the map
+`x ↦ A (x / |x|)` satisfies both hypotheses of `main_n4` and `main_n5`: it is smooth on `ℝⁿ \ {0}`,
+`Sᵏ`-valued, homogeneous of degree zero, harmonic and stable (`IsStableTangentMap`), and it is
+nonconstant. The matrix is square: for `n ≤ 6` and a target sphere of larger dimension the
+corresponding maps are unstable. -/
+theorem radial_projection_satisfies_hypotheses (k : ℕ) (hn4 : 4 ≤ k + 1) (hn7 : k + 1 ≤ 7)
+    (A : Matrix (Fin (k + 1)) (Fin (k + 1)) ℝ) (hA : Aᵀ * A = 1) :
+    IsStableTangentMap (k + 1) k (fun x => toEuclideanLin A (‖x‖⁻¹ • x)) ∧
+      ∃ x y : EuclideanSpace ℝ (Fin (k + 1)), x ≠ 0 ∧ y ≠ 0 ∧
+        toEuclideanLin A (‖x‖⁻¹ • x) ≠ toEuclideanLin A (‖y‖⁻¹ • y) := by
+  sorry
 
 end HarmonicMap

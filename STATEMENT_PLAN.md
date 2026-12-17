@@ -5,8 +5,15 @@ proofs `sorry`; `lake build` green (the only warnings are the three `declaration
 Pin: Lean `v4.36.0`, Mathlib `v4.36.0` = `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 **`Statement.lean` is approved and FROZEN**: `link_of_homogeneous`, `link_classification_d3`,
 `main_n4`, and (approved 2026-12-16) `link_classification_d4`, `main_n5`, together with the
-`HarmonicMap/Defs/` definitions they use. All five are proved (2026-12-17); proofs may
-change, statements may not.
+`HarmonicMap/Defs/` definitions they use. These five are proved (2026-12-17). Also FROZEN
+(approved as stated 2026-12-17, proof still `sorry`): `radial_projection_satisfies_hypotheses`, the
+non-vacuity certificate for the headline hypotheses (square `A`, `4 ≤ n ≤ 7`; smooth converse of
+`th:main` (1)). Proofs may change, statements may not.
+
+Proof idea for the link inequality in `lem:model` without the Bochner formula (by hand, not checked in
+Lean): for smooth `W` on `S^d` with `W · ξ = 0` split `W = c + W₁ + W₂` (mean, first harmonic, rest).
+The spectral gap gives `∫|dW|² ≥ d‖W₁‖² + 2(d+1)‖W₂‖²`; testing `W · ξ = 0` against `c · ξ` gives
+`|c|² ≤ d‖W₂‖²`; hence `∫|dW|² ≥ 2∫|W|²` for `d ≥ 3`, and `H(W) ≥ (h + 2 - d)∫|W|² ≥ 0`.
 
 Files:
 
@@ -16,7 +23,7 @@ Files:
 | `HarmonicMap/Defs/Sphere.lean` | `sphereMeasure` (normalized surface measure) |
 | `HarmonicMap/Defs/TangentMap.lean` | `IsAdmissibleVariation`, `secondVariation`, `IsSmoothTangentMap`, `IsStableTangentMap` |
 | `HarmonicMap/Defs/Link.lean` | `hShift`, `shiftedJacobiForm`, `IsLinkVariation`, `IsSmoothLink`, `IsStableLink` |
-| `HarmonicMap/Statement.lean` | `main_n4`, `link_of_homogeneous`, `link_classification_d3`, `link_classification_d4`, `main_n5` |
+| `HarmonicMap/Statement.lean` | `main_n4`, `link_of_homogeneous`, `link_classification_d3`, `link_classification_d4`, `main_n5`, `radial_projection_satisfies_hypotheses` |
 
 All files use the Lean module system (`module` / `public import` / `@[expose] public section`)
 like Mathlib, so definition bodies stay unfoldable downstream. `lakefile.toml` now sets
