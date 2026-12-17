@@ -11,6 +11,7 @@ public import HarmonicMap.Link.Separation
 public import HarmonicMap.Link.JacobiForm
 public import HarmonicMap.Link.EqAll
 public import HarmonicMap.Link.Defect
+public import HarmonicMap.Link.LowFour
 public import HarmonicMap.Link.Rigidity
 public import HarmonicMap.Sphere.Defect
 public import HarmonicMap.Sphere.Measure
@@ -27,8 +28,9 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 
 The proofs of `link_of_homogeneous`, `link_classification_d3` and `main_n4` are written in full
 and use only lemmas from the imported files; `#print axioms main_n4` reports only `propext`,
-`Classical.choice` and `Quot.sound`. The proofs of `link_classification_d4` and `main_n5` are
-`sorry`. Definitions live in `HarmonicMap/Defs/`.
+`Classical.choice` and `Quot.sound`. `link_classification_d4` and `main_n5` are assembled in the
+same way, but some of the lemmas they use from the imported files are still `sorry`.
+Definitions live in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -166,7 +168,19 @@ theorem link_classification_d4 (u : EuclideanSpace ℝ (Fin 5) → EuclideanSpac
       ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1, u ξ ≠ u η) :
     ∃ A : Matrix (Fin 5) (Fin 5) ℝ, Aᵀ * A = 1 ∧
       ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1, u ξ = toEuclideanLin A ξ := by
-  sorry
+  -- `c := 1 − ‖ū‖² > 0` since `u` is nonconstant.
+  have hc := defect_pos 4 4 u hu.toIsSmoothLink hnc
+  -- Energy bound `E ≤ 4c` for `d = k = 4`.
+  have hE := energy_le_four_c_d4 hu hc
+  have hN := sphere_integral_normSq_one 4 4 u hu.toIsSmoothLink
+  -- Equality in `eq:defect` forces `u = ū + firstHarmonic u`.
+  have haff : ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1,
+      u ξ = sphereAverage u + firstHarmonic u ξ := by
+    apply eq_affine_of_energy_le 4 u hu.toIsSmoothLink.contDiffOn
+    rw [hN]
+    push_cast
+    linarith
+  exact orthogonal_of_affine 4 4 (by norm_num) u hu.toIsSmoothLink hu.harmonic hc haff
 
 /-- **Smooth `th:main`, `n = 5`, `k = 4`.** A nonconstant smooth stable harmonic map
 `U : ℝ⁵ \ {0} → S⁴`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. -/
@@ -175,6 +189,23 @@ theorem main_n5 (U : EuclideanSpace ℝ (Fin 5) → EuclideanSpace ℝ (Fin 5))
     (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
     ∃ A : Matrix (Fin 5) (Fin 5) ℝ, Aᵀ * A = 1 ∧
       ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
-  sorry
+  have hlink := link_of_homogeneous 4 4 U hU
+  have hmem : ∀ z : EuclideanSpace ℝ (Fin 5), z ≠ 0 →
+      ‖z‖⁻¹ • z ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1 := by
+    intro z hz
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+  have hhom : ∀ z : EuclideanSpace ℝ (Fin 5), z ≠ 0 → U (‖z‖⁻¹ • z) = U z := by
+    intro z hz
+    exact hU.homogeneous ‖z‖⁻¹ (inv_pos.mpr (norm_pos_iff.mpr hz)) z
+  obtain ⟨x, y, hx, hy, hxy⟩ := hnc
+  have hnc' : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 5)) 1, U ξ ≠ U η :=
+    ⟨‖x‖⁻¹ • x, hmem x hx, ‖y‖⁻¹ • y, hmem y hy, by rw [hhom x hx, hhom y hy]; exact hxy⟩
+  obtain ⟨A, hA, hAeq⟩ := link_classification_d4 U hlink hnc'
+  refine ⟨A, hA, ?_⟩
+  intro z hz
+  rw [← hhom z hz]
+  exact hAeq _ (hmem z hz)
 
 end HarmonicMap

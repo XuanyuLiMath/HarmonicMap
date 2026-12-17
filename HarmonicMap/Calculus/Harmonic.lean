@@ -1,13 +1,16 @@
 module
 
 public import HarmonicMap.Defs.Calculus
+public import HarmonicMap.Calculus.HomExt
 
 /-!
-# Congruence for the harmonic-map equation
+# The harmonic-map equation: congruence and homogeneity
 
 `IsHarmonicMapOn` only depends on the germ of the map: it transfers between maps that agree on
-an open superset.
+an open superset. For a degree-0 extension the equation on the unit sphere gives it off the origin.
 -/
+
+open scoped ContDiff
 
 @[expose] public section
 
@@ -26,5 +29,14 @@ theorem isHarmonicMapOn_congr_of_eqOn_isOpen {E : Type*} [NormedAddCommGroup E]
     simp only [gradNormSq, hev.fderiv_eq]
   rw [hlap, hgrad, hfg (hts hx)]
   exact hg x hx
+
+/-- The harmonic-map equation on the unit sphere propagates to all of `E \ {0}` for a degree-0
+extension: both terms are homogeneous of degree `-2`. -/
+theorem isHarmonicMapOn_homExt_compl_zero {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] {u : E → F} (hu : ContDiffOn ℝ ∞ (homExt u) ({0}ᶜ : Set E))
+    (hharm : IsHarmonicMapOn (homExt u) (Metric.sphere 0 1)) :
+    IsHarmonicMapOn (homExt u) ({0}ᶜ : Set E) := by
+  sorry
 
 end HarmonicMap

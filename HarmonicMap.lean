@@ -8,12 +8,16 @@ import HarmonicMap.Defs.GradInner
 import HarmonicMap.Defs.RoundHarmonics
 import HarmonicMap.Defs.LinkTestField
 import HarmonicMap.Defs.Harmonics
+import HarmonicMap.Defs.ConformalField
+import HarmonicMap.Defs.JacobiBilin
 import HarmonicMap.Port.Polar
 import HarmonicMap.Port.RadialHardySharp
 import HarmonicMap.Calculus.HomExt
 import HarmonicMap.Calculus.Harmonic
 import HarmonicMap.Calculus.GradInner
 import HarmonicMap.Calculus.Continuity
+import HarmonicMap.Calculus.Laplacian
+import HarmonicMap.Calculus.ConformalField
 import HarmonicMap.LinearAlgebra.Isometry
 import HarmonicMap.Analysis.RadialHardy
 import HarmonicMap.Analysis.L2Parseval
@@ -25,6 +29,7 @@ import HarmonicMap.Sphere.Green
 import HarmonicMap.Sphere.RoundHarmonics
 import HarmonicMap.Sphere.SpectralGap
 import HarmonicMap.Sphere.Defect
+import HarmonicMap.Sphere.FirstMoment
 import HarmonicMap.Link.RadialTest
 import HarmonicMap.Link.Separation
 import HarmonicMap.Link.JacobiForm
@@ -32,4 +37,8 @@ import HarmonicMap.Link.EqAll
 import HarmonicMap.Link.Defect
 import HarmonicMap.Link.AffineEnergy
 import HarmonicMap.Link.Rigidity
+import HarmonicMap.Link.JacobiBilin
+import HarmonicMap.Link.Conformal
+import HarmonicMap.Link.Stress
+import HarmonicMap.Link.LowFour
 import HarmonicMap.Statement
