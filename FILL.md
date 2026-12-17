@@ -233,8 +233,29 @@ chains, one fill agent and one independent verifier per leaf, one correction, fi
   optional converse direction; (2) the private helper fderiv_fderiv_apply_eq_aux (Calculus/Laplacian) is a special case of
   fderiv_clm_apply_const in the same file; (3) sphere_sq_integral_mul_le holds for any finite measure.
 
+---
+
+# Headline 3: the 24 leaves of the main_n6 blueprint
+
+Started 2026-12-17 from commit `ce957b4` (Phase 1 complete; build green; 24 sorry = 24 `leaf` nodes of "Headline 3" in BLUEPRINT.md;
+no out-of-scope sorry). Script `.blueprint/fill6.js` (the n = 4 script with this session's scratch directory and no port sources):
+one lean-worker per leaf, leaves of a file in declaration order, at most 5 file chains at once (16 GB machine), an independent
+lean-refuter verifier per return, one continuation, revert to sorry after a second rejection, a file audit at the end of each chain.
+The ladder file was split first (`ce957b4`) so that its leaves form three short chains.
+
+| file | leaves, in order |
+|---|---|
+| Link/Residual | contDiffOn_homExt_inner_linkResidual, inner_linkResidual_moments, sum_residualMass, sum_residualExcess, integral_inner_sub_average_sq, perp_mass_ge |
+| Link/LinkMoment | integral_inner_conformalField_smul, abs_mean_coupling_le, mixed_coupling_eq, moment_of_raw |
+| Sphere/HarmonicPoly | exists_harmonicPoly_of_mem, exists_inner_mul_harmonicPoly, exists_mem_of_harmonicPoly |
+| Sphere/SphereMul | coeFn_sphereMul, norm_sphereMul_le, sphereMul_mem_of_zero |
+| Sphere/QuadraticMoment | norm_sq_proj_one, weighted_tail_le, cubicComponent_le |
+| Link/FiveGram | sum_integral_normSq_conformalField, sphere_sq_integral_mul_mul_le |
+| Sphere/EnergyProduct | sphere_energy_inner_mul |
+| Link/SingleField | normSq_rotation_le |
+| LinearAlgebra/SingularFrames | exists_singular_frames |
+
 ## RESUME POINTER
 
-main_n4 and main_n5: Phase 2 complete, both headlines `[propext, Classical.choice, Quot.sound]`. Next headline per CLAUDE.md: d = 5
-(`pr:five`). eq:conformal, eq:stress, the Cauchy–Schwarz lemma for H and the first-moment lemmas are stated for general d and k.
-Open with the user: a LICENSE file (copied Apache-2.0 code from the n = 4 work).
+main_n6 fill running (see the Headline 3 section). After it: Stage 3 audit (build, sorry sweep, axioms of main_n6 and every node,
+`sigSweep.sh ce957b4`).
