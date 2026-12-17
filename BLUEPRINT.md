@@ -966,6 +966,9 @@ materialization as glue-unreachable; /fill may re-add it privately.)
 `link_classification_d4` (main.tex pr:low, case d = 4: eq:conformal, eq:stress, Cauchy–Schwarz, final polynomial
 inequality). Reuse the existing d-general infrastructure.
 
+**Phase 1 complete:** 2026-12-16. 38 new nodes (14 leaf, 24 non-leaf with compiled glue); the 14 `sorry`s on disk are exactly the
+leaves. One audit round, 96 verdicts, 0 BLOCKING, 0 ADVISORY (`wf_70586c11-e49`). Next: `/fill`.
+
 **Headline:** `decl: HarmonicMap/Statement.lean:HarmonicMap.main_n5` (frozen; so is
 `HarmonicMap/Statement.lean:HarmonicMap.link_classification_d4`, approved 2026-12-16). **Started:** 2026-12-16, branch
 `n5-statements`, same pin. Conventions: those pinned above; the children lists below were read off the compiled proofs.
@@ -986,7 +989,7 @@ draft and is not counted).
 - status: pending · parents: []
 - children: [link-classification-d4, link-of-homogeneous]
 - sketch: link_of_homogeneous 4 4 gives IsStableLink 4 4 U; rescale by ‖x‖⁻¹ to move nonconstancy and the conclusion between ℝ⁵\{0} and S⁴; apply link_classification_d4.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### link-classification-d4
 - decl: HarmonicMap/Statement.lean:HarmonicMap.link_classification_d4
@@ -994,7 +997,7 @@ draft and is not counted).
 - status: pending · parents: [main-n5]
 - children: [defect-pos, energy-le-four-c-d4, eq-affine-of-energy-le, orthogonal-of-affine, sphere-integral-normsq-one]
 - sketch: c > 0 (defect-pos), E ≤ 4c (energy-le-four-c-d4), ∫|u|² = 1; equality in eq:defect gives u = ū + firstHarmonic u; orthogonal-of-affine gives A.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### energy-le-four-c-d4
 - decl: HarmonicMap/Link/LowFour.lean:HarmonicMap.energy_le_four_c_d4
@@ -1002,13 +1005,13 @@ draft and is not counted).
 - status: pending · parents: [link-classification-d4]
 - children: [conformalfield-stress-sum, energy-defect-ge, energy-le-of-pairing-d4, linktestfield-islinkvariation, eq-all-sum-identity, sphere-inner-average-sq-le, sphere-integral-normsq-one, sphere-pythagoras, sq-integral-normsq-firstharmonic-le, sq-integral-normsq-firstharmonic-le-pairing-d4, sum-normsq-adjoint-eq-sphere-integral]
 - sketch: eq:defect gives 6(c−s) ≤ E−4c and s ≤ c; eq:all and stability give 0 ≤ H(W) ≤ 9c−2E; the pairing inequality, the summed stress identity with Σ|Aᵗb_α|² = 5s, and (4s)² ≤ E∫|∇u|²|v|² feed energy-le-of-pairing-d4.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### energy-le-of-pairing-d4
 - decl: HarmonicMap/Link/LowFour.lean:HarmonicMap.energy_le_of_pairing_d4
 - prose: LEAF. Real inequality closing pr:low, d = 4 (main.tex l.425–434): with 0 < c ≤ 1, s ≤ c, 6(c−s) ≤ E−4c, 0 ≤ H ≤ 9c−2E, N ≥ 0, 2N+3M = 5sE, (4s)² ≤ EM, s² ≤ (N/4)H one has E ≤ 4c. Compiled proof kept for /fill.
 - status: leaf · parents: [energy-le-four-c-d4]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### sq-integral-normsq-firstharmonic-le-pairing-d4
 - decl: HarmonicMap/Link/LowFour.lean:HarmonicMap.sq_integral_normSq_firstHarmonic_le_pairing_d4
@@ -1016,7 +1019,7 @@ draft and is not counted).
 - status: pending · parents: [energy-le-four-c-d4]
 - children: [conformalfield-islinkvariation, linktestfield-islinkvariation, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, shiftedjacobibilin-self, sq-sum-shiftedjacobibilin-le, sum-normsq-adjoint-eq-sphere-integral]
 - sketch: Cauchy–Schwarz on families at h = 9/4; H(C_α,W_α) = |Aᵗb_α|²/5 and Σ|Aᵗb_α|² = 5s, so ΣH(C_α,W_α) = s; H(C_α) = ‖C_α‖²/4.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### shiftedjacobibilin-self
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.shiftedJacobiBilin_self
@@ -1024,13 +1027,13 @@ draft and is not counted).
 - status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
 - children: [gradinner-self]
 - sketch: gradInner f f = gradNormSq f and ⟪v,v⟫ = |v|² under the integral.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### shiftedjacobiform-add-smul
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.shiftedJacobiForm_add_smul
 - prose: LEAF. H_h(W + tV) = H_h(W) + 2tH_h(V,W) + t²H_h(V) for smooth u, V, W.
 - status: leaf · parents: [sq-sum-shiftedjacobibilin-le]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### sq-sum-shiftedjacobibilin-le
 - decl: HarmonicMap/Link/JacobiBilin.lean:HarmonicMap.sq_sum_shiftedJacobiBilin_le
@@ -1038,13 +1041,13 @@ draft and is not counted).
 - status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
 - children: [shiftedjacobiform-add-smul]
 - sketch: 0 ≤ ΣH(W_i + tV_i) is a quadratic in t (shiftedjacobiform-add-smul); its discriminant is ≤ 0.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### inner-conformalfield-eq-zero
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.inner_conformalField_eq_zero
 - prose: LEAF. u · Z_a = 0 on S^d (differentiate |homExt u|² = 1).
 - status: leaf · parents: [conformalfield-islinkvariation]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### conformalfield-islinkvariation
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.conformalField_isLinkVariation
@@ -1052,7 +1055,7 @@ draft and is not counted).
 - status: pending · parents: [shiftedjacobibilin-conformalfield, integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, integral-normsq-conformalfield, sq-integral-normsq-firstharmonic-le-pairing-d4]
 - children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon, inner-conformalfield-eq-zero]
 - sketch: Smoothness of the degree-0 extension from that of Z_a; tangency from inner-conformalfield-eq-zero.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### laplacian-homext-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.laplacian_homExt_conformalField
@@ -1060,7 +1063,7 @@ draft and is not counted).
 - status: pending · parents: [shiftedjacobibilin-conformalfield]
 - children: [contdiffon-conformalfield, contdiffon-gradnormsq, fderiv-conformalfield-apply-self, gradient-comp-norm, homext-conformalfield, isharmonicmapon-homext-compl-zero, laplacian-fderiv-apply, laplacian-fun-smul, laplacian-norm]
 - sketch: homExt Z_a = |x|Z_a near ξ; product rule with Δ|x| = d, ∇|x| = ξ, radial derivative −Z_a gives ΔZ_a + (d−2)Z_a; ΔZ_a = ∂_aΔU and ΔU = −|∇U|²U off 0; Leibniz.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### shiftedjacobibilin-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.shiftedJacobiBilin_conformalField
@@ -1068,7 +1071,7 @@ draft and is not counted).
 - status: pending · parents: [integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4]
 - children: [conformalfield-islinkvariation, contdiffon-gradnormsq, continuouson-gradinner, continuouson-laplacian-contdiffon, continuous-sphere-restrict, integrable-sphere-of-continuous, laplacian-homext-conformalfield, sphere-green-identity]
 - sketch: Green moves the gradient pairing to −∫ΔZ_a·V; insert the linearized equation; the u-component dies against V.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-inner-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.integral_inner_conformalField
@@ -1076,7 +1079,7 @@ draft and is not counted).
 - status: pending · parents: [shiftedjacobibilin-conformalfield-linktestfield]
 - children: [sphere-integral-fderiv-homext-apply, sphere-integral-inner-mul-inner]
 - sketch: Z_a·b = D(homExt ⟨u,b⟩)a; integrate by parts against ⟨ξ,a⟩; first moment of u.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-inner-conformalfield-clm-comp
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.integral_inner_conformalField_CLM_comp
@@ -1084,7 +1087,7 @@ draft and is not counted).
 - status: pending · parents: [shiftedjacobibilin-conformalfield-linktestfield]
 - children: [conformalfield-islinkvariation, contdiffon-homext-clm-comp, jacobiform-zero-clm-bilin-vanish, shiftedjacobibilin-conformalfield]
 - sketch: At h = 0 the form vanishes on K∘u (jacobiform-zero-clm-bilin-vanish) and equals (2 − d)∫Z_a·K(u).
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### shiftedjacobibilin-conformalfield-linktestfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.shiftedJacobiBilin_conformalField_linkTestField
@@ -1092,7 +1095,7 @@ draft and is not counted).
 - status: pending · parents: [sq-integral-normsq-firstharmonic-le-pairing-d4]
 - children: [conformalfield-islinkvariation, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-inner-conformalfield, integral-inner-conformalfield-clm-comp, linktestfield-islinkvariation, shiftedjacobibilin-conformalfield]
 - sketch: First identity with V = W_b; W_b = Pb − K_b u; the normal part of Pb and K_b u are orthogonal to Z_a; then ∫Z_a·b.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-normsq-conformalfield
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_normSq_conformalField
@@ -1100,7 +1103,7 @@ draft and is not counted).
 - status: pending · parents: [conformalfield-stress]
 - children: [conformalfield-islinkvariation, conformalfield-smul, contdiffon-conformalfield, contdiffon-gradnormsq, contdiffon-homext-of-contdiffon, continuous-sphere-restrict, gradinner-inner-smul-conformalfield, homext-eqon-of-homogeneous, integrable-sphere-of-continuous, sphere-green-identity]
 - sketch: Green with f = u, g = ⟨x,a⟩Z_a; the right side is 0 (Δu ∥ u, g ⟂ u); the left integrand is gradinner-inner-smul-conformalfield.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-inner-mul-fderiv-gradnormsq
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_inner_mul_fderiv_gradNormSq
@@ -1108,7 +1111,7 @@ draft and is not counted).
 - status: pending · parents: [conformalfield-stress]
 - children: [contdiffon-gradnormsq, contdiffon-homext-of-contdiffon, fderiv-homext-inner-mul-gradnormsq, integrable-sphere-of-continuous, sphere-integral-fderiv-homext-apply]
 - sketch: sphere-integral-fderiv-homext-apply for g = ⟨x,a⟩|∇U|² and the pointwise formula fderiv-homext-inner-mul-gradnormsq.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### conformalfield-stress
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.conformalField_stress
@@ -1116,7 +1119,7 @@ draft and is not counted).
 - status: pending · parents: [conformalfield-stress-sum]
 - children: [integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield]
 - sketch: Combine the two previous integral identities (ring).
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-gradnormsq-mul-inner-mul-inner
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_gradNormSq_mul_inner_mul_inner
@@ -1124,7 +1127,7 @@ draft and is not counted).
 - status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic]
 - children: [contdiffon-homext-clm-comp, contdiffon-homext-of-contdiffon, gradinner-comm, laplacian-homext-clm-comp-link, laplacian-homext-linear, sphere-green-identity, sphere-integral-inner-mul-inner]
 - sketch: Green twice for ⟨b,u⟩ and ⟨a,ξ⟩: −Δ gives |∇u|²⟨b,u⟩ on one side and d⟨a,ξ⟩ on the other; first moment of u.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### conformalfield-stress-sum
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.conformalField_stress_sum
@@ -1132,7 +1135,7 @@ draft and is not counted).
 - status: pending · parents: [energy-le-four-c-d4]
 - children: [conformalfield-stress, contdiffon-gradnormsq, integrable-sphere-of-continuous]
 - sketch: Sum conformalfield-stress; |Aξ|² = Σ⟨ξ,Aᵗb_α⟩².
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### integral-gradnormsq-mul-inner-firstharmonic
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_gradNormSq_mul_inner_firstHarmonic
@@ -1140,7 +1143,7 @@ draft and is not counted).
 - status: pending · parents: [sq-integral-normsq-firstharmonic-le]
 - children: [contdiffon-gradnormsq, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-gradnormsq-mul-inner-mul-inner, sum-normsq-adjoint-eq-sphere-integral]
 - sketch: Expand u·v in the basis b_α; second stress identity with a = Aᵗb_α; Σ|Aᵗb_α|² = (d+1)∫|v|².
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### sq-integral-normsq-firstharmonic-le
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.sq_integral_normSq_firstHarmonic_le
@@ -1148,7 +1151,7 @@ draft and is not counted).
 - status: pending · parents: [energy-le-four-c-d4]
 - children: [contdiffon-gradnormsq, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-gradnormsq-mul-inner-firstharmonic, sphere-sq-integral-mul-le]
 - sketch: Previous identity, weighted Cauchy–Schwarz, (u·v)² ≤ |v|² since |u| = 1.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### sphere-integral-fderiv-homext-apply
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_integral_fderiv_homExt_apply
@@ -1156,7 +1159,7 @@ draft and is not counted).
 - status: pending · parents: [integral-inner-conformalfield, integral-inner-mul-fderiv-gradnormsq]
 - children: [contdiffon-homext-of-contdiffon, gradinner-comm, gradinner-homext-inner-right, laplacian-homext-linear, sphere-green-identity]
 - sketch: D(homExt g)a = ⟨∇g,∇⟨ξ,a⟩⟩ on S^d; Green; −Δ⟨ξ,a⟩ = d⟨ξ,a⟩.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### sphere-integral-inner-mul-inner
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_integral_inner_mul_inner
@@ -1164,7 +1167,7 @@ draft and is not counted).
 - status: pending · parents: [integral-inner-conformalfield, integral-gradnormsq-mul-inner-mul-inner]
 - children: [continuous-sphere-restrict, firstharmonic-apply, integrable-sphere-of-continuous]
 - sketch: firstharmonic-apply paired with b.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### sum-normsq-adjoint-eq-sphere-integral
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sum_normSq_adjoint_eq_sphere_integral
@@ -1172,7 +1175,7 @@ draft and is not counted).
 - status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le-pairing-d4, energy-le-four-c-d4]
 - children: [integrable-sphere-of-continuous, sphere-inner-moment]
 - sketch: |Aξ|² = Σ⟨ξ,Aᵗb_α⟩²; second moments of the sphere.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### sphere-sq-integral-mul-le
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_sq_integral_mul_le
@@ -1180,13 +1183,13 @@ draft and is not counted).
 - status: pending · parents: [sq-integral-normsq-firstharmonic-le]
 - children: [integrable-sphere-of-continuous]
 - sketch: ∫w(f+t)² ≥ 0 for all t; discriminant.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### conformalfield-smul
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.conformalField_smul
 - prose: LEAF. Z_a(rx) = r⁻¹Z_a(x) for r > 0 (derivative of a degree-0 map).
 - status: leaf · parents: [homext-conformalfield, integral-normsq-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### homext-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.homExt_conformalField
@@ -1194,65 +1197,65 @@ draft and is not counted).
 - status: pending · parents: [laplacian-homext-conformalfield]
 - children: [conformalfield-smul]
 - sketch: conformalfield-smul with r = |x|⁻¹.
-- audit: cv n/a · ds YES (2026-12-16 compiled) · ac NO · gc YES (2026-12-16 compiled)
+- audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
 
 ### contdiffon-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.contDiffOn_conformalField
 - prose: LEAF. Z_a is C^∞ off 0.
 - status: leaf · parents: [conformalfield-islinkvariation, laplacian-homext-conformalfield, integral-normsq-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### fderiv-conformalfield-apply-self
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.fderiv_conformalField_apply_self
 - prose: LEAF. Euler: DZ_a(x)x = −Z_a(x) off 0.
 - status: leaf · parents: [laplacian-homext-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### gradinner-homext-inner-right
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.gradInner_homExt_inner_right
 - prose: LEAF. ⟨∇g,∇⟨ξ,a⟩⟩ = D(homExt g)(ξ)a on S^d for a scalar g.
 - status: leaf · parents: [sphere-integral-fderiv-homext-apply]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### gradinner-inner-smul-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.gradInner_inner_smul_conformalField
 - prose: LEAF. ⟨∇U,∇(⟨x,a⟩Z_a)⟩ = |Z_a|² + ½⟨x,a⟩∂_a|∇U|² off 0 (product rule, symmetric second derivative).
 - status: leaf · parents: [integral-normsq-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### fderiv-homext-inner-mul-gradnormsq
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.fderiv_homExt_inner_mul_gradNormSq
 - prose: LEAF. D(homExt(⟨x,a⟩|∇U|²))(ξ)a = |a|²|∇U|² + ⟨ξ,a⟩∂_a|∇U|² + |∇U|²⟨ξ,a⟩² on S^d.
 - status: leaf · parents: [integral-inner-mul-fderiv-gradnormsq]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### laplacian-fun-smul
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_fun_smul
 - prose: LEAF. Δ(φG) = φΔG + 2DG(∇φ) + (Δφ)G for C² φ, G.
 - status: leaf · parents: [laplacian-homext-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### laplacian-norm
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_norm
 - prose: LEAF. Δ|x| = (dim E − 1)/|x| off 0.
 - status: leaf · parents: [laplacian-homext-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### laplacian-fderiv-apply
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.laplacian_fderiv_apply
 - prose: LEAF. Δ(∂_a f) = ∂_a(Δf) for C³ f.
 - status: leaf · parents: [laplacian-homext-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### contdiffon-gradnormsq
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.contDiffOn_gradNormSq
 - prose: LEAF. |∇f|² is C^∞ on an open set where f is.
 - status: leaf · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 
 ### isharmonicmapon-homext-compl-zero
 - decl: HarmonicMap/Calculus/Harmonic.lean:HarmonicMap.isHarmonicMapOn_homExt_compl_zero
 - prose: LEAF. The harmonic equation on S^d holds off 0 for a degree-0 extension.
 - status: leaf · parents: [laplacian-homext-conformalfield]
-- audit: ac NO
+- audit: ac YES (2026-12-16 r1)
 

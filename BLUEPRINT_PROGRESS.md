@@ -389,9 +389,26 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   (`sorryVsLeaves.sh`); `graphcheck.sh` 150 nodes, no problem; `sigSweep.sh 036bd4e`: no header changed or removed;
   `#print axioms`: standard axioms plus sorryAx only, main_n4 clean.
 
+- Commits `34c9076` (Lean files), `c395029` (proof tree). Audit launched: run `wf_70586c11-e49` (12 tasks, concurrency 4).
+
+- 21:29: all Stage B agents done (12/12). Reconcilers conformal and stress endorse the tree on disk; the stress reconciler
+  independently rejects the "Green route is impossible" claim of stress #2 (the pairing (u, ⟨x,a⟩Z_a) was never tested there).
+  Both saw the files already on disk, so this is a check, not an independent derivation.
+- Audit so far: adv-calculus, adv-conformal, adv-field: 18 nodes PASS, 0 BLOCKING, 0 ADVISORY.
+
+- 21:50: audit round 1 complete (run `wf_70586c11-e49`, 12 tasks): 96 verdicts, all PASS, 0 BLOCKING, 0 ADVISORY, 39 of them with a
+  Lean run. Coverage: adversarial on all 38 new nodes; degeneracy on all 14 leaves and the critical non-leaves; citation on 17 reused
+  nodes (the other reused nodes are matched by the compiled glue itself); completeness on 12 non-leaves. The completeness auditor
+  compiled its own proof of energy_le_of_pairing_d4. No statement changed, so this round is the convergence round.
+
+- 22:02: exit gates, all run after the last Lean edit: rebuild of every project module from scratch EXIT 0 (6348 jobs, 14 warnings, all
+  `sorry`); `sorryVsLeaves.sh` 14 = 14; `graphcheck.sh` 150 nodes, no problem; `sigSweep.sh 036bd4e` no header changed or removed;
+  `reachFromHeadline.lean` (now for both headlines) 38 of 38 new nodes in the compiled proof term of main_n5; `#print axioms` standard
+  axioms plus sorryAx, main_n4 and link_of_homogeneous clean; no native_decide / axiom / admit. Phase 1 COMPLETE for main_n5.
+
 ## RESUME POINTER
 
-n = 4: both phases complete. n = 5: signatures and glue on disk and committed; next the audit workflow (script
-`orch/stageD_n5.js` in the session scratchpad, modes adversarial / degeneracy / citation / completeness), then fixes and
-re-audit until a round has zero BLOCKING findings, then the exit gates. Hints for /fill: `orch/hints/` and the proof of
-energy_le_of_pairing_d4 there.
+n = 4: both phases complete. n = 5: Phase 1 complete. Signatures and glue on disk, build green, audit zero-BLOCKING, all glue
+compiled, only the 14 genuine leaves remain as `sorry`, committed. Next: `/fill` on the leaves of "Headline 2" in BLUEPRINT.md.
+A compiled proof of energy_le_of_pairing_d4 is in `.blueprint/hints/`. The external clones of REUSE.md §2 are no longer on disk
+(DG `laplacian_fderiv`, `laplacian_fun_smul` would have to be fetched again, or proved directly).
