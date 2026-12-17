@@ -76,7 +76,9 @@ import HarmonicMap
 #print axioms HarmonicMap.integral_inner_conformalField_CLM_comp
 #print axioms HarmonicMap.integral_inner_mul_fderiv_gradNormSq
 #print axioms HarmonicMap.integral_inner_sphereAverage
+#print axioms HarmonicMap.integral_ioiPow
 #print axioms HarmonicMap.integral_normSq_conformalField
+#print axioms HarmonicMap.integral_polar
 #print axioms HarmonicMap.integral_radialAngular_toSphere
 #print axioms HarmonicMap.integral_radial_smul_homogeneousNegTwo
 #print axioms HarmonicMap.integral_toSphere_eq_real_smul_sphereMeasure
@@ -148,4 +150,3 @@ import HarmonicMap
 #print axioms HarmonicMap.sum_normSq_linkTestField_pointwise
 #print axioms HarmonicMap.vanish_of_integral_normSq_zero
 #print axioms HarmonicMap.wholeSpace_green_cutoff
-#print axioms n/a
