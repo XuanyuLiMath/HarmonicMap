@@ -12,6 +12,7 @@ public import HarmonicMap.Link.JacobiForm
 public import HarmonicMap.Link.EqAll
 public import HarmonicMap.Link.Defect
 public import HarmonicMap.Link.LowFour
+public import HarmonicMap.Link.FiveSphere
 public import HarmonicMap.Link.Rigidity
 public import HarmonicMap.LinearAlgebra.Isometry
 public import HarmonicMap.Model.RadialProjection
@@ -33,10 +34,10 @@ intermediate statements:
 `radial_projection_satisfies_hypotheses` shows that the maps `x ↦ A (x / |x|)` satisfy the
 hypotheses of the headlines, so these are not vacuous.
 
-The proofs of `link_classification_d5` and `main_n6` are `sorry`. All other proofs in this file are
-written in full and use only lemmas from the imported files; `#print axioms` of those theorems
-reports only `propext`, `Classical.choice` and `Quot.sound`. Definitions live in
-`HarmonicMap/Defs/`.
+All proofs in this file are written in full and use only lemmas from the imported files. For `n = 4`
+and `n = 5` these are all proved: `#print axioms` reports only `propext`, `Classical.choice` and
+`Quot.sound`. Some lemmas used for `n = 6` are still `sorry` (see `BLUEPRINT.md`). Definitions are
+in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -223,7 +224,19 @@ theorem link_classification_d5 (u : EuclideanSpace ℝ (Fin 6) → EuclideanSpac
       ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1, u ξ ≠ u η) :
     ∃ A : Matrix (Fin 6) (Fin 6) ℝ, Aᵀ * A = 1 ∧
       ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1, u ξ = toEuclideanLin A ξ := by
-  sorry
+  -- `c := 1 − ‖ū‖² > 0` since `u` is nonconstant.
+  have hc := defect_pos 5 5 u hu.toIsSmoothLink hnc
+  -- Energy bound `E ≤ 5c` for `d = k = 5`.
+  have hE := energy_le_five_c_d5 hu hc
+  have hN := sphere_integral_normSq_one 5 5 u hu.toIsSmoothLink
+  -- Equality in `eq:defect` forces `u = ū + firstHarmonic u`.
+  have haff : ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1,
+      u ξ = sphereAverage u + firstHarmonic u ξ := by
+    apply eq_affine_of_energy_le 5 u hu.toIsSmoothLink.contDiffOn
+    rw [hN]
+    push_cast
+    linarith
+  exact orthogonal_of_affine 5 5 (by norm_num) u hu.toIsSmoothLink hu.harmonic hc haff
 
 /-- **Smooth `th:main`, `n = 6`, `k = 5`.** A nonconstant smooth stable harmonic map
 `U : ℝ⁶ \ {0} → S⁵`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. -/
@@ -232,7 +245,24 @@ theorem main_n6 (U : EuclideanSpace ℝ (Fin 6) → EuclideanSpace ℝ (Fin 6))
     (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
     ∃ A : Matrix (Fin 6) (Fin 6) ℝ, Aᵀ * A = 1 ∧
       ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
-  sorry
+  have hlink := link_of_homogeneous 5 5 U hU
+  have hmem : ∀ z : EuclideanSpace ℝ (Fin 6), z ≠ 0 →
+      ‖z‖⁻¹ • z ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1 := by
+    intro z hz
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+  have hhom : ∀ z : EuclideanSpace ℝ (Fin 6), z ≠ 0 → U (‖z‖⁻¹ • z) = U z := by
+    intro z hz
+    exact hU.homogeneous ‖z‖⁻¹ (inv_pos.mpr (norm_pos_iff.mpr hz)) z
+  obtain ⟨x, y, hx, hy, hxy⟩ := hnc
+  have hnc' : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 6)) 1, U ξ ≠ U η :=
+    ⟨‖x‖⁻¹ • x, hmem x hx, ‖y‖⁻¹ • y, hmem y hy, by rw [hhom x hx, hhom y hy]; exact hxy⟩
+  obtain ⟨A, hA, hAeq⟩ := link_classification_d5 U hlink hnc'
+  refine ⟨A, hA, ?_⟩
+  intro z hz
+  rw [← hhom z hz]
+  exact hAeq _ (hmem z hz)
 
 -- `hn7` is not used: the maps are stable for every `n ≥ 4`. The statement is frozen with `n ≤ 7`.
 set_option linter.unusedVariables false in
