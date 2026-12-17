@@ -81,10 +81,10 @@ private theorem measurePreserving_toSphere_neg {E : Type*} [NormedAddCommGroup E
       exact ⟨r, hr, -y, by rwa [neg_neg], by rw [smul_neg, hz, neg_neg]⟩
   rw [h1, h2, volume_neg_set]
 
-/-- First sphere moment: `∫_{S^d} ⟪ξ, a⟫ = 0`. -/
-theorem sphere_inner_mean_zero (d : ℕ) (a : EuclideanSpace ℝ (Fin (d + 1))) :
-    ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫
-      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
+/-- The integral of an odd function over `S^d` vanishes. -/
+theorem sphere_integral_eq_zero_of_odd {d : ℕ} {f : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
+    (hf : ∀ x, f (-x) = -f x) :
+    ∫ ξ, f ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
   have hMP : MeasurePreserving
       (sphereNegEquiv : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 ≃ᵐ _)
       (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
@@ -95,10 +95,16 @@ theorem sphere_inner_mean_zero (d : ℕ) (a : EuclideanSpace ℝ (Fin (d + 1))) 
             • (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere := rfl
     rw [hdef, Measure.map_smul _ sphereNegEquiv.measurable.aemeasurable,
         measurePreserving_toSphere_neg.map_eq]
-  have key := hMP.integral_comp' (fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫)
-  simp only [sphereNegEquiv_apply, coe_neg_sphere, inner_neg_left] at key
+  have key := hMP.integral_comp' (fun ξ => f (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+  simp only [sphereNegEquiv_apply, coe_neg_sphere, hf] at key
   rw [integral_neg] at key
   linarith [key]
+
+/-- First sphere moment: `∫_{S^d} ⟪ξ, a⟫ = 0`. -/
+theorem sphere_inner_mean_zero (d : ℕ) (a : EuclideanSpace ℝ (Fin (d + 1))) :
+    ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫
+      ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 :=
+  sphere_integral_eq_zero_of_odd (f := fun x => (⟪x, a⟫ : ℝ)) fun x => inner_neg_left x a
 
 /-- A linear isometry equivalence `R` of `E`, restricted to the unit sphere as a measurable
 self-equivalence: `R` preserves the norm, so it maps the unit sphere to itself, and it and its

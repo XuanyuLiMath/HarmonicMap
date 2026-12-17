@@ -48,4 +48,16 @@ theorem exists_transpose_mul_self_of_isometry {n m : ℕ}
     rw [hM]
     rfl
 
+/-- A matrix with `Mᵀ * M = 1` preserves inner products. -/
+theorem inner_toEuclideanLin_of_transpose_mul_self {n m : ℕ} (M : Matrix (Fin m) (Fin n) ℝ)
+    (hM : M.transpose * M = 1) (x y : EuclideanSpace ℝ (Fin n)) :
+    ⟪Matrix.toEuclideanLin M x, Matrix.toEuclideanLin M y⟫ = ⟪x, y⟫ := by
+  have h1 : Matrix.toEuclideanLin (M.transpose * M)
+      = Matrix.toEuclideanLin M.transpose ∘ₗ Matrix.toEuclideanLin M := Matrix.toLpLin_mul 2 2 2 _ _
+  have h2 : Matrix.toEuclideanLin (1 : Matrix (Fin n) (Fin n) ℝ) = LinearMap.id :=
+    Matrix.toLpLin_one 2
+  rw [← LinearMap.adjoint_inner_right, ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint,
+    Matrix.conjTranspose_eq_transpose_of_trivial, ← LinearMap.comp_apply, ← h1, hM, h2,
+    LinearMap.id_apply]
+
 end HarmonicMap

@@ -27,6 +27,8 @@ public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 
 For `m : ℕ` and `c > ((m + 1) / 2)²` there is a smooth compactly supported profile vanishing near
 `0` with `∫ r^(m+2) f'² < c ∫ r^m f²` (log substitution `r = eˣ`, dilated bump).
+The inequality itself, with the constant `((m + 1) / 2)²`, is `radialHardy_weighted_le`; it is not
+part of the port.
 -/
 
 open MeasureTheory Set Filter Function
@@ -148,6 +150,19 @@ private theorem integral_deriv_sq_comp_div (φ : ℝ → ℝ) {L : ℝ} (hLp : 0
 /-- The critical radial profile `r^(-a) g(log r)`, extended by `0` at `r ≤ 0`. -/
 private noncomputable def radialLogProfile (a : ℝ) (g : ℝ → ℝ) (r : ℝ) : ℝ :=
   if 0 < r then r ^ (-a) * g (Real.log r) else 0
+
+/-- The weighted radial Hardy inequality: `((m + 1) / 2)² ∫₀^∞ r^m f² ≤ ∫₀^∞ r^(m + 2) f'²` for a
+compactly supported `f` of class `C¹`. Immediate from the remainder identity above (this corollary
+is ours, not part of the port). -/
+theorem radialHardy_weighted_le {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f)
+    (m : ℕ) :
+    ((m + 1 : ℝ) / 2) ^ 2 * ∫ r in Ioi (0 : ℝ), r ^ m * f r ^ 2
+      ≤ ∫ r in Ioi (0 : ℝ), r ^ (m + 2) * deriv f r ^ 2 := by
+  have h1 := radialHardy_weighted_remainder hf hfc m
+  have h2 : 0 ≤ ∫ r in Ioi (0 : ℝ), r ^ m * (r * deriv f r + ((m + 1 : ℝ) / 2) * f r) ^ 2 :=
+    setIntegral_nonneg measurableSet_Ioi fun r hr =>
+      mul_nonneg (pow_nonneg (le_of_lt hr) m) (sq_nonneg _)
+  linarith
 
 private theorem radialLogProfile_eventuallyEq (a : ℝ) (g : ℝ → ℝ) {r : ℝ} (hr : 0 < r) :
     radialLogProfile a g =ᶠ[𝓝 r] fun x ↦ x ^ (-a) * g (Real.log x) := by
