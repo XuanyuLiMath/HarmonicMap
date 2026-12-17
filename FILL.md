@@ -194,10 +194,36 @@ each `decl`. Started 2026-12-14 from commit `a323a35` (Phase 1 complete, build g
   off L² by design. Open with the user: a LICENSE file. The repo has none; the copied code is Apache-2.0, which requires
   shipping the license text (and NOTICE entries) once the project is distributed.
 
+# Second headline: main_n5 — leaves of "Headline 2"
+
+Started 2026-12-16 from commit `96b6ffa` (blueprint complete, build green, 14 sorry = 14 leaves, no baseline sorry). Same dispatch
+policy and gates as above. Script: `.blueprint/fill.js` with the paths of this session; run `wf_15101313-cbd` (13 leaves, 5 file
+chains, one fill agent and one independent verifier per leaf, one correction, file audit at the end of each chain).
+
+| leaf | file | status | commit |
+|---|---|---|---|
+| laplacian-fun-smul | Calculus/Laplacian | proven | `03b717e` |
+| laplacian-norm | Calculus/Laplacian | proven | `03b717e` |
+| laplacian-fderiv-apply | Calculus/Laplacian | pending | |
+| contdiffon-gradnormsq | Calculus/Laplacian | pending | |
+| isharmonicmapon-homext-compl-zero | Calculus/Harmonic | proven | `f3647c0` |
+| conformalfield-smul | Calculus/ConformalField | proven | `9285a62` |
+| contdiffon-conformalfield | Calculus/ConformalField | proven | `9285a62` |
+| fderiv-conformalfield-apply-self | Calculus/ConformalField | proven | `9285a62` |
+| gradinner-homext-inner-right | Calculus/ConformalField | proven | `9285a62` |
+| gradinner-inner-smul-conformalfield | Calculus/ConformalField | pending | |
+| fderiv-homext-inner-mul-gradnormsq | Calculus/ConformalField | pending | |
+| shiftedjacobiform-add-smul | Link/JacobiBilin | proven | `b125034` |
+| inner-conformalfield-eq-zero | Link/Conformal | proven | `f5d4271` |
+| energy-le-of-pairing-d4 | Link/LowFour | proven | `047de04` |
+
+- 2026-12-17: run `wf_15101313-cbd` stopped by the orchestrator at the usage limit, after 21 agents; every leaf it finished passed its
+  independent verifier (9 of 9, first attempt). The two agents running at that moment had not written to the project files.
+
 ## RESUME POINTER
 
-Phase 2 complete. All genuine-math leaves substantively proven; cleanliness propagated to the headline; build clean;
-headline `#print axioms` clean: [propext, Classical.choice, Quot.sound]. Evidence scripts: `.blueprint/axiomsAll.lean`,
-`.blueprint/sigSweep.sh`, `.blueprint/filecheck.sh`. On this machine build with `LEAN_NUM_THREADS=2` (a default-parallel
-full rebuild ran out of commit memory). Next headline per CLAUDE.md: d = 4 (`pr:low`, k = 4).
-Open with the user: choose a license and add LICENSE/NOTICE before distributing the project.
+main_n4: Phase 2 complete. main_n5: 10 of 14 leaves proven and committed; 4 pending, all `sorry` on disk, tree clean:
+Calculus/Laplacian.lean: laplacian_fderiv_apply, contDiffOn_gradNormSq; Calculus/ConformalField.lean: gradInner_inner_smul_conformalField,
+fderiv_homExt_inner_mul_gradNormSq. Next: relaunch the fill workflow (`.blueprint/fill.js`, session paths adapted; hints are in the
+BLUEPRINT.md prose of each leaf) with ONLY these four leaves, not from cache. Then full `LEAN_NUM_THREADS=2 lake build` (not run
+since the fill began) and the final audit: sorry sweep, `#print axioms` of every node, sigSweep against `96b6ffa`, clean status.

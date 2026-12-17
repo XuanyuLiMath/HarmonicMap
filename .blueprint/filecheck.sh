@@ -8,7 +8,7 @@
 #  4. scratch compile with the lakefile options + `#print axioms` for every leaf of the file (from BLUEPRINT.md).
 F="$1"
 cd "$(dirname "$0")/.." || exit 2
-S="C:/Users/27621/AppData/Local/Temp/claude/s/815524904363/scratchpad/fill/check"
+S="${FILECHECK_DIR:-$(mktemp -d)}"
 mkdir -p "$S"
 headers() {
   tr -d '\r' | awk '
