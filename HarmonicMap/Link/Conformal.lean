@@ -33,7 +33,36 @@ theorem inner_conformalField_eq_zero (hu : IsSmoothLink d k u)
     (a : EuclideanSpace ℝ (Fin (d + 1))) {ξ : EuclideanSpace ℝ (Fin (d + 1))}
     (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
     ⟪u ξ, conformalField u a ξ⟫ = 0 := by
-  sorry
+  have hξnorm : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := fun h => by simp [h] at hξnorm
+  have hξmem : ξ ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) := by simpa using hξ0
+  -- `homExt u` is differentiable at `ξ` and unit-normed off the origin.
+  have hUdiff : DifferentiableAt ℝ (homExt u) ξ :=
+    (hu.contDiffOn.differentiableOn (by simp)).differentiableAt
+      (isOpen_compl_singleton.mem_nhds hξmem)
+  have hUnorm : ∀ x : EuclideanSpace ℝ (Fin (d + 1)), x ≠ 0 → ‖homExt u x‖ = 1 := by
+    intro x hx
+    have hmem : (‖x‖⁻¹ : ℝ) • x ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 := by
+      rw [mem_sphere_zero_iff_norm]; exact norm_smul_inv_norm (𝕜 := ℝ) hx
+    have hu1 := hu.mapsTo_sphere _ hmem
+    rw [mem_sphere_zero_iff_norm] at hu1
+    simpa only [homExt] using hu1
+  have hUξ : homExt u ξ = u ξ := by simp only [homExt, hξnorm, inv_one, one_smul]
+  -- `|homExt u|² = 1` near `ξ`, so differentiating kills the pairing of `homExt u` with its own
+  -- derivative in every direction; `Z_a ξ = D(homExt u)(ξ) a` and `homExt u ξ = u ξ` finish it.
+  have hNconst : (fun x => (⟪homExt u x, homExt u x⟫ : ℝ)) =ᶠ[nhds ξ] fun _ => (1 : ℝ) := by
+    filter_upwards [isOpen_compl_singleton.mem_nhds hξmem] with x hx
+    have hx0 : x ≠ 0 := by simpa using hx
+    rw [real_inner_self_eq_norm_sq, hUnorm x hx0]; norm_num
+  have hfd0 : fderiv ℝ (fun x => (⟪homExt u x, homExt u x⟫ : ℝ)) ξ a = 0 := by
+    rw [hNconst.fderiv_eq]; simp
+  have hortho : (⟪homExt u ξ, fderiv ℝ (homExt u) ξ a⟫ : ℝ) = 0 := by
+    have h := fderiv_inner_apply (𝕜 := ℝ) (f := homExt u) (g := homExt u) hUdiff hUdiff a
+    rw [hfd0, real_inner_comm (homExt u ξ) (fderiv ℝ (homExt u) ξ a)] at h
+    linarith
+  simp only [conformalField]
+  rw [← hUξ]
+  exact hortho
 
 /-- The fields `Z_a` are admissible link variations: smooth and perpendicular to `u`. -/
 theorem conformalField_isLinkVariation (hu : IsSmoothLink d k u)
