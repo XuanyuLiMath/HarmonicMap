@@ -48,7 +48,29 @@ theorem energy_gram_le (hu : IsSmoothLink d k u)
             ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))))
         * ∫ ξ, gradNormSq (homExt u) ξ * ⟪b, u ξ⟫ ^ 2
             ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  sorry
+  have hne : ∀ ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1,
+      (ξ : EuclideanSpace ℝ (Fin (d + 1))) ∈ ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun ξ => by simpa using ne_zero_of_mem_unit_sphere ξ
+  have hw : Continuous fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      gradNormSq (homExt u) ξ :=
+    (contDiffOn_gradNormSq hu.contDiffOn isOpen_compl_singleton).continuousOn.comp_continuous
+      continuous_subtype_val hne
+  have hc : Continuous fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 => u ξ :=
+    continuous_sphere_restrict hu.contDiffOn.continuousOn
+  have h := sphere_sq_integral_mul_mul_le hw
+    (continuous_subtype_val.inner (continuous_const (y := a)) : Continuous fun
+      ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+        ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫)
+    ((continuous_const (y := b)).inner hc) fun ξ => by
+      unfold gradNormSq
+      positivity
+  rw [← integral_gradNormSq_mul_inner_mul_inner hu hharm a b]
+  refine le_trans (le_of_eq ?_) h
+  congr 1
+  refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+  simp only
+  rw [real_inner_comm b (u ξ)]
+  ring
 
 end General
 
