@@ -194,7 +194,7 @@ theorem fiveSphereData_of_frames (hu : IsStableLink 5 5 u) (hc : 0 < 1 - ‖sphe
       (y := 6 * (∑ i, ‖quadraticMoment u (e 0) (b i)‖ ^ 2) / c) (σ := fun i => s i ^ 2 / c)
       (p := fun i => residualMass u (b i) / c) (g := fun i => residualExcess u (b i) / c)
       (κ := fun i => cubicMoment u (e 0) (e i) (b i)) hc (by positivity)
-      (by positivity) (fun i => by positivity)
+      (fun i => by positivity)
       (fun i => div_nonneg (residualMass_nonneg _) hc.le)
       (fun i => div_nonneg (residualExcess_nonneg hcd _) hc.le) ?_ ?_ ?_ (fun i => ?_)
       (fun i => ?_) ?_
