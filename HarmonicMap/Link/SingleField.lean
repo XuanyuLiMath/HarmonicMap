@@ -20,7 +20,34 @@ namespace HarmonicMap
 theorem normSq_rotation_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {b : F}
     (hb : ‖b‖ = 1) (m x : F) :
     ‖⟪m, x⟫ • b - ⟪b, x⟫ • m‖ ^ 2 ≤ (‖m‖ ^ 2 - ⟪b, m⟫ ^ 2) * ‖x‖ ^ 2 := by
-  sorry
+  have hbb : ⟪b, b⟫ = (1 : ℝ) := by rw [real_inner_self_eq_norm_sq, hb, one_pow]
+  -- Cauchy–Schwarz on the components of `m` and `x` orthogonal to `b`.
+  have e1 : ⟪m - ⟪b, m⟫ • b, x - ⟪b, x⟫ • b⟫ = ⟪m, x⟫ - ⟪b, m⟫ * ⟪b, x⟫ := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hbb]
+    rw [real_inner_comm b m]
+    ring
+  have e2 : ⟪m - ⟪b, m⟫ • b, m - ⟪b, m⟫ • b⟫ = ‖m‖ ^ 2 - ⟪b, m⟫ ^ 2 := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hbb]
+    rw [real_inner_self_eq_norm_sq m, real_inner_comm b m]
+    ring
+  have e3 : ⟪x - ⟪b, x⟫ • b, x - ⟪b, x⟫ • b⟫ = ‖x‖ ^ 2 - ⟪b, x⟫ ^ 2 := by
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hbb]
+    rw [real_inner_self_eq_norm_sq x, real_inner_comm b x]
+    ring
+  have key : (⟪m, x⟫ - ⟪b, m⟫ * ⟪b, x⟫) ^ 2
+      ≤ (‖m‖ ^ 2 - ⟪b, m⟫ ^ 2) * (‖x‖ ^ 2 - ⟪b, x⟫ ^ 2) := by
+    have cs := real_inner_mul_inner_self_le (m - ⟪b, m⟫ • b) (x - ⟪b, x⟫ • b)
+    rw [e1, e2, e3] at cs
+    nlinarith [cs]
+  -- Expand the left-hand norm via `⟨·, ·⟩` and combine with `key`.
+  have hExp : ‖⟪m, x⟫ • b - ⟪b, x⟫ • m‖ ^ 2
+      = ⟪m, x⟫ ^ 2 - 2 * ⟪m, x⟫ * ⟪b, x⟫ * ⟪b, m⟫ + ⟪b, x⟫ ^ 2 * ‖m‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq (⟪m, x⟫ • b - ⟪b, x⟫ • m)]
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, hbb]
+    rw [real_inner_self_eq_norm_sq m, real_inner_comm b m]
+    ring
+  rw [hExp]
+  nlinarith [key]
 
 /-- `|W_b|²` pointwise on the sphere, with `normSq_rotation_le` for the rotation `K_b u`. -/
 theorem normSq_linkTestField_le {d k : ℕ}
