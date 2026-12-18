@@ -19,12 +19,150 @@ open scoped ContDiff Laplacian RealInnerProductSpace
 
 namespace HarmonicMap
 
+/-- The linear form `ξ ↦ ⟪ξ, a⟫`, as a linear map from `Rⁿ` into `L²(S^d)`. -/
+private noncomputable def innerFormLpL (d : ℕ) :
+    EuclideanSpace ℝ (Fin (d + 1)) →ₗ[ℝ]
+      Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) where
+  toFun a := ((memLp_top_inner_sphere d a).mono_exponent le_top).toLp _
+  map_add' a b := by
+    refine Lp.ext ?_
+    filter_upwards [((memLp_top_inner_sphere d (a + b)).mono_exponent le_top).coeFn_toLp,
+      Lp.coeFn_add (((memLp_top_inner_sphere d a).mono_exponent le_top).toLp _)
+        (((memLp_top_inner_sphere d b).mono_exponent le_top).toLp _),
+      ((memLp_top_inner_sphere d a).mono_exponent le_top).coeFn_toLp,
+      ((memLp_top_inner_sphere d b).mono_exponent le_top).coeFn_toLp] with ξ h0 h1 h2 h3
+    rw [h0, h1, Pi.add_apply, h2, h3, inner_add_right]
+  map_smul' c a := by
+    refine Lp.ext ?_
+    filter_upwards [((memLp_top_inner_sphere d (c • a)).mono_exponent le_top).coeFn_toLp,
+      Lp.coeFn_smul c (((memLp_top_inner_sphere d a).mono_exponent le_top).toLp _),
+      ((memLp_top_inner_sphere d a).mono_exponent le_top).coeFn_toLp] with ξ h0 h1 h2
+    rw [h0, RingHom.id_apply, h1, Pi.smul_apply, h2, smul_eq_mul, real_inner_smul_right]
+
+private theorem coeFn_innerFormLpL (d : ℕ) (a : EuclideanSpace ℝ (Fin (d + 1))) :
+    ⇑(innerFormLpL d a) =ᵐ[sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))]
+      fun ξ => ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫ :=
+  ((memLp_top_inner_sphere d a).mono_exponent le_top).coeFn_toLp
+
+/-- A finite orthonormal family is an orthonormal basis of (any submodule equal to) its span.
+Stated abstractly so the concrete `L²` structure is not unfolded at the use site. -/
+private theorem exists_orthonormalBasis_range {𝓗 : Type*} [NormedAddCommGroup 𝓗]
+    [InnerProductSpace ℝ 𝓗] {ι : Type*} [Fintype ι] (w : ι → 𝓗)
+    (hw : Orthonormal ℝ w) (K : Submodule ℝ 𝓗)
+    (hK : Submodule.span ℝ (Set.range w) = K) :
+    ∃ b : OrthonormalBasis ↥(Finset.univ : Finset ι) ℝ K,
+      ∀ i : ↥(Finset.univ : Finset ι), (b i : 𝓗) = w ↑i := by
+  classical
+  have himg : Submodule.span ℝ (↑(Finset.univ.image w) : Set 𝓗) = K := by
+    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hK]
+  refine ⟨(OrthonormalBasis.span hw Finset.univ).map (LinearIsometryEquiv.ofEq _ _ himg),
+    fun i => ?_⟩
+  simp only [OrthonormalBasis.map_apply, LinearIsometryEquiv.coe_ofEq_apply,
+    OrthonormalBasis.span_apply]
+
+/-- Pythagoras for the orthogonal projection onto a finite-dimensional subspace spanned by a finite
+orthonormal family `w`: the squared projection norm is the sum of the squared inner products with
+the family. Stated abstractly to keep the heavy subspace opaque at the use site. -/
+private theorem norm_sq_proj_eq_sum_of_span {𝓗 : Type*} [NormedAddCommGroup 𝓗]
+    [InnerProductSpace ℝ 𝓗] {ι : Type*} [Fintype ι] (w : ι → 𝓗)
+    (hw : Orthonormal ℝ w) (K : Submodule ℝ 𝓗) [K.HasOrthogonalProjection]
+    (hK : Submodule.span ℝ (Set.range w) = K) (φ : 𝓗) :
+    ‖K.orthogonalProjectionOnto φ‖ ^ 2 = ∑ i, ⟪w i, φ⟫ ^ 2 := by
+  obtain ⟨b, hb⟩ := exists_orthonormalBasis_range w hw K hK
+  rw [← OrthonormalBasis.sum_sq_inner_right b (K.orthogonalProjectionOnto φ),
+    ← Finset.sum_coe_sort (Finset.univ : Finset ι) fun i => ⟪w i, φ⟫ ^ 2]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Submodule.inner_orthogonalProjectionOnto_eq_of_mem_left, hb i]
+
 /-- `‖Π₁ f‖² = (d + 1) |∫ f ξ|²`: the degree-one projection on `L²(S^d)`. -/
 theorem norm_sq_proj_one {d : ℕ} (φ : Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) :
     ‖(sphericalHarmonic d 1).orthogonalProjectionOnto φ‖ ^ 2
       = ((d : ℝ) + 1) * ‖∫ ξ, φ ξ • (ξ : EuclideanSpace ℝ (Fin (d + 1)))
           ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))‖ ^ 2 := by
-  sorry
+  classical
+  have hdpos : (0 : ℝ) < (d : ℝ) + 1 := by positivity
+  -- The orthonormal family `v i` = class of `ξ ↦ √(d+1) ⟪ξ, eᵢ⟫`.
+  set a : Fin (d + 1) → EuclideanSpace ℝ (Fin (d + 1)) :=
+    fun i => Real.sqrt ((d : ℝ) + 1) • EuclideanSpace.single i 1 with ha
+  let v : Fin (d + 1) → Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+    fun i => innerFormLpL d (a i)
+  have hv : v = fun i => innerFormLpL d (a i) := rfl
+  -- Orthonormality of `v`, from the second sphere moment.
+  have hortho : Orthonormal ℝ v := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    have hvv : (⟪v i, v j⟫ : ℝ) = ⟪a i, a j⟫ / ((d : ℝ) + 1) := by
+      simp only [hv]
+      rw [inner_eq_integral_of_aeeq _ _ (coeFn_innerFormLpL d (a i)) (coeFn_innerFormLpL d (a j)),
+        sphere_inner_moment d (a i) (a j)]
+    have haij : (⟪a i, a j⟫ : ℝ) = ((d : ℝ) + 1) * (if i = j then 1 else 0) := by
+      simp only [ha]
+      rw [real_inner_smul_left, real_inner_smul_right,
+        orthonormal_iff_ite.mp EuclideanSpace.orthonormal_single i j, ← mul_assoc,
+        Real.mul_self_sqrt hdpos.le]
+    rw [hvv, haij, mul_comm ((d : ℝ) + 1), mul_div_assoc, div_self hdpos.ne', mul_one]
+  -- `v` spans the degree-one harmonics.
+  have hspanE : Submodule.span ℝ (Set.range a) = ⊤ := by
+    refine top_unique ?_
+    rw [← (EuclideanSpace.basisFun (Fin (d + 1)) ℝ).toBasis.span_eq, Submodule.span_le]
+    rintro x ⟨i, rfl⟩
+    simp only [OrthonormalBasis.coe_toBasis, EuclideanSpace.basisFun_apply, SetLike.mem_coe]
+    have hx : (EuclideanSpace.single i 1 : EuclideanSpace ℝ (Fin (d + 1)))
+        = (Real.sqrt ((d : ℝ) + 1))⁻¹ • a i := by
+      simp only [ha, smul_smul, inv_mul_cancel₀ (Real.sqrt_ne_zero'.mpr hdpos), one_smul]
+    rw [hx]
+    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  have hspan : Submodule.span ℝ (Set.range v) = sphericalHarmonic d 1 := by
+    apply le_antisymm
+    · rw [Submodule.span_le]
+      rintro x ⟨i, rfl⟩
+      rw [SetLike.mem_coe, sphericalHarmonic_one_eq]
+      simp only [hv]
+      exact Submodule.subset_span ⟨a i, coeFn_innerFormLpL d (a i)⟩
+    · rw [sphericalHarmonic_one_eq, Submodule.span_le]
+      rintro φ' ⟨b, hb⟩
+      have hφL : φ' = innerFormLpL d b := Lp.ext (hb.trans (coeFn_innerFormLpL d b).symm)
+      rw [SetLike.mem_coe, hφL]
+      have hmap := Submodule.mem_map_of_mem (f := innerFormLpL d)
+        (show b ∈ Submodule.span ℝ (Set.range a) by rw [hspanE]; exact Submodule.mem_top)
+      rw [Submodule.map_span] at hmap
+      have hsub : (⇑(innerFormLpL d) '' Set.range a) ⊆ Set.range v := by
+        rintro y ⟨z, ⟨k, rfl⟩, rfl⟩
+        exact ⟨k, by simp only [hv]⟩
+      exact Submodule.span_mono hsub hmap
+  -- The projection norm is the sum of squared first moments.
+  rw [norm_sq_proj_eq_sum_of_span v hortho (sphericalHarmonic d 1) hspan φ]
+  -- Integrability of `ξ ↦ φ ξ • ξ`.
+  have hint : Integrable (fun ξ : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 =>
+      φ ξ • (ξ : EuclideanSpace ℝ (Fin (d + 1))))
+      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
+    have hφint : Integrable (⇑φ) (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) :=
+      (Lp.memLp φ).integrable (by norm_num)
+    refine Integrable.mono' hφint.norm
+      ((Lp.aestronglyMeasurable φ).smul continuous_subtype_val.aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun ξ => ?_)
+    rw [norm_smul, mem_sphere_zero_iff_norm.mp ξ.2, mul_one]
+  -- Each first moment is `√(d+1)` times a coordinate of `∫ φ ξ • ξ`.
+  have hterm : ∀ i : Fin (d + 1), (⟪v i, φ⟫ : ℝ)
+      = Real.sqrt ((d : ℝ) + 1)
+          * (∫ ξ, φ ξ • (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+              ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))) i := by
+    intro i
+    simp only [hv]
+    rw [show (⟪innerFormLpL d (a i), φ⟫ : ℝ) = ⟪a i, ∫ ξ,
+        φ ξ • (ξ : EuclideanSpace ℝ (Fin (d + 1)))
+          ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))⟫ from ?_]
+    · simp only [ha, real_inner_smul_left, EuclideanSpace.inner_single_left, map_one, one_mul]
+    · rw [inner_eq_integral_of_aeeq _ _ (coeFn_innerFormLpL d (a i))
+        (Filter.EventuallyEq.refl _ _), ← integral_inner hint (a i)]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      simp only [real_inner_smul_right]
+      rw [real_inner_comm (a i)]
+      ring
+  simp_rw [hterm]
+  rw [EuclideanSpace.norm_sq_eq, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [mul_pow, Real.sq_sqrt hdpos.le, Real.norm_eq_abs, sq_abs]
 
 section Aux
 
@@ -143,7 +281,62 @@ theorem weighted_tail_le (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
           - harmonicComponentSq 5 5 g)
       ≤ (∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))))
         - 12 * ∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))) := by
-  sorry
+  classical
+  -- `L²` Parseval: the component energies sum to `∫ g²` (rewriting `‖g‖²` to `g²`).
+  have hC : HasSum (fun j => harmonicComponentSq 5 j g)
+      (∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6)))) := by
+    have h := sphere_l2_parseval 5 g hg
+    rw [show (∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (5 + 1)))))
+        = ∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin (5 + 1)))) from
+      integral_congr_ae (Filter.Eventually.of_forall fun ξ => by
+        simp only [Real.norm_eq_abs, sq_abs])] at h
+    exact h
+  -- Dirichlet Parseval: `∑_j λ_j C_j = ∫ |∇g|²` with `λ_j = j (j + 4)` on `S⁵`.
+  have hGsum : HasSum (fun j => sphericalEigenvalue 5 j * harmonicComponentSq 5 j g)
+      (∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6)))) :=
+    sphere_dirichlet_parseval 5 g hg
+  -- The degree-zero and degree-one energies vanish (mean zero and vanishing first moments).
+  have hc0 : harmonicComponentSq 5 0 g = 0 := harmonicComponentSq_zero_eq_zero 5 g hg h0
+  have hc1 : harmonicComponentSq 5 1 g = 0 := harmonicComponentSq_one_eq_zero 5 g hg h1
+  -- The correction capping each eigenvalue at `60`; it is supported on the degrees `< 6`.
+  have hcorr : HasSum (fun j => if j < 6 then
+        (sphericalEigenvalue 5 j - 60) * harmonicComponentSq 5 j g else 0)
+      (∑ j ∈ Finset.range 6, if j < 6 then
+        (sphericalEigenvalue 5 j - 60) * harmonicComponentSq 5 j g else 0) := by
+    apply hasSum_sum_of_ne_finset_zero
+    intro j hj
+    rw [Finset.mem_range] at hj
+    exact ite_eq_right hj
+  -- `HasSum` for the capped Dirichlet form (left side) and for the true defect `∑ (λ_j − 12) C_j`.
+  have hsumL := (hC.mul_left 48).add hcorr
+  have hD := hGsum.sub (hC.mul_left 12)
+  -- Termwise the capped form is at most the true defect: `48 ≤ λ_j − 12` for `j ≥ 6`.
+  have hcompare : ∀ j, 48 * harmonicComponentSq 5 j g
+        + (if j < 6 then (sphericalEigenvalue 5 j - 60) * harmonicComponentSq 5 j g else 0)
+      ≤ sphericalEigenvalue 5 j * harmonicComponentSq 5 j g
+        - 12 * harmonicComponentSq 5 j g := by
+    intro j
+    by_cases hjlt : j < 6
+    · rw [ite_eq_left hjlt]
+      exact le_of_eq (by ring)
+    · rw [ite_eq_right hjlt]
+      have hjR : (6 : ℝ) ≤ (j : ℝ) := by exact_mod_cast Nat.not_lt.mp hjlt
+      have hev : (60 : ℝ) ≤ sphericalEigenvalue 5 j := by
+        unfold sphericalEigenvalue
+        push_cast
+        nlinarith [hjR, mul_nonneg (by linarith : (0 : ℝ) ≤ (j : ℝ) - 6)
+          (by linarith : (0 : ℝ) ≤ (j : ℝ) + 10)]
+      nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ sphericalEigenvalue 5 j - 60)
+        (harmonicComponentSq_nonneg 5 j g)]
+  -- Compare the two sums, then resolve the `if` and evaluate the small eigenvalues.
+  have h_result := hasSum_le hcompare hsumL hD
+  rw [show (∑ j ∈ Finset.range 6, if j < 6 then
+        (sphericalEigenvalue 5 j - 60) * harmonicComponentSq 5 j g else 0)
+      = ∑ j ∈ Finset.range 6, (sphericalEigenvalue 5 j - 60) * harmonicComponentSq 5 j g from
+    Finset.sum_congr rfl fun j hj => ite_eq_left (Finset.mem_range.mp hj)] at h_result
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero] at h_result
+  norm_num [sphericalEigenvalue, hc0, hc1] at h_result
+  linarith [h_result]
 
 /-- The cubic harmonics cost `λ₃ - λ₂ = 9` and have mass at most `∫ g²` (`main.tex` lines 629 and
 647–648). -/
@@ -155,7 +348,27 @@ theorem cubicComponent_le (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
         ≤ (∫ ξ, gradNormSq (homExt g) ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))))
           - 12 * ∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))) ∧
       harmonicComponentSq 5 3 g ≤ ∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))) := by
-  sorry
+  -- `L²` Parseval: the component energies sum to the total mass `∫ g²`.
+  have hC : HasSum (fun j => harmonicComponentSq 5 j g)
+      (∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6)))) := by
+    have heq : (∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))))
+        = ∫ ξ, ‖g ξ‖ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))) :=
+      integral_congr_ae (Filter.Eventually.of_forall fun ξ => by
+        simp only [Real.norm_eq_abs, sq_abs])
+    rw [heq]
+    exact sphere_l2_parseval 5 g hg
+  have hnn : ∀ j, 0 ≤ harmonicComponentSq 5 j g := fun j => harmonicComponentSq_nonneg 5 j g
+  have htail := weighted_tail_le hg h0 h1
+  -- The degrees `0`–`5` energies together are at most `∫ g²` (the remaining tail is nonnegative).
+  have hpart : ∑ j ∈ Finset.range 6, harmonicComponentSq 5 j g
+      ≤ ∫ ξ, g ξ ^ 2 ∂(sphereMeasure (EuclideanSpace ℝ (Fin 6))) :=
+    sum_le_hasSum (Finset.range 6) (fun j _ => hnn j) hC
+  have hc0 : harmonicComponentSq 5 0 g = 0 := harmonicComponentSq_zero_eq_zero 5 g hg h0
+  have hc1 : harmonicComponentSq 5 1 g = 0 := harmonicComponentSq_one_eq_zero 5 g hg h1
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, hc0, hc1] at hpart
+  refine ⟨?_, le_hasSum hC 3 (fun j _ => hnn j)⟩
+  -- Drop the nonnegative degrees `4`, `5` and tail terms from `weighted_tail_le`.
+  linarith [htail, hnn 4, hnn 5, hpart]
 
 /-- **The quadratic moment** (`main.tex` lines 614–634): for `g` without harmonics of degree zero
 and one,
