@@ -255,7 +255,35 @@ The ladder file was split first (`ce957b4`) so that its leaves form three short 
 | Link/SingleField | normSq_rotation_le |
 | LinearAlgebra/SingularFrames | exists_singular_frames |
 
+
+
+Commits of this run:
+- `b6d4268` Prove the basic properties of multiplication by a coordinate on L2 of the sphere (HarmonicMap/Sphere/SphereMul.lean)
+- `700da10` Prove that spherical harmonics are restrictions of harmonic polynomials and the splitting of x P (HarmonicMap/Sphere/HarmonicPoly.lean)
+- `c3bcc16` Prove the sum of the conformal energies and the weighted Cauchy-Schwarz inequality (HarmonicMap/Link/FiveGram.lean)
+- `00567bc` Prove the operator-norm bound for the rotation K_b, completing eq:single (HarmonicMap/Link/SingleField.lean)
+- `52dcf93` Prove the energy formula for a coordinate times a function on the sphere (HarmonicMap/Sphere/EnergyProduct.lean)
+- `44a6b47` Prove the identities for the components of the higher harmonics of a link (HarmonicMap/Link/Residual.lean)
+- `db77ce5` Prove the singular value decomposition with ordered entries (HarmonicMap/LinearAlgebra/SingularFrames.lean)
+- `fe7dbda` Prove the degree-one projection formula and the Parseval tail bounds on the five-sphere (HarmonicMap/Sphere/QuadraticMoment.lean)
+- Link/LinkMoment (integral_inner_conformalField_smul, abs_mean_coupling_le, mixed_coupling_eq, moment_of_raw) and Link/FiveSphere: committed after the final audit.
+
+Run `wf_e66bb828-c97` (57 agents, about 1 h 55 min): 21 PROVEN and 2 TRANSIT (abs_mean_coupling_le, mixed_coupling_eq: complete proofs that
+cited a lemma of Link/Residual proved in the same run; clean after the rebuild), every one on the first attempt with an independent
+verifier PASS; no continuation, no revert. The fill agent of `moment_of_raw` was stopped by the provider's content filter and returned
+nothing (the verifier saw the target unchanged). The orchestrator had already proved it in scratch (a real-number inequality: Cauchy–Schwarz
+for the last five components, 48² / 1152 = 2 and 48² · 6 · 7/1920 = 252/5); the hypothesis `0 ≤ y` turned out to be unused and was dropped
+(one caller in Link/FiveSphere updated). Independent lean-refuter check afterwards: PASS (statement change only the dropped
+hypothesis, caller consistent, axioms clean, main_n6 clean).
+Advisories: Sphere/HarmonicPoly carries private copies of the polynomial-Laplacian lemmas of Sphere/Parseval (could be made shared);
+Link/Residual has a private basis-general copy of `gradNormSq_homExt_eq_sum_inner`.
+
+Final audit (Stage 3), after the last Lean edit: rebuild of every project module from scratch EXIT 0 (6420 jobs), 0 errors, 0 warnings;
+sorry sweep 0 matches; no native_decide / axiom / implemented_by / admit; `.blueprint/axiomsAll.lean` (all three headlines and 331
+declarations): only `[propext, Classical.choice, Quot.sound]`, `FiveBox.clear_root` only `[propext]`; statements unchanged except
+`moment_of_raw` (hypothesis dropped) and the moved ladder lemmas (`ce957b4`).
+
 ## RESUME POINTER
 
-main_n6 fill running (see the Headline 3 section). After it: Stage 3 audit (build, sorry sweep, axioms of main_n6 and every node,
-`sigSweep.sh ce957b4`).
+main_n4, main_n5 and main_n6 are proved: `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Next headline per
+CLAUDE.md: d = 6, k ≥ 7 (`pr:high`). Open with the user: a LICENSE file (copied Apache-2.0 code from the n = 4 work).

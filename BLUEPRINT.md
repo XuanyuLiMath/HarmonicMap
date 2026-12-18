@@ -1274,6 +1274,10 @@ box check with kernel-checked arithmetic, no native_decide). Reuse the existing 
 **Headline:** `decl: HarmonicMap/Statement.lean:HarmonicMap.main_n6` (frozen; so is `HarmonicMap/Statement.lean:HarmonicMap.link_classification_d5`,
 both approved 2026-12-17). **Started:** 2026-12-17, branch `n5-statements`, same pin, conventions as pinned above.
 
+**Phase 2 complete:** 2026-12-17. All 24 leaves proven (run `wf_e66bb828-c97`, 23 by fill agents with independent verifiers, `moment_of_raw` by the
+orchestrator; see FILL.md). No `sorry` in `HarmonicMap/`; `#print axioms` of `main_n6` and of every node: `[propext, Classical.choice, Quot.sound]`
+(`FiveBox.clear_root`: `[propext]`).
+
 **Phase 1 complete:** 2026-12-17. 168 new nodes, of which 24 are leaves (the 24 `sorry`s on disk); everything else is proved from them. The node
 list, children and parents are generated from the compiled proofs (`.blueprint/edges.lean`, `.blueprint/mkTree.awk`), the prose from the docstrings.
 Nodes of the first two trees are reused as children. The 109 kernel pieces `clear_part1 … clear_part109` are not listed (they are children of `fivebox-clear-root`).
@@ -1331,8 +1335,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### exists-singular-frames
 - decl: HarmonicMap/LinearAlgebra/SingularFrames.lean:HarmonicMap.exists_singular_frames
-- prose: LEAF. Singular value decomposition with ordered entries: `A e_i = s_i b_i` and `Aᵗ b_i = s_i e_i` for orthonormal bases `e`, `b` and `0 ≤ s_0 ≤ s_1 ≤ ⋯`.
-- status: leaf · parents: [energy-le-five-c-d5]
+- prose: LEAF (proved 2026-12-17). Singular value decomposition with ordered entries: `A e_i = s_i b_i` and `Aᵗ b_i = s_i e_i` for orthonormal bases `e`, `b` and `0 ≤ s_0 ≤ s_1 ≤ ⋯`.
+- status: proven · parents: [energy-le-five-c-d5]
 - audit: ac YES (2026-12-17 r1)
 
 ### fivespheredata-of-frames
@@ -1409,8 +1413,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### integral-inner-sub-average-sq
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.integral_inner_sub_average_sq
-- prose: LEAF. The component `b · (u - ū)` splits into `b · A ξ` and `b · w`: `∫ (b · (u - ū))² = |Aᵗ b|² / (d + 1) + ∫ (b · w)²`.
-- status: leaf · parents: [fivespheredata-of-frames]
+- prose: LEAF (proved 2026-12-17). The component `b · (u - ū)` splits into `b · A ξ` and `b · w`: `∫ (b · (u - ū))² = |Aᵗ b|² / (d + 1) + ∫ (b · w)²`.
+- status: proven · parents: [fivespheredata-of-frames]
 - audit: ac YES (2026-12-17 r1)
 
 ### jacobi-gram-le-d5
@@ -1423,14 +1427,14 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### moment-of-raw
 - decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.moment_of_raw
-- prose: LEAF. The normalization in `eq:momentfive` (`main.tex` lines 636–660): real numbers only. The Cauchy–Schwarz inequality for the last five components and `2304 / 128 = 18`, `2304 · 7 / 1920 · 6 = 252 / 5` turn `raw_moment_le`, divided by `c`, into `eq:momentfive`.
-- status: leaf · parents: [fivespheredata-of-frames]
+- prose: LEAF (proved 2026-12-17). The normalization in `eq:momentfive` (`main.tex` lines 636–660): real numbers only. The Cauchy–Schwarz inequality for the last five components and `2304 / 128 = 18`, `2304 · 7 / 1920 · 6 = 252 / 5` turn `raw_moment_le`, divided by `c`, into `eq:momentfive`.
+- status: proven · parents: [fivespheredata-of-frames]
 - audit: ac YES (2026-12-17 r1)
 
 ### perp-mass-ge
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.perp_mass_ge
-- prose: LEAF. The mass in the hyperplane `⊥ m` (`main.tex` lines 743–746): the degree-one part of the projection of the link to `m^⊥` has at most the mass of the projection, `|m|² ∫ |A ξ|² - |Aᵗ m|² / (d + 1) ≤ |m|² - ∫ ⟨m, u⟩²`.
-- status: leaf · parents: [fivespheredata-of-frames]
+- prose: LEAF (proved 2026-12-17). The mass in the hyperplane `⊥ m` (`main.tex` lines 743–746): the degree-one part of the projection of the link to `m^⊥` has at most the mass of the projection, `|m|² ∫ |A ξ|² - |Aᵗ m|² / (d + 1) ≤ |m|² - ∫ ⟨m, u⟩²`.
+- status: proven · parents: [fivespheredata-of-frames]
 - audit: ac YES (2026-12-17 r1)
 
 ### raw-moment-le
@@ -1465,8 +1469,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### sum-integral-normsq-conformalfield
 - decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.sum_integral_normSq_conformalField
-- prose: LEAF. The first identity of `eq:totals` (`main.tex` line 472): `∑ ∫ |Z_{e_i}|² = E` over an orthonormal source basis.
-- status: leaf · parents: [fivespheredata-of-frames]
+- prose: LEAF (proved 2026-12-17). The first identity of `eq:totals` (`main.tex` line 472): `∑ ∫ |Z_{e_i}|² = E` over an orthonormal source basis.
+- status: proven · parents: [fivespheredata-of-frames]
 - audit: ac YES (2026-12-17 r1)
 
 ### sum-normsq-quadraticmoment-le
@@ -1479,14 +1483,14 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### sum-residualexcess
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.sum_residualExcess
-- prose: LEAF. `∑ f_i = f` (`main.tex` lines 453 and 459): the excess of `w` over an orthonormal target basis is `E - d s - 2 (d + 1) ∫ |w|²`, where `s = ∫ |A ξ|²`.
-- status: leaf · parents: [fivespheredata-of-frames]
+- prose: LEAF (proved 2026-12-17). `∑ f_i = f` (`main.tex` lines 453 and 459): the excess of `w` over an orthonormal target basis is `E - d s - 2 (d + 1) ∫ |w|²`, where `s = ∫ |A ξ|²`.
+- status: proven · parents: [fivespheredata-of-frames]
 - audit: ac YES (2026-12-17 r1)
 
 ### sum-residualmass
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.sum_residualMass
-- prose: LEAF. `∑ ρ_i = ρ`: the mass of `w` over an orthonormal target basis.
-- status: leaf · parents: [fivespheredata-of-frames, integral-sq-mul-normsq-linkresidual-le]
+- prose: LEAF (proved 2026-12-17). `∑ ρ_i = ρ`: the mass of `w` over an orthonormal target basis.
+- status: proven · parents: [fivespheredata-of-frames, integral-sq-mul-normsq-linkresidual-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### clear-of-halves
@@ -1579,20 +1583,20 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### contdiffon-homext-inner-linkresidual
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.contDiffOn_homExt_inner_linkResidual
-- prose: LEAF. The components of `w` are smooth.
-- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
+- prose: LEAF (proved 2026-12-17). The components of `w` are smooth.
+- status: proven · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### cubiccomponent-le
 - decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.cubicComponent_le
-- prose: LEAF. The cubic harmonics cost `λ₃ - λ₂ = 9` and have mass at most `∫ g²` (`main.tex` lines 629 and 647–648).
-- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal]
+- prose: LEAF (proved 2026-12-17). The cubic harmonics cost `λ₃ - λ₂ = 9` and have mass at most `∫ g²` (`main.tex` lines 629 and 647–648).
+- status: proven · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal]
 - audit: ac YES (2026-12-17 r1)
 
 ### inner-linkresidual-moments
 - decl: HarmonicMap/Link/Residual.lean:HarmonicMap.inner_linkResidual_moments
-- prose: LEAF. The components of `w` have no harmonics of degree zero and one.
-- status: leaf · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
+- prose: LEAF (proved 2026-12-17). The components of `w` have no harmonics of degree zero and one.
+- status: proven · parents: [cubicmoment-self-sq-le, cubicmoment-sq-le-of-orthogonal, residualexcess-nonneg, integral-sq-mul-normsq-linkresidual-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-cubic-moment-sq-le
@@ -1613,8 +1617,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### sphere-sq-integral-mul-mul-le
 - decl: HarmonicMap/Link/FiveGram.lean:HarmonicMap.sphere_sq_integral_mul_mul_le
-- prose: LEAF. Weighted Cauchy–Schwarz on the sphere for two functions.
-- status: leaf · parents: [energy-gram-le]
+- prose: LEAF (proved 2026-12-17). Weighted Cauchy–Schwarz on the sphere for two functions.
+- status: proven · parents: [energy-gram-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### firstharmonic-inner
@@ -1649,8 +1653,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### abs-mean-coupling-le
 - decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.abs_mean_coupling_le
-- prose: LEAF. Only the degree-two part couples with the mean (`main.tex` lines 614–615): `|∫ x² m · w| ≤ |m| (∑ |∫ x (b_i · w) ξ|²)^{1/2}` for a unit vector `e`.
-- status: leaf · parents: [raw-moment-le]
+- prose: LEAF (proved 2026-12-17). Only the degree-two part couples with the mean (`main.tex` lines 614–615): `|∫ x² m · w| ≤ |m| (∑ |∫ x (b_i · w) ξ|²)^{1/2}` for a unit vector `e`.
+- status: proven · parents: [raw-moment-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### integral-sq-mul-normsq-linkresidual-le
@@ -1663,8 +1667,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### mixed-coupling-eq
 - decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.mixed_coupling_eq
-- prose: LEAF. The mixed term in diagonal frames (`main.tex` lines 636–646): if `Aᵗ b_i = s_i a_i`, then `∫ x² v · w = ∑ s_i ∫ x² ⟨ξ, a_i⟩ (b_i · w)`.
-- status: leaf · parents: [raw-moment-le]
+- prose: LEAF (proved 2026-12-17). The mixed term in diagonal frames (`main.tex` lines 636–646): if `Aᵗ b_i = s_i a_i`, then `∫ x² v · w = ∑ s_i ∫ x² ⟨ξ, a_i⟩ (b_i · w)`.
+- status: proven · parents: [raw-moment-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### moment-master-identity
@@ -1685,8 +1689,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### integral-inner-conformalfield-smul
 - decl: HarmonicMap/Link/LinkMoment.lean:HarmonicMap.integral_inner_conformalField_smul
-- prose: LEAF. The first moments of a conformal derivative (`Π₁ Z_1 = 6 Π₁(x Π₂ p)`, `main.tex` line 599): `∫ ⟨b, Z_e⟩ ξ = (d + 1) ∫ x (b · w) ξ`.
-- status: leaf · parents: [sum-normsq-quadraticmoment-le]
+- prose: LEAF (proved 2026-12-17). The first moments of a conformal derivative (`Π₁ Z_1 = 6 Π₁(x Π₂ p)`, `main.tex` line 599): `∫ ⟨b, Z_e⟩ ξ = (d + 1) ∫ x (b · w) ξ`.
+- status: proven · parents: [sum-normsq-quadraticmoment-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-bessel-one
@@ -1791,14 +1795,14 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### coefn-spheremul
 - decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.coeFn_sphereMul
-- prose: LEAF. `sphereMul` multiplies by `⟨ξ, e⟩`.
-- status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp]
+- prose: LEAF (proved 2026-12-17). `sphereMul` multiplies by `⟨ξ, e⟩`.
+- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp]
 - audit: ac YES (2026-12-17 r1)
 
 ### exists-harmonicpoly-of-mem
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_harmonicPoly_of_mem
-- prose: LEAF. A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial.
-- status: leaf · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero]
+- prose: LEAF (proved 2026-12-17). A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial.
+- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-quadratic-moment-le
@@ -1839,8 +1843,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### norm-sq-proj-one
 - decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.norm_sq_proj_one
-- prose: LEAF. `‖Π₁ f‖² = (d + 1) |∫ f ξ|²`: the degree-one projection on `L²(S^d)`.
-- status: leaf · parents: [sphere-bessel-one, exists-class-with-moments]
+- prose: LEAF (proved 2026-12-17). `‖Π₁ f‖² = (d + 1) |∫ f ξ|²`: the degree-one projection on `L²(S^d)`.
+- status: proven · parents: [sphere-bessel-one, exists-class-with-moments]
 - audit: ac YES (2026-12-17 r1)
 
 ### fivespheredata-eta-axis-box
@@ -1985,8 +1989,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### norm-spheremul-le
 - decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.norm_sphereMul_le
-- prose: LEAF. `sphereMul` is a contraction for a unit vector.
-- status: leaf · parents: [sphere-harmonicladder]
+- prose: LEAF (proved 2026-12-17). `sphereMul` is a contraction for a unit vector.
+- status: proven · parents: [sphere-harmonicladder]
 - audit: ac YES (2026-12-17 r1)
 
 ### spheremul-mem-of-succ
@@ -1999,8 +2003,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### spheremul-mem-of-zero
 - decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.sphereMul_mem_of_zero
-- prose: LEAF. Degree zero of the ladder: `x · const` is a linear form and `(d + 1) ∫ x² = 1`.
-- status: leaf · parents: [sphere-harmonicladder]
+- prose: LEAF (proved 2026-12-17). Degree zero of the ladder: `x · const` is a linear form and `(d + 1) ∫ x² = 1`.
+- status: proven · parents: [sphere-harmonicladder]
 - audit: ac YES (2026-12-17 r1)
 
 ### spheremul-symm
@@ -2057,20 +2061,20 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### weighted-tail-le
 - decl: HarmonicMap/Sphere/QuadraticMoment.lean:HarmonicMap.weighted_tail_le
-- prose: LEAF. The weighted tail of the Parseval series of `∫ |∇g|² - 12 ∫ g²`: the eigenvalues of `S⁵` are `12, 21, 32, 45, 60, …` in degrees `2, 3, 4, 5, 6, …` (`main.tex` lines 616 and 629–630).
-- status: leaf · parents: [sphere-quadratic-moment-le]
+- prose: LEAF (proved 2026-12-17). The weighted tail of the Parseval series of `∫ |∇g|² - 12 ∫ g²`: the eigenvalues of `S⁵` are `12, 21, 32, 45, 60, …` in degrees `2, 3, 4, 5, 6, …` (`main.tex` lines 616 and 629–630).
+- status: proven · parents: [sphere-quadratic-moment-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### exists-mem-of-harmonicpoly
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_mem_of_harmonicPoly
-- prose: LEAF. The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of `sphericalHarmonic d j`.
-- status: leaf · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ]
+- prose: LEAF (proved 2026-12-17). The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of `sphericalHarmonic d j`.
+- status: proven · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ]
 - audit: ac YES (2026-12-17 r1)
 
 ### normsq-rotation-le
 - decl: HarmonicMap/Link/SingleField.lean:HarmonicMap.normSq_rotation_le
-- prose: LEAF. `|K_b x|² ≤ (|m|² - ⟨b, m⟩²) |x|²` for `K_b = b mᵗ - m bᵗ` and a unit vector `b` (`main.tex` lines 384–385, the operator norm).
-- status: leaf · parents: [normsq-linktestfield-le]
+- prose: LEAF (proved 2026-12-17). `|K_b x|² ≤ (|m|² - ⟨b, m⟩²) |x|²` for `K_b = b mᵗ - m bᵗ` and a unit vector `b` (`main.tex` lines 384–385, the operator norm).
+- status: proven · parents: [normsq-linktestfield-le]
 - audit: ac YES (2026-12-17 r1)
 
 ### fivespheredata-eta-axis
@@ -2279,8 +2283,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### exists-inner-mul-harmonicpoly
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_inner_mul_harmonicPoly
-- prose: LEAF. `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of degree `l + 1` (`main.tex` lines 328–339 and 586–592).
-- status: leaf · parents: [spheremul-mem-of-succ]
+- prose: LEAF (proved 2026-12-17). `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of degree `l + 1` (`main.tex` lines 328–339 and 586–592).
+- status: proven · parents: [spheremul-mem-of-succ]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-ladder-identity
@@ -2401,8 +2405,8 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 
 ### sphere-energy-inner-mul
 - decl: HarmonicMap/Sphere/EnergyProduct.lean:HarmonicMap.sphere_energy_inner_mul
-- prose: LEAF. The energy of `⟨ξ, e⟩ g` (the product rule behind the diagonal term of `[X, x] = 1 - x²`, `main.tex` line 593): `∫ |∇(x g)|² = -∫ x² g Δg + ∫ (1 - x²) g²` for a unit vector `e`.
-- status: leaf · parents: [sphere-ladder-identity]
+- prose: LEAF (proved 2026-12-17). The energy of `⟨ξ, e⟩ g` (the product rule behind the diagonal term of `[X, x] = 1 - x²`, `main.tex` line 593): `∫ |∇(x g)|² = -∫ x² g Δg + ∫ (1 - x²) g²` for a unit vector `e`.
+- status: proven · parents: [sphere-ladder-identity]
 - audit: ac YES (2026-12-17 r1)
 
 ### harmonicladder-norm-sq-add
