@@ -51,6 +51,7 @@ import HarmonicMap.Link.Hessian
 import HarmonicMap.Link.TensorField
 import HarmonicMap.Link.Array
 import HarmonicMap.Link.ArrayLinear
+import HarmonicMap.Link.ColumnForms
 import HarmonicMap.Sphere.LadderPolar
 import HarmonicMap.Sphere.CurrentOperator
 import HarmonicMap.Link.ArrayCurrent
@@ -124,6 +125,12 @@ import HarmonicMap.SixSphere.AngularEnergy
 import HarmonicMap.SixSphere.AngularInverse
 import HarmonicMap.SixSphere.LengthMoments
 import HarmonicMap.SixSphere.InitialBounds
+import HarmonicMap.Defs.ColumnField
+import HarmonicMap.SixSphere.ColumnFormula
+import HarmonicMap.SixSphere.OmittedColumns
+import HarmonicMap.SixSphere.LinearHeight
+import HarmonicMap.SixSphere.EightScalar
+import HarmonicMap.SixSphere.FirstColumn
 import HarmonicMap.SixSphere.EightColumns
 import HarmonicMap.SixSphere.Comparison
 import HarmonicMap.SixSphere.FirstReduction
