@@ -226,7 +226,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### fderiv-homext-radial-zero
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.fderiv_homExt_apply_self_eq_zero
 - prose: D(homExt W)(x) x = 0 for x ≠ 0 (Euler in degree 0; Mathlib HasFDerivAt.apply_self_eq_smul_of_eventuallyEq).
-- status: proven · parents: [gradnormsq-septestfield, exists-hessian-frame, integral-gradnormsq-inner-clm, wedgepairing-clm] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield, exists-hessian-frame, integral-gradnormsq-inner-clm, wedgepairing-clm, exists-singular-values] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_homExt_smul
@@ -281,7 +281,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### energy-defect-ge
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_defect_ge
 - prose: eq:defect (l.347–350), general d: (d+2)∫‖u − ū − v‖² ≤ E − d(∫‖u‖² − ‖ū‖²).
-- status: pending (non-leaf) · parents: [eq-affine-of-energy-le, energy-le-four-c-d4]
+- status: pending (non-leaf) · parents: [eq-affine-of-energy-le, energy-le-four-c-d4, integral-sq-inner-le]
 - children: [sphere-pythagoras, energy-split-firstharmonic, firstharmonic-residual-moments, spectral-gap,
   contdiffon-homext-of-contdiffon]
 - sketch: w := u − ū − v, W = ∫‖w‖², s = ∫‖v‖². sphere-pythagoras: ∫‖u‖² − ‖ū‖² = s + W. energy-split-firstharmonic:
@@ -420,7 +420,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### rellich-inner-link
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.rellich_inner_link
 - prose: ∫|∇⟪b,u⟫|² = ∫|∇u|²⟪b,u⟫² (Green with f = g = y, gradinner-self, laplacian-homext-clm-comp-link with K = innerSL b).
-- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit, integral-gradnormsq-mul-inner-sq]
+- status: pending (non-leaf) · parents: [shiftedjacobiform-zero-linktestfield-unit, integral-gradnormsq-mul-inner-sq, integral-sq-inner-le, projection-mass-bounds, two-mul-projection-energy-le]
 - children: [sphere-green-identity, gradinner-self, laplacian-homext-clm-comp-link]
 - sketch: y := ⟪b, u⟫; homExt y = innerSL b ∘ homExt u (smooth: CLM ∘ hu.contDiffOn); Green (f = g = y) + gradinner-self:
   ∫|∇y|² = −∫ Δ(homExt y)·y; laplacian-homext-clm-comp-link (K = innerSL b): Δ homExt y = −|∇u|² y on S^d; integral_neg;
@@ -488,7 +488,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-pythagoras
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.sphere_pythagoras
 - prose: ∫‖u‖² − ‖ū‖² = ∫‖v‖² + ∫‖w‖² for u = ū + v + w (the paper's c = s + (c − s)).
-- status: pending (non-leaf) · parents: [energy-defect-ge, energy-le-four-c-d4, fivespheredata-of-frames, moment-master-identity]
+- status: pending (non-leaf) · parents: [energy-defect-ge, energy-le-four-c-d4, fivespheredata-of-frames, moment-master-identity, integral-sq-inner-le]
 - children: [isprobability-spheremeasure, firstharmonic-projection, firstharmonic-residual-moments,
   firstharmonic-inner-residual-zero, continuous-sphere-restrict, integrable-sphere-of-continuous]
 - sketch: pointwise ‖ū+v+w‖² = ‖ū‖²+‖v‖²+‖w‖²+2⟪ū,v⟫+2⟪ū,w⟫+2⟪v,w⟫ (norm_add_sq_real, inner_add_left); every term
@@ -500,7 +500,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity, firstharmonic-adjoint, inner-harmonicproj-angularderiv] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity, firstharmonic-adjoint, inner-harmonicproj-angularderiv, axis-bounds, integral-sq-inner-le, normsq-firstharmonic-add-lt-of-orthogonal, projection-inequality, projection-mass-bounds, sq-linkenergy-le, two-mul-projection-energy-le] · audit: ac YES (2026-12-14 r1)
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -529,7 +529,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
-- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, strain-trace-inequality, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul, integrable-mul-angularderiv, integral-gradnormsq-inner-clm, integral-mul-angularderiv, integral-wedgepairing-comm, reducedtrace-clm, reducedtrace-self, two-mul-integral-inner-mul-trace] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, strain-trace-inequality, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul, integrable-mul-angularderiv, integral-gradnormsq-inner-clm, integral-mul-angularderiv, integral-wedgepairing-comm, reducedtrace-clm, reducedtrace-self, two-mul-integral-inner-mul-trace, projection-mass-bounds, two-mul-projection-energy-le] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
@@ -555,7 +555,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq, strain-trace-inequality, degreecurrent-one, degreecurrent-zero, memlp-angularderiv, reducedtrace-self] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq, strain-trace-inequality, degreecurrent-one, degreecurrent-zero, memlp-angularderiv, reducedtrace-self, axis-bounds, projection-mass-bounds, sq-linkenergy-le] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -566,7 +566,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
 - prose: ∫⟪ξ,a⟫⟪ξ,b⟫ dσ = ⟪a,b⟫/(d+1). Same port aid as sphere-inner-mean-zero.
-- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral, sphere-cubic-moment-sq-le-of-orthogonal, integral-inner-clm-sq, moment-master-identity, exists-linear-mem, sphere-inner-sq-mul-inner-sq, coeff-harmonicproj-one, degreecurrent-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral, sphere-cubic-moment-sq-le-of-orthogonal, integral-inner-clm-sq, moment-master-identity, exists-linear-mem, sphere-inner-sq-mul-inner-sq, coeff-harmonicproj-one, degreecurrent-zero, axis-bounds, integral-sq-inner-le] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
@@ -583,14 +583,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
 - prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
-- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner, firstharmonic-inner, firstharmonic-adjoint] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner, firstharmonic-inner, firstharmonic-adjoint, integral-sq-inner-le] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### continuous-sphere-restrict
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.continuous_sphere_restrict
 - prose: homExt u continuous on {0}ᶜ ⇒ ξ ↦ u ξ continuous on the sphere subtype (homExt u = u on the sphere).
   (Orchestrator generalized the hypothesis from ContDiffOn to ContinuousOn.)
-- status: proven · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, integral-gradnormsq-mul-inner-firstharmonic, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sq-integral-normsq-firstharmonic-le, energy-gram-le, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, firstharmonic-residual-moments, firstharmonic-inner-residual-zero, sphere-pythagoras, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, integral-gradnormsq-mul-inner-firstharmonic, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sq-integral-normsq-firstharmonic-le, energy-gram-le, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity, axis-bounds, continuous-inner-const, integral-sq-inner-le] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-add
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradNormSq_add
@@ -1049,7 +1049,7 @@ draft and is not counted).
 ### inner-conformalfield-eq-zero
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.inner_conformalField_eq_zero
 - prose: LEAF. u · Z_a = 0 on S^d (differentiate |homExt u|² = 1).
-- status: proven · parents: [conformalfield-islinkvariation, exists-hessian-frame, inner-gramfield, sum-gradnormsq-tensorfield, sum-normsq-tensorfield, integral-currentpairing-self, sum-gradinner-rotation]
+- status: proven · parents: [conformalfield-islinkvariation, exists-hessian-frame, inner-gramfield, sum-gradnormsq-tensorfield, sum-normsq-tensorfield, integral-currentpairing-self, sum-gradinner-rotation, exists-singular-values, sq-inner-conformalfield-le]
 - audit: ac YES (2026-12-16 r1)
 
 ### conformalfield-islinkvariation
@@ -1079,7 +1079,7 @@ draft and is not counted).
 ### integral-inner-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.integral_inner_conformalField
 - prose: ∫Z_a·b = d/(d+1)⟨Aa,b⟩, A = firstHarmonic u.
-- status: pending · parents: [shiftedjacobibilin-conformalfield-linktestfield, integral-currentpairing-self]
+- status: pending · parents: [shiftedjacobibilin-conformalfield-linktestfield, integral-currentpairing-self, axis-bounds]
 - children: [sphere-integral-fderiv-homext-apply, sphere-integral-inner-mul-inner]
 - sketch: Z_a·b = D(homExt ⟨u,b⟩)a; integrate by parts against ⟨ξ,a⟩; first moment of u.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1119,7 +1119,7 @@ draft and is not counted).
 ### conformalfield-stress
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.conformalField_stress
 - prose: eq:stress, first identity, arbitrary direction a, all d.
-- status: pending · parents: [conformalfield-stress-sum, fivespheredata-of-frames]
+- status: pending · parents: [conformalfield-stress-sum, fivespheredata-of-frames, axis-bounds]
 - children: [integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield]
 - sketch: Combine the two previous integral identities (ring).
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1127,7 +1127,7 @@ draft and is not counted).
 ### integral-gradnormsq-mul-inner-mul-inner
 - decl: HarmonicMap/Link/Stress.lean:HarmonicMap.integral_gradNormSq_mul_inner_mul_inner
 - prose: eq:stress, second identity: ∫|∇u|²⟨u,b⟩⟨ξ,a⟩ = d/(d+1)⟨Aa,b⟩.
-- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, energy-gram-le, integral-inner-clm]
+- status: pending · parents: [integral-gradnormsq-mul-inner-firstharmonic, energy-gram-le, integral-inner-clm, axis-bounds]
 - children: [contdiffon-homext-clm-comp, contdiffon-homext-of-contdiffon, gradinner-comm, laplacian-homext-clm-comp-link, laplacian-homext-linear, sphere-green-identity, sphere-integral-inner-mul-inner]
 - sketch: Green twice for ⟨b,u⟩ and ⟨a,ξ⟩: −Δ gives |∇u|²⟨b,u⟩ on one side and d⟨a,ξ⟩ on the other; first moment of u.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1167,7 +1167,7 @@ draft and is not counted).
 ### sphere-integral-inner-mul-inner
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_integral_inner_mul_inner
 - prose: ∫⟨ξ,a⟩⟨u,b⟩ = ⟨Aa,b⟩/(d+1), A = firstHarmonic u.
-- status: pending · parents: [integral-inner-conformalfield, integral-gradnormsq-mul-inner-mul-inner, coeff-harmonicproj-one, integral-inner-clm]
+- status: pending · parents: [integral-inner-conformalfield, integral-gradnormsq-mul-inner-mul-inner, coeff-harmonicproj-one, integral-inner-clm, axis-bounds]
 - children: [continuous-sphere-restrict, firstharmonic-apply, integrable-sphere-of-continuous]
 - sketch: firstharmonic-apply paired with b.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -2548,7 +2548,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### strain-inequality
 - decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_inequality
 - prose: (E.2). Stability of a link `u : S⁶ → S^k`, `k ≥ 6`, for the tensor test `T P` with `T = a |∇u| I - Q / |∇u|`, `a = 2/3` and `a = 7/15`. Here `j = k - 6`, `I₂ = ∫ |∇u|⁴`, `Z = ∫ |S'|²` and `U = ∫ |S'|² / |∇u|²`. The proof contains the derivative estimate (E.A5), with two polynomial inequalities on `[0, 1]`.
-- status: pending · parents: [strain-inequality-six]
+- status: pending · parents: [strain-inequality-six, projection-inequality]
 - children: [derivative-estimate, strain-scalar-row1, strain-scalar-row2, strain-trace-inequality]
 - sketch: strain_trace_inequality for (a, b) = (2/3, 5/9) and (7/15, 37/375); its hypothesis (E.A5) is derivative_estimate with strain_scalar_row₁, strain_scalar_row₂; linear arithmetic.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2646,7 +2646,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### continuouson-gradnormsq
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_gradNormSq
 - prose: `|∇f|²` is continuous off the origin.
-- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-shiftedjacobibilin, integral-gradnormsq-inner-clm, integral-inner-clm, reducedbilin-self, reducedbilin-self-clm, reducedtrace-clm, reducedtrace-self, scalarjacobibilin-const, scalarjacobiform-clm]
+- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-shiftedjacobibilin, integral-gradnormsq-inner-clm, integral-inner-clm, reducedbilin-self, reducedbilin-self-clm, reducedtrace-clm, reducedtrace-self, scalarjacobibilin-const, scalarjacobiform-clm, axis-bounds, continuous-stressnormsq, normsq-firstharmonic-add-lt-of-orthogonal, projection-inequality, projection-mass-bounds, sq-linkenergy-le, two-mul-projection-energy-le]
 - children: [contdiffon-gradnormsq]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2654,7 +2654,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### continuouson-gramnormsq
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_gramNormSq
 - prose: `tr Q²` is continuous off the origin.
-- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram]
+- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram, continuous-stressnormsq]
 - children: [contdiffon-conformalfield]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2678,7 +2678,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### gramnormsq-le
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gramNormSq_le
 - prose: `tr Q² ≤ |∇u|⁴`.
-- status: pending · parents: [strain-trace-inequality]
+- status: pending · parents: [strain-trace-inequality, projection-mass-bounds]
 - children: [gradnormsq-homext-eq-sum-conformalfield]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2692,7 +2692,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### integrable-gramnormsq-div
 - decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.integrable_gramNormSq_div
 - prose: LEAF. `tr Q² / |∇u|²` is integrable: it is measurable and at most `|∇u|²`.
-- status: proven · parents: [strain-trace-inequality]
+- status: proven · parents: [strain-trace-inequality, projection-mass-bounds]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### integrable-tensordensity
@@ -2764,7 +2764,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### gradnormsq-homext-eq-sum-conformalfield
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gradNormSq_homExt_eq_sum_conformalField
 - prose: `|∇u|² = ∑_i |Z_i|²` in the standard basis.
-- status: pending · parents: [exists-hessian-frame, gramnormsq-le, sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
+- status: pending · parents: [exists-hessian-frame, gramnormsq-le, sum-gradnormsq-tensorfield, sum-normsq-tensorfield, exists-singular-values, gradnormsq-homext-inner-le]
 - children: [sum-normsq-apply-orthonormalbasis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2784,13 +2784,13 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### sum-sq-inner-div-normsq-le
 - decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sum_sq_inner_div_normSq_le
 - prose: LEAF. Bessel for an orthogonal family; zero vectors contribute `0`.
-- status: proven · parents: [sum-sq-inner-tracefree-le]
+- status: proven · parents: [sum-sq-inner-tracefree-le, projection-trace-le]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### contdiffon-homext-conformalfield
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.contDiffOn_homExt_conformalField
 - prose: `homExt Z_a` is smooth off the origin.
-- status: pending · parents: [continuouson-hessiannormsq, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram, sum-integral-gradinner-conformalfield, contdiffon-homext-gramfield, sum-gradnormsq-tensorfield, contdiffon-homext-arraycolumn, integrable-currentpairing, integral-currentpairing-self, reducedbilin-conformal, reducedbilin-eq, sum-shiftedjacobibilin-conformal, sum-shiftedjacobibilin-conformal-rotation]
+- status: pending · parents: [continuouson-hessiannormsq, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram, sum-integral-gradinner-conformalfield, contdiffon-homext-gramfield, sum-gradnormsq-tensorfield, contdiffon-homext-arraycolumn, integrable-currentpairing, integral-currentpairing-self, reducedbilin-conformal, reducedbilin-eq, sum-shiftedjacobibilin-conformal, sum-shiftedjacobibilin-conformal-rotation, axis-bounds]
 - children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2860,7 +2860,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### exists-orthonormalbasis-diagonal
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.exists_orthonormalBasis_diagonal
 - prose: LEAF. A unit vector `ξ` of a space of dimension `d + 1` is the first member of an orthonormal basis whose other members have pairwise orthogonal images under `L`: they are eigenvectors of the compression of `Lᵗ L` to `ξᗮ`.
-- status: proven · parents: [exists-tracefree-frame]
+- status: proven · parents: [exists-tracefree-frame, exists-singular-values]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sum-apply-apply-orthonormalbasis
@@ -2880,7 +2880,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### sum-normsq-apply-orthonormalbasis
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_normSq_apply_orthonormalBasis
 - prose: The squared Hilbert–Schmidt norm `∑_i ‖T e_i‖²` does not depend on the orthonormal basis.
-- status: pending · parents: [exists-tracefree-frame, gradnormsq-homext-eq-sum-conformalfield, sum-sq-inner-apply-orthonormalbasis, sum-harmoniccomponentsq-basis]
+- status: pending · parents: [exists-tracefree-frame, gradnormsq-homext-eq-sum-conformalfield, sum-sq-inner-apply-orthonormalbasis, sum-harmoniccomponentsq-basis, exists-singular-values]
 - children: [sum-apply-apply-orthonormalbasis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2888,7 +2888,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### sum-sq-inner-apply-orthonormalbasis
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_sq_inner_apply_orthonormalBasis
 - prose: `∑_i ⟨L e_i, w⟩²` does not depend on the orthonormal basis.
-- status: pending · parents: [exists-tracefree-frame, sum-gradnormsq-tensorfield]
+- status: pending · parents: [exists-tracefree-frame, sum-gradnormsq-tensorfield, exists-singular-values, gradnormsq-homext-inner]
 - children: [sum-normsq-apply-orthonormalbasis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -3625,7 +3625,7 @@ the docstrings.
 ### fderiv-homext-inner
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.fderiv_homExt_inner
 - prose: `∂_v (u · f) = ∂_v u · f + u · ∂_v f`.
-- status: proven · parents: [sum-gradinner-rotation, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace]
+- status: proven · parents: [sum-gradinner-rotation, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace, gradnormsq-homext-inner]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### fderiv-homext-rotation
@@ -3808,5 +3808,300 @@ the docstrings.
 - decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.polarize_bilinear
 - prose: Polarization of `c ‖S a φ‖² = ‖a‖² ‖φ‖² + c' ‖T a φ‖²` in both arguments.
 - status: proven · parents: [ladder-split-polar]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+# Headline 6 — the projection bounds, main.tex II.A.3 (part of `pr:high`, shared with Part III)
+
+**Goal:** the II.A.3 chapter lemma as stated in PART2_PLAN.md, following main.tex lines 2831–2875 and 978–1019.
+
+**Headline:** `decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.projection_bounds` (statement unchanged). **For Part III:**
+`HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.projection_inequality` is (E.A6), at `k = 6` equation (12) of Part III. **Written and proved:**
+2026-12-23, branch `n7-high`, same pin and conventions.
+
+**Complete:** all 37 nodes are proved; every declaration of this tree has the axioms `propext`, `Classical.choice`, `Quot.sound` only. No open leaf was
+ever committed: the lemmas were proved in scratch and installed together (commit `628ea66`). Independent derivation: run `wf_0bcf31f4-0f7` (statement and
+constants confirmed; its second task, a separate check of the constants, returned no result). Review of the installed proof and comparison with the paper:
+run `wf_ead66d8b-640`, 12 verdicts, 0 BLOCKING, one ADVISORY (`6 ≤ E` in `prefix_two_scalar` is stronger than that lemma needs).
+
+Decisions (internal; no statement of the paper is changed):
+* Aligned eigenvalues without a trace inequality for matrices. In a basis that diagonalizes FᵗF the trace of P Q is ∑ λ_i m_i with 0 ≤ m_i ≤ 1 and
+  ∑ m_i ≤ p − x (Bessel). For p = 2 it is at most x λ_1 + (1 − x)(λ_1 + λ_2), and A_2 − B_2 x = (1 − x) · 4/3 + x · 5/6, so concavity of the square root suffices.
+* All integral estimates use one lemma: if h² ≤ f g pointwise, then (∫ h)² ≤ ∫ f ∫ g (`sq_integral_le_of_sq_le`). For U the quotient is 0 at critical points.
+* No singular frame of A. A source axis e is paired with A e/|A e|; an orthonormal pair is rotated in its plane until the images are orthogonal.
+* The minimum of T_p(y, E) over E is taken with s² = (72/49) y, where the bound is (35/144) s⁴/(1 − s)². Its convexity, and that of the bound at E = 6,
+  are replaced by two tangent lines at y = .275 with rational coefficients (`tangent_minimized`, `tangent_six`).
+
+The node list is generated from the compiled proofs (`.blueprint/edgesProjection.lean`, `.blueprint/mkTree2.awk`, `.blueprint/projectionSketch.tsv`).
+
+### projection-bounds
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.projection_bounds
+- prose: II.A.3. For a stable link `u : S⁶ → S^k` with `k ≥ 6` and `E ≥ 6`: the energy fraction of every target direction is less than `.394`; `l_1 < .2943 E` and `l_1 + l_2 < .55 E`, stated for all unit vectors and orthonormal pairs of the source; and `∫ (u · ū)² ≤ B (B + .055 E)`. Consumes `strain_inequality` through (E.A6).
+- status: proven · parents: []
+- children: [integral-sq-inner-le, normsq-adjoint-firstharmonic-le, normsq-firstharmonic-add-lt, normsq-firstharmonic-lt, projection-energy-lt]
+- sketch: The four parts: projection_energy_lt, normSq_firstHarmonic_lt, normSq_firstHarmonic_add_lt, and integral_sq_inner_le for the direction of the mean with T < .394 and |Aᵗ b|² ≤ .2943 E: (.394 + 8 · .2943/7)/14 < .055.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### integral-sq-inner-le
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.integral_sq_inner_le
+- prose: `∫ (u · b)² ≤ (ū · b)² + (∫ |∇u|² (u · b)² + 8 |Aᵗ b|² / 7) / 14`, by the spectral gap (`main.tex` lines 2873–2875).
+- status: proven · parents: [projection-bounds]
+- children: [continuous-inner-const, continuous-sphere-restrict, energy-defect-ge, firstharmonic-apply, integrable-sphere-of-continuous, rellich-inner-link, sphere-inner-moment, sphere-pythagoras]
+- sketch: energy_defect_ge and sphere_pythagoras for the function u · b.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### normsq-adjoint-firstharmonic-le
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.normSq_adjoint_firstHarmonic_le
+- prose: `|Aᵗ b|² ≤ .2943 E |b|²`.
+- status: proven · parents: [projection-bounds]
+- children: [normsq-firstharmonic-lt]
+- sketch: |Aᵗ b|⁴ = (b · A Aᵗ b)² ≤ |b|² |A Aᵗ b|².
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### normsq-firstharmonic-add-lt
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.normSq_firstHarmonic_add_lt
+- prose: `l_1 + l_2 < .55 E` for every orthonormal pair of the source.
+- status: proven · parents: [projection-bounds]
+- children: [exists-rotation-orthogonal, normsq-firstharmonic-add-lt-of-orthogonal]
+- sketch: exists_rotation_orthogonal, then the case of orthogonal images.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### normsq-firstharmonic-lt
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.normSq_firstHarmonic_lt
+- prose: `l < .2943 E` for every source axis (`main.tex` lines 2864–2866).
+- status: proven · parents: [projection-bounds, normsq-adjoint-firstharmonic-le, normsq-firstharmonic-add-lt-of-orthogonal]
+- children: [axis-bounds, prefix-one-scalar, projection-inequality-one, two-mul-projection-energy-le]
+- sketch: axis_bounds and projection_inequality_one: T ≥ .387, C ≥ .252 are impossible.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### projection-energy-lt
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.projection_energy_lt
+- prose: `T < .394`: the energy fraction of a target direction (`main.tex` lines 2842–2843).
+- status: proven · parents: [projection-bounds]
+- children: [fraction-scalar, projection-inequality-one, two-mul-projection-energy-le]
+- sketch: projection_inequality_one and the values at E = 6, C = 0, T = .394.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### continuous-inner-const
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.continuous_inner_const
+- prose: `u · b` is continuous on the sphere.
+- status: proven · parents: [integral-sq-inner-le, normsq-firstharmonic-add-lt-of-orthogonal, axis-bounds, two-mul-projection-energy-le, projection-inequality, projection-mass-bounds, continuous-sum-sq-inner]
+- children: [continuous-sphere-restrict]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### exists-rotation-orthogonal
+- decl: HarmonicMap/LinearAlgebra/PlaneRotation.lean:HarmonicMap.exists_rotation_orthogonal
+- prose: Two orthonormal vectors can be rotated in their plane so that their images under `A` are orthogonal.
+- status: proven · parents: [normsq-firstharmonic-add-lt]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### normsq-firstharmonic-add-lt-of-orthogonal
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.normSq_firstHarmonic_add_lt_of_orthogonal
+- prose: `l + l' < .55 E` for two source axes with orthogonal images under `A` (`main.tex` lines 2867–2872).
+- status: proven · parents: [normsq-firstharmonic-add-lt]
+- children: [axis-bounds, continuouson-gradnormsq, continuous-inner-const, continuous-sphere-of-continuouson, integrable-sphere-of-continuous, normsq-firstharmonic-lt, orthonormal-pair, prefix-two-scalar, projection-inequality, tangent-minimized, tangent-six, two-mul-projection-energy-le]
+- sketch: Two axes with orthogonal target axes: the tangent lines give T ≥ .597 and E T ≥ 4.28; projection_inequality for p = 2 gives T < .61, hence E > 7, and then a contradiction (prefix_two_scalar).
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### axis-bounds
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.axis_bounds
+- prose: The pairings of a source axis `e` with the target axis `b = A e / |A e|` (`main.tex` lines 2845–2862).
+- status: proven · parents: [normsq-firstharmonic-lt, normsq-firstharmonic-add-lt-of-orthogonal]
+- children: [axis-scalar, conformalfield-stress, contdiffon-homext-conformalfield, continuouson-gradnormsq, continuous-inner-const, continuous-sphere-of-continuouson, continuous-sphere-restrict, integrable-sphere-of-continuous, integral-gradnormsq-mul-inner-mul-inner, integral-inner-conformalfield, isprobability-spheremeasure, sphere-inner-moment, sphere-integral-inner-mul-inner, sq-inner-conformalfield-le, sq-integral-le-of-sq-le]
+- sketch: ∫ |∇u|² (u · b) ⟨ξ, e⟩ and ∫ Z_e · b are both (6/7) |A e|; Cauchy–Schwarz, the stress identity 2G + 5M = E, and axis_scalar.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### prefix-one-scalar
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.prefix_one_scalar
+- prose: The first prefix bound (`main.tex` lines 2864–2866): `l ≥ .2943 E` is impossible.
+- status: proven · parents: [normsq-firstharmonic-lt]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### projection-inequality-one
+- decl: HarmonicMap/SixSphere/Projection.lean:HarmonicMap.projection_inequality_one
+- prose: (E.A6) for one target direction.
+- status: proven · parents: [normsq-firstharmonic-lt, projection-energy-lt]
+- children: [projection-inequality]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### two-mul-projection-energy-le
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.two_mul_projection_energy_le
+- prose: For a unit vector `b`: `∫ |∇u|² (u · b)² ≤ E / 2`.
+- status: proven · parents: [normsq-firstharmonic-lt, projection-energy-lt, normsq-firstharmonic-add-lt-of-orthogonal, projection-inequality]
+- children: [continuouson-gradnormsq, continuous-inner-const, continuous-sphere-of-continuouson, gradnormsq-homext-inner-le, integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density, rellich-inner-link]
+- sketch: |d(u · b)|² ≤ |∇u|² (1 − (u · b)²), integrated with rellich_inner_link.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### fraction-scalar
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.fraction_scalar
+- prose: `T < .394` for one target direction (`main.tex` lines 2842–2843).
+- status: proven · parents: [projection-energy-lt]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### continuous-sphere-of-continuouson
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.continuous_sphere_of_continuousOn
+- prose: A function continuous off the origin is continuous on the sphere.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal, axis-bounds, two-mul-projection-energy-le, projection-inequality, projection-mass-bounds, sq-linkenergy-le, continuous-stressnormsq]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### orthonormal-pair
+- decl: HarmonicMap/LinearAlgebra/PlaneRotation.lean:HarmonicMap.orthonormal_pair
+- prose: Two orthogonal unit vectors as an orthonormal family.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### prefix-two-scalar
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.prefix_two_scalar
+- prose: The second prefix bound (`main.tex` lines 2867–2872): `l₁ + l₂ ≥ .55 E` is impossible.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### projection-inequality
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.projection_inequality
+- prose: (E.A6) for a target projection of rank `p = 1, 2` with `7 T > p`, for every `k ≥ 6`. Here `C = ∫ x`, `T = ∫ |∇u|² x / E`, `x = ∑_a (u · b_a)²`; for `k = 6` this is equation (12) of Part III.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal, projection-inequality-one]
+- children: [continuouson-gradnormsq, continuous-inner-const, continuous-sphere-of-continuouson, integrable-sphere-of-continuous, projection-mass-bounds, projection-scalar, sq-linkenergy-le, strain-inequality, stressnormsq-nonneg, two-mul-projection-energy-le]
+- sketch: projection_mass_bounds, the second row of strain_inequality, E² ≤ I₂ and T ≤ p/2, combined in projection_scalar.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### tangent-minimized
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.tangent_minimized
+- prose: A tangent line for the bound minimized over `E`, at `l / E = .275`.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### tangent-six
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.tangent_six
+- prose: A tangent line for the bound at `E = 6`, at `l / E = .275`.
+- status: proven · parents: [normsq-firstharmonic-add-lt-of-orthogonal]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### axis-scalar
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.axis_scalar
+- prose: The information on one source axis `e` with `l = |A e|² > 0` (`main.tex` lines 2845–2862): `w = ∫ |∇u|² (u · b)²` and `c = ∫ (u · b)²` for `b = A e / |A e|`, `G = ∫ |Z_e|²` and `M = ∫ |∇u|² ⟨ξ, e⟩²`. With `s² = (72/49) l / E` the bound minimized over `E` is the first statement; the last one is the bound at `E = 6`, with positive denominator.
+- status: proven · parents: [axis-bounds]
+- children: [pos-right-of-mul-pos]
+- sketch: Eliminate M and G; with q = 1 − l/7 the bound for all E ≥ 6 follows from (q − s)² ≥ 0, the one at E = 6 by monotonicity in q.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sq-inner-conformalfield-le
+- decl: HarmonicMap/Link/SingularValues.lean:HarmonicMap.sq_inner_conformalField_le
+- prose: `(Z_v · b)² ≤ |Z_v|² (1 - (u · b)²)` for a unit vector `b`.
+- status: proven · parents: [axis-bounds, gradnormsq-homext-inner-le]
+- children: [inner-conformalfield-eq-zero]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sq-integral-le-of-sq-le
+- decl: HarmonicMap/Analysis/IntegralCauchySchwarz.lean:HarmonicMap.sq_integral_le_of_sq_le
+- prose: Cauchy–Schwarz for integrals, from the pointwise inequality `h² ≤ f g`.
+- status: proven · parents: [axis-bounds, projection-mass-bounds, sq-linkenergy-le]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### gradnormsq-homext-inner-le
+- decl: HarmonicMap/Link/SingularValues.lean:HarmonicMap.gradNormSq_homExt_inner_le
+- prose: `|d(u · b)|² ≤ |∇u|² (1 - (u · b)²)` for a unit vector `b`.
+- status: proven · parents: [two-mul-projection-energy-le]
+- children: [gradnormsq-homext-eq-sum-conformalfield, gradnormsq-homext-inner, sq-inner-conformalfield-le]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### projection-mass-bounds
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.projection_mass_bounds
+- prose: The integrated trace bound against `Z` and `U` (`main.tex` lines 1002–1004), with `C = ∫ x`, `w = ∫ |∇u|² x`, `x = ∑_a (u · b_a)²`.
+- status: proven · parents: [projection-inequality]
+- children: [continuouson-gradnormsq, continuous-inner-const, continuous-sphere-of-continuouson, continuous-stressnormsq, continuous-sum-sq-inner, gramnormsq-le, integrable-gramnormsq-div, integrable-sphere-of-continuous, integrable-sphere-of-continuouson-density, isprobability-spheremeasure, projection-trace-le, rellich-inner-link, sq-integral-le-of-sq-le, stressnormsq-nonneg]
+- sketch: Integrate projection_trace_le; ∫ tr(P Q) = ∫ |∇u|² x by rellich_inner_link; Cauchy–Schwarz with h = |S'| √(A − B x) against |S'|² and against |S'|²/|∇u|².
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### projection-scalar
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.projection_scalar
+- prose: (E.A6) from the lower bounds for `Z` and `U` and the second row of (E.2), for every `j = k - 6 ≥ 0` (`main.tex` lines 1003–1019 and 2836–2841). Here `K = ((7T - p)/6)²`, `P = A_p - B_p C` and `R = A_p - B_p T`.
+- status: proven · parents: [projection-inequality]
+- children: [pos-right-of-mul-pos]
+- sketch: With z = K E/P and v = K/R one has z ≥ 3 v; if z ≥ 3/10 the terms with j have the right sign, otherwise .794 z + 3.08 v < 1 directly.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sq-linkenergy-le
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.sq_linkEnergy_le
+- prose: `E² ≤ ∫ |∇u|⁴`.
+- status: proven · parents: [projection-inequality]
+- children: [continuouson-gradnormsq, continuous-sphere-of-continuouson, integrable-sphere-of-continuous, isprobability-spheremeasure, sq-integral-le-of-sq-le]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### stressnormsq-nonneg
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.stressNormSq_nonneg
+- prose: `|S'|² ≥ 0`.
+- status: proven · parents: [projection-inequality, projection-mass-bounds]
+- children: [exists-singular-values, sum-sub-mean-le]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### pos-right-of-mul-pos
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.pos_right_of_mul_pos
+- prose: `0 < b` if `0 < a b` and `0 ≤ a`.
+- status: proven · parents: [axis-scalar, projection-scalar]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### gradnormsq-homext-inner
+- decl: HarmonicMap/Link/SingularValues.lean:HarmonicMap.gradNormSq_homExt_inner
+- prose: `|d(u · b)|² = ∑_i (∂_i u · b)²`.
+- status: proven · parents: [gradnormsq-homext-inner-le, projection-trace-le]
+- children: [fderiv-homext-inner, sum-sq-inner-apply-orthonormalbasis]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### continuous-stressnormsq
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.continuous_stressNormSq
+- prose: `|S'|²` is continuous on the sphere.
+- status: proven · parents: [projection-mass-bounds]
+- children: [continuouson-gradnormsq, continuouson-gramnormsq, continuous-sphere-of-continuouson]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### continuous-sum-sq-inner
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.continuous_sum_sq_inner
+- prose: `x = ∑_a (u · b_a)²` is continuous on the sphere.
+- status: proven · parents: [projection-mass-bounds]
+- children: [continuous-inner-const]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### projection-trace-le
+- decl: HarmonicMap/SixSphere/ProjectionTrace.lean:HarmonicMap.projection_trace_le
+- prose: The trace bound for a target projection of rank `p = 1, 2` (`main.tex` lines 985–1001): `tr(P_p Q) - |∇u|² (p - x)/6 ≤ |S'| √(A_p - B_p x)`, `x = |P_p u|²`, `A_p = p - p²/6`, `B_p = (7 - 2p)/6`. The trace is `∑_a |d(u · b_a)|²` for an orthonormal basis `b_a` of the range.
+- status: proven · parents: [projection-mass-bounds]
+- children: [exists-singular-values, gradnormsq-homext-inner, sum-mul-weight-sub-le, sum-sq-inner-div-normsq-le]
+- sketch: In the basis of exists_singular_values: m_i = |P Z_i|²/|Z_i|² lies in [0, 1], and ∑ m_i ≤ p − x by Bessel for the orthogonal family Z_i ⊥ u; then sum_mul_weight_sub_le.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### exists-singular-values
+- decl: HarmonicMap/Link/SingularValues.lean:HarmonicMap.exists_singular_values
+- prose: The values of `du` on an orthonormal basis of the tangent space that diagonalizes `Fᵗ F`.
+- status: proven · parents: [stressnormsq-nonneg, projection-trace-le]
+- children: [exists-orthonormalbasis-diagonal, fderiv-homext-radial-zero, gradnormsq-homext-eq-sum-conformalfield, inner-conformalfield-eq-zero, sum-normsq-apply-orthonormalbasis, sum-sq-inner-apply-orthonormalbasis]
+- sketch: exists_orthonormalBasis_diagonal for du at the point; sums of squares do not depend on the orthonormal basis; du(ξ) = 0.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sum-sub-mean-le
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.sum_sub_mean_le
+- prose: For `s ⊆ {1, …, 6}` the sum of `l_i - (mean)` over `s` is bounded by the trace-free norm.
+- status: proven · parents: [stressnormsq-nonneg, sum-mul-weight-sub-le]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### sum-mul-weight-sub-le
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.sum_mul_weight_sub_le
+- prose: The aligned eigenvalues (`main.tex` lines 985–1001) for ranks `p = 1, 2`: six numbers `l_i ≥ 0` and weights `0 ≤ m_i ≤ 1` with `∑ m_i ≤ p - x`.
+- status: proven · parents: [projection-trace-le]
+- children: [sqrt-convex-combination-le, sum-sub-mean-le]
+- sketch: Bound the sum by the largest and the two largest numbers, sum_sub_mean_le for each, and concavity of the square root.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sqrt-convex-combination-le
+- decl: HarmonicMap/SixSphere/ProjectionScalar.lean:HarmonicMap.sqrt_convex_combination_le
+- prose: `(1 - x) √a + x √b ≤ √((1 - x) a + x b)`: the square root is concave.
+- status: proven · parents: [sum-mul-weight-sub-le]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 

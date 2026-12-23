@@ -125,14 +125,14 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.A.3 — `Projection.projection_bounds` (lines 2831–2875, II.1.2) — **shared with Part III**
 
-- **Proves** `T < .394`, `l_1 < .2943 E`, `l_1 + l_2 < .55 E` and `∫ (u·ū)² ≤ B (B + .055 E)`, for `k ≥ 6`, `E ≥ 6`.
+- **Status (2026-12-23):** proved; standard axioms only. Tree: "Headline 6" of `BLUEPRINT.md`. The statement is unchanged; no extra hypothesis is needed.
+- **Proves** `T < .394`, `l_1 < .2943 E`, `l_1 + l_2 < .55 E` and `∫ (u·ū)² ≤ B (B + .055 E)`, for `k ≥ 6`, `E ≥ 6`; the bounds for `l_i` hold for all
+  unit vectors and all orthonormal pairs of the source.
 - **Consumes** II.A.2 (second row) through (E.A6).
-- **Existing:** `conformalField_stress` (this is (E.3)), `integral_gradNormSq_mul_inner_firstHarmonic`,
-  `integral_inner_conformalField`, `rellich_inner_link`, `energy_defect_ge`, `sphere_bessel_one`.
-- **New:** the trace bound `tr(P_p Q) - |∇u|² (p - x)/6 ≤ |S'| √(A_p - B_p x)` for rank `p = 1, 2` (eigenvalue alignment);
-  convexity of `T_p(y, E)` and its minimum in `E`.
-- **Finite checks:** six evaluations of the bracket of (E.A6) (13.6, 7.30, 8 and the case `T = .394`).
-- **Size:** 600–800.
+- **For Part III:** `projection_inequality` is (E.A6) for every `k ≥ 6`; at `k = 6` it is equation (12).
+- **General lemmas:** `Link/SingularValues.lean` (singular vectors of `du`, every `d`), `sq_integral_le_of_sq_le` (Cauchy–Schwarz from a pointwise
+  inequality), `exists_rotation_orthogonal` (rotation of an orthonormal pair).
+- **Size:** 1,283 lines (the first estimate was 600–800). **Risk: none left.**
 
 ### II.B.1 — `DegreeCoupling.degree_coupling` (lines 2883–2996)
 

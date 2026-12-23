@@ -317,3 +317,9 @@ engines gave no results from here.
 
 Nothing was copied or ported. Possible cleanup, not done: `Sphere/HarmonicPoly.lean` and `Sphere/Parseval.lean` contain the same ten private lemmas on the Laplacian of
 polynomials, and `integral_deriv_sq_comp_div` is private in two files.
+
+## 8. Projection bounds, main.tex II.A.3 (2026-12-23)
+
+Mathlib has no von Neumann or Ky Fan trace inequality for symmetric matrices at the pin (checked by grep). It is not needed: see the decisions
+in Headline 6 of `BLUEPRINT.md`. Used from Mathlib: `Orthonormal.sum_inner_products_le`, `Finset.sum_mul_sq_le_sq_mul_sq`, `discrim_le_zero`,
+`Complex.norm_mul_cos_arg`. Nothing was copied or ported.

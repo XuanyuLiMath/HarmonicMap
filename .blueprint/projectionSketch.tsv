@@ -1,0 +1,19 @@
+projection_bounds	The four parts: projection_energy_lt, normSq_firstHarmonic_lt, normSq_firstHarmonic_add_lt, and integral_sq_inner_le for the direction of the mean with T < .394 and |Aᵗ b|² ≤ .2943 E: (.394 + 8 · .2943/7)/14 < .055.
+projection_inequality	projection_mass_bounds, the second row of strain_inequality, E² ≤ I₂ and T ≤ p/2, combined in projection_scalar.
+projection_mass_bounds	Integrate projection_trace_le; ∫ tr(P Q) = ∫ |∇u|² x by rellich_inner_link; Cauchy–Schwarz with h = |S'| √(A − B x) against |S'|² and against |S'|²/|∇u|².
+projection_trace_le	In the basis of exists_singular_values: m_i = |P Z_i|²/|Z_i|² lies in [0, 1], and ∑ m_i ≤ p − x by Bessel for the orthogonal family Z_i ⊥ u; then sum_mul_weight_sub_le.
+exists_singular_values	exists_orthonormalBasis_diagonal for du at the point; sums of squares do not depend on the orthonormal basis; du(ξ) = 0.
+sum_mul_weight_sub_le	Bound the sum by the largest and the two largest numbers, sum_sub_mean_le for each, and concavity of the square root.
+sum_sub_mean_le	Cauchy–Schwarz for the trace-free parts of the indicator of s and of l.
+projection_scalar	With z = K E/P and v = K/R one has z ≥ 3 v; if z ≥ 3/10 the terms with j have the right sign, otherwise .794 z + 3.08 v < 1 directly.
+two_mul_projection_energy_le	|d(u · b)|² ≤ |∇u|² (1 − (u · b)²), integrated with rellich_inner_link.
+projection_energy_lt	projection_inequality_one and the values at E = 6, C = 0, T = .394.
+axis_bounds	∫ |∇u|² (u · b) ⟨ξ, e⟩ and ∫ Z_e · b are both (6/7) |A e|; Cauchy–Schwarz, the stress identity 2G + 5M = E, and axis_scalar.
+axis_scalar	Eliminate M and G; with q = 1 − l/7 the bound for all E ≥ 6 follows from (q − s)² ≥ 0, the one at E = 6 by monotonicity in q.
+normSq_firstHarmonic_lt	axis_bounds and projection_inequality_one: T ≥ .387, C ≥ .252 are impossible.
+normSq_firstHarmonic_add_lt	exists_rotation_orthogonal, then the case of orthogonal images.
+normSq_firstHarmonic_add_lt_of_orthogonal	Two axes with orthogonal target axes: the tangent lines give T ≥ .597 and E T ≥ 4.28; projection_inequality for p = 2 gives T < .61, hence E > 7, and then a contradiction (prefix_two_scalar).
+normSq_adjoint_firstHarmonic_le	|Aᵗ b|⁴ = (b · A Aᵗ b)² ≤ |b|² |A Aᵗ b|².
+integral_sq_inner_le	energy_defect_ge and sphere_pythagoras for the function u · b.
+exists_rotation_orthogonal	Rotate by half the argument of |A e|² − |A e'|² + 2 (A e · A e') i.
+sq_integral_le_of_sq_le	The quadratic t ↦ ∫ (f t² + 2 h t + g) is nonnegative.
