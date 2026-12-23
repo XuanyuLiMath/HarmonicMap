@@ -77,6 +77,45 @@ theorem exists_orthonormalBasis_diagonal {E F : Type*} [NormedAddCommGroup E]
     (L : E →L[ℝ] F) :
     ∃ b : OrthonormalBasis (Fin (d + 1)) ℝ E, b 0 = ξ ∧
       ∀ i j : Fin d, i ≠ j → ⟪L (b i.succ), L (b j.succ)⟫ = 0 := by
-  sorry
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξ
+  set K : Submodule ℝ E := (ℝ ∙ ξ)ᗮ with hK
+  have hKd : Module.finrank ℝ K = d := by
+    have : Fact (Module.finrank ℝ E = d + 1) := ⟨hE⟩
+    exact Submodule.finrank_orthogonal_span_singleton hξ0
+  -- an orthonormal basis of `K = ξᗮ` that diagonalizes the compression of `Lᵗ L`
+  set A : K →L[ℝ] F := L ∘L K.subtypeL with hA
+  have hsym : ((ContinuousLinearMap.adjoint A ∘L A : K →L[ℝ] K) : K →ₗ[ℝ] K).IsSymmetric :=
+    fun x y => by
+      simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply]
+      rw [ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_right]
+  set v := hsym.eigenvectorBasis hKd with hv
+  have hvA : ∀ i j, i ≠ j → ⟪A (v i), A (v j)⟫ = 0 := fun i j hij => by
+    rw [← ContinuousLinearMap.adjoint_inner_left]
+    have h := hsym.apply_eigenvectorBasis hKd i
+    simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply] at h
+    rw [h, real_inner_smul_left, v.inner_eq_zero hij, mul_zero]
+  -- adjoin `ξ`
+  set w : Fin (d + 1) → E := Fin.cons ξ fun i => (v i : E) with hw
+  have hξv : ∀ i, ⟪ξ, (v i : E)⟫ = 0 := fun i =>
+    Submodule.mem_orthogonal_singleton_iff_inner_right.1 (v i).2
+  have hon : Orthonormal ℝ w := by
+    refine ⟨fun i => ?_, fun i j hij => ?_⟩
+    · refine Fin.cases ?_ (fun i => ?_) i
+      · simpa [hw] using hξ
+      · have h : ‖(v i : E)‖ = 1 := v.norm_eq_one i
+        simpa [hw] using h
+    · revert hij
+      refine Fin.cases ?_ (fun i => ?_) i <;> refine Fin.cases ?_ (fun j => ?_) j
+      · intro h; exact absurd rfl h
+      · intro _; simpa [hw] using hξv j
+      · intro _; simpa [hw, real_inner_comm] using hξv i
+      · intro h
+        have hne : i ≠ j := fun e => h (by rw [e])
+        simpa [hw] using v.inner_eq_zero hne
+  have hcard : Fintype.card (Fin (d + 1)) = Module.finrank ℝ E := by simp [hE]
+  have hspan : ⊤ ≤ Submodule.span ℝ (Set.range w) :=
+    (hon.linearIndependent.span_eq_top_of_card_eq_finrank' hcard).ge
+  refine ⟨OrthonormalBasis.mk hon hspan, by simp [hw], fun i j hij => ?_⟩
+  simpa [hw, hA] using hvA i j hij
 
 end HarmonicMap
