@@ -62,6 +62,7 @@ import HarmonicMap.Defs.FiveSphereData
 import HarmonicMap.Defs.FiveSphereBox
 import HarmonicMap.LinearAlgebra.SingularFrames
 import HarmonicMap.LinearAlgebra.RectangularFrames
+import HarmonicMap.LinearAlgebra.TangentialMatrix
 import HarmonicMap.LinearAlgebra.OrthonormalTrace
 import HarmonicMap.LinearAlgebra.TraceFree
 import HarmonicMap.Analysis.HarmonicLadder
@@ -105,6 +106,10 @@ import HarmonicMap.SixSphere.ProjectionScalar
 import HarmonicMap.SixSphere.ProjectionTrace
 import HarmonicMap.SixSphere.Projection
 import HarmonicMap.Link.DegreeMass
+import HarmonicMap.Link.HomExtHessian
+import HarmonicMap.Link.StressHessian
+import HarmonicMap.SixSphere.MeanEnergy
+import HarmonicMap.SixSphere.ConformalMass
 import HarmonicMap.SixSphere.MatchedTest
 import HarmonicMap.SixSphere.SecondMatchedTest
 import HarmonicMap.SixSphere.MatchedScalars
