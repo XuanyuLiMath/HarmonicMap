@@ -21,6 +21,8 @@ import HarmonicMap.Calculus.ConformalField
 import HarmonicMap.Calculus.LinearHomExt
 import HarmonicMap.Calculus.EvalPoly
 import HarmonicMap.Analysis.LadderSplit
+import HarmonicMap.Analysis.IntegralCauchySchwarz
+import HarmonicMap.LinearAlgebra.PlaneRotation
 import HarmonicMap.Calculus.RaySplit
 import HarmonicMap.LinearAlgebra.Isometry
 import HarmonicMap.Analysis.RadialHardy
@@ -52,6 +54,7 @@ import HarmonicMap.Link.ArrayLinear
 import HarmonicMap.Sphere.LadderPolar
 import HarmonicMap.Sphere.CurrentOperator
 import HarmonicMap.Link.ArrayCurrent
+import HarmonicMap.Link.SingularValues
 import HarmonicMap.Link.LowFour
 import HarmonicMap.Defs.LinkResidual
 import HarmonicMap.Defs.HarmonicLadder
@@ -97,6 +100,8 @@ import HarmonicMap.Defs.CurrentOperator
 import HarmonicMap.SixSphere.ArrayTrace
 import HarmonicMap.SixSphere.StrainScalar
 import HarmonicMap.SixSphere.Strain
+import HarmonicMap.SixSphere.ProjectionScalar
+import HarmonicMap.SixSphere.ProjectionTrace
 import HarmonicMap.SixSphere.Projection
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
