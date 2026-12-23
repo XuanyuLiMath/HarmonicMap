@@ -16,6 +16,14 @@ public import HarmonicMap.Link.FiveSphere
 public import HarmonicMap.Link.Rigidity
 public import HarmonicMap.LinearAlgebra.Isometry
 public import HarmonicMap.Model.RadialProjection
+public import HarmonicMap.SixSphere.Comparison
+public import HarmonicMap.SixSphere.EightColumns
+public import HarmonicMap.SixSphere.Exclusion
+public import HarmonicMap.SixSphere.FirstReduction
+public import HarmonicMap.SixSphere.InitialBounds
+public import HarmonicMap.SixSphere.LastTests
+public import HarmonicMap.SixSphere.SevenColumns
+public import HarmonicMap.SixSphere.StressTest
 public import HarmonicMap.Sphere.Defect
 public import HarmonicMap.Sphere.Measure
 
@@ -23,21 +31,24 @@ public import HarmonicMap.Sphere.Measure
 # Headline statements
 
 Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), cases `n = 4`,
-`k = 3` (`main_n4`), `n = 5`, `k = 4` (`main_n5`) and `n = 6`, `k = 5` (`main_n6`), and the
-intermediate statements:
+`k = 3` (`main_n4`), `n = 5`, `k = 4` (`main_n5`), `n = 6`, `k = 5` (`main_n6`) and `n = 7`, `k ≥ 7`
+(`main_n7_high`), and the intermediate statements:
 
 * `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271), for every `d`;
 * `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410);
 * `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435);
-* `link_classification_d5`: `pr:five`, `d = k = 5` (`main.tex` lines 438–831).
+* `link_classification_d5`: `pr:five`, `d = k = 5` (`main.tex` lines 438–831);
+* `link_classification_d6_high`: `pr:high`, `d = 6`, `k ≥ 7` (`main.tex` lines 833–2619).
 
-`radial_projection_satisfies_hypotheses` shows that the maps `x ↦ A (x / |x|)` satisfy the
-hypotheses of the headlines, so these are not vacuous.
+`radial_projection_satisfies_hypotheses` and, for `n = 7`, `k ≥ 7`,
+`radial_isometry_satisfies_hypotheses` say that the maps `x ↦ A (x / |x|)` satisfy the hypotheses of
+the headlines, so these are not vacuous.
 
-All proofs in this file are written in full and use only lemmas from the imported files. For `n = 4`
-and `n = 5` these are all proved: `#print axioms` reports only `propext`, `Classical.choice` and
-`Quot.sound`. Some lemmas used for `n = 6` are still `sorry` (see `BLUEPRINT.md`). Definitions are
-in `HarmonicMap/Defs/`.
+The proofs for `n = 4, 5, 6` are written in full and use only proved lemmas from the imported files:
+`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. For `n = 7` the
+statements `main_n7_high` and `radial_isometry_satisfies_hypotheses` are `sorry`, and the proof of
+`link_classification_d6_high` uses the chapter lemmas of `HarmonicMap/SixSphere/`, which are `sorry`
+(see `PART2_PLAN.md`). Definitions are in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -287,5 +298,56 @@ theorem radial_projection_satisfies_hypotheses (k : ℕ) (hn4 : 4 ≤ k + 1) (hn
   have h1 := congrArg (fun v : EuclideanSpace ℝ (Fin (k + 1)) => v 0) (L.injective h)
   simp at h1
   linarith
+
+
+/-- **`pr:high`.** Let `k ≥ 7`. A nonconstant smooth link `u : S⁶ → S^k` satisfying `eq:link` is the
+restriction of an isometric embedding `O : ℝ⁷ → ℝ^{k+1}`. For `d = 6` the shift is `h = 25/4`, so
+`H(W) ≥ 0` says that the first Jacobi eigenvalue of `u` is at least `-25/4`, as in the paper. The
+steps are chapters II.1–II.7 and appendix II.D of `main.tex`. -/
+theorem link_classification_d6_high (k : ℕ) (hk : 7 ≤ k)
+    (u : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hu : IsStableLink 6 k u)
+    (hnc : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ ≠ u η) :
+    ∃ O : Matrix (Fin (k + 1)) (Fin 7) ℝ, Oᵀ * O = 1 ∧
+      ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ = toEuclideanLin O ξ := by
+  -- II.1: an isometric embedding, or the bounds (E.1) in a singular frame.
+  obtain h | ⟨e, x, hF, h1⟩ := isometry_or_initialBounds hk hu hnc
+  · exact h
+  exfalso
+  -- II.2 and II.3: the comparison (E.12) for the first test.
+  have h12 := fun P hP hDf =>
+    comparison_sum_nonpos hk hu hF h1 firstTest_isPlain (firstTest_trace_nonneg hk hu hF h1)
+      (P := P) hP hDf
+  -- II.4 and II.5: the bounds (E.13) and (E.17).
+  have h13 := reducedBounds_of_comparison hk hu hF h1 h12
+  have h17 := spreadBounds_of_reducedBounds hk hu hF h1 h13
+  -- II.6 and II.D: the seven-column tests and the inequalities (E.25a), (E.25b).
+  obtain ⟨hI, hII⟩ := lastSums_nonpos hk hu hF h1 h13 h17
+    fun _ hτ => sevenTest_trace_nonneg hk hu hF h1 h13 h17 hτ
+  -- II.7: these are impossible.
+  exact lastSums_exclusion h1.sum_x h17.lt_x h17.x_lt h17.spread_lt h1.z_pos
+    (h1.z_lt_of_Z₀_lt h17.Z₀_lt) hI hII
+
+/-- **Smooth `th:main` (2), `n = 7`, `k ≥ 7`.** A nonconstant smooth stable harmonic map
+`U : ℝ⁷ \ {0} → S^k`, homogeneous of degree zero, is `x ↦ O (x / |x|)` for an isometric embedding
+`O : ℝ⁷ → ℝ^{k+1}`. -/
+theorem main_n7_high (k : ℕ) (hk : 7 ≤ k)
+    (U : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hU : IsStableTangentMap 7 k U)
+    (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
+    ∃ O : Matrix (Fin (k + 1)) (Fin 7) ℝ, Oᵀ * O = 1 ∧
+      ∀ x, x ≠ 0 → U x = toEuclideanLin O (‖x‖⁻¹ • x) := by
+  sorry
+
+/-- **The hypotheses of `main_n7_high` are satisfiable** (smooth converse of `th:main` (2)). For
+`k ≥ 7` and an isometric embedding `O : ℝ⁷ → ℝ^{k+1}`, the map `x ↦ O (x / |x|)` is a stable tangent
+map and is nonconstant. -/
+theorem radial_isometry_satisfies_hypotheses (k : ℕ) (hk : 7 ≤ k)
+    (O : Matrix (Fin (k + 1)) (Fin 7) ℝ) (hO : Oᵀ * O = 1) :
+    IsStableTangentMap 7 k (fun x => toEuclideanLin O (‖x‖⁻¹ • x)) ∧
+      ∃ x y : EuclideanSpace ℝ (Fin 7), x ≠ 0 ∧ y ≠ 0 ∧
+        toEuclideanLin O (‖x‖⁻¹ • x) ≠ toEuclideanLin O (‖y‖⁻¹ • y) := by
+  sorry
 
 end HarmonicMap
