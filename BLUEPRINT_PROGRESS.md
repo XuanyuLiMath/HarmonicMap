@@ -337,7 +337,6 @@
   compiled from those children. The directions a = Aᵗ b_α replace the paper's singular bases. The final polynomial
   inequality is fully proved (`.blueprint/hints/energy_defect_polynomial_d4.lean`).
 
-
 ### 2026-12-16 — iteration 2 (orchestrator candidate completed while Stage B runs)
 
 - Lower half of the orchestrator candidate compiled in scratch (`.blueprint/hints/n5_candidate_orchestrator_lower.lean`): glue
@@ -432,7 +431,6 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   proof); no unused new lemma; frozen statements unchanged (`sigSweep.sh 58c45c8`); axioms: standard three plus sorryAx for main_n6, standard three only
   for `FiveSphereData.r_nonpos`, `FiveBox.clear_root` and the ladder estimates; no native_decide / axiom / implemented_by / admit. Phase 1 COMPLETE.
 
-
 ## Strain inequality, main.tex II.A.2 (Headline 4)
 
 ### 2026-12-22/23 — Phase 1
@@ -448,7 +446,16 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   `strain_inequality`: standard axioms plus sorryAx; main_n4, main_n5, main_n6 clean.
 - Stage D: run `wf_94b637a2-b53` (4 tasks, concurrency 3) launched.
 
+- 2026-12-23 01:19: run `wf_94b637a2-b53` complete: 29 verdicts, all PASS (15 leaves, 14 non-leaves). Exact rational arithmetic for the tensor identity; the constant
+  1/2 − 1/d is sharp; quartics max 4.7476 and 7.6425; `strain_density_le` tight as ε → 0; at the linear isometry the Bochner identity reads 0 = 36 − 30 − 6.
+- 01:31: run `wf_dd9bca32-175` complete: completeness 15 PASS, citation 11 PASS (one compiled test file). No omission, no orphan. Remark applied: the conformal-field
+  lemma is proved for every d, not only for n = 5 (wording in BLUEPRINT.md and PART2_PLAN.md). No Lean file changed after the audits, so this is the convergence round.
+- Exit gates (Lean files unchanged since commit `587e84e`): `lake build` EXIT 0 (6478 jobs), 34 warnings, all `sorry`; the 15 leaves are exactly the `sorry`s of the
+  strain files; `graphcheck.sh` 368 nodes, no problem; `sigSweep.sh 877c543` no CHANGED or REMOVED; frozen `Defs/SixSphere*.lean` unchanged; `main_n4`, `main_n5`,
+  `main_n6` standard axioms only; no native_decide, axiom or admit. Commits `587e84e`, `31bbb54`, `3b69e57`. Phase 1 COMPLETE.
+
 ## RESUME POINTER
 
-Strain inequality (Headline 4): signatures and glue on disk and committed, 15 leaves are `sorry`, audit run `wf_94b637a2-b53` in flight. Next: apply its findings,
-re-audit changed nodes, final gates, then `/fill` on the 15 leaves. `main_n4`, `main_n5`, `main_n6` are proved. The rest of `pr:high` follows PART2_PLAN.md.
+Phase 1 is complete for the strain inequality (Headline 4 of BLUEPRINT.md): signatures and glue on disk, build green, two audit runs with zero BLOCKING, only the 15
+leaves remain as `sorry` there, committed. Next: `/fill` on these 15 leaves. `main_n4`, `main_n5`, `main_n6` are proved. The other chapters of `pr:high` follow
+PART2_PLAN.md (19 further `sorry`s: 17 chapter lemmas and two headline statements).

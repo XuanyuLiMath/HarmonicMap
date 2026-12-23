@@ -116,7 +116,7 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 - **For Part III:** `derivative_estimate` is (E.A5) for any constants `(a, b)` with `D₀ A ≤ 1`; `strain_trace_inequality` is equation (8), for every
   `k ≥ 6`; `strain_inequality_six` is equation (7).
 - **Shorter than planned.** The second-order geometry foreseen here (`Δ|∇u|²`, `Δ(F Fᵗ)`, the Ricci term) is not needed: the weak equation of the
-  fields `Z_i` (`shiftedJacobiBilin_conformalField`, proved for `n = 5`), tested with `φ⁻² F Fᵗ Z_i`, gives the same identities. The limit `ε → 0`
+  fields `Z_i` (`shiftedJacobiBilin_conformalField`, proved for every `d`), tested with `φ⁻² F Fᵗ Z_i`, gives the same identities. The limit `ε → 0`
   needs no dominated convergence, because the error is at most `C ε` pointwise after (E.A5) is applied.
 - **General lemmas, every dimension:** `Link/Hessian.lean` (diagonal frame, `|∇|∇u||² ≤ (1 - 1/d) |∇du|²`, integrated Bochner identity),
   `Link/TensorField.lean` (trace of `H` over `(f P - ψ Q) b`), `LinearAlgebra/TraceFree.lean`, `LinearAlgebra/OrthonormalTrace.lean`.
