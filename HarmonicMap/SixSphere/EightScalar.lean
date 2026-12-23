@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Scalar inequalities for the test with eight columns
 
-`main.tex` lines 1316–1349: the lower bound for the constant `χ₀` of the test (E.10) and the bound
+`main.tex` lines 1301–1336: the lower bound for the constant `χ₀` of the test (E.10) and the bound
 for one omitted column.
 -/
 
@@ -13,7 +13,7 @@ for one omitted column.
 
 namespace HarmonicMap
 
-/-- The bound `χ₀ ≥ .99 + 5.6 M²`, `M² = B / s` (`main.tex` lines 1316–1322). The denominator is
+/-- The bound `χ₀ ≥ .99 + 5.6 M²`, `M² = B / s` (`main.tex` lines 1301–1309). The denominator is
 estimated with `w ≤ z / 8 + 1.75 M²` and `M² ≤ .13 z`. Here `ρ = √s`. -/
 theorem first_chi_ge {s B t ρ : ℝ} (hs : 0.759 < s) (hs1 : s + B ≤ 1) (hB : 0 ≤ B) (ht : 0 < t)
     (hBt : B < 0.13 * t) (hgap : 8 * (1 - B - s) ≤ t + 6 * B) (ht1 : t < 4 / 3)
@@ -65,7 +65,7 @@ theorem mixed_sq_le {P f g G X : ℝ} (hG : 0 ≤ G) (hX1 : X ≤ 2.6) (hg : g ^
     (abs_le_of_sq_le_sq h2 (by positivity)))
   nlinarith
 
-/-- The quadratic in `χ₀ ≥ .99 + 5.6 M²` stays nonnegative (`main.tex` lines 1343–1349). -/
+/-- The quadratic in `χ₀ ≥ .99 + 5.6 M²` stays nonnegative (`main.tex` lines 1328–1335). -/
 theorem chi_quadratic_nonneg {χ₀ M K : ℝ} (hK : 17.669 ≤ K) (hM1 : M ≤ 0.3421)
     (hχ : 0.99 + 5.6 * M ^ 2 ≤ χ₀) :
     0 ≤ K * χ₀ ^ 2 - (9 / 1.1 - 1) * 1.75 - M * (34.4 * χ₀ + 16.8) := by
@@ -83,7 +83,7 @@ theorem chi_quadratic_nonneg {χ₀ M K : ℝ} (hK : 17.669 ≤ K) (hM1 : M ≤ 
   nlinarith
 
 /-- The scalar bound for one omitted column in the test with eight columns, with
-`f² + G = |∇(V · ū)|²`-mass at most `2.16 M²` (`main.tex` lines 1323–1349): `K` is
+`f² + G = |∇(V · ū)|²`-mass at most `2.16 M²` (`main.tex` lines 1312–1331): `K` is
 `14 b' - h - 36 / (h + r')` for `λ = 1.1`, and `σ = 1 / √s`. -/
 theorem first_column_scalar {χ₀ f G g m X σ K : ℝ} (hK : 17.669 ≤ K) (hK1 : K ≤ 17.67) (hm : 0 ≤ m)
     (hm1 : m < 0.117) (hχ : 0.99 + 5.6 * m ≤ χ₀) (hG : 0 ≤ G) (hfG : f ^ 2 + G ≤ 2.16 * m)

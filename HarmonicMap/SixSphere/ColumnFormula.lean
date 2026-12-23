@@ -6,7 +6,7 @@ public import HarmonicMap.Link.ColumnForms
 /-!
 # The column formula
 
-`main.tex` lines 1237–1282, (E.8) and (E.9). For the function `V = N ξ + w₀ - χ u`,
+`main.tex` lines 1229–1287, (E.8) and (E.9). For the function `V = N ξ + w₀ - χ u`,
 `χ = χ₀ + ⟨ξ, a⟩`, and a unit vector `b` perpendicular to the range of `N`, the energy of the column
 `q b - y V`, `q = u · V`, `y = u · b`, is compared with that of its scalar part `q`. The bound
 `column_excess_ge` is used in II.2, II.5.1 and II.6.
@@ -92,7 +92,7 @@ theorem normSq_sub_smul_add_smul (A B v : 𝔼 k) (c t : ℝ) (hv : ‖v‖ = 1)
     mul_pow, mul_pow, hv, real_inner_comm A B, Real.norm_eq_abs, Real.norm_eq_abs, sq_abs, sq_abs]
   ring
 
-/-- `|∂(F - χ u)|²` on the sphere (`main.tex` lines 1259–1260). -/
+/-- `|∂(F - χ u)|²` on the sphere (`main.tex` lines 1251–1252). -/
 theorem gradNormSq_columnField (hu : IsSmoothLink 6 k u) (N : (𝔼 6) →L[ℝ] 𝔼 k) (w₀ : 𝔼 k)
     (a : 𝔼 6) (χ₀ : ℝ) {ξ : 𝔼 6} (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) :
     gradNormSq (homExt (columnField u N w₀ a χ₀)) ξ
@@ -157,7 +157,7 @@ theorem integral_combination_five {α : Type*} [MeasurableSpace α] {μ : Measur
     integral_add i1 (h₂.const_mul c₂), integral_add h₀ (h₁.const_mul c₁), integral_const_mul,
     integral_const_mul, integral_const_mul, integral_const_mul]
 
-/-- The scalar form of `q = u · F - χ` with any function `ψ` (`main.tex` lines 1256–1258). -/
+/-- The scalar form of `q = u · F - χ` with any function `ψ` (`main.tex` line 1250). -/
 theorem scalarJacobiBilin_columnField (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (N : (𝔼 6) →L[ℝ] 𝔼 k) (w₀ : 𝔼 k) (a : 𝔼 6)
     (χ₀ : ℝ) {ψ : (𝔼 6) → ℝ} (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ) :
@@ -346,7 +346,7 @@ theorem column_excess_eq (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (hom
   ring
 
 /-- `|t du - 3 dN|² ≥ 0` on the sphere: the bound for the mixed derivative
-(`main.tex` line 1278). -/
+(`main.tex` lines 1261–1266). -/
 theorem mixed_derivative_nonneg (hu : IsSmoothLink 6 k u) (N : (𝔼 6) →L[ℝ] 𝔼 k) (t : ℝ) {ξ : 𝔼 6}
     (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) :
     0 ≤ t ^ 2 * gradNormSq (homExt u) ξ - 6 * t * (∑ i,
@@ -377,7 +377,7 @@ theorem mixed_derivative_nonneg (hu : IsSmoothLink 6 k u) (N : (𝔼 6) →L[ℝ
 
 /-- **(E.8)–(E.9).** The lower bound for the excess with the weight `λ` for the mixed derivative:
 `r' = 9 / λ - 1`, `b' = 3 - λ`, `S = |N|²`, `f = ⟨ξ, a⟩`, `χ = χ₀ + f`, `y = u · b`, and
-the retained square `|N ξ + 6 χ u / (h + r')|²` (`main.tex` lines 1237–1300). -/
+the retained square `|N ξ + 6 χ u / (h + r')|²` (`main.tex` lines 1229–1287). -/
 theorem column_excess_ge (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (N : (𝔼 6) →L[ℝ] 𝔼 k) (w₀ : 𝔼 k) (a : 𝔼 6) (χ₀ : ℝ) {b : 𝔼 k} (hb : ‖b‖ = 1)
     (hNb : ∀ v, ⟪N v, b⟫ = 0) {lam r' b' S : ℝ} (hlam : 0 < lam) (hr' : r' = 9 / lam - 1)

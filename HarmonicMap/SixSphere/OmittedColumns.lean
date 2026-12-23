@@ -9,7 +9,7 @@ public import HarmonicMap.SixSphere.MatchedTest
 
 If every column in a set of `k - r` orthonormal target directions has at least the energy of its
 scalar part, then the reduced trace `H^{[r]}` is nonnegative on a stable link (`main.tex` lines
-1220–1236). Also an energy bound by degrees for functions on `S⁶`.
+1220–1227 and 1257–1259). Also an energy bound by degrees for functions on `S⁶`.
 -/
 
 open MeasureTheory Metric
@@ -25,7 +25,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
 /-- The energy of a function on `S⁶` by degrees, with the eigenvalues `6, 14, 24, 36` and `36` for
-all degrees at least four (`main.tex` lines 1283–1287 and 2456–2457). -/
+all degrees at least four (`main.tex` lines 1267–1277 and 2456–2457). -/
 theorem integral_gradNormSq_ge_degrees {g : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     36 * (∫ ξ, g ξ ^ 2 ∂(sphereMeasure (𝔼 6))) - 36 * harmonicComponentSq 6 0 g
         - 30 * harmonicComponentSq 6 1 g - 22 * harmonicComponentSq 6 2 g
@@ -89,7 +89,7 @@ theorem sum_shiftedJacobiForm_arrayColumn (hu : IsSmoothLink 6 k u)
     (EuclideanSpace.basisFun (Fin 7) ℝ), sum_inner_conformalField_adjoint (d := 6) u L L b'
     (EuclideanSpace.basisFun (Fin 7) ℝ)]
 
-/-- **Omitting columns** (`main.tex` lines 1264–1267). In an orthonormal basis `b` of the target let
+/-- **Omitting columns** (`main.tex` lines 1257–1259). In an orthonormal basis `b` of the target let
 `J` be a set of `k - r` columns, each of which has form at least the scalar form of `q = u · f`.
 Then `H^{[r]} ≥ 0`: the other columns are nonnegative by stability. -/
 theorem reducedTrace_nonneg_of_omitted (hu : IsStableLink 6 k u) {f : (𝔼 6) → 𝔼 k}

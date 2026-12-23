@@ -6,8 +6,8 @@ public import HarmonicMap.SixSphere.OmittedColumns
 # The product of a linear function and a height
 
 For a smooth harmonic link `u : S⁶ → S^k`, a unit vector `b` perpendicular to the range of the first
-harmonic, `y = u · b` and `χ = χ₀ + ⟨ξ, a⟩`: the energy of `χ y` (`main.tex` line 1283) and the
-bounds for its components of degrees zero and one (lines 1304–1312).
+harmonic, `y = u · b` and `χ = χ₀ + ⟨ξ, a⟩`: the energy of `χ y` (`main.tex` lines 1270–1271)
+and the bounds for its components of degrees zero and one (lines 1272–1280).
 -/
 
 open MeasureTheory Metric
@@ -23,7 +23,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
 /-- `∫ |∇(χ y)|² = ∫ |∇u|² χ² y² + ∫ y² |∇f|²` for a height `y = u · b` and `χ = χ₀ + f`, `f`
-linear (`main.tex` line 1283). -/
+linear (`main.tex` lines 1270–1271). -/
 theorem integral_gradNormSq_linear_mul_height (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (a : 𝔼 6) (χ₀ : ℝ) (b : 𝔼 k) :
     ContDiffOn ℝ ∞ (homExt fun ξ => (χ₀ + ⟪ξ, a⟫) * (⟪u ξ, b⟫ : ℝ)) ({0}ᶜ : Set (𝔼 6)) ∧
@@ -119,7 +119,7 @@ theorem integral_gradNormSq_linear_mul_height (hu : IsSmoothLink 6 k u)
   ring
 
 /-- `|∫ f y ξ|² ≤ (4/147) |a|² ∫ y²` for `f = ⟨ξ, a⟩` and `∫ y = 0`: Cauchy–Schwarz with the
-products `f ξ_v` minus their means, and the fourth moments (`main.tex` lines 1304–1308). -/
+products `f ξ_v` minus their means, and the fourth moments (`main.tex` lines 1274–1280). -/
 theorem normSq_integral_linear_mul_le {y : (𝔼 6) → ℝ}
     (hy : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => y ξ)
     (hy0 : ∫ ξ, y ξ ∂(sphereMeasure (𝔼 6)) = 0) (a : 𝔼 6) :
@@ -213,7 +213,7 @@ theorem normSq_integral_linear_mul_le {y : (𝔼 6) → ℝ}
   nlinarith
 
 /-- For `b` with `ū · b = 0` and `A v · b = 0`: `14 ∫ (χ y)² - (32/21) |a|² ∫ y² ≤ ∫ |∇(χ y)|²`
-(`main.tex` lines 1304–1312). -/
+(`main.tex` lines 1270–1280). -/
 theorem linear_mul_height_gap (hu : IsSmoothLink 6 k u) (a : 𝔼 6) (χ₀ : ℝ) {b : 𝔼 k}
     (hb0 : ⟪sphereAverage u, b⟫ = 0) (hb1 : ∀ v, ⟪firstHarmonic u v, b⟫ = 0)
     (hg : ContDiffOn ℝ ∞ (homExt fun ξ => (χ₀ + ⟪ξ, a⟫) * (⟪u ξ, b⟫ : ℝ)) ({0}ᶜ : Set (𝔼 6))) :

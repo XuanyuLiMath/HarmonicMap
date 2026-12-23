@@ -7,7 +7,7 @@ public import HarmonicMap.Link.ArrayLinear
 
 Bilinear identities for the shifted Jacobi form and the scalar form of a smooth link: products of a
 field with a height `u · b`, and pairings with linear functions. They are used in the column formula
-(`main.tex` lines 1237–1262).
+(`main.tex` lines 1243–1256).
 -/
 
 open MeasureTheory Metric
@@ -65,7 +65,7 @@ theorem shiftedJacobiForm_smul_const (h : ℝ) {b : 𝔼 k} (hb : ‖b‖ = 1) {
   funext ξ
   rw [real_inner_smul_left, real_inner_self_eq_norm_sq, hb]; ring
 
-/-- `H(y V) = ∫ y² (|dV|² + h |V|²)` for a height `y = u · b` (`main.tex` lines 1251–1253). -/
+/-- `H(y V) = ∫ y² (|dV|² + h |V|²)` for a height `y = u · b` (`main.tex` line 1245). -/
 theorem shiftedJacobiForm_height_smul (hu : IsSmoothLink d k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (h : ℝ) (b : 𝔼 k) {V : (𝔼 d) → 𝔼 k}
     (hV : ContDiffOn ℝ ∞ (homExt V) {0}ᶜ) :
@@ -167,7 +167,7 @@ theorem sum_inner_conformalField_clm (hU : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
   exact h4
 
 /-- The scalar form of `u · Lξ` with any function `ψ`: the operator `-Δ + h - |∇u|²` gives
-`(d + h) u · Lξ - 2 du : L` (`main.tex` lines 1256–1258). -/
+`(d + h) u · Lξ - 2 du : L` (`main.tex` line 1250). -/
 theorem scalarJacobiBilin_inner_clm (hu : IsSmoothLink d k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (h : ℝ) (L : (𝔼 d) →L[ℝ] 𝔼 k)
     {ψ : (𝔼 d) → ℝ} (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ) :

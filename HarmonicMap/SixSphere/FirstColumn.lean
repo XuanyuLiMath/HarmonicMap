@@ -7,7 +7,7 @@ public import HarmonicMap.SixSphere.InitialBounds
 /-!
 # One omitted column of the test (E.10)
 
-`main.tex` lines 1283–1349: an orthonormal basis of the target adapted to a subspace, the test
+`main.tex` lines 1289–1336: an orthonormal basis of the target adapted to a subspace, the test
 function as a column field, and the lower bound for the energy of an omitted column.
 -/
 
@@ -73,7 +73,7 @@ theorem testField_eq_columnField (u : (𝔼 6) → 𝔼 k) (e : OrthonormalBasis
   rfl
 
 /-- One omitted column of the test (E.10) has at least the energy of its scalar part
-(`main.tex` lines 1283–1349), in terms of `N = V / 2`, `w₀ = 1.55 ū / √s`, `a = Vᵗū`. Here `m`
+(`main.tex` lines 1312–1336), in terms of `N = V / 2`, `w₀ = 1.55 ū / √s`, `a = Vᵗū`. Here `m`
 bounds `|a|² / 2.16` and equals `B / s`. -/
 theorem first_column_ge (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (N : (𝔼 6) →L[ℝ] 𝔼 k) (w₀ : 𝔼 k) (a : 𝔼 6)
