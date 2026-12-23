@@ -8,9 +8,9 @@ mkdir -p $S/slots
 slot=
 n=0
 while [ -z "$slot" ]; do mkdir -p $S/slots
-  for i in 1 2 3; do
+  for i in 1 2 3 4; do
     d=$S/slots/$i
-    if [ $i = 3 ] && [ "$(awk '/MemFree/{print int($2/1024)}' /proc/meminfo)" -lt 2600 ]; then continue; fi
+    if [ $i -ge 3 ] && [ "$(awk '/MemFree/{print int($2/1024)}' /proc/meminfo)" -lt 2600 ]; then continue; fi
     if mkdir $d 2>/dev/null; then slot=$d; break; fi
     # a slot older than four minutes is stale
     if [ -n "$(find $d -maxdepth 0 -mmin +4 2>/dev/null)" ]; then rmdir $d 2>/dev/null; fi
