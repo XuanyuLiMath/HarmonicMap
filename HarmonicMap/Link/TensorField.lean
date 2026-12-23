@@ -139,6 +139,38 @@ theorem fderiv_homExt_smul_gramField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
     add_smul]
   module
 
+/-- `∑_a ‖t b_a + ∑_m ⟨p_m, b_a⟩ q_m‖²` over an orthonormal basis, for finite families `p, q`. -/
+private theorem sum_normSq_basis_add_sum {F μ κ : Type*} [NormedAddCommGroup F]
+    [InnerProductSpace ℝ F] [Fintype μ] [Fintype κ] (b : OrthonormalBasis κ ℝ F) (p q : μ → F)
+    (t : ℝ) :
+    ∑ a, ‖t • b a + ∑ m, ⟪p m, b a⟫ • q m‖ ^ 2
+      = Fintype.card κ * t ^ 2 + 2 * t * ∑ m, ⟪p m, q m⟫
+        + ∑ m, ∑ n, ⟪p m, p n⟫ * ⟪q m, q n⟫ := by
+  have h : ∀ a, ‖t • b a + ∑ m, ⟪p m, b a⟫ • q m‖ ^ 2
+      = t ^ 2 + 2 * t * ∑ m, ⟪p m, b a⟫ * ⟪b a, q m⟫
+        + ∑ m, ∑ n, (⟪p m, b a⟫ * ⟪b a, p n⟫) * ⟪q m, q n⟫ := by
+    intro a
+    rw [norm_add_sq_real, norm_smul, b.norm_eq_one, ← real_inner_self_eq_norm_sq (∑ m, _)]
+    simp only [inner_sum, sum_inner, real_inner_smul_left, real_inner_smul_right, mul_one,
+      Real.norm_eq_abs, sq_abs, Finset.mul_sum]
+    congr 1
+    · congr 1
+      exact Finset.sum_congr rfl fun m _ => by ring
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun m _ => Finset.sum_congr rfl fun n _ => ?_
+      rw [real_inner_comm (p n) (b a)]; ring
+  simp only [h, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    ← Finset.mul_sum]
+  congr 1
+  · congr 2
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun m _ => b.sum_inner_mul_inner _ _
+  · rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [← Finset.sum_mul, b.sum_inner_mul_inner]
+
 /-- One direction of the expansion of `∑_b |d((f P - ψ Q) b)|²`: `x, y` stand for `u, ∂_v u`, the
 families `z, z'` for `Z_i, ∂_v Z_i`, and primes for derivatives in direction `v`. -/
 theorem sum_normSq_tensor_deriv {F ι κ : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
@@ -153,7 +185,84 @@ theorem sum_normSq_tensor_deriv {F ι κ : Type*} [NormedAddCommGroup F] [InnerP
         - 4 * f' * ψ * (∑ i, ⟪z i, z' i⟫) - 4 * f * ψ * (∑ i, ⟪y, z i⟫ ^ 2)
         + 4 * ψ * ψ' * (∑ i, ∑ j, ⟪z i, z j⟫ * ⟪z' i, z j⟫)
         + 2 * ψ ^ 2 * (∑ i, ∑ j, (⟪z i, z j⟫ * ⟪z' i, z' j⟫ + ⟪z' i, z j⟫ * ⟪z i, z' j⟫)) := by
-  sorry
+  -- the summand as `f' b_α + ∑ ⟨p_m, b_α⟩ q_m`
+  set p : (Fin 2 ⊕ ι ⊕ ι) → F := Sum.elim ![x, y] (Sum.elim z z') with hp
+  set q : (Fin 2 ⊕ ι ⊕ ι) → F := Sum.elim ![-(f' • x) - f • y, -(f • x)]
+    (Sum.elim (fun i => -(ψ' • z i) - ψ • z' i) fun i => -(ψ • z i)) with hq
+  have hsum : ∀ α, f' • (b α - ⟪x, b α⟫ • x) - f • (⟪y, b α⟫ • x + ⟪x, b α⟫ • y)
+        - (ψ' • (∑ i, ⟪z i, b α⟫ • z i)
+          + ψ • ∑ i, (⟪z' i, b α⟫ • z i + ⟪z i, b α⟫ • z' i))
+      = f' • b α + ∑ m, ⟪p m, b α⟫ • q m := by
+    intro α
+    have e : ∑ m, ⟪p m, b α⟫ • q m = ⟪x, b α⟫ • (-(f' • x) - f • y) + ⟪y, b α⟫ • -(f • x)
+        + (∑ i, ⟪z i, b α⟫ • (-(ψ' • z i) - ψ • z' i) + ∑ i, ⟪z' i, b α⟫ • -(ψ • z i)) := by
+      simp [hp, hq, Fintype.sum_sum_type, Fin.sum_univ_two]
+    have e1 : ∑ i, ⟪z i, b α⟫ • (-(ψ' • z i) - ψ • z' i)
+        = -(ψ' • ∑ i, ⟪z i, b α⟫ • z i) - ψ • ∑ i, ⟪z i, b α⟫ • z' i := by
+      rw [Finset.smul_sum, Finset.smul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+      exact Finset.sum_congr rfl fun i _ => by module
+    have e2 : ∑ i, ⟪z' i, b α⟫ • -(ψ • z i) = -(ψ • ∑ i, ⟪z' i, b α⟫ • z i) := by
+      rw [Finset.smul_sum, ← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun i _ => by module
+    rw [e, e1, e2, Finset.sum_add_distrib]
+    module
+  simp only [hsum]
+  rw [sum_normSq_basis_add_sum b p q f']
+  have hxx : ⟪x, x⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hx]; norm_num
+  have hyx : ⟪y, x⟫ = 0 := by rw [real_inner_comm]; exact hxy
+  have hzx : ∀ i, ⟪z i, x⟫ = 0 := fun i => by rw [real_inner_comm]; exact hz i
+  have hzx' : ∀ i, ⟪z' i, x⟫ = -⟪y, z i⟫ := fun i => by rw [real_inner_comm]; exact hz' i
+  have hzy : ∀ i, ⟪z i, y⟫ = ⟪y, z i⟫ := fun i => real_inner_comm _ _
+  have hzy' : ∀ i, ⟪z' i, y⟫ = ⟪y, z' i⟫ := fun i => real_inner_comm _ _
+  simp only [hp, hq, Fintype.sum_sum_type, Fin.sum_univ_two, Sum.elim_inl, Sum.elim_inr,
+    Matrix.cons_val_zero, Matrix.cons_val_one, inner_sub_left, inner_sub_right, inner_neg_left,
+    inner_neg_right, real_inner_smul_left, real_inner_smul_right, hxx, hxy, hyx, hz, hz', hzx,
+    hzx', hzy, hzy', real_inner_self_eq_norm_sq]
+  -- symmetric double sums
+  have s1 : ∑ i, ∑ j, ⟪z i, z' j⟫ * ⟪z i, z j⟫ = ∑ i, ∑ j, ⟪z i, z j⟫ * ⟪z' i, z j⟫ := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [real_inner_comm (z i) (z j), real_inner_comm (z' i) (z j)]; ring
+  have d1 : ∀ i, ∑ j, ⟪z i, z j⟫ * (-(ψ' * (-(ψ' * ⟪z i, z j⟫) - ψ * ⟪z' i, z j⟫))
+        - ψ * (-(ψ' * ⟪z i, z' j⟫) - ψ * ⟪z' i, z' j⟫))
+      = ψ' ^ 2 * ∑ j, ⟪z i, z j⟫ ^ 2 + ψ * ψ' * ∑ j, ⟪z i, z j⟫ * ⟪z' i, z j⟫
+        + ψ * ψ' * ∑ j, ⟪z i, z' j⟫ * ⟪z i, z j⟫ + ψ ^ 2 * ∑ j, ⟪z i, z j⟫ * ⟪z' i, z' j⟫ :=
+    fun i => by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+  have d2 : ∀ i, ∑ j, ⟪z i, z' j⟫ * -(ψ * (-(ψ' * ⟪z i, z j⟫) - ψ * ⟪z' i, z j⟫))
+      = ψ * ψ' * ∑ j, ⟪z i, z' j⟫ * ⟪z i, z j⟫ + ψ ^ 2 * ∑ j, ⟪z' i, z j⟫ * ⟪z i, z' j⟫ :=
+    fun i => by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+  have d3 : ∀ i, ∑ j, ⟪z' i, z j⟫ * (-(ψ' * -(ψ * ⟪z i, z j⟫)) - ψ * -(ψ * ⟪z i, z' j⟫))
+      = ψ * ψ' * ∑ j, ⟪z i, z j⟫ * ⟪z' i, z j⟫ + ψ ^ 2 * ∑ j, ⟪z' i, z j⟫ * ⟪z i, z' j⟫ :=
+    fun i => by
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by ring
+  have d4 : ∀ i, ∑ j, ⟪z' i, z' j⟫ * -(ψ * -(ψ * ⟪z i, z j⟫))
+      = ψ ^ 2 * ∑ j, ⟪z i, z j⟫ * ⟪z' i, z' j⟫ := fun i => by
+    simp only [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  -- single sums
+  have m1 : ∑ i, (-(ψ' * ‖z i‖ ^ 2) - ψ * ⟪z i, z' i⟫)
+      = -(ψ' * ∑ i, ‖z i‖ ^ 2) - ψ * ∑ i, ⟪z i, z' i⟫ := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
+  have m2 : ∑ i, -(ψ * ⟪z' i, z i⟫) = -(ψ * ∑ i, ⟪z i, z' i⟫) := by
+    rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+    exact Finset.sum_congr rfl fun i _ => by rw [real_inner_comm]
+  have n1 : ∀ i, -⟪y, z i⟫ * -(ψ * (-(f' * 0) - f * ⟪y, z i⟫)) = -(f * ψ) * ⟪y, z i⟫ ^ 2 :=
+    fun i => by ring
+  have n2 : ∀ i, ⟪y, z i⟫ * (-(ψ' * -(f * 0)) - ψ * -(f * -⟪y, z i⟫))
+      = -(f * ψ) * ⟪y, z i⟫ ^ 2 := fun i => by ring
+  have n3 : ∀ i, ⟪y, z i⟫ * -(f * (-(ψ' * 0) - ψ * -⟪y, z i⟫)) = -(f * ψ) * ⟪y, z i⟫ ^ 2 :=
+    fun i => by ring
+  have n4 : ∀ i, -⟪y, z i⟫ * (-(f' * -(ψ * 0)) - f * -(ψ * ⟪y, z i⟫))
+      = -(f * ψ) * ⟪y, z i⟫ ^ 2 := fun i => by ring
+  simp only [n1, n2, n3, n4, d1, d2, d3, d4, m1, m2]
+  simp only [zero_mul, mul_zero, neg_zero, zero_add, Finset.sum_const_zero, Finset.sum_add_distrib,
+    ← Finset.mul_sum, s1]
+  ring
 
 /-- `∑_b |(f P - ψ Q) b|² = k f² - 2 f ψ |∇u|² + ψ² tr Q²`. -/
 theorem sum_normSq_tensorField (hu : IsSmoothLink d k u) (f ψ : (𝔼 d) → ℝ)
