@@ -23,7 +23,32 @@ namespace HarmonicMap
 theorem sum_sq_inner_div_normSq_le {F ι : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [Fintype ι] {Z : ι → F} (hZ : ∀ i j, i ≠ j → ⟪Z i, Z j⟫ = 0) (x : F) :
     ∑ i, ⟪Z i, x⟫ ^ 2 / ‖Z i‖ ^ 2 ≤ ‖x‖ ^ 2 := by
-  sorry
+  classical
+  -- the projection `y` of `x` on the span of the family
+  set c : ι → ℝ := fun i => ⟪Z i, x⟫ / ‖Z i‖ ^ 2 with hc
+  set y : F := ∑ i, c i • Z i with hy
+  have hZy : ∀ i, ⟪Z i, y⟫ = c i * ‖Z i‖ ^ 2 := fun i => by
+    rw [hy, inner_sum, Finset.sum_eq_single i
+      (fun j _ hj => by rw [inner_smul_right, hZ i j hj.symm, mul_zero]) (by simp),
+      inner_smul_right, real_inner_self_eq_norm_sq]
+  have hterm : ∀ i, c i * ⟪Z i, x⟫ = ⟪Z i, x⟫ ^ 2 / ‖Z i‖ ^ 2 := fun i => by
+    simp only [hc]; ring
+  have hterm' : ∀ i, c i * (c i * ‖Z i‖ ^ 2) = ⟪Z i, x⟫ ^ 2 / ‖Z i‖ ^ 2 := fun i => by
+    rcases eq_or_ne (Z i) 0 with h | h
+    · simp [hc, h]
+    · have : ‖Z i‖ ^ 2 ≠ 0 := by positivity
+      simp only [hc]; field_simp
+  have h1 : ⟪x, y⟫ = ∑ i, ⟪Z i, x⟫ ^ 2 / ‖Z i‖ ^ 2 := by
+    rw [hy, inner_sum]
+    exact Finset.sum_congr rfl fun i _ => by rw [inner_smul_right, real_inner_comm, hterm]
+  have h2 : ‖y‖ ^ 2 = ∑ i, ⟪Z i, x⟫ ^ 2 / ‖Z i‖ ^ 2 := by
+    rw [← real_inner_self_eq_norm_sq]
+    nth_rewrite 1 [hy]
+    rw [sum_inner]
+    exact Finset.sum_congr rfl fun i _ => by rw [real_inner_smul_left, hZy, hterm']
+  have h3 := norm_sub_sq_real x y
+  have h4 := sq_nonneg ‖x - y‖
+  linarith
 
 /-- Cauchy–Schwarz for one row of a symmetric trace-free matrix: the trace-free symmetrization of
 `e_l ⊗ v` has squared norm `|v|² / 2 + (1/2 - 1/d) v_l²`. -/
@@ -31,7 +56,52 @@ theorem sq_sum_symm_traceFree_le {d : ℕ} (hd : 0 < d) {β : Fin d → Fin d �
     (hβ : ∀ i j, β i j = β j i) (htr : ∑ i, β i i = 0) (l : Fin d) (v : Fin d → ℝ) :
     (∑ j, β l j * v j) ^ 2
       ≤ (1 / 2 * ∑ j, v j ^ 2 + (1 / 2 - 1 / (d : ℝ)) * v l ^ 2) * ∑ i, ∑ j, β i j ^ 2 := by
-  sorry
+  have hd0 : (d : ℝ) ≠ 0 := by positivity
+  -- the trace-free symmetrization of `e_l ⊗ v`
+  set T : Fin d → Fin d → ℝ := fun i j => (if i = l then v j / 2 else 0)
+    + (if j = l then v i / 2 else 0) - (if i = j then v l / d else 0) with hT
+  have h1 : ∑ i, ∑ j, β i j * T i j = ∑ j, β l j * v j := by
+    have e : ∀ i j, β i j * T i j = (if i = l then β i j * v j / 2 else 0)
+        + (if j = l then β i j * v i / 2 else 0) - (if i = j then β i j * (v l / d) else 0) :=
+      fun i j => by simp only [hT]; split_ifs <;> ring
+    simp only [e, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+    have e1 : ∑ i, ∑ j, (if i = l then β i j * v j / 2 else 0) = ∑ j, β l j * v j / 2 := by
+      rw [Finset.sum_comm]; simp
+    have e2 : ∑ i, β i l * v i / 2 = ∑ j, β l j * v j / 2 :=
+      Finset.sum_congr rfl fun i _ => by rw [hβ i l]
+    rw [e1, e2, ← Finset.sum_mul, htr, zero_mul, sub_zero, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  have h2 : ∑ i, ∑ j, T i j ^ 2 = 1 / 2 * ∑ j, v j ^ 2 + (1 / 2 - 1 / (d : ℝ)) * v l ^ 2 := by
+    have e : ∀ i j, T i j ^ 2 = (if i = l then v j ^ 2 / 4 else 0)
+        + (if j = l then v i ^ 2 / 4 else 0) + (if i = j then v l ^ 2 / (d : ℝ) ^ 2 else 0)
+        + (if j = l then (if i = l then v l ^ 2 / 2 - 2 * v l ^ 2 / d else 0) else 0) :=
+      fun i j => by
+        simp only [hT]
+        by_cases hi : i = l <;> by_cases hj : j = l
+        · subst hi; subst hj; simp; field_simp; ring
+        · have : ¬ i = j := fun h => hj (h ▸ hi)
+          simp [hi, hj]
+          have : ¬ l = j := fun h => hj h.symm
+          simp [this]; ring
+        · have : ¬ i = j := fun h => hi (h.trans hj)
+          simp [hi, hj]; ring
+        · by_cases hij : i = j
+          · simp [hj, hij]; ring
+          · simp [hi, hj, hij]
+    simp only [e, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ,
+      ite_true]
+    have e1 : ∑ i, ∑ j, (if i = l then v j ^ 2 / 4 else 0) = ∑ j, v j ^ 2 / 4 := by
+      rw [Finset.sum_comm]; simp
+    rw [e1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, ← Finset.sum_div]
+    simp only [nsmul_eq_mul]
+    field_simp; ring
+  -- Cauchy–Schwarz
+  have h3 := Finset.sum_mul_sq_le_sq_mul_sq (Finset.univ ×ˢ Finset.univ)
+    (fun p : Fin d × Fin d => β p.1 p.2) (fun p => T p.1 p.2)
+  simp only [Finset.sum_product] at h3
+  rw [h1, h2] at h3
+  linarith
 
 /-- **The estimate of `L Lᵗ`** (`main.tex` lines 2776–2792) for the weights `p + r |Z_l|²`. With
 `p = b |∇u|²`, `r = 2` it gives (E.A5), and with `p = 1`, `r = 0` the inequality
