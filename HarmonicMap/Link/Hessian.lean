@@ -99,7 +99,34 @@ theorem fderiv_homExt_conformalField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
     (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
     fderiv ℝ (homExt (conformalField u a)) ξ v
       = fderiv ℝ (fderiv ℝ (homExt u)) ξ v a + ⟪ξ, v⟫ • conformalField u a ξ := by
-  sorry
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+  have hopen : ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) ∈ nhds ξ :=
+    isOpen_compl_singleton.mem_nhds hξ0
+  -- `homExt Z_a = |x| Z_a` near `ξ`
+  have hev : homExt (conformalField u a) =ᶠ[nhds ξ] fun y => ‖y‖ • conformalField u a y := by
+    filter_upwards [hopen] with y hy using homExt_conformalField u a hy
+  have hN : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖y‖) ξ :=
+    (contDiffAt_norm ℝ hξ0 (n := 1)).differentiableAt (by simp)
+  have hZ : DifferentiableAt ℝ (conformalField u a) ξ :=
+    ((contDiffOn_conformalField hu a).contDiffAt hopen).differentiableAt (by simp)
+  have hgr : gradient (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖y‖) ξ = ξ := by
+    have h := gradient_comp_norm (E := EuclideanSpace ℝ (Fin (d + 1))) (fun r => r) hξ0
+      differentiableAt_id
+    simpa [hξn] using h
+  have hNv : fderiv ℝ (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖y‖) ξ v = ⟪ξ, v⟫ := by
+    rw [← InnerProductSpace.toDual_symm_apply]
+    change ⟪gradient (fun y : EuclideanSpace ℝ (Fin (d + 1)) => ‖y‖) ξ, v⟫ = _
+    rw [hgr]
+  -- `∂_v Z_a = D²(homExt u)(v, a)`
+  have hD : DifferentiableAt ℝ (fderiv ℝ (homExt u)) ξ :=
+    ((hu.contDiffAt hopen).fderiv_right (m := 1) (by norm_cast)).differentiableAt (by simp)
+  have hDv : fderiv ℝ (conformalField u a) ξ v = fderiv ℝ (fderiv ℝ (homExt u)) ξ v a := by
+    have h := (hD.hasFDerivAt.clm_apply (hasFDerivAt_const a ξ)).fderiv
+    change fderiv ℝ (fun y => fderiv ℝ (homExt u) y a) ξ v = _
+    rw [h]; simp
+  rw [hev.fderiv_eq, fderiv_fun_smul hN hZ]
+  simp [hξn, hNv, hDv]
 
 /-- `∂_v e = 2 ∑_i ⟨Z_i, ∂_v Z_i⟩` for `e = |∇u|²`, all extended with degree `0`. -/
 theorem fderiv_homExt_gradNormSq (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
@@ -108,7 +135,19 @@ theorem fderiv_homExt_gradNormSq (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
     fderiv ℝ (homExt (gradNormSq (homExt u))) ξ v
       = 2 * ∑ i, ⟪conformalField u (EuclideanSpace.single i 1) ξ,
           fderiv ℝ (homExt (conformalField u (EuclideanSpace.single i 1))) ξ v⟫ := by
-  sorry
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+  have hval : ∀ i, homExt (conformalField u (EuclideanSpace.single i 1)) ξ
+      = conformalField u (EuclideanSpace.single i 1) ξ := fun i => by simp [homExt, hξn]
+  have hd : ∀ i, DifferentiableAt ℝ (homExt (conformalField u (EuclideanSpace.single i 1))) ξ :=
+    fun i => ((contDiffOn_homExt_conformalField hu _).contDiffAt
+      (isOpen_compl_singleton.mem_nhds hξ0)).differentiableAt (by simp)
+  have hfun : homExt (gradNormSq (homExt u))
+      = fun x => ∑ i, ‖homExt (conformalField u (EuclideanSpace.single i 1)) x‖ ^ 2 :=
+    funext fun x => gradNormSq_homExt_eq_sum_conformalField u _
+  have h := HasFDerivAt.fun_sum (u := Finset.univ) fun i _ => (hd i).hasFDerivAt.norm_sq
+  rw [hfun, h.fderiv]
+  simp [hval, Finset.mul_sum]
 
 /-- `⟨u, ∂_v Z_a⟩ = -⟨Z_v, Z_a⟩`, the derivative of `⟨u, Z_a⟩ = 0`. -/
 theorem inner_fderiv_homExt_conformalField (hu : IsSmoothLink d k u)
@@ -116,7 +155,29 @@ theorem inner_fderiv_homExt_conformalField (hu : IsSmoothLink d k u)
     (hξ : ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
     ⟪u ξ, fderiv ℝ (homExt (conformalField u a)) ξ v⟫
       = -⟪conformalField u v ξ, conformalField u a ξ⟫ := by
-  sorry
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+  have hopen : ({0}ᶜ : Set (EuclideanSpace ℝ (Fin (d + 1)))) ∈ nhds ξ :=
+    isOpen_compl_singleton.mem_nhds hξ0
+  have hU : DifferentiableAt ℝ (homExt u) ξ :=
+    (hu.contDiffOn.contDiffAt hopen).differentiableAt (by simp)
+  have hZ : DifferentiableAt ℝ (homExt (conformalField u a)) ξ :=
+    ((contDiffOn_homExt_conformalField hu.contDiffOn a).contDiffAt hopen).differentiableAt (by simp)
+  -- `⟨homExt u, homExt Z_a⟩` vanishes off the origin
+  have hzero : (fun x => (⟪homExt u x, homExt (conformalField u a) x⟫ : ℝ)) =ᶠ[nhds ξ]
+      fun _ => (0 : ℝ) := by
+    filter_upwards [hopen] with x hx
+    have hx0 : x ≠ 0 := by simpa using hx
+    exact inner_conformalField_eq_zero hu a
+      (by rw [mem_sphere_zero_iff_norm]; exact norm_smul_inv_norm (𝕜 := ℝ) hx0)
+  have h := fderiv_inner_apply (𝕜 := ℝ) hU hZ v
+  rw [hzero.fderiv_eq] at h
+  have hUξ : homExt u ξ = u ξ := by simp [homExt, hξn]
+  have hZξ : homExt (conformalField u a) ξ = conformalField u a ξ := by simp [homExt, hξn]
+  rw [hUξ, hZξ] at h
+  simp only [fderiv_fun_const, Pi.zero_apply, zero_apply] at h
+  change ⟪u ξ, _⟫ = -⟪fderiv ℝ (homExt u) ξ v, _⟫
+  linarith
 
 /-- **The Hessian of a harmonic link in a diagonal tangent frame.** `Z_i` are the columns of
 `F = du` and `B_ij = ∇du(e_i, e_j)`; `B` is trace-free by the harmonic map equation. -/
