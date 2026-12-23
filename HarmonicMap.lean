@@ -42,12 +42,16 @@ import HarmonicMap.Link.Rigidity
 import HarmonicMap.Link.JacobiBilin
 import HarmonicMap.Link.Conformal
 import HarmonicMap.Link.Stress
+import HarmonicMap.Link.Hessian
+import HarmonicMap.Link.TensorField
 import HarmonicMap.Link.LowFour
 import HarmonicMap.Defs.LinkResidual
 import HarmonicMap.Defs.HarmonicLadder
 import HarmonicMap.Defs.FiveSphereData
 import HarmonicMap.Defs.FiveSphereBox
 import HarmonicMap.LinearAlgebra.SingularFrames
+import HarmonicMap.LinearAlgebra.OrthonormalTrace
+import HarmonicMap.LinearAlgebra.TraceFree
 import HarmonicMap.Analysis.HarmonicLadder
 import HarmonicMap.Sphere.SphereMul
 import HarmonicMap.Sphere.HarmonicPoly
@@ -79,7 +83,9 @@ import HarmonicMap.Defs.SixSphereMoments
 import HarmonicMap.Defs.SixSphereHarmonics
 import HarmonicMap.Defs.SixSphereComparison
 import HarmonicMap.Defs.SixSphereExterior
+import HarmonicMap.Defs.TensorField
 import HarmonicMap.SixSphere.ArrayTrace
+import HarmonicMap.SixSphere.StrainScalar
 import HarmonicMap.SixSphere.Strain
 import HarmonicMap.SixSphere.Projection
 import HarmonicMap.SixSphere.DegreeCoupling
