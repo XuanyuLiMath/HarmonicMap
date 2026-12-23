@@ -99,16 +99,14 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.A.1 — `ArrayTrace.reducedTrace_eq` (lines 2630–2712) — **shared with Part III**
 
-- **Status (2026-12-23):** `reducedTrace_eq`, that is (E.A1)–(E.A2), is proved; standard axioms only. The square of `Y_L` in (E.A3), the symmetry of the
-  current and (E.A4) are proved from 16 lemmas that are still `sorry`. Tree: "Headline 5" of `BLUEPRINT.md`. All statements hold for every `d, k` and all
-  real `r, h`; no extra hypothesis is needed.
+- **Status (2026-12-23):** proved, with (E.A3), the symmetry of the current and (E.A4); standard axioms only. Tree: "Headline 5" of `BLUEPRINT.md`. All
+  statements hold for every `d, k` and all real `r, h`; no extra hypothesis is needed.
 - **Proves** (E.A1)–(E.A2) for every `d, k, r, h` and every harmonic link: the closed formula for `H^{[r]}(Y_f + C_L)`, and its polarization `reducedBilin_eq`.
 - **For its users:** `reducedBilin_self`, `reducedTrace_self` (pairings of `P`), `reducedBilin_const` (`Y_b`, `b` constant), `reducedBilin_conformal` (`C_L`),
   `reducedTrace_clm`, `reducedBilin_self_clm`, `arrayForms_six` ((E.A3), in any orthonormal basis of the source), `reducedTrace_add_smul` (sums of arrays).
 - **(E.A4):** `hasSum_degreeCurrent` and `degreeCurrent_bounds`; for a link, `integral_currentPairing_clm_bounds`. The contribution of degree `j` is an exact
   formula, for `d = 6` the one for `ℓ_j` that II.B.3 uses (line 3232).
-- **Finite checks:** none. **Size:** 1,800 lines so far (the first estimate was 500–700, without (E.A4)); I expect 400–700 more for the 16 lemmas.
-  **Risk: low.**
+- **Finite checks:** none. **Size:** 2,898 lines (the first estimate was 500–700, without (E.A4)). **Risk: none left.**
 
 ### II.A.2 — `Strain.strain_inequality` (lines 2714–2829, II.1.1) — **shared with Part III**
 

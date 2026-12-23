@@ -5,6 +5,10 @@ module
 import all HarmonicMap.Defs.ArrayPairing
 import all HarmonicMap.Defs.CurrentOperator
 import all HarmonicMap.LinearAlgebra.OrthonormalTrace
+import all HarmonicMap.Calculus.LinearHomExt
+import all HarmonicMap.Calculus.EvalPoly
+import all HarmonicMap.Analysis.LadderSplit
+import all HarmonicMap.Sphere.LadderPolar
 import all HarmonicMap.Link.Array
 import all HarmonicMap.Link.ArrayLinear
 import all HarmonicMap.Sphere.CurrentOperator

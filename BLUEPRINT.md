@@ -226,7 +226,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### fderiv-homext-radial-zero
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.fderiv_homExt_apply_self_eq_zero
 - prose: D(homExt W)(x) x = 0 for x ≠ 0 (Euler in degree 0; Mathlib HasFDerivAt.apply_self_eq_smul_of_eventuallyEq).
-- status: proven · parents: [gradnormsq-septestfield, exists-hessian-frame, wedgepairing-clm] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield, exists-hessian-frame, integral-gradnormsq-inner-clm, wedgepairing-clm] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_homExt_smul
@@ -415,7 +415,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### contdiffon-homext-clm-comp
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_CLM_comp
 - prose: homExt u C^∞ off 0 ⇒ homExt(K∘u) C^∞ off 0 (homExt(K∘u) = K∘homExt u; ContDiff.comp_contDiffOn).
-- status: proven · parents: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, shiftedjacobiform-zero-clm-comp-self, integral-gradnormsq-mul-inner-mul-inner, integral-inner-conformalfield-clm-comp, hassum-degreecurrent, integral-currentpairing-clm-bounds] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, shiftedjacobiform-zero-clm-comp-self, integral-gradnormsq-mul-inner-mul-inner, integral-inner-conformalfield-clm-comp, coeff-harmonicproj-one, harmonicproj-inner-const, hassum-degreecurrent, integral-currentpairing-clm-bounds, two-mul-integral-inner-mul-trace] · audit: ac YES (2026-12-14 r1)
 
 ### rellich-inner-link
 - decl: HarmonicMap/Link/EqAll.lean:HarmonicMap.rellich_inner_link
@@ -500,7 +500,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuous
 - prose: a continuous function on the compact sphere subtype is integrable for the finite measure sphereMeasure
   (general target). Subsumes integrable-sphere-of-continuouson (= this ∘ continuous-sphere-restrict).
-- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity, inner-harmonicproj-angularderiv] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-inner-residual-zero, sum-integral-normsq-linktestfield-orthonormalbasis, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, firstharmonic-projection, firstharmonic-residual-moments, spectral-gap, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, shiftedjacobibilin-conformalfield-linktestfield, sphere-integral-inner-mul-inner, sphere-sq-integral-mul-le, sq-integral-normsq-firstharmonic-le, sum-normsq-adjoint-eq-sphere-integral, sum-normsq-quadraticmoment-le, firstharmonic-inner, sphereaverage-inner, integral-sq-mul-normsq-linkresidual-le, moment-master-identity, integral-normsq-linktestfield-le, sphere-ladder-identity, firstharmonic-adjoint, inner-harmonicproj-angularderiv] · audit: ac YES (2026-12-14 r1)
 
 ### energy-split-firstharmonic
 - decl: HarmonicMap/Sphere/Defect.lean:HarmonicMap.energy_split_firstHarmonic
@@ -529,7 +529,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
-- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, strain-trace-inequality, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul, integrable-mul-angularderiv, reducedtrace-clm, reducedtrace-self] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, strain-trace-inequality, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul, integrable-mul-angularderiv, integral-gradnormsq-inner-clm, integral-mul-angularderiv, integral-wedgepairing-comm, reducedtrace-clm, reducedtrace-self, two-mul-integral-inner-mul-trace] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
@@ -555,7 +555,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq, strain-trace-inequality, memlp-angularderiv, reducedtrace-self] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq, strain-trace-inequality, degreecurrent-one, degreecurrent-zero, memlp-angularderiv, reducedtrace-self] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -566,7 +566,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### sphere-inner-moment
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_moment
 - prose: ∫⟪ξ,a⟫⟪ξ,b⟫ dσ = ⟪a,b⟫/(d+1). Same port aid as sphere-inner-mean-zero.
-- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral, sphere-cubic-moment-sq-le-of-orthogonal, integral-inner-clm-sq, moment-master-identity, exists-linear-mem, sphere-inner-sq-mul-inner-sq] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sum-normsq-adjoint-eq-sphere-integral, sphere-cubic-moment-sq-le-of-orthogonal, integral-inner-clm-sq, moment-master-identity, exists-linear-mem, sphere-inner-sq-mul-inner-sq, coeff-harmonicproj-one, degreecurrent-zero] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-projection
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_projection
@@ -583,7 +583,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### firstharmonic-apply
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_apply
 - prose: firstHarmonic u y = (dim E)•∫⟪ξ,y⟫•u ξ dσ for u continuous on the sphere (ContinuousLinearMap.integral_apply).
-- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner, firstharmonic-inner] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [firstharmonic-projection, sphere-integral-inner-mul-inner, firstharmonic-inner, firstharmonic-adjoint] · audit: ac YES (2026-12-14 r1)
 - fill note (2026-12-14): signature defect found in /fill — the statement quantified over an arbitrary `[MeasureSpace E]`; without a Borel σ-algebra continuity does not give measurability, so integrals of the continuous integrands can be 0 and the identity fails (σ-algebra counterexample). Fixed by adding `[BorelSpace E]` (mirrors integral-tosphere-smul-spheremeasure); callers are at EuclideanSpace, where the instance resolves. ac re-checked by the fill verifier.
 
 ### continuous-sphere-restrict
@@ -599,7 +599,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### laplacian-homext-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.laplacian_homExt_linear
 - prose: Δ(homExt L) ξ = −(dim E − 1) L ξ on the unit sphere (λ₁ = d, l.303).
-- status: proven · parents: [energy-split-firstharmonic, integral-gradnormsq-mul-inner-mul-inner, sphere-integral-fderiv-homext-apply, integral-gradnormsq-clm] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, integral-gradnormsq-mul-inner-mul-inner, sphere-integral-fderiv-homext-apply, integral-gradnormsq-clm, integral-gradnormsq-inner-clm] · audit: ac YES (2026-12-14 r1)
 
 #### spectral-gap subtree
 
@@ -637,7 +637,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Defs/Harmonics.lean:HarmonicMap.sphericalHarmonic.instFiniteDimensional
 - prose: FiniteDimensional ℝ (sphericalHarmonic d j) (image of the finite-dimensional degree-j homogeneous polynomials);
   supplies HasOrthogonalProjection for Π_j. An `instance` with a leaf body.
-- status: proven · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-dirichlet-eigencomponent, degreestep-mem, inner-degreestep-left, inner-harmonicproj-eq-integral] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap-scalar, sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-dirichlet-eigencomponent, degreecurrent-zero, degreestep-ae-eq-pderiv, degreestep-mem, harmonicproj-inner-const, harmonicproj-inner-degreepart, harmonicproj-of-ae-eq, hassum-inner-harmonicproj-angularderiv, hassum-inner-starprojection, inner-degreestep-left, inner-harmonicproj-eq-integral, inner-spheremul-split, ladder-polar] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-l2-parseval
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_l2_parseval
@@ -645,7 +645,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   and L² completeness of spherical harmonics (TauCeti port or Stone–Weierstrass + Fischer), assembled as IsHilbertSum.
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:511
   eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero (finite Borel measure; fits sphereMeasure).
-- status: pending (non-leaf) · parents: [spectral-gap-scalar, integral-currentpairing-clm-bounds]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar, integral-currentpairing-clm-bounds, summable-mul-harmoniccomponentsq]
 - children: [memlp-sphere-of-continuouson, sphericalharmonic-orthogonal, sphericalharmonic-dense,
   spherical-harmonic-finitedimensional, norm-sq-tolp-integral, hassum-norm-sq-orthogonalprojection]
 - sketch: f := toLp of g|_S (memlp-sphere-of-continuouson); ‖Π_j g‖² = ‖orthogonalProjectionOnto f‖² (unfold the dite);
@@ -657,14 +657,14 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### memlp-sphere-of-continuouson
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.memLp_sphere_of_continuousOn_homExt
 - prose: homExt g continuous off 0 ⇒ g|_S ∈ L²(σ) (bounded continuous on a compact space, finite measure).
-- status: proven · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, exists-class-with-moments, inner-harmonicproj-angularderiv-poly] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, harmoniccomponentsq-zero-eq-zero, harmoniccomponentsq-one-eq-zero, sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, exists-class-with-moments, coeff-harmonicproj-one, harmonicproj-inner-const, hassum-inner-harmonicproj-angularderiv, inner-harmonicproj-angularderiv-poly] · audit: ac YES (2026-12-14 r1)
 
 ### sphericalharmonic-orthogonal
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_orthogonalFamily
 - prose: OrthogonalFamily of the degree-j harmonic subspaces: eigenvalue bridge Δ(homExt P) = −λ_j P on S^d + symmetric
   extrinsic Green ⇒ (λ_i − λ_j)⟪Y_i,Y_j⟫ = 0; the only coincidence λ_i = λ_j, i ≠ j is d = 0, {i,j} = {0,1}
   (handled by ∫⟪ξ,a⟫ = 0).
-- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, sphere-harmonicladder]
+- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, sphere-harmonicladder, hassum-inner-starprojection]
 - children: [harmonicpoly-integral-orthogonal, inner-eq-integral-of-aeeq]
 - sketch: orthogonalFamily_iff_pairwise; Submodule.isOrtho_span reduces to generators u =ᵐ P|_S, v =ᵐ Q|_S;
   inner-eq-integral-of-aeeq turns ⟪u,v⟫ into ∫PQ dσ; harmonicpoly-integral-orthogonal. (Wave 5a: glue elaborated.)
@@ -690,18 +690,18 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_zero_const
 - prose: a homogeneous polynomial of degree 0 evaluates to a constant (Mathlib totalDegree_zero_iff_isHomogeneous +
   totalDegree_eq_zero_iff_eq_C + eval_C; no single Mathlib lemma). Also usable for sphericalharmonic-zero-eq-span-one.
-- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, sphere-inner-sq-mul-inner-sq, inner-tolp-eq-zero-of-zero] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, sphere-inner-sq-mul-inner-sq, inner-tolp-eq-zero-of-zero, degreecurrent-zero] · audit: ac YES (2026-12-14 r1)
 
 ### evalpoly-homogeneous-one-linear
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.evalPoly_homogeneous_one_linear
 - prose: a homogeneous polynomial of degree 1 evaluates to ξ ↦ ⟪ξ, a⟫ with a i = coeff (single i 1) Q (Mathlib
   homogeneousSubmodule_one_eq_span_X + PiLp.inner_apply; no ready statement). Also usable for sphericalharmonic-one-eq-linear.
-- status: proven · parents: [harmonicpoly-integral-orthogonal, inner-tolp-eq-zero-of-one] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmonicpoly-integral-orthogonal, inner-tolp-eq-zero-of-one, degreestep-zero-ae-eq] · audit: ac YES (2026-12-14 r1)
 
 ### inner-eq-integral-of-aeeq
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.inner_eq_integral_of_aeeq
 - prose: ⟪u, v⟫_{L²} = ∫ f g for a.e. representatives f, g (L2.inner_def + integral_congr_ae).
-- status: proven · parents: [sphericalharmonic-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, exists-linear-mem, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, exists-class-with-moments, inner-tolp-eq-zero-of-zero, inner-degreestep-eq-integral, inner-harmonicproj-angularderiv-poly, inner-harmonicproj-eq-integral] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphericalharmonic-orthogonal, sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, exists-linear-mem, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, exists-class-with-moments, inner-tolp-eq-zero-of-zero, coeff-harmonicproj-one, degreecurrent-one, degreecurrent-zero, hassum-inner-harmonicproj-angularderiv, inner-degreestep-eq-integral, inner-harmonicproj-angularderiv-poly, inner-harmonicproj-eq-integral] · audit: ac YES (2026-12-14 r1)
 
 ### sphericaleigenvalue-eq-imp
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_eq_imp
@@ -716,7 +716,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
   harmonic restrictions — porting only the Fischer leaf from TauCeti RingTheory/MvPolynomial/Harmonic.lean if needed.
 - port aid: TauCetiProject/TauCeti@0cbc0c7478bfe63a61e0380dde483d6e9017c1c2 : Analysis/MvPolynomial/Sphere.lean:499
   topologicalClosure_iSup_map_toLp_harmonicSphereRestriction; RingTheory/MvPolynomial/Harmonic.lean fischerEquiv.
-- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval]
+- status: pending (non-leaf) · parents: [sphere-l2-parseval, sphere-dirichlet-parseval, hassum-inner-starprojection]
 - children: [sphere-restrict-separates-points, sphere-restrict-tolp-mem-isup, isprobability-spheremeasure]
 - sketch: route B (rebuild on the pin). T := ContinuousMap.toLp 2 σ has dense range (ContinuousMap.toLp_denseRange; finite
   measure); Stone–Weierstrass (subalgebra_topologicalClosure_eq_top_of_separatesPoints + sphere-restrict-separates-points)
@@ -752,7 +752,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_parseval
 - prose: HasSum (j ↦ λ_j‖Π_j g‖²) (∫|∇ homExt g|²): extrinsic eigenvalue bridge Δ(homExt P)(ξ) = −λ_j P(ξ) for harmonic
   homogeneous P of degree j (Δ(r^{−j}P) = −j(j+d−1) r^{−j−2}P via Euler), sphere-green-identity, L²-Parseval.
-- status: pending (non-leaf) · parents: [spectral-gap-scalar]
+- status: pending (non-leaf) · parents: [spectral-gap-scalar, summable-mul-harmoniccomponentsq]
 - children: [sphere-green-identity, gradinner-self, continuouson-laplacian-contdiffon, continuouson-homext-of-continuouson,
   memlp-sphere-of-continuouson, hassum-inner-orthogonalprojection, sphericalharmonic-orthogonal, sphericalharmonic-dense,
   spherical-harmonic-finitedimensional, sphere-dirichlet-eigencomponent]
@@ -772,7 +772,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Analysis/L2Parseval.lean:HarmonicMap.hasSum_inner_orthogonalProjectionOnto
 - prose: polarized Parseval: ⟪x,y⟫ = ∑ᵢ⟪Πᵢx, Πᵢy⟫ for an orthogonal family of complete subspaces with dense span
   (general 𝕜). Advisory: hassum-norm-sq-orthogonalprojection is its diagonal.
-- status: proven · parents: [sphere-dirichlet-parseval] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-dirichlet-parseval, hassum-inner-starprojection] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-dirichlet-eigencomponent
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphere_dirichlet_eigencomponent
@@ -820,11 +820,11 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalHarmonic_one_eq
 - prose: sphericalHarmonic d 1 = span of the a.e.-classes of the linear forms ξ ↦ ⟪ξ,a⟫ (degree-1 homogeneous polynomials are
   linear forms, automatically harmonic).
-- status: proven · parents: [harmoniccomponentsq-one-eq-zero, exists-linear-mem] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [harmoniccomponentsq-one-eq-zero, exists-linear-mem, degreecurrent-zero] · audit: ac YES (2026-12-14 r1)
 
 ### harmoniccomponentsq-nonneg
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.harmonicComponentSq_nonneg
-- status: proven · parents: [spectral-gap-scalar] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [spectral-gap-scalar, summable-mul-harmoniccomponentsq] · audit: ac YES (2026-12-14 r1)
 
 ### sphericaleigenvalue-ge
 - decl: HarmonicMap/Sphere/Parseval.lean:HarmonicMap.sphericalEigenvalue_ge
@@ -842,7 +842,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Sphere/Green.lean:HarmonicMap.sphere_green_identity
 - prose: ∫ gradInner (homExt f)(homExt g) dσ = −∫ ⟪Δ(homExt f), g⟫ dσ on S^d (extrinsic Green, general d, ℝ-valued
   integrands so no completeness of F needed).
-- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, integral-gradnormsq-mul-inner-mul-inner, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, sphere-integral-fderiv-homext-apply, sphere-ladder-identity, integral-gradinner-link, integral-gradnormsq-clm, scalarjacobibilin-const]
+- status: pending (non-leaf) · parents: [energy-split-firstharmonic, sphere-integral-laplacian-zero, sphere-dirichlet-parseval, jacobiform-zero-clm-bilin-vanish, rellich-inner-link, harmonicpoly-integral-orthogonal, sphere-dirichlet-eigencomponent, integral-gradnormsq-mul-inner-mul-inner, integral-normsq-conformalfield, shiftedjacobibilin-conformalfield, sphere-integral-fderiv-homext-apply, sphere-ladder-identity, integral-gradinner-link, integral-gradnormsq-clm, integral-gradnormsq-inner-clm, scalarjacobibilin-const]
 - children: [exists-radial-cutoff-pos, wholespace-green-cutoff, gradinner-homext-cutoff,
   integral-radial-smul-homogeneous-negtwo, continuouson-gradinner, gradinner-homext-smul,
   continuouson-laplacian-contdiffon, laplacian-homext-smul, homext-smul-eq]
@@ -891,7 +891,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: proven · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, shiftedjacobibilin-conformalfield, integrable-tensordensity, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, shiftedjacobibilin-conformalfield, integrable-tensordensity, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-gradinner-add-mul, integral-gradnormsq-inner-clm] · audit: ac YES (2026-12-14 r1)
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn
@@ -1159,7 +1159,7 @@ draft and is not counted).
 ### sphere-integral-fderiv-homext-apply
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_integral_fderiv_homExt_apply
 - prose: ∫D(homExt g)(ξ)a = d∫⟨ξ,a⟩g for smooth scalar g on S^d, all d.
-- status: pending · parents: [integral-inner-conformalfield, integral-inner-mul-fderiv-gradnormsq]
+- status: pending · parents: [integral-inner-conformalfield, integral-inner-mul-fderiv-gradnormsq, integral-mul-angularderiv, two-mul-integral-inner-mul-trace]
 - children: [contdiffon-homext-of-contdiffon, gradinner-comm, gradinner-homext-inner-right, laplacian-homext-linear, sphere-green-identity]
 - sketch: D(homExt g)a = ⟨∇g,∇⟨ξ,a⟩⟩ on S^d; Green; −Δ⟨ξ,a⟩ = d⟨ξ,a⟩.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1167,7 +1167,7 @@ draft and is not counted).
 ### sphere-integral-inner-mul-inner
 - decl: HarmonicMap/Sphere/FirstMoment.lean:HarmonicMap.sphere_integral_inner_mul_inner
 - prose: ∫⟨ξ,a⟩⟨u,b⟩ = ⟨Aa,b⟩/(d+1), A = firstHarmonic u.
-- status: pending · parents: [integral-inner-conformalfield, integral-gradnormsq-mul-inner-mul-inner, integral-inner-clm]
+- status: pending · parents: [integral-inner-conformalfield, integral-gradnormsq-mul-inner-mul-inner, coeff-harmonicproj-one, integral-inner-clm]
 - children: [continuous-sphere-restrict, firstharmonic-apply, integrable-sphere-of-continuous]
 - sketch: firstharmonic-apply paired with b.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1780,7 +1780,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### sphere-harmonicladder
 - decl: HarmonicMap/Sphere/Ladder.lean:HarmonicMap.sphere_harmonicLadder
 - prose: Multiplication by `x = ⟨ξ, e⟩` is a ladder for the spherical harmonics of `S^d` (`main.tex` lines 576–599).
-- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, sphere-quadratic-moment-le, sphere-inner-sq-mul-inner-sq]
+- status: pending · parents: [sphere-cubic-moment-sq-le, sphere-cubic-moment-sq-le-of-orthogonal, sphere-quadratic-moment-le, sphere-inner-sq-mul-inner-sq, degreestep-ae-eq-pderiv, inner-spheremul-split, ladder-polar]
 - children: [norm-spheremul-le, spheremul-mem-of-succ, spheremul-mem-of-zero, spheremul-symm, sphericalharmonic-orthogonal]
 - sketch: Orthogonality of degrees, symmetry, |x| ≤ 1, degree zero and degree l+1.
 - audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
@@ -1796,13 +1796,13 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### coefn-spheremul
 - decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.coeFn_sphereMul
 - prose: LEAF (proved 2026-12-17). `sphereMul` multiplies by `⟨ξ, e⟩`.
-- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp, inner-degreestep-eq-integral]
+- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, cubic-aux-moment, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, spheremul-symm, spheremul-tolp, degreestep-ae-eq-pderiv, harmonicproj-inner-degreepart, inner-degreestep-eq-integral, spheremul-add-smul, spheremul-comm, sum-spheremul-spheremul]
 - audit: ac YES (2026-12-17 r1)
 
 ### exists-harmonicpoly-of-mem
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_harmonicPoly_of_mem
 - prose: LEAF (proved 2026-12-17). A degree-`j` spherical harmonic is the restriction of one harmonic homogeneous polynomial.
-- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero, harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
+- status: proven · parents: [sphere-cubic-moment-sq-le-of-orthogonal, inner-tolp-eq-zero-of-one, sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-tolp-eq-zero-of-zero, degreecurrent-zero, degreestep-zero-ae-eq, harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-quadratic-moment-le
@@ -1984,7 +1984,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### memlp-top-inner-sphere
 - decl: HarmonicMap/Defs/HarmonicLadder.lean:HarmonicMap.memLp_top_inner_sphere
 - prose: The coordinate `ξ ↦ ⟨ξ, e⟩` is bounded on the sphere.
-- status: proven · parents: [exists-linear-mem]
+- status: proven · parents: [exists-linear-mem, degreecurrent-zero]
 - audit: ac YES (2026-12-17 r1)
 
 ### norm-spheremul-le
@@ -2010,7 +2010,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### spheremul-symm
 - decl: HarmonicMap/Sphere/SphereMul.lean:HarmonicMap.sphereMul_symm
 - prose: `sphereMul` is symmetric.
-- status: pending · parents: [sphere-harmonicladder, inner-degreestep-left]
+- status: pending · parents: [sphere-harmonicladder, inner-degreestep-add-comm, inner-degreestep-left, sum-normsq-degreestep-add]
 - children: [coefn-spheremul, inner-eq-integral-of-aeeq]
 - sketch: see the compiled proof.
 - audit: cv n/a · ds YES (2026-12-17 compiled) · ac YES (2026-12-17 r1) · gc YES (2026-12-17 compiled)
@@ -2068,7 +2068,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### exists-mem-of-harmonicpoly
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_mem_of_harmonicPoly
 - prose: LEAF (proved 2026-12-17). The restriction of a harmonic homogeneous polynomial of degree `j`, as an element of `sphericalHarmonic d j`.
-- status: proven · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, inner-harmonicproj-angularderiv-poly]
+- status: proven · parents: [sphere-inner-sq-mul-inner-sq, spheremul-mem-of-succ, coeff-harmonicproj-one, degreestep-ae-eq-pderiv, inner-harmonicproj-angularderiv-poly]
 - audit: ac YES (2026-12-17 r1)
 
 ### normsq-rotation-le
@@ -2284,7 +2284,7 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 ### exists-inner-mul-harmonicpoly
 - decl: HarmonicMap/Sphere/HarmonicPoly.lean:HarmonicMap.exists_inner_mul_harmonicPoly
 - prose: LEAF (proved 2026-12-17). `⟨x, e⟩ P = G + |x|² Q` with `G`, `Q` harmonic of degrees `l + 2`, `l`, for `P` harmonic of degree `l + 1` (`main.tex` lines 328–339 and 586–592).
-- status: proven · parents: [spheremul-mem-of-succ]
+- status: proven · parents: [spheremul-mem-of-succ, degreestep-ae-eq-pderiv]
 - audit: ac YES (2026-12-17 r1)
 
 ### sphere-ladder-identity
@@ -2646,7 +2646,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### continuouson-gradnormsq
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_gradNormSq
 - prose: `|∇f|²` is continuous off the origin.
-- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-shiftedjacobibilin, integral-inner-clm, reducedbilin-self, reducedbilin-self-clm, reducedtrace-clm, reducedtrace-self, scalarjacobibilin-const, scalarjacobiform-clm]
+- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield, integrable-shiftedjacobibilin, integral-gradnormsq-inner-clm, integral-inner-clm, reducedbilin-self, reducedbilin-self-clm, reducedtrace-clm, reducedtrace-self, scalarjacobibilin-const, scalarjacobiform-clm]
 - children: [contdiffon-gradnormsq]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2872,7 +2872,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### sum-inner-apply-orthonormalbasis
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_inner_apply_orthonormalBasis
 - prose: The Hilbert–Schmidt product `∑_i ⟨S e_i, T e_i⟩` does not depend on the orthonormal basis.
-- status: pending · parents: [exists-tracefree-frame]
+- status: pending · parents: [exists-tracefree-frame, integral-gradnormsq-inner-clm, integral-wedgepairing-comm, trace-firstharmonic-adjoint]
 - children: [sum-apply-apply-orthonormalbasis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2880,7 +2880,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### sum-normsq-apply-orthonormalbasis
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_normSq_apply_orthonormalBasis
 - prose: The squared Hilbert–Schmidt norm `∑_i ‖T e_i‖²` does not depend on the orthonormal basis.
-- status: pending · parents: [exists-tracefree-frame, gradnormsq-homext-eq-sum-conformalfield, sum-sq-inner-apply-orthonormalbasis]
+- status: pending · parents: [exists-tracefree-frame, gradnormsq-homext-eq-sum-conformalfield, sum-sq-inner-apply-orthonormalbasis, sum-harmoniccomponentsq-basis]
 - children: [sum-apply-apply-orthonormalbasis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac n/a (proved helper) · gc YES (compiled)
@@ -2911,7 +2911,6 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 - status: proven · parents: [sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
-
 # Headline 5 — the array formulas, main.tex II.A.1 (part of `pr:high`, shared with Part III)
 
 **Goal:** the II.A.1 chapter lemma as stated in PART2_PLAN.md, and the facts of II.A.1 which its users need ("Then, for its users"), following
@@ -2922,9 +2921,10 @@ main.tex lines 2630–2712.
 `integral_currentPairing_comm`, `integral_currentPairing_clm_bounds` ((E.A4)), `integrable_currentPairing`. **Started:** 2026-12-23, branch
 `n7-high`, same pin and conventions.
 
-**State:** `reducedTrace_eq` is proved, with the axioms `propext`, `Classical.choice`, `Quot.sound` only. So are `reducedBilin_eq`,
-`reducedTrace_add_smul`, `reducedTrace_self`, `reducedBilin_self`, `reducedBilin_self_clm` and `reducedBilin_conformal`. The 16 leaves are used for the
-symmetry of the current, the square of Y_L in (E.A3), and (E.A4).
+**Complete:** 2026-12-23. All 113 nodes are proved; every declaration of this tree has the axioms `propext`, `Classical.choice`, `Quot.sound` only.
+The tree was first written with 16 open leaves (commit `26c2cf8`) and audited in that state (run `wf_f7019238-478`: adversarial, degeneracy and
+completeness checks, 54 verdicts, all PASS, 0 BLOCKING, 0 ADVISORY); the proofs were then installed with every audited statement unchanged.
+Independent review of the installed proofs and comparison with the paper: run `wf_9f052ef6-1c4`, 21 PASS, no finding.
 
 **The statements are true as written**, for every d, k and all real r, h; no extra hypothesis. Three independent derivations of all coefficients (the
 orchestrator and two blind decomposers, run `wf_187a877b-4fd`), and exact tests in rational arithmetic: `reducedTrace_eq`, (E.A3) and the symmetry of
@@ -2936,6 +2936,7 @@ New definitions (every d): `scalarJacobiBilin`, `reducedBilin`, `wedgePairing` i
 Decisions (internal; no statement of the paper is changed):
 * One polarized formula, `reducedBilin_eq`, contains all pairings of (E.A1) and (E.A2); the special cases follow from it.
 * Traces over the source are written in an arbitrary orthonormal basis e, so they apply in a singular frame of A.
+* The ladder identity is polarized in an abstract Hilbert space (`HarmonicMap/Analysis/LadderSplit.lean`) and then applied to L²(S^d).
 * (E.A4) without eigenvectors. The paper finds the eigenvalues j+d−1, −j, 1 of 𝒯. Here the ladder identity, polarized in the function and in the
   coordinate, gives the exact contribution of degree j: ‖U_j‖² + (2j+d−3) ‖Π_{j−1}(ξ·U_j)‖² − (2j+d+1) ‖Π_{j+1}(ξ·U_j)‖². At d = 6 this is the formula for ℓ_j
   in II.B.3 (line 3232). The bounds −j and j+d−1 are Cauchy–Schwarz for the arrays Π_{j∓1}(ξ_b U_i).
@@ -2946,7 +2947,7 @@ the docstrings.
 ### reducedtrace-eq
 - decl: HarmonicMap/SixSphere/ArrayTrace.lean:HarmonicMap.reducedTrace_eq
 - prose: (E.A1)–(E.A2). The reduced trace of `Y_f + C_L` for a harmonic link `u : S^d → S^k`: `H^{[r]}(Y_f + C_L) = ∫ (|df|² + h |f|²) + (r - 1) ∫ (|∇q|² + (h - |∇u|²) q²)` `+ 2 δ₀ ∫ ⟨u ∧ du, f ∧ dL⟩ + δ₀ ∫ |C_L|²`, with `q = u · f` and `δ₀ = h - d + 2`. Stability is not used. For `d = 6` and `h = 25/4`, `δ₀ = 9/4`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [gradinner-self, reducedbilin-diag, reducedbilin-eq, scalarjacobibilin-self]
 - sketch: The diagonal f = g, L = M of reducedBilin_eq.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2954,7 +2955,7 @@ the docstrings.
 ### arrayforms-six
 - decl: HarmonicMap/SixSphere/ArrayTrace.lean:HarmonicMap.arrayForms_six
 - prose: (E.A3) in the numbers of the paper: `d = 6`, `h = 25/4`, `δ₀ = 9/4`. For `P = Y_u`, `Y_L` and `C_M`: `H(P, Y_L + C_M) = (12 + r/4)/7 A : L + (13.5/7) A : M`, and `H(Y_L) = (1.75 + .75 (r - 1)) |L|² + (r - 1) (∫ |Lᵗ u|² - ℒ_L) - 5.25 (r - 1) p_L`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [reducedbilin-self-clm, reducedtrace-clm]
 - sketch: reducedBilin_self_clm and reducedTrace_clm at d = 6, h = 25/4.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2962,7 +2963,7 @@ the docstrings.
 ### reducedtrace-add-smul
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.reducedTrace_add_smul
 - prose: `H^{[r]}(W + t W') = H^{[r]}(W) + 2 t H^{[r]}(W, W') + t² H^{[r]}(W')`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [reducedbilin-add-smul-left, reducedbilin-comm, reducedbilin-diag]
 - sketch: Linearity in both arguments and symmetry.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2970,7 +2971,7 @@ the docstrings.
 ### reducedtrace-self
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedTrace_self
 - prose: (E.A1), last formula: `H^{[r]}(P) = r h - (r - 2) E`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [continuouson-gradnormsq, integrable-sphere-of-continuouson-density, isprobability-spheremeasure, reducedbilin-diag, reducedbilin-self]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2978,7 +2979,7 @@ the docstrings.
 ### reducedbilin-const
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedBilin_const
 - prose: `H^{[r]}(Y_b, Y_g + C_M) = h ∫ (b · g + (r - 1) (u · b) (u · g))` for constant `b`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [integrable-inner-field, integral-currentpairing-const, reducedbilin-eq, scalarjacobibilin-const]
 - sketch: reducedBilin_eq with f = b, L = 0; −Δ(u·b) = |∇u|² u·b; the current with constant b vanishes.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2986,7 +2987,7 @@ the docstrings.
 ### reducedbilin-conformal
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedBilin_conformal
 - prose: (E.A2)–(E.A3): `H(C_L, Y_g + C_M) = δ₀ (∫ ⟨u ∧ du, g ∧ dL⟩ + ∑_{i,j} (L e_i · M e_j) ∫ Z_i · Z_j)` for every orthonormal basis `e` of the source. For `M = L` with `L e_i` orthogonal and `g = 0` this is `δ₀ ∑_i G_i L_i²`, `G_i = ∫ |Z_i|²`. The trace dimension `r` does not enter.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [contdiffon-homext-conformalfield, integrable-inner-field, reducedbilin-eq, sum-inner-conformalfield-adjoint]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -2994,7 +2995,7 @@ the docstrings.
 ### integral-currentpairing-comm
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integral_currentPairing_comm
 - prose: `∫ ⟨u ∧ du, Mξ ∧ d(Lξ)⟩` is symmetric in `L, M`.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [contdiffon-homext-clm, integral-wedgepairing-comm, wedgepairing-clm]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3002,7 +3003,7 @@ the docstrings.
 ### integral-currentpairing-clm-bounds
 - decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.integral_currentPairing_clm_bounds
 - prose: The current of a link by degrees: the first harmonic contributes `((A : L)² - ∑ (A e_i · L e_j) (A e_j · L e_i)) / (d + 1)`, and degree `j ≥ 2` contributes between `-j m_j` and `(j + d - 1) m_j`, `m_j = ∑_i ‖Π_j(u · L e_i)‖²`. Used in II.1.3, II.5.2 and II.D.1.
-- status: pending · parents: []
+- status: proven · parents: []
 - children: [contdiffon-homext-clm-comp, currentpairing-clm-eq, degreecurrent-bounds, degreecurrent-one, degreecurrent-zero, hassum-degreecurrent, sphere-l2-parseval, sum-harmoniccomponentsq-basis, summable-mul-harmoniccomponentsq, trace-firstharmonic-adjoint]
 - sketch: hasSum_degreeCurrent for U = Lᵗu, minus the degrees 0 and 1, compared term by term with degreeCurrent_bounds.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3010,7 +3011,7 @@ the docstrings.
 ### integrable-currentpairing
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integrable_currentPairing
 - prose: `currentPairing u g L` is integrable on the sphere.
-- status: pending · parents: []
+- status: proven · parents: [two-mul-integral-inner-mul-trace]
 - children: [contdiffon-homext-conformalfield, contdiffon-homext-rotation, integrable-inner-field, sum-inner-conformalfield-rotation]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3018,7 +3019,7 @@ the docstrings.
 ### reducedbilin-diag
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.reducedBilin_diag
 - prose: `H^{[r]}(W) = H^{[r]}(W, W)`.
-- status: pending · parents: [reducedtrace-eq, reducedtrace-add-smul, reducedtrace-self, reducedtrace-clm]
+- status: proven · parents: [reducedtrace-eq, reducedtrace-add-smul, reducedtrace-self, reducedtrace-clm]
 - children: [gradinner-self, shiftedjacobibilin-self]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3026,7 +3027,7 @@ the docstrings.
 ### reducedbilin-eq
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.reducedBilin_eq
 - prose: (E.A1)–(E.A2), polarized. The pairing `H^{[r]}(Y_f + C_L, Y_g + C_M)` for a harmonic link, with `δ₀ = h - d + 2`.
-- status: pending · parents: [reducedtrace-eq, reducedbilin-const, reducedbilin-conformal, reducedtrace-clm, reducedbilin-self]
+- status: proven · parents: [reducedtrace-eq, reducedbilin-const, reducedbilin-conformal, reducedtrace-clm, reducedbilin-self]
 - children: [contdiffon-homext-conformalfield, contdiffon-homext-rotation, shiftedjacobibilin-add-add, sum-shiftedjacobibilin-conformal, sum-shiftedjacobibilin-conformal-rotation, sum-shiftedjacobibilin-rotation]
 - sketch: Split each column into Y_f b + Z_{Lᵗ b} (shiftedJacobiBilin_add_add), sum over the target basis with the three trace lemmas, and subtract k − r scalar forms: (k − 1) − (k − r) = r − 1.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3034,7 +3035,7 @@ the docstrings.
 ### scalarjacobibilin-self
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.scalarJacobiBilin_self
 - prose: `scalarJacobiForm` is the diagonal of `scalarJacobiBilin`.
-- status: pending · parents: [reducedtrace-eq, reducedtrace-clm]
+- status: proven · parents: [reducedtrace-eq, reducedtrace-clm]
 - children: [gradinner-self]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3042,7 +3043,7 @@ the docstrings.
 ### reducedbilin-self-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedBilin_self_clm
 - prose: (E.A3), the pairings of `P` with `Y_L + C_M`, for every `d` and `h`.
-- status: pending · parents: [arrayforms-six]
+- status: proven · parents: [arrayforms-six]
 - children: [contdiffon-homext-clm, continuouson-gradnormsq, integrable-gradinner-add-mul, integrable-inner-field, integral-inner-clm, reducedbilin-self]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3050,7 +3051,7 @@ the docstrings.
 ### reducedtrace-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedTrace_clm
 - prose: (E.A3), the square of `Y_L = Y_{Lξ}`, for every `d` and `h`.
-- status: pending · parents: [arrayforms-six]
+- status: proven · parents: [arrayforms-six]
 - children: [contdiffon-homext-clm, continuouson-gradnormsq, gradinner-self, integrable-inner-field, integrable-sphere-of-continuouson-density, integral-gradnormsq-clm, integral-normsq-clm, reducedbilin-diag, reducedbilin-eq, scalarjacobibilin-self, scalarjacobiform-clm]
 - sketch: reducedBilin_eq with f = g = Lξ and L = M = 0; scalarJacobiForm_clm; ∫|Lξ|² = |L|²/(d+1); ∫|d(Lξ)|² = d ∫|Lξ|².
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3058,7 +3059,7 @@ the docstrings.
 ### reducedbilin-add-smul-left
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.reducedBilin_add_smul_left
 - prose: `H^{[r]}` is linear in the first array.
-- status: pending · parents: [reducedtrace-add-smul]
+- status: proven · parents: [reducedtrace-add-smul]
 - children: [arraycolumn-add-smul, contdiffon-homext-arraycolumn, scalarjacobibilin-add-smul-left, shiftedjacobibilin-add-smul-left]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3066,7 +3067,7 @@ the docstrings.
 ### reducedbilin-comm
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.reducedBilin_comm
 - prose: `H^{[r]}` is symmetric.
-- status: pending · parents: [reducedtrace-add-smul]
+- status: proven · parents: [reducedtrace-add-smul]
 - children: [gradinner-comm, shiftedjacobibilin-comm]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3074,7 +3075,7 @@ the docstrings.
 ### reducedbilin-self
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.reducedBilin_self
 - prose: (E.A1), second line, with the pairing `H(P, C_M)` of (E.A3), for the array `P = Y_u`.
-- status: pending · parents: [reducedtrace-self, reducedbilin-self-clm]
+- status: proven · parents: [reducedtrace-self, reducedbilin-self-clm]
 - children: [continuouson-gradnormsq, integrable-gradinner-add-mul, integrable-inner-field, integral-currentpairing-self, integral-gradinner-link, reducedbilin-eq, scalarjacobibilin-one]
 - sketch: reducedBilin_eq with f = u, L = 0; the scalar form with argument u·u = 1; the weak equation of u; ∫ du : M = d/(d+1) A : M.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3082,7 +3083,7 @@ the docstrings.
 ### integrable-inner-field
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integrable_inner_field
 - prose: The product of two smooth fields is integrable on the sphere.
-- status: pending · parents: [reducedbilin-const, reducedbilin-conformal, integrable-currentpairing, reducedbilin-self-clm, reducedtrace-clm, reducedbilin-self, sum-shiftedjacobibilin-conformal, sum-shiftedjacobibilin-conformal-rotation, integral-currentpairing-self]
+- status: proven · parents: [reducedbilin-const, reducedbilin-conformal, integrable-currentpairing, reducedbilin-self-clm, reducedtrace-clm, reducedbilin-self, sum-shiftedjacobibilin-conformal, sum-shiftedjacobibilin-conformal-rotation, integral-currentpairing-self, two-mul-integral-inner-mul-trace]
 - children: [integrable-gradinner-add-mul]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3090,7 +3091,7 @@ the docstrings.
 ### integral-currentpairing-const
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integral_currentPairing_const
 - prose: `∫ ⟨u ∧ du, b ∧ d(Lξ)⟩ = 0` for constant `b`.
-- status: pending · parents: [reducedbilin-const]
+- status: proven · parents: [reducedbilin-const]
 - children: [contdiffon-homext-clm, integral-wedgepairing-comm, wedgepairing-clm]
 - sketch: Symmetry of the current (integral_wedgePairing_comm) against the constant b, whose differential is zero.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3098,7 +3099,7 @@ the docstrings.
 ### scalarjacobibilin-const
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.scalarJacobiBilin_const
 - prose: The scalar form with one argument `u · b`, `b` constant: `-Δ(u · b) = |∇u|² u · b`.
-- status: pending · parents: [reducedbilin-const]
+- status: proven · parents: [reducedbilin-const]
 - children: [continuouson-gradnormsq, integrable-gradinner-add-mul, laplacian-homext-clm-comp-link, sphere-green-identity]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3106,30 +3107,31 @@ the docstrings.
 ### sum-inner-conformalfield-adjoint
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_inner_conformalField_adjoint
 - prose: `∑_b Z_{Lᵗ b} · Z_{Mᵗ b} = ∑_{i,j} (L e_i · M e_j) (Z_i · Z_j)` for every orthonormal basis `e` of the source.
-- status: pending · parents: [reducedbilin-conformal]
+- status: proven · parents: [reducedbilin-conformal]
 - children: [conformalfield-adjoint-eq-sum]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### contdiffon-homext-clm
-- decl: HarmonicMap/Link/Array.lean:HarmonicMap.contDiffOn_homExt_clm
+- decl: HarmonicMap/Calculus/LinearHomExt.lean:HarmonicMap.contDiffOn_homExt_clm
 - prose: The degree-`0` extension of a linear map is smooth off the origin.
-- status: pending · parents: [integral-currentpairing-comm, reducedbilin-self-clm, reducedtrace-clm, integral-currentpairing-const, integral-inner-clm, integral-gradnormsq-clm, scalarjacobiform-clm]
+- status: proven · parents: [integral-currentpairing-comm, reducedbilin-self-clm, reducedtrace-clm, integral-currentpairing-const, integral-inner-clm, integral-gradnormsq-clm, scalarjacobiform-clm, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace, angularderiv-harmonicpoly, integral-mul-angularderiv]
 - children: [contdiffon-homext-of-contdiffon]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### integral-wedgepairing-comm
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integral_wedgePairing_comm
-- prose: LEAF. `u ∧ du` is co-closed: `∫ ⟨u ∧ du, f ∧ dg⟩` is symmetric in `f, g`.
-- status: leaf · parents: [integral-currentpairing-comm, integral-currentpairing-const]
-- sketch: ROUTE: with W = (u·f) g − (u·g) f the difference of the two densities is ⟨du, dW⟩ pointwise; integral_gradInner_link gives ∫⟨du, dW⟩ = ∫|∇u|² u·W, and u·W = 0.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `u ∧ du` is co-closed: `∫ ⟨u ∧ du, f ∧ dg⟩` is symmetric in `f, g`.
+- status: proven · parents: [integral-currentpairing-comm, integral-currentpairing-const]
+- children: [integrable-sphere-of-continuouson-density, integral-gradinner-link, sum-inner-apply-orthonormalbasis]
+- sketch: with W = (u·f) g − (u·g) f the difference of the two densities is ⟨du, dW⟩ pointwise; integral_gradInner_link gives ∫⟨du, dW⟩ = ∫|∇u|² u·W, and u·W = 0.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### wedgepairing-clm
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.wedgePairing_clm
 - prose: For linear `g` the density `⟨u ∧ du, f ∧ dg⟩` is `currentPairing`.
-- status: pending · parents: [integral-currentpairing-comm, integral-currentpairing-const]
+- status: proven · parents: [integral-currentpairing-comm, integral-currentpairing-const]
 - children: [conformalfield-clm, fderiv-homext-radial-zero]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3143,53 +3145,58 @@ the docstrings.
 ### degreecurrent-bounds
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeCurrent_bounds
 - prose: The eigenvalue bounds of (E.A4): `-j ≤ 𝒯 ≤ j + d - 1` on degree `j ≥ 1`.
-- status: pending · parents: [integral-currentpairing-clm-bounds]
+- status: proven · parents: [integral-currentpairing-clm-bounds]
 - children: [degreecurrent-succ, harmoniccomponentsq-eq-normsq, harmonicproj-mem, vector-ladder-bounds]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### degreecurrent-one
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeCurrent_one
-- prose: LEAF. The first harmonic contributes `((tr B)² - tr B²) / (d + 1)`, `B = firstHarmonic U`.
-- status: leaf · parents: [integral-currentpairing-clm-bounds]
-- sketch: ROUTE: degreeCurrent_succ with l = 0; Π_1 U_i = ⟨ξ, ·⟩ component of B ξ, B = firstHarmonic U; Π_0(ξ_b (Bξ)_i) = B_{ib}/(d+1) by sphere_inner_moment.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: The first harmonic contributes `((tr B)² - tr B²) / (d + 1)`, `B = firstHarmonic U`.
+- status: proven · parents: [integral-currentpairing-clm-bounds]
+- children: [degreecurrent-succ, degreestep-zero-ae-eq, inner-eq-integral-of-aeeq, isprobability-spheremeasure]
+- sketch: degreeCurrent_succ with l = 0; Π_1 U_i = ⟨ξ, ·⟩ component of B ξ, B = firstHarmonic U; Π_0(ξ_b (Bξ)_i) = B_{ib}/(d+1) by sphere_inner_moment.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### degreecurrent-zero
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeCurrent_zero
-- prose: LEAF. Constants do not contribute.
-- status: leaf · parents: [integral-currentpairing-clm-bounds, hassum-degreecurrent]
-- sketch: ROUTE: Π_0 U is a constant c; ‖c‖² − (d+1) ‖Π_1(ξ · c)‖² = 0 by sphere_inner_moment.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: Constants do not contribute.
+- status: proven · parents: [integral-currentpairing-clm-bounds, hassum-degreecurrent]
+- children: [evalpoly-homogeneous-zero-const, exists-harmonicpoly-of-mem, harmoniccomponentsq-eq-normsq, harmonicproj-mem, harmonicproj-of-ae-eq, inner-eq-integral-of-aeeq, isprobability-spheremeasure, memlp-top-inner-sphere, sphere-inner-moment, spherical-harmonic-finitedimensional, sphericalharmonic-one-eq-linear]
+- sketch: Π_0 U is a constant c; ‖c‖² − (d+1) ‖Π_1(ξ · c)‖² = 0 by sphere_inner_moment.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### hassum-degreecurrent
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.hasSum_degreeCurrent
 - prose: (E.A4). `∫ U · 𝒯 U` is the sum of the contributions of the degrees.
-- status: pending · parents: [integral-currentpairing-clm-bounds]
+- status: proven · parents: [integral-currentpairing-clm-bounds]
 - children: [contdiffon-homext-clm-comp, degreecurrent-succ, degreecurrent-zero, harmonicproj-zero-angularderiv, hassum-inner-harmonicproj-angularderiv, inner-harmonicproj-angularderiv, integrable-mul-angularderiv]
 - sketch: Parseval for each pair (i, b); degree 0 vanishes, degree l + 1 by inner_harmonicProj_angularDeriv and degreeCurrent_succ.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### sum-harmoniccomponentsq-basis
 - decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.sum_harmonicComponentSq_basis
-- prose: LEAF. `∑_i ‖Π_j(U · e_i)‖²` does not depend on the orthonormal basis `e`.
-- status: leaf · parents: [integral-currentpairing-clm-bounds]
-- sketch: ROUTE: a ↦ Π_j(U · a) is linear; sum_normSq_apply_orthonormalBasis.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `∑_i ‖Π_j(U · e_i)‖²` does not depend on the orthonormal basis `e`.
+- status: proven · parents: [integral-currentpairing-clm-bounds]
+- children: [harmoniccomponentsq-eq-normsq, harmonicproj-inner-const, sum-normsq-apply-orthonormalbasis]
+- sketch: a ↦ Π_j(U · a) is linear; sum_normSq_apply_orthonormalBasis.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### summable-mul-harmoniccomponentsq
 - decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.summable_mul_harmonicComponentSq
-- prose: LEAF. `∑_j j ‖Π_j g‖²` converges for smooth `g`.
-- status: leaf · parents: [integral-currentpairing-clm-bounds]
-- sketch: ROUTE: j ≤ λ_j + 1; sphere_dirichlet_parseval and sphere_l2_parseval.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `∑_j j ‖Π_j g‖²` converges for smooth `g`.
+- status: proven · parents: [integral-currentpairing-clm-bounds]
+- children: [harmoniccomponentsq-nonneg, sphere-dirichlet-parseval, sphere-l2-parseval]
+- sketch: j ≤ λ_j + 1; sphere_dirichlet_parseval and sphere_l2_parseval.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### trace-firstharmonic-adjoint
 - decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.trace_firstHarmonic_adjoint
-- prose: LEAF. The trace terms of the first harmonic of `Lᵗ u` in an orthonormal basis of the source.
-- status: leaf · parents: [integral-currentpairing-clm-bounds]
-- sketch: ROUTE: firstHarmonic (Lᵗ u) = Lᵗ ∘ firstHarmonic u (firstHarmonic_apply), then basis independence of the two traces.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: The trace terms of the first harmonic of `Lᵗ u` in an orthonormal basis of the source.
+- status: proven · parents: [integral-currentpairing-clm-bounds]
+- children: [firstharmonic-adjoint, sum-inner-apply-orthonormalbasis, sum-mul-inner-eq-adjoint]
+- sketch: firstHarmonic (Lᵗ u) = Lᵗ ∘ firstHarmonic u (firstHarmonic_apply), then basis independence of the two traces.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### contdiffon-homext-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.contDiffOn_homExt_rotation
@@ -3200,7 +3207,7 @@ the docstrings.
 ### sum-inner-conformalfield-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_inner_conformalField_rotation
 - prose: `∑_b Z_{Lᵗ b} · Y_g b = ⟨u ∧ du, g ∧ dL⟩`.
-- status: pending · parents: [integrable-currentpairing, sum-shiftedjacobibilin-conformal-rotation]
+- status: proven · parents: [integrable-currentpairing, sum-shiftedjacobibilin-conformal-rotation]
 - children: [sum-inner-conformalfield-rotation-basis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3208,7 +3215,7 @@ the docstrings.
 ### shiftedjacobibilin-add-add
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.shiftedJacobiBilin_add_add
 - prose: `H(V + V', W + W')` in four terms.
-- status: pending · parents: [reducedbilin-eq]
+- status: proven · parents: [reducedbilin-eq]
 - children: [shiftedjacobibilin-add-left, shiftedjacobibilin-comm]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3216,7 +3223,7 @@ the docstrings.
 ### sum-shiftedjacobibilin-conformal
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_shiftedJacobiBilin_conformal
 - prose: (E.A2): `H(C_L, C_M) = δ₀ ∫ C_L : C_M`.
-- status: pending · parents: [reducedbilin-eq]
+- status: proven · parents: [reducedbilin-eq]
 - children: [conformalfield-islinkvariation, contdiffon-homext-conformalfield, integrable-inner-field, shiftedjacobibilin-conformalfield]
 - sketch: shiftedJacobiBilin_conformalField for each column.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3224,7 +3231,7 @@ the docstrings.
 ### sum-shiftedjacobibilin-conformal-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_shiftedJacobiBilin_conformal_rotation
 - prose: (E.A2): `H(C_L, Y_g) = δ₀ ∫ ⟨u ∧ du, g ∧ dL⟩`, `δ₀ = h - d + 2`.
-- status: pending · parents: [reducedbilin-eq]
+- status: proven · parents: [reducedbilin-eq]
 - children: [contdiffon-homext-conformalfield, contdiffon-homext-rotation, integrable-inner-field, rotation-islinkvariation, shiftedjacobibilin-conformalfield, sum-inner-conformalfield-rotation]
 - sketch: shiftedJacobiBilin_conformalField for each column, then the pointwise trace sum_inner_conformalField_rotation.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3232,7 +3239,7 @@ the docstrings.
 ### sum-shiftedjacobibilin-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_shiftedJacobiBilin_rotation
 - prose: (E.A1), polarized: `∑_b H(Y_f b, Y_g b)`.
-- status: pending · parents: [reducedbilin-eq]
+- status: proven · parents: [reducedbilin-eq]
 - children: [contdiffon-homext-rotation, integrable-gradinner-add-mul, integrable-shiftedjacobibilin, sum-gradinner-rotation, sum-inner-rotation]
 - sketch: Add the pointwise traces sum_gradInner_rotation and sum_inner_rotation under the integral; the terms |∇u|² f·g cancel.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3240,7 +3247,7 @@ the docstrings.
 ### integrable-gradinner-add-mul
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integrable_gradInner_add_mul
 - prose: `∫ (⟨dV, dW⟩ + c V · W)` converges for smooth fields and a continuous weight.
-- status: pending · parents: [reducedbilin-self-clm, reducedbilin-self, integrable-inner-field, scalarjacobibilin-const, sum-shiftedjacobibilin-rotation, integral-inner-clm, scalarjacobiform-clm, integrable-shiftedjacobibilin]
+- status: proven · parents: [reducedbilin-self-clm, reducedbilin-self, integrable-inner-field, scalarjacobibilin-const, sum-shiftedjacobibilin-rotation, integral-inner-clm, scalarjacobiform-clm, integrable-shiftedjacobibilin, integral-gradnormsq-inner-clm]
 - children: [continuouson-gradinner, integrable-sphere-of-continuouson-density]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3248,7 +3255,7 @@ the docstrings.
 ### integral-inner-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_inner_clm
 - prose: `∫ u · Lξ = (A : L) / (d + 1)` and `∫ |∇u|² u · Lξ = d (A : L) / (d + 1)`, `A = firstHarmonic u`.
-- status: pending · parents: [reducedbilin-self-clm]
+- status: proven · parents: [reducedbilin-self-clm]
 - children: [contdiffon-homext-clm, continuouson-gradnormsq, integrable-gradinner-add-mul, integral-gradnormsq-mul-inner-mul-inner, sphere-integral-inner-mul-inner]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3256,7 +3263,7 @@ the docstrings.
 ### integral-gradnormsq-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_gradNormSq_clm
 - prose: `∫ |d(Lξ)|² = d ∫ |Lξ|²`.
-- status: pending · parents: [reducedtrace-clm]
+- status: proven · parents: [reducedtrace-clm]
 - children: [contdiffon-homext-clm, gradinner-self, laplacian-homext-linear, sphere-green-identity]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3264,7 +3271,7 @@ the docstrings.
 ### integral-normsq-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_normSq_clm
 - prose: `∫ |Lξ|² = |L|² / (d + 1)`.
-- status: pending · parents: [reducedtrace-clm]
+- status: proven · parents: [reducedtrace-clm]
 - children: [sum-normsq-adjoint-eq-sphere-integral]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3272,7 +3279,7 @@ the docstrings.
 ### scalarjacobiform-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.scalarJacobiForm_clm
 - prose: The scalar form of `q = u · Lξ`: `∫ (|dq|² + (h - |∇u|²) q²) = (h - 1) ∫ q² + ∫ |Lᵗ u|² - ∫ ⟨u ∧ du, Lξ ∧ d(Lξ)⟩`.
-- status: pending · parents: [reducedtrace-clm]
+- status: proven · parents: [reducedtrace-clm]
 - children: [contdiffon-homext-clm, continuouson-gradnormsq, gradinner-self, integrable-gradinner-add-mul, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace]
 - sketch: Insert ∫|dq|² (integral_gradNormSq_inner_clm) and 2∫ q (du : L) (two_mul_integral_inner_mul_trace).
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3286,7 +3293,7 @@ the docstrings.
 ### contdiffon-homext-arraycolumn
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.contDiffOn_homExt_arrayColumn
 - prose: The columns `(Y_f + C_L) b` are smooth.
-- status: pending · parents: [reducedbilin-add-smul-left]
+- status: proven · parents: [reducedbilin-add-smul-left]
 - children: [contdiffon-homext-conformalfield, contdiffon-homext-rotation]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3294,7 +3301,7 @@ the docstrings.
 ### scalarjacobibilin-add-smul-left
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.scalarJacobiBilin_add_smul_left
 - prose: The scalar form is linear in the first argument on smooth functions.
-- status: pending · parents: [reducedbilin-add-smul-left]
+- status: proven · parents: [reducedbilin-add-smul-left]
 - children: [integrable-shiftedjacobibilin]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3302,7 +3309,7 @@ the docstrings.
 ### shiftedjacobibilin-add-smul-left
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.shiftedJacobiBilin_add_smul_left
 - prose: `H` is linear in the first argument on smooth fields.
-- status: pending · parents: [reducedbilin-add-smul-left, shiftedjacobibilin-add-left]
+- status: proven · parents: [reducedbilin-add-smul-left, shiftedjacobibilin-add-left]
 - children: [integrable-shiftedjacobibilin]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3310,7 +3317,7 @@ the docstrings.
 ### shiftedjacobibilin-comm
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.shiftedJacobiBilin_comm
 - prose: `H` is symmetric.
-- status: pending · parents: [reducedbilin-comm, shiftedjacobibilin-add-add]
+- status: proven · parents: [reducedbilin-comm, shiftedjacobibilin-add-add]
 - children: [gradinner-comm]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3318,15 +3325,15 @@ the docstrings.
 ### integral-currentpairing-self
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_currentPairing_self
 - prose: `∫ ⟨u ∧ du, u ∧ dL⟩ = ∫ du : L = d / (d + 1) ∑_i A e_i · L e_i`, `A = firstHarmonic u`.
-- status: pending · parents: [reducedbilin-self]
+- status: proven · parents: [reducedbilin-self]
 - children: [contdiffon-homext-conformalfield, currentpairing-eq-sum-basis, inner-conformalfield-eq-zero, integrable-inner-field, integral-inner-conformalfield]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### integral-gradinner-link
-- decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_gradInner_link
+- decl: HarmonicMap/Link/Array.lean:HarmonicMap.integral_gradInner_link
 - prose: `∫ ⟨du, dg⟩ = ∫ |∇u|² u · g`, the weak form of the equation of a harmonic link.
-- status: pending · parents: [reducedbilin-self]
+- status: proven · parents: [reducedbilin-self, integral-wedgepairing-comm, integral-gradnormsq-inner-clm]
 - children: [laplacian-homext-clm-comp-link, sphere-green-identity]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3344,15 +3351,15 @@ the docstrings.
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### conformalfield-clm
-- decl: HarmonicMap/Link/Array.lean:HarmonicMap.conformalField_clm
+- decl: HarmonicMap/Calculus/LinearHomExt.lean:HarmonicMap.conformalField_clm
 - prose: The derivative of the degree-`0` extension of a linear map.
-- status: proven · parents: [wedgepairing-clm]
+- status: proven · parents: [wedgepairing-clm, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace, angularderiv-harmonicpoly, integral-mul-angularderiv]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### degreecurrent-succ
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeCurrent_succ
 - prose: The degree-`(l + 1)` contribution as a form in the multiplication operators.
-- status: pending · parents: [degreecurrent-bounds, hassum-degreecurrent]
+- status: proven · parents: [degreecurrent-bounds, degreecurrent-one, hassum-degreecurrent]
 - children: [harmoniccomponentsq-eq-normsq, harmonicproj-inner-degreepart, harmonicproj-mem, vector-ladder]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3360,42 +3367,59 @@ the docstrings.
 ### harmoniccomponentsq-eq-normsq
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.harmonicComponentSq_eq_normSq
 - prose: `harmonicComponentSq` is the squared norm of `harmonicProj`.
-- status: proven · parents: [degreecurrent-bounds, degreecurrent-succ]
+- status: proven · parents: [degreecurrent-bounds, degreecurrent-zero, sum-harmoniccomponentsq-basis, degreecurrent-succ]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### harmonicproj-mem
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.harmonicProj_mem
 - prose: `Π_j g` has degree `j`.
-- status: proven · parents: [degreecurrent-bounds, degreecurrent-succ, harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
+- status: proven · parents: [degreecurrent-bounds, degreecurrent-zero, degreecurrent-succ, degreestep-zero-ae-eq, harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### vector-ladder-bounds
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.vector_ladder_bounds
 - prose: The bounds `-(l + 1)` and `l + d` for the form of `𝒯` on degree `l + 1`.
-- status: pending · parents: [degreecurrent-bounds]
+- status: proven · parents: [degreecurrent-bounds]
 - children: [inner-degreestep-add-comm, sum-normsq-degreestep]
 - sketch: Cauchy–Schwarz for the array Π_l(ξ_b φ_i) and its transpose gives −(l+1); the same with Π_{l+2} and commutativity gives l + d.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### degreestep-zero-ae-eq
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeStep_zero_ae_eq
+- prose: The lower part of `ξ_b Π_1 U_i` is the constant `(B e_b)_i / (d + 1)`.
+- status: proven · parents: [degreecurrent-one]
+- children: [coeff-harmonicproj-one, degreestep-ae-eq-pderiv, evalpoly-homogeneous-one-linear, eval-pderiv-of-linear, exists-harmonicpoly-of-mem, harmonicproj-mem]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### harmonicproj-of-ae-eq
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.harmonicProj_of_ae_eq
+- prose: `Π_j g = Π_j Φ` if `g` represents the class `Φ`.
+- status: proven · parents: [degreecurrent-zero, hassum-inner-harmonicproj-angularderiv, harmonicproj-inner-const, harmonicproj-inner-degreepart]
+- children: [spherical-harmonic-finitedimensional]
+- sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### harmonicproj-zero-angularderiv
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.harmonicProj_zero_angularDeriv
 - prose: Degree `0`: rotations of a function have mean `0`.
-- status: pending · parents: [hassum-degreecurrent]
+- status: proven · parents: [hassum-degreecurrent]
 - children: [angularderiv-harmonicpoly, exists-harmonicpoly-of-mem, harmonicproj-mem, inner-harmonicproj-angularderiv-poly]
 - sketch: inner_harmonicProj_angularDeriv_poly in degree 0, where the polynomial is constant and its rotations vanish.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### hassum-inner-harmonicproj-angularderiv
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.hasSum_inner_harmonicProj_angularDeriv
-- prose: LEAF. Parseval for the pairing of a smooth function with a rotation of a smooth function.
-- status: leaf · parents: [hassum-degreecurrent]
-- sketch: ROUTE: hasSum_inner_orthogonalProjectionOnto for the L² classes of f and of the continuous function (ξ_i ∂_b − ξ_b ∂_i) g; norm and inner product of L² classes as integrals.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: Parseval for the pairing of a smooth function with a rotation of a smooth function.
+- status: proven · parents: [hassum-degreecurrent]
+- children: [harmonicproj-of-ae-eq, hassum-inner-starprojection, inner-eq-integral-of-aeeq, memlp-angularderiv, memlp-sphere-of-continuouson, spherical-harmonic-finitedimensional]
+- sketch: hasSum_inner_orthogonalProjectionOnto for the L² classes of f and of the continuous function (ξ_i ∂_b − ξ_b ∂_i) g; norm and inner product of L² classes as integrals.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### inner-harmonicproj-angularderiv
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_harmonicProj_angularDeriv
 - prose: The degree-`(l + 1)` part of the pairing of `f` with a rotation of `g`, in terms of the degree-`(l + 1)` parts of `f` and `g`.
-- status: pending · parents: [hassum-degreecurrent]
+- status: proven · parents: [hassum-degreecurrent]
 - children: [angularderiv-harmonicpoly, exists-harmonicpoly-of-mem, harmonicproj-mem, inner-degreestep-eq-integral, inner-harmonicproj-angularderiv-poly, integrable-sphere-of-continuous]
 - sketch: Represent both projections by polynomials P, Q; move the rotation to P, project g, move it back (inner_harmonicProj_angularDeriv_poly); then ξ_a ∂_c Q through the lower parts (inner_degreeStep_eq_integral).
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3403,15 +3427,37 @@ the docstrings.
 ### integrable-mul-angularderiv
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.integrable_mul_angularDeriv
 - prose: The densities `f (ξ_i ∂_b - ξ_b ∂_i) g` are integrable.
-- status: pending · parents: [hassum-degreecurrent]
+- status: proven · parents: [hassum-degreecurrent, integral-mul-angularderiv]
 - children: [integrable-sphere-of-continuouson-density]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
+### harmonicproj-inner-const
+- decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.harmonicProj_inner_const
+- prose: `Π_j` of a linear combination of coordinates.
+- status: proven · parents: [sum-harmoniccomponentsq-basis]
+- children: [contdiffon-homext-clm-comp, harmonicproj-of-ae-eq, memlp-sphere-of-continuouson, spherical-harmonic-finitedimensional]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### firstharmonic-adjoint
+- decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.firstHarmonic_adjoint
+- prose: `firstHarmonic (Lᵗ u) = Lᵗ ∘ firstHarmonic u`.
+- status: proven · parents: [trace-firstharmonic-adjoint]
+- children: [firstharmonic-apply, integrable-sphere-of-continuous]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sum-mul-inner-eq-adjoint
+- decl: HarmonicMap/Link/ArrayCurrent.lean:HarmonicMap.sum_mul_inner_eq_adjoint
+- prose: `tr (S S)` for `S = Lᵗ A`, in an orthonormal basis.
+- status: proven · parents: [trace-firstharmonic-adjoint]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
 ### sum-inner-conformalfield-rotation-basis
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_inner_conformalField_rotation_basis
 - prose: `∑_b Z_{Lᵗ b} · Y_g b`, in an orthonormal basis `e` of the source.
-- status: pending · parents: [sum-inner-conformalfield-rotation, currentpairing-eq-sum-basis]
+- status: proven · parents: [sum-inner-conformalfield-rotation, currentpairing-eq-sum-basis]
 - children: [conformalfield-adjoint-eq-sum]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3419,7 +3465,7 @@ the docstrings.
 ### shiftedjacobibilin-add-left
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.shiftedJacobiBilin_add_left
 - prose: `H` is additive in the first argument on smooth fields.
-- status: pending · parents: [shiftedjacobibilin-add-add]
+- status: proven · parents: [shiftedjacobibilin-add-add]
 - children: [shiftedjacobibilin-add-smul-left]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3427,7 +3473,7 @@ the docstrings.
 ### rotation-islinkvariation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.rotation_isLinkVariation
 - prose: `Y_f b` is an admissible variation.
-- status: pending · parents: [sum-shiftedjacobibilin-conformal-rotation]
+- status: proven · parents: [sum-shiftedjacobibilin-conformal-rotation]
 - children: [contdiffon-homext-rotation]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3435,7 +3481,7 @@ the docstrings.
 ### integrable-shiftedjacobibilin
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.integrable_shiftedJacobiBilin
 - prose: The densities of `H` are integrable on the sphere.
-- status: pending · parents: [sum-shiftedjacobibilin-rotation, scalarjacobibilin-add-smul-left, shiftedjacobibilin-add-smul-left]
+- status: proven · parents: [sum-shiftedjacobibilin-rotation, scalarjacobibilin-add-smul-left, shiftedjacobibilin-add-smul-left]
 - children: [continuouson-gradnormsq, integrable-gradinner-add-mul]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3443,7 +3489,7 @@ the docstrings.
 ### sum-gradinner-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_gradInner_rotation
 - prose: `∑_b ⟨d(Y_f b), d(Y_g b)⟩ = (k - 1) ⟨dq_f, dq_g⟩ + |∇u|² f · g + ⟨df, dg⟩`, `q_f = u · f`.
-- status: pending · parents: [sum-shiftedjacobibilin-rotation]
+- status: proven · parents: [sum-shiftedjacobibilin-rotation]
 - children: [fderiv-homext-inner, fderiv-homext-rotation, inner-conformalfield-eq-zero, sum-inner-rotation-deriv]
 - sketch: fderiv_homExt_rotation in each direction and sum_inner_rotation_deriv with x = u, y = ∂u, u·∂u = 0.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3451,82 +3497,127 @@ the docstrings.
 ### sum-inner-rotation
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.sum_inner_rotation
 - prose: `∑_b Y_f b · Y_g b = (k - 1) (u · f) (u · g) + f · g`.
-- status: pending · parents: [sum-shiftedjacobibilin-rotation]
+- status: proven · parents: [sum-shiftedjacobibilin-rotation]
 - children: [sum-inner-rotation-deriv]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### integral-gradnormsq-inner-clm
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.integral_gradNormSq_inner_clm
-- prose: LEAF. `∫ |dq|² = ∫ (d + |∇u|²) q² - 2 ∫ q (du : L)` for `q = u · Lξ`, from `-Δq = (d + |∇u|²) q - 2 du : L`.
-- status: leaf · parents: [scalarjacobiform-clm]
-- sketch: ROUTE: Green for q = u·Lξ; Δq = Δu·Lξ + u·Δ(Lξ) + 2 ∑_i ∂_i u · ∂_i(Lξ), with Δu = −|∇u|²u, Δ(Lξ) = −d Lξ (laplacian_homExt_linear), and the radial part of ∂_i(Lξ) killed by du(ξ) = 0.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `∫ |dq|² = ∫ (d + |∇u|²) q² - 2 ∫ q (du : L)` for `q = u · Lξ`, from `-Δq = (d + |∇u|²) q - 2 du : L`.
+- status: proven · parents: [scalarjacobiform-clm]
+- children: [conformalfield-clm, contdiffon-homext-clm, continuouson-gradinner, continuouson-gradnormsq, fderiv-homext-radial-zero, fderiv-homext-inner, integrable-gradinner-add-mul, integrable-sphere-of-continuouson-density, integral-gradinner-link, laplacian-homext-linear, sphere-green-identity, sum-inner-apply-orthonormalbasis]
+- sketch: Green for q = u·Lξ; Δq = Δu·Lξ + u·Δ(Lξ) + 2 ∑_i ∂_i u · ∂_i(Lξ), with Δu = −|∇u|²u, Δ(Lξ) = −d Lξ (laplacian_homExt_linear), and the radial part of ∂_i(Lξ) killed by du(ξ) = 0.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### two-mul-integral-inner-mul-trace
 - decl: HarmonicMap/Link/ArrayLinear.lean:HarmonicMap.two_mul_integral_inner_mul_trace
-- prose: LEAF. `2 ∫ q (du : L) = ∫ ⟨u ∧ du, Lξ ∧ d(Lξ)⟩ + (d + 1) ∫ q² - ∫ |Lᵗ u|²`, `q = u · Lξ`: the divergence of the tangential part of `Lᵗ u`, tested with `q`.
-- status: leaf · parents: [scalarjacobiform-clm]
-- sketch: ROUTE: sum over i of sphere_integral_fderiv_homExt_apply for the functions q (u·L e_i) in direction e_i; expand the derivative and use fderiv_homExt_inner, conformalField_clm.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `2 ∫ q (du : L) = ∫ ⟨u ∧ du, Lξ ∧ d(Lξ)⟩ + (d + 1) ∫ q² - ∫ |Lᵗ u|²`, `q = u · Lξ`: the divergence of the tangential part of `Lᵗ u`, tested with `q`.
+- status: proven · parents: [scalarjacobiform-clm]
+- children: [conformalfield-clm, contdiffon-homext-clm-comp, contdiffon-homext-clm, fderiv-homext-inner, integrable-currentpairing, integrable-inner-field, integrable-sphere-of-continuouson-density, sphere-integral-fderiv-homext-apply]
+- sketch: sum over i of sphere_integral_fderiv_homExt_apply for the functions q (u·L e_i) in direction e_i; expand the derivative and use fderiv_homExt_inner, conformalField_clm.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### currentpairing-eq-sum-basis
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.currentPairing_eq_sum_basis
 - prose: `currentPairing` in any orthonormal basis of the source.
-- status: pending · parents: [integral-currentpairing-self]
+- status: proven · parents: [integral-currentpairing-self]
 - children: [sum-inner-conformalfield-rotation-basis]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### harmonicproj-inner-degreepart
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.harmonicProj_inner_degreePart
-- prose: LEAF. `Π_m(ξ · U_j) = ∑_i Π_m(ξ_i Π_j U_i)`.
-- status: leaf · parents: [degreecurrent-succ]
-- sketch: ROUTE: ξ · U_j = ∑_i ξ_i Π_j U_i almost everywhere, coeFn_sphereMul, linearity of the projection.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `Π_m(ξ · U_j) = ∑_i Π_m(ξ_i Π_j U_i)`.
+- status: proven · parents: [degreecurrent-succ]
+- children: [coefn-spheremul, harmonicproj-of-ae-eq, spherical-harmonic-finitedimensional]
+- sketch: ξ · U_j = ∑_i ξ_i Π_j U_i almost everywhere, coeFn_sphereMul, linearity of the projection.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### vector-ladder
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.vector_ladder
 - prose: The form of `𝒯` on degree `l + 1`. With `w = ∑_i ξ_i φ_i`, `(2l + d + 1) ∑_{i,b} (⟨Π_l ξ_i φ_i, Π_l ξ_b φ_b⟩ - ⟨Π_l ξ_b φ_i, Π_l ξ_i φ_b⟩) = ∑ ‖φ_i‖² + (2l + d - 1) ‖Π_l w‖² - (2l + d + 3) ‖Π_{l+2} w‖²`.
-- status: pending · parents: [degreecurrent-succ]
+- status: proven · parents: [degreecurrent-succ]
 - children: [inner-degreestep-sub]
 - sketch: inner_degreeStep_sub for every pair (i, b), summed; the sums over pairs are squared norms.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### inner-degreestep-add-comm
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_degreeStep_add_comm
-- prose: LEAF. Coordinates commute, and `ξ_a φ` has only the degrees `l` and `l + 2`: `⟨Π_{l+2} ξ_a φ, Π_{l+2} ξ_b ψ⟩ + ⟨Π_l ξ_a φ, Π_l ξ_b ψ⟩` is symmetric in `a, b`.
-- status: leaf · parents: [vector-ladder-bounds, inner-degreestep-sub]
-- sketch: ROUTE: ξ_a φ has only degrees l and l + 2 (sphereMul_mem_of_succ), so the left side is ⟨ξ_a φ, ξ_b ψ⟩ = ∫ ξ_a ξ_b φ ψ.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: Coordinates commute, and `ξ_a φ` has only the degrees `l` and `l + 2`: `⟨Π_{l+2} ξ_a φ, Π_{l+2} ξ_b ψ⟩ + ⟨Π_l ξ_a φ, Π_l ξ_b ψ⟩` is symmetric in `a, b`.
+- status: proven · parents: [vector-ladder-bounds, inner-degreestep-sub]
+- children: [inner-spheremul-split, spheremul-comm, spheremul-symm]
+- sketch: ξ_a φ has only degrees l and l + 2 (sphereMul_mem_of_succ), so the left side is ⟨ξ_a φ, ξ_b ψ⟩ = ∫ ξ_a ξ_b φ ψ.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### sum-normsq-degreestep
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.sum_normSq_degreeStep
 - prose: `∑_b ‖Π_l(ξ_b φ)‖² = (l + 1) / (2 l + d + 1) ‖φ‖²` and `∑_b ‖Π_{l+2}(ξ_b φ)‖² = (l + d) / (2 l + d + 1) ‖φ‖²` for `φ` of degree `l + 1`.
-- status: pending · parents: [vector-ladder-bounds]
+- status: proven · parents: [vector-ladder-bounds]
 - children: [ladder-polar, sum-normsq-degreestep-add]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### coeff-harmonicproj-one
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.coeff_harmonicProj_one
+- prose: The first harmonic of `U_i` is `⟨ξ, a⟩` with `a_b = (B e_b)_i`, `B = firstHarmonic U`.
+- status: proven · parents: [degreestep-zero-ae-eq]
+- children: [contdiffon-homext-clm-comp, exists-mem-of-harmonicpoly, inner-eq-integral-of-aeeq, inner-harmonicproj-eq-integral, memlp-sphere-of-continuouson, sphere-inner-moment, sphere-integral-inner-mul-inner]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### degreestep-ae-eq-pderiv
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeStep_ae_eq_pderiv
+- prose: The lower part of `ξ_b φ` is `∂_b P / (2 l + d + 1)`, for `φ` of degree `l + 1` with polynomial `P`.
+- status: proven · parents: [degreestep-zero-ae-eq, inner-degreestep-eq-integral]
+- children: [coefn-spheremul, exists-inner-mul-harmonicpoly, exists-mem-of-harmonicpoly, laplacian-x-mul, laplacian-normsq-mul, sphere-harmonicladder, spherical-harmonic-finitedimensional, starprojection-add-of-orthogonal]
+- sketch: exists_inner_mul_harmonicPoly gives ξ_b P = G + |ξ|² Q; apply the Laplacian: 2 ∂_b P = (2(d+1) + 4l) Q, so Q = ∂_b P/(2l+d+1); the projection onto degree l is Q by orthogonality.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### eval-pderiv-of-linear
+- decl: HarmonicMap/Calculus/EvalPoly.lean:HarmonicMap.eval_pderiv_of_linear
+- prose: The gradient of a linear polynomial.
+- status: proven · parents: [degreestep-zero-ae-eq]
+- children: [hasfderivat-evalpoly]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### angularderiv-harmonicpoly
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.angularDeriv_harmonicPoly
-- prose: LEAF. `(ξ_i ∂_b - ξ_b ∂_i) P` is a harmonic homogeneous polynomial of the same degree, and it is `angularDeriv i b P` on the sphere.
-- status: leaf · parents: [harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv, inner-harmonicproj-angularderiv-poly]
-- sketch: ROUTE: Δ(X_i Q) = 2 ∂_i Q + X_i ΔQ with Q = ∂_b P harmonic, and the mixed derivatives commute; on the sphere the radial parts of ξ_i ∂_b and ξ_b ∂_i cancel.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `(ξ_i ∂_b - ξ_b ∂_i) P` is a harmonic homogeneous polynomial of the same degree, and it is `angularDeriv i b P` on the sphere.
+- status: proven · parents: [harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv, inner-harmonicproj-angularderiv-poly]
+- children: [conformalfield-clm, contdiffon-homext-clm, hasfderivat-evalpoly, laplacian-x-mul, laplacian-pderiv]
+- sketch: Δ(X_i Q) = 2 ∂_i Q + X_i ΔQ with Q = ∂_b P harmonic, and the mixed derivatives commute; on the sphere the radial parts of ξ_i ∂_b and ξ_b ∂_i cancel.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### inner-harmonicproj-angularderiv-poly
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_harmonicProj_angularDeriv_poly
 - prose: The degree-`j` part of the pairing of `f` with a rotation of `g`, through the polynomials `P, Q` of the degree-`j` parts of `f` and `g`.
-- status: pending · parents: [harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
+- status: proven · parents: [harmonicproj-zero-angularderiv, inner-harmonicproj-angularderiv]
 - children: [angularderiv-harmonicpoly, contdiffon-homext-evalpoly, exists-mem-of-harmonicpoly, inner-eq-integral-of-aeeq, inner-harmonicproj-eq-integral, integral-mul-angularderiv, memlp-angularderiv, memlp-sphere-of-continuouson]
 - sketch: integral_mul_angularDeriv twice, for g and for the polynomial Q of Π_j g; angularDeriv_harmonicPoly keeps the degree, so g may be replaced by its projection.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### hassum-inner-starprojection
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.hasSum_inner_starProjection
+- prose: Parseval for two classes in `L²(S^d)`, by degrees.
+- status: proven · parents: [hassum-inner-harmonicproj-angularderiv]
+- children: [hassum-inner-orthogonalprojection, spherical-harmonic-finitedimensional, sphericalharmonic-dense, sphericalharmonic-orthogonal]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### memlp-angularderiv
+- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.memLp_angularDeriv
+- prose: `(ξ_i ∂_b - ξ_b ∂_i) g` is square integrable on the sphere.
+- status: proven · parents: [hassum-inner-harmonicproj-angularderiv, inner-harmonicproj-angularderiv-poly]
+- children: [isprobability-spheremeasure]
+- sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### inner-degreestep-eq-integral
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_degreeStep_eq_integral
 - prose: `(2l + d + 1) ⟨Π_l ξ_a F, Π_l ξ_c G⟩ = ∫ P ξ_a ∂_c Q` for `F, G` of degree `l + 1` with polynomials `P, Q`.
-- status: pending · parents: [inner-harmonicproj-angularderiv]
+- status: proven · parents: [inner-harmonicproj-angularderiv]
 - children: [coefn-spheremul, degreestep-ae-eq-pderiv, degreestep-mem, inner-degreestep-left, inner-eq-integral-of-aeeq]
 - sketch: Move Π_l ξ_a to the other argument (inner_degreeStep_left); degreeStep_ae_eq_pderiv for Π_l ξ_c G.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3534,7 +3625,7 @@ the docstrings.
 ### fderiv-homext-inner
 - decl: HarmonicMap/Link/Array.lean:HarmonicMap.fderiv_homExt_inner
 - prose: `∂_v (u · f) = ∂_v u · f + u · ∂_v f`.
-- status: proven · parents: [sum-gradinner-rotation]
+- status: proven · parents: [sum-gradinner-rotation, integral-gradnormsq-inner-clm, two-mul-integral-inner-mul-trace]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### fderiv-homext-rotation
@@ -3552,59 +3643,93 @@ the docstrings.
 ### inner-degreestep-sub
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_degreeStep_sub
 - prose: The antisymmetric pairing of two lower parts, in terms of the symmetric ones.
-- status: pending · parents: [vector-ladder]
+- status: proven · parents: [vector-ladder]
 - children: [inner-degreestep-add-comm, ladder-polar]
 - sketch: Linear combination of ladder_polar and inner_degreeStep_add_comm.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
+### inner-spheremul-split
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.inner_sphereMul_split
+- prose: `⟨ξ_a φ, ξ_b ψ⟩` splits into the degrees `l` and `l + 2`.
+- status: proven · parents: [inner-degreestep-add-comm, sum-normsq-degreestep-add]
+- children: [ladder-split-inner, spheremul-smul, sphere-harmonicladder, spherical-harmonic-finitedimensional]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### spheremul-comm
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.sphereMul_comm
+- prose: Multiplications by coordinates commute.
+- status: proven · parents: [inner-degreestep-add-comm]
+- children: [coefn-spheremul]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
 ### ladder-polar
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.ladder_polar
-- prose: LEAF. The ladder identity, polarized in the function and in the coordinate.
-- status: leaf · parents: [sum-normsq-degreestep, inner-degreestep-sub]
-- sketch: ROUTE: sphere_harmonicLadder for the unit vectors e_a and (e_a ± e_b)/√2, sphereMul is linear in the vector; polarize in φ, ψ.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: The ladder identity, polarized in the function and in the coordinate.
+- status: proven · parents: [sum-normsq-degreestep, inner-degreestep-sub]
+- children: [inner-single-single, ladder-split-polar, spheremul-add, spheremul-smul, sphere-harmonicladder, spherical-harmonic-finitedimensional]
+- sketch: sphere_harmonicLadder for the unit vectors e_a and (e_a ± e_b)/√2, sphereMul is linear in the vector; polarize in φ, ψ.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### sum-normsq-degreestep-add
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.sum_normSq_degreeStep_add
-- prose: LEAF. `∑_b |ξ_b φ|² = |φ|²`, split into degrees.
-- status: leaf · parents: [sum-normsq-degreestep]
-- sketch: ROUTE: as before with φ = ψ, a = b; ∑_b ξ_b² = 1 on the sphere.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+- prose: `∑_b |ξ_b φ|² = |φ|²`, split into degrees.
+- status: proven · parents: [sum-normsq-degreestep]
+- children: [inner-spheremul-split, spheremul-symm, sum-spheremul-spheremul]
+- sketch: as before with φ = ψ, a = b; ∑_b ξ_b² = 1 on the sphere.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### inner-harmonicproj-eq-integral
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_harmonicProj_eq_integral
 - prose: `⟨φ, Π_j g⟩ = ∫ P g` for `φ` of degree `j` with polynomial `P`.
-- status: pending · parents: [inner-harmonicproj-angularderiv-poly]
+- status: proven · parents: [coeff-harmonicproj-one, inner-harmonicproj-angularderiv-poly]
 - children: [inner-eq-integral-of-aeeq, spherical-harmonic-finitedimensional]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
+### laplacian-x-mul
+- decl: HarmonicMap/Calculus/EvalPoly.lean:HarmonicMap.laplacian_X_mul
+- prose: The Laplacian of `X_a R` for a harmonic polynomial `R`.
+- status: proven · parents: [degreestep-ae-eq-pderiv, angularderiv-harmonicpoly]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### laplacian-normsq-mul
+- decl: HarmonicMap/Calculus/EvalPoly.lean:HarmonicMap.laplacian_normSq_mul
+- prose: The Laplacian of `|X|² Q` for a harmonic homogeneous polynomial `Q` of degree `l`.
+- status: proven · parents: [degreestep-ae-eq-pderiv]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### starprojection-add-of-orthogonal
+- decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.starProjection_add_of_orthogonal
+- prose: The projections of `p + q` onto two orthogonal subspaces containing `p` and `q`.
+- status: proven · parents: [degreestep-ae-eq-pderiv, ladder-split]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### hasfderivat-evalpoly
+- decl: HarmonicMap/Calculus/EvalPoly.lean:HarmonicMap.hasFDerivAt_evalPoly
+- prose: The derivative of a polynomial function.
+- status: proven · parents: [eval-pderiv-of-linear, angularderiv-harmonicpoly]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### laplacian-pderiv
+- decl: HarmonicMap/Calculus/EvalPoly.lean:HarmonicMap.laplacian_pderiv
+- prose: A derivative of a harmonic polynomial is harmonic.
+- status: proven · parents: [angularderiv-harmonicpoly]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
 ### integral-mul-angularderiv
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.integral_mul_angularDeriv
-- prose: LEAF. Rotations are skew-symmetric on `L²(S^d)`.
-- status: leaf · parents: [inner-harmonicproj-angularderiv-poly]
-- sketch: ROUTE: sphere_integral_fderiv_homExt_apply for ξ_i f g in direction e_b and for ξ_b f g in direction e_i; subtract.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
-
-### memlp-angularderiv
-- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.memLp_angularDeriv
-- prose: `(ξ_i ∂_b - ξ_b ∂_i) g` is square integrable on the sphere.
-- status: pending · parents: [inner-harmonicproj-angularderiv-poly]
-- children: [isprobability-spheremeasure]
-- sketch: direct from the children, see the compiled proof.
+- prose: Rotations are skew-symmetric on `L²(S^d)`.
+- status: proven · parents: [inner-harmonicproj-angularderiv-poly]
+- children: [conformalfield-clm, contdiffon-homext-clm, integrable-mul-angularderiv, integrable-sphere-of-continuouson-density, sphere-integral-fderiv-homext-apply]
+- sketch: sphere_integral_fderiv_homExt_apply for ξ_i f g in direction e_b and for ξ_b f g in direction e_i; subtract.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
-
-### degreestep-ae-eq-pderiv
-- decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeStep_ae_eq_pderiv
-- prose: LEAF. The lower part of `ξ_b φ` is `∂_b P / (2 l + d + 1)`, for `φ` of degree `l + 1` with polynomial `P`.
-- status: leaf · parents: [inner-degreestep-eq-integral]
-- sketch: ROUTE: exists_inner_mul_harmonicPoly gives ξ_b P = G + |ξ|² Q; apply the Laplacian: 2 ∂_b P = (2(d+1) + 4l) Q, so Q = ∂_b P/(2l+d+1); the projection onto degree l is Q by orthogonality.
-- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### degreestep-mem
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.degreeStep_mem
 - prose: `Π_l ξ_a φ` has degree `l`.
-- status: pending · parents: [inner-degreestep-eq-integral]
+- status: proven · parents: [inner-degreestep-eq-integral]
 - children: [spherical-harmonic-finitedimensional]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
@@ -3612,8 +3737,76 @@ the docstrings.
 ### inner-degreestep-left
 - decl: HarmonicMap/Sphere/CurrentOperator.lean:HarmonicMap.inner_degreeStep_left
 - prose: `⟨Π_l ξ_a φ, ψ⟩ = ⟨φ, ξ_a ψ⟩` for `ψ` of degree `l`.
-- status: pending · parents: [inner-degreestep-eq-integral]
+- status: proven · parents: [inner-degreestep-eq-integral]
 - children: [spheremul-symm, spherical-harmonic-finitedimensional]
 - sketch: direct from the children, see the compiled proof.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### ladder-split-inner
+- decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.ladder_split_inner
+- prose: `⟨m a φ, m b ψ⟩` splits into the degrees `l` and `l + 2`.
+- status: proven · parents: [inner-spheremul-split]
+- children: [ladder-split]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### spheremul-smul
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.sphereMul_smul
+- prose: The multiplications by `⟨ξ, a⟩` are homogeneous in `a`.
+- status: proven · parents: [inner-spheremul-split, ladder-polar]
+- children: [spheremul-add-smul]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### inner-single-single
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.inner_single_single
+- prose: `⟨e_a, e_b⟩ = δ_ab`.
+- status: proven · parents: [ladder-polar]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
+
+### ladder-split-polar
+- decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.ladder_split_polar
+- prose: The ladder identity, polarized in the function and in the vector.
+- status: proven · parents: [ladder-polar]
+- children: [ladder-split, polarize-bilinear]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### spheremul-add
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.sphereMul_add
+- prose: The multiplications by `⟨ξ, a⟩` are additive in `a`.
+- status: proven · parents: [ladder-polar]
+- children: [spheremul-add-smul]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### sum-spheremul-spheremul
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.sum_sphereMul_sphereMul
+- prose: `∑_b ξ_b (ξ_b φ) = φ`.
+- status: proven · parents: [sum-normsq-degreestep-add]
+- children: [coefn-spheremul]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### ladder-split
+- decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.ladder_split
+- prose: For a family of ladders `m a`, homogeneous in the vector `a`: `m a φ` has only the degrees `l` and `l + 2` if `φ` has degree `l + 1`, and its parts satisfy the ladder identity.
+- status: proven · parents: [ladder-split-inner, ladder-split-polar]
+- children: [starprojection-add-of-orthogonal]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### spheremul-add-smul
+- decl: HarmonicMap/Sphere/LadderPolar.lean:HarmonicMap.sphereMul_add_smul
+- prose: Multiplication by `⟨ξ, a⟩` is linear in `a`.
+- status: proven · parents: [spheremul-smul, spheremul-add]
+- children: [coefn-spheremul]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
+
+### polarize-bilinear
+- decl: HarmonicMap/Analysis/LadderSplit.lean:HarmonicMap.polarize_bilinear
+- prose: Polarization of `c ‖S a φ‖² = ‖a‖² ‖φ‖² + c' ‖T a φ‖²` in both arguments.
+- status: proven · parents: [ladder-split-polar]
+- audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 

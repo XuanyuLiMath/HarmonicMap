@@ -310,7 +310,6 @@ Remarks:
 
 ## RESUME POINTER
 
-Phase 2 is complete for the strain inequality (Headline 4 of BLUEPRINT.md): all 15 leaves are proved with their statements unchanged, and `strain_inequality`,
-`strain_inequality_six` and `strain_trace_inequality` depend only on `propext`, `Classical.choice` and `Quot.sound`. Independent review: run `wf_d312b38d-88b`, 15 PASS, no
-finding. 19 `sorry`s remain in the repository, none of them in the files of this tree: 17 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in
-`HarmonicMap/Statement.lean`. Next: the other chapters, in the order of PART2_PLAN.md.
+II.A.1 (the array formulas, Headline 5 of BLUEPRINT.md) and II.A.2 (the strain inequality, Headline 4) are complete: every declaration of both trees is proved, with the axioms
+`propext`, `Classical.choice` and `Quot.sound` only. 18 `sorry`s remain in the repository: 16 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in
+`HarmonicMap/Statement.lean`. Next in PART2_PLAN.md: II.A.3 (`projection_bounds`), the last lemma that Part III shares.
