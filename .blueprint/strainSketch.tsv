@@ -1,0 +1,15 @@
+strain_inequality	strain_trace_inequality for (a, b) = (2/3, 5/9) and (7/15, 37/375); its hypothesis (E.A5) is derivative_estimate with strain_scalar_row₁, strain_scalar_row₂; linear arithmetic.
+strain_inequality_six	strain_inequality at k = 6; the first row times 9/4.
+strain_trace_inequality	For ε > 0 test stability with the fields (a√(e+ε) P − Q/√(e+ε)) b and sum over a target basis (sum_shiftedJacobiForm_tensorField, strainWeight_spec). strain_density_le bounds the density by its limit plus ε(2a²e + const); integrate, use integral_hessianNormSq and ∫ tr Q² = I₂/6 + Z, ∫ tr Q²/e = E/6 + U, and let ε → 0 (an elementary argument, the bound is affine in ε).
+derivative_estimate	Diagonal frame (exists_hessian_frame). For e = 0 both sides are 0 or nonnegative. For e > 0 put s_i = |Z_i|²/e; sum_sq_inner_traceFree_le with p = b e, r = 2 bounds |∇e|²/4 by D₀/4 times the right side, and D₀ A ≤ 1 is the hypothesis on six numbers.
+exists_hessian_frame	exists_traceFree_frame for L = DU(ξ), A = D²U(ξ), x = u(ξ), U = homExt u. Symmetry of A; A(ξ, a) = −L a from degree 0; ⟨x, A(v, a)⟩ = −⟨Lv, La⟩ from |U| = 1; the trace of A is ΔU = −e u.
+exists_traceFree_frame	Orthonormal basis with first member ξ that diagonalizes (exists_orthonormalBasis_diagonal); Z_i = L b_i, B_ij = A(b_j, b_i) + ⟨Z_i, Z_j⟩ x; all sums are transported by independence of the basis, and the terms with ξ are split off.
+sum_sq_inner_traceFree_le	With v_j = ∑_i ⟨Z_i, B_ij⟩ and S = ∑ v_j² write S = ∑_l t_l, t_l = ∑_j ⟨Z_l, B_lj⟩ v_j. Bound t_l² by sq_sum_symm_traceFree_le, then Cauchy–Schwarz over l with the weights |Z_l|²/(p + r|Z_l|²) and Bessel for the orthogonal family Z.
+gradNormSq_energyDensity_le	exists_hessian_frame and sum_sq_inner_traceFree_le with p = 1, r = 0.
+sum_shiftedJacobiForm_tensorField	Integrate sum_gradNormSq_tensorField and sum_normSq_tensorField; replace ∑ ∫⟨dZ_i, d(ψ² Q Z_i)⟩ by the weak identity sum_integral_gradInner_conformalField.
+sum_gradNormSq_tensorField	For each direction insert the derivative formulas and the algebraic identity sum_normSq_tensor_deriv; then sum over the directions.
+sum_integral_gradInner_conformalField	shiftedJacobiBilin_conformalField with shift 0 for each basis vector, summed.
+integral_hessianNormSq	sum_integral_gradInner_conformalField with V_i = Z_i.
+strainWeight_spec	Smoothness of √ and of the inverse at positive values; gradInner_comp_comp for √(t + ε) and its inverse.
+strain_scalar_row₁	strain_scalar_le_one with κ = 1.44, M = 4.80 and strain_quartic_row₁.
+strain_scalar_row₂	strain_scalar_le_one with κ = 15/4, M = 7.74 and strain_quartic_row₂.

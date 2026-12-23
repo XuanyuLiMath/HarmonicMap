@@ -226,7 +226,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### fderiv-homext-radial-zero
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.fderiv_homExt_apply_self_eq_zero
 - prose: D(homExt W)(x) x = 0 for x ≠ 0 (Euler in degree 0; Mathlib HasFDerivAt.apply_self_eq_smul_of_eventuallyEq).
-- status: proven · parents: [gradnormsq-septestfield] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [gradnormsq-septestfield, exists-hessian-frame] · audit: ac YES (2026-12-14 r1)
 
 ### gradnormsq-homext-smul
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.gradNormSq_homExt_smul
@@ -314,7 +314,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 - decl: HarmonicMap/Calculus/HomExt.lean:HarmonicMap.contDiffOn_homExt_of_contDiffOn
 - prose: g C^∞ on {0}ᶜ ⇒ homExt g C^∞ on {0}ᶜ (x ↦ ‖x‖⁻¹x is C^∞ off 0 and maps into the sphere ⊆ {0}ᶜ).
 - citation aid: DG@260d78bd Radial.lean fderiv_normalize_apply (REUSE §2.1); Mathlib contDiffAt_norm, ContDiffOn.comp.
-- status: proven · parents: [eq-affine-of-energy-le, energy-defect-ge, energy-split-firstharmonic, conformalfield-islinkvariation, integral-gradnormsq-mul-inner-mul-inner, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, sphere-integral-fderiv-homext-apply] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [eq-affine-of-energy-le, energy-defect-ge, energy-split-firstharmonic, conformalfield-islinkvariation, integral-gradnormsq-mul-inner-mul-inner, integral-inner-mul-fderiv-gradnormsq, integral-normsq-conformalfield, sphere-integral-fderiv-homext-apply, exists-hessian-frame, integrable-tensordensity, strainweight-spec, contdiffon-homext-conformalfield] · audit: ac YES (2026-12-14 r1)
 
 #### eq:all subtree (energy-le-three-c-d3)
 
@@ -524,12 +524,12 @@ Format per node: decl · status · citation · parents · children · sketch (no
 ### gradinner-self
 - decl: HarmonicMap/Calculus/GradInner.lean:HarmonicMap.gradInner_self
 - prose: gradInner f f = gradNormSq f (real_inner_self_eq_norm_sq termwise).
-- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap, shiftedjacobibilin-self, sphere-ladder-identity] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, sphere-dirichlet-parseval, shiftedjacobiform-zero-sub-clm-expand, shiftedjacobiform-zero-clm-comp-self, rellich-inner-link, jacobiform-zero-clm-bilin-vanish, firstharmonic-residual-moments, spectral-gap, shiftedjacobibilin-self, sphere-ladder-identity, integral-hessiannormsq, strainweight-spec] · audit: ac YES (2026-12-14 r1)
 
 ### integrable-sphere-of-continuouson-density
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.integrable_sphere_of_continuousOn
 - prose: φ continuous on {0}ᶜ ⇒ ξ ↦ φ ξ integrable on S^d (used for the degree −2 gradient densities).
-- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [energy-split-firstharmonic, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, strain-trace-inequality, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield] · audit: ac YES (2026-12-14 r1)
 
 ### firstharmonic-residual-moments
 - decl: HarmonicMap/Sphere/RoundHarmonics.lean:HarmonicMap.firstHarmonic_residual_moments
@@ -555,7 +555,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### isprobability-spheremeasure
 - decl: HarmonicMap/Sphere/Measure.lean:HarmonicMap.isProbabilityMeasure_sphereMeasure (now a global `instance`, 2026-12-14)
-- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-pythagoras, firstharmonic-residual-moments, firstharmonic-projection, sum-integral-normsq-linktestfield-orthonormalbasis, harmoniccomponentsq-zero-eq-zero, sphericalharmonic-dense, integral-normsq-linktestfield-le, sphere-bessel-one, exists-linear-mem, sphere-inner-sq-mul-inner-sq, strain-trace-inequality] · audit: ac YES (2026-12-14 r1)
 
 ### sphere-inner-mean-zero
 - decl: HarmonicMap/Sphere/Moments.lean:HarmonicMap.sphere_inner_mean_zero
@@ -891,7 +891,7 @@ Format per node: decl · status · citation · parents · children · sketch (no
 
 ### continuouson-gradinner
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_gradInner
-- status: proven · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, shiftedjacobibilin-conformalfield] · audit: ac YES (2026-12-14 r1)
+- status: proven · parents: [sphere-green-identity, energy-split-firstharmonic, shiftedjacobiform-zero-linktestfield-unit, shiftedjacobiform-zero-sub-clm-expand, jacobiform-zero-clm-bilin-vanish, spectral-gap, shiftedjacobibilin-conformalfield, integrable-tensordensity, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield] · audit: ac YES (2026-12-14 r1)
 
 ### continuouson-laplacian-contdiffon
 - decl: HarmonicMap/Calculus/Continuity.lean:HarmonicMap.continuousOn_laplacian_of_contDiffOn
@@ -1049,13 +1049,13 @@ draft and is not counted).
 ### inner-conformalfield-eq-zero
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.inner_conformalField_eq_zero
 - prose: LEAF. u · Z_a = 0 on S^d (differentiate |homExt u|² = 1).
-- status: proven · parents: [conformalfield-islinkvariation]
+- status: proven · parents: [conformalfield-islinkvariation, exists-hessian-frame, inner-gramfield, sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### conformalfield-islinkvariation
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.conformalField_isLinkVariation
 - prose: Z_a is an admissible link variation.
-- status: pending · parents: [shiftedjacobibilin-conformalfield, integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, integral-normsq-conformalfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5, sum-normsq-quadraticmoment-le]
+- status: pending · parents: [shiftedjacobibilin-conformalfield, integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, integral-normsq-conformalfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5, sum-normsq-quadraticmoment-le, integral-hessiannormsq]
 - children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon, inner-conformalfield-eq-zero]
 - sketch: Smoothness of the degree-0 extension from that of Z_a; tangency from inner-conformalfield-eq-zero.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1071,7 +1071,7 @@ draft and is not counted).
 ### shiftedjacobibilin-conformalfield
 - decl: HarmonicMap/Link/Conformal.lean:HarmonicMap.shiftedJacobiBilin_conformalField
 - prose: eq:conformal, first identity, any shift h, all d: H_h(Z_a,V) = (h − d + 2)∫Z_a·V for tangent V.
-- status: pending · parents: [integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5]
+- status: pending · parents: [integral-inner-conformalfield-clm-comp, shiftedjacobibilin-conformalfield-linktestfield, sq-integral-normsq-firstharmonic-le-pairing-d4, jacobi-gram-le-d5, sum-integral-gradinner-conformalfield]
 - children: [conformalfield-islinkvariation, contdiffon-gradnormsq, continuouson-gradinner, continuouson-laplacian-contdiffon, continuous-sphere-restrict, integrable-sphere-of-continuous, laplacian-homext-conformalfield, sphere-green-identity]
 - sketch: Green moves the gradient pairing to −∫ΔZ_a·V; insert the linearized equation; the u-component dies against V.
 - audit: cv n/a · ds YES (2026-12-16 compiled) · ac YES (2026-12-16 r1) · gc YES (2026-12-16 compiled)
@@ -1205,7 +1205,7 @@ draft and is not counted).
 ### contdiffon-conformalfield
 - decl: HarmonicMap/Calculus/ConformalField.lean:HarmonicMap.contDiffOn_conformalField
 - prose: LEAF. Z_a is C^∞ off 0.
-- status: proven · parents: [conformalfield-islinkvariation, laplacian-homext-conformalfield, integral-normsq-conformalfield]
+- status: proven · parents: [conformalfield-islinkvariation, laplacian-homext-conformalfield, integral-normsq-conformalfield, exists-hessian-frame, continuouson-gramnormsq, contdiffon-homext-conformalfield, continuouson-hessiangram, sum-integral-gradinner-conformalfield]
 - audit: ac YES (2026-12-16 r1)
 
 ### fderiv-conformalfield-apply-self
@@ -1253,7 +1253,7 @@ draft and is not counted).
 ### contdiffon-gradnormsq
 - decl: HarmonicMap/Calculus/Laplacian.lean:HarmonicMap.contDiffOn_gradNormSq
 - prose: LEAF. |∇f|² is C^∞ on an open set where f is.
-- status: proven · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le, energy-gram-le]
+- status: proven · parents: [laplacian-homext-conformalfield, shiftedjacobibilin-conformalfield, integral-normsq-conformalfield, integral-inner-mul-fderiv-gradnormsq, conformalfield-stress-sum, integral-gradnormsq-mul-inner-firstharmonic, sq-integral-normsq-firstharmonic-le, energy-gram-le, continuouson-gradnormsq, integrable-tensordensity, strainweight-spec]
 - audit: ac YES (2026-12-16 r1)
 
 ### isharmonicmapon-homext-compl-zero
@@ -2508,4 +2508,398 @@ scope was stopped by a content filter and returned nothing). "ac n/a (proved hel
 - prose: Every Newton step, rounded up, stays above the root.
 - status: proven · parents: [sqrtup-aux]
 - audit: ac n/a (proved helper)
+
+
+# Headline 4 — the strain inequality, main.tex II.A.2 (part of `pr:high`, shared with Part III)
+
+**Goal (verbatim):** Prove the II.A.2 chapter lemma (strain inequality) in HarmonicMap/SixSphere/ as stated in PART2_PLAN.md, following main.tex
+Appendix II.A.2 (lines ~2714–2830). Build it as a reusable lemma, since Part III also uses it. If the proof shows the lemma needs an extra hypothesis
+or a different conclusion, STOP and tell me before changing it.
+
+**Headline:** `decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_inequality` (statement unchanged) and, for Part III,
+`HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_inequality_six`. **Started:** 2026-12-22, branch `n7-high`, same pin and conventions.
+
+**The statement is true as written.** Checked by three independent derivations of all coefficients (the orchestrator and two blind decomposers). No
+extra hypothesis. `6 ≤ k` is used only for the sign of `k - 6`.
+
+New definitions (`HarmonicMap/Defs/TensorField.lean`, for every `d`): `gramNormSq` (tr Q²), `gramField` (Q b), `tensorField` ((f P − ψ Q) b), `hessianNormSq`
+(N = |∇du|²), `hessianGram` (Q : C), `tensorDensity`.
+
+Decisions (internal; no statement of the paper is changed):
+* The paper integrates |∇Q|² by parts with ΔQ. Here the weak equation of the fields Z_i (`shiftedJacobiBilin_conformalField`, proved for n = 5) is tested with
+  ψ² Q Z_i. This gives the same identity with first derivatives only; ΔQ, Δ|∇u|² and the Ricci term never appear.
+* Regularization: weights a√(e+ε) and 1/√(e+ε), e = |∇u|². (E.A5) is applied before ε → 0; the term Q : C cancels exactly, and the rest depends on ε
+  only through an error at most ε(2a²e + const). So no dominated convergence, and no statement "∇F = 0 a.e. on {F = 0}".
+* L Lᵗ is replaced by a Cauchy–Schwarz inequality for a symmetric trace-free family of vectors in a frame that diagonalizes FᵗF, for every d ≥ 2.
+* For Part III: `derivative_estimate` is (E.A5) for any (a, b) with D₀A ≤ 1, `strain_trace_inequality` is equation (8), `strain_inequality_six` is equation (7).
+
+Provenance: run `wf_165b5d85-d55`, two independent decompositions (both follow the paper with ΔQ and dominated convergence; same (a, b) interface, same
+(E.A5), same coefficients) and two reuse searches (nothing to port; see REUSE.md). Numerical tests of the algebraic leaves found no counterexample.
+The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lean`, `.blueprint/mkTreeStrain.awk`), the prose from the docstrings.
+
+### strain-inequality
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_inequality
+- prose: (E.2). Stability of a link `u : S⁶ → S^k`, `k ≥ 6`, for the tensor test `T P` with `T = a |∇u| I - Q / |∇u|`, `a = 2/3` and `a = 7/15`. Here `j = k - 6`, `I₂ = ∫ |∇u|⁴`, `Z = ∫ |S'|²` and `U = ∫ |S'|² / |∇u|²`. The proof contains the derivative estimate (E.A5), with two polynomial inequalities on `[0, 1]`.
+- status: pending · parents: [strain-inequality-six]
+- children: [derivative-estimate, strain-scalar-row1, strain-scalar-row2, strain-trace-inequality]
+- sketch: strain_trace_inequality for (a, b) = (2/3, 5/9) and (7/15, 37/375); its hypothesis (E.A5) is derivative_estimate with strain_scalar_row₁, strain_scalar_row₂; linear arithmetic.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-inequality-six
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_inequality_six
+- prose: Equation (7) of Part III: the case `k = 6`, with the first row multiplied by `9/4`.
+- status: pending · parents: []
+- children: [strain-inequality]
+- sketch: strain_inequality at k = 6; the first row times 9/4.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### derivative-estimate
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.derivative_estimate
+- prose: (E.A5) (`main.tex` lines 2769–2818): `A(q) |∇e|² ≤ b e N + 2 Q : C` on `S⁶`, with `e = |∇u|²`, `N = |∇du|²`, `q = tr Q² / e²` and `A(q) = 3a²/2 - a/2 + q/4`. `hab` is the inequality `D₀ A ≤ 1` for six numbers; it holds for the two pairs of the paper by `strain_scalar_row₁` and `strain_scalar_row₂`.
+- status: pending · parents: [strain-inequality]
+- children: [exists-hessian-frame, hessiangram-nonneg, hessiannormsq-nonneg, sum-sq-inner-tracefree-le]
+- sketch: Diagonal frame (exists_hessian_frame). For e = 0 both sides are 0 or nonnegative. For e > 0 put s_i = |Z_i|²/e; sum_sq_inner_traceFree_le with p = b e, r = 2 bounds |∇e|²/4 by D₀/4 times the right side, and D₀ A ≤ 1 is the hypothesis on six numbers.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-scalar-row1
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_scalar_row₁
+- prose: `D₀ A ≤ 1` for `(a, b) = (2/3, 5/9)`.
+- status: pending · parents: [strain-inequality]
+- children: [strain-quartic-row1, strain-scalar-le-one]
+- sketch: strain_scalar_le_one with κ = 1.44, M = 4.80 and strain_quartic_row₁.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-scalar-row2
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_scalar_row₂
+- prose: `D₀ A ≤ 1` for `(a, b) = (7/15, 37/375)`.
+- status: pending · parents: [strain-inequality]
+- children: [strain-quartic-row2, strain-scalar-le-one]
+- sketch: strain_scalar_le_one with κ = 15/4, M = 7.74 and strain_quartic_row₂.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-trace-inequality
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strain_trace_inequality
+- prose: Equation (8) of Part III, for every `k ≥ 6` (`main.tex` lines 2820–2829 and 932–943). Stability for the test `T P`, `T = a |∇u| I - Q / |∇u|`, for constants `a, b ≥ 0` for which (E.A5) holds along `u`.
+- status: pending · parents: [strain-inequality]
+- children: [continuouson-gradnormsq, continuouson-gramnormsq, continuouson-hessiannormsq, gradnormsq-energydensity-le, gramnormsq-le, gramnormsq-nonneg, hessiangram-nonneg, hessiannormsq-nonneg, integrable-gramnormsq-div, integrable-sphere-of-continuouson-density, integrable-tensordensity, integral-hessiannormsq, isprobability-spheremeasure, strainweight-spec, strain-density-le, sum-shiftedjacobiform-tensorfield, tensorfield-islinkvariation]
+- sketch: For ε > 0 test stability with the fields (a√(e+ε) P − Q/√(e+ε)) b and sum over a target basis (sum_shiftedJacobiForm_tensorField, strainWeight_spec). strain_density_le bounds the density by its limit plus ε(2a²e + const); integrate, use integral_hessianNormSq and ∫ tr Q² = I₂/6 + Z, ∫ tr Q²/e = E/6 + U, and let ε → 0 (an elementary argument, the bound is affine in ε).
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### exists-hessian-frame
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.exists_hessian_frame
+- prose: The Hessian of a harmonic link in a diagonal tangent frame. `Z_i` are the columns of `F = du` and `B_ij = ∇du(e_i, e_j)`; `B` is trace-free by the harmonic map equation.
+- status: pending · parents: [derivative-estimate, hessiangram-nonneg, hessiannormsq-nonneg, gradnormsq-energydensity-le]
+- children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon, exists-tracefree-frame, fderiv-homext-radial-zero, fderiv-homext-conformalfield, fderiv-homext-gradnormsq, gradnormsq-homext-eq-sum-conformalfield, inner-conformalfield-eq-zero, inner-fderiv-homext-conformalfield]
+- sketch: exists_traceFree_frame for L = DU(ξ), A = D²U(ξ), x = u(ξ), U = homExt u. Symmetry of A; A(ξ, a) = −L a from degree 0; ⟨x, A(v, a)⟩ = −⟨Lv, La⟩ from |U| = 1; the trace of A is ΔU = −e u.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### hessiangram-nonneg
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.hessianGram_nonneg
+- prose: `0 ≤ Q : C`.
+- status: pending · parents: [derivative-estimate, strain-trace-inequality]
+- children: [exists-hessian-frame]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### hessiannormsq-nonneg
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.hessianNormSq_nonneg
+- prose: `0 ≤ |∇du|²`.
+- status: pending · parents: [derivative-estimate, strain-trace-inequality]
+- children: [exists-hessian-frame]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-sq-inner-tracefree-le
+- decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sum_sq_inner_traceFree_le
+- prose: The estimate of `L Lᵗ` (`main.tex` lines 2776–2792) for the weights `p + r |Z_l|²`. With `p = b |∇u|²`, `r = 2` it gives (E.A5), and with `p = 1`, `r = 0` the inequality `|∇|∇u||² ≤ (1 - 1/d) |∇du|²`.
+- status: pending · parents: [derivative-estimate, gradnormsq-energydensity-le]
+- children: [sq-sum-symm-tracefree-le, sum-sq-inner-div-normsq-le]
+- sketch: With v_j = ∑_i ⟨Z_i, B_ij⟩ and S = ∑ v_j² write S = ∑_l t_l, t_l = ∑_j ⟨Z_l, B_lj⟩ v_j. Bound t_l² by sq_sum_symm_traceFree_le, then Cauchy–Schwarz over l with the weights |Z_l|²/(p + r|Z_l|²) and Bessel for the orthogonal family Z.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-quartic-row1
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_quartic_row₁
+- prose: LEAF. The first row, `(a, b, κ, M) = (2/3, 5/9, 1.44, 4.80)` (`main.tex` line 2810).
+- status: leaf · parents: [strain-scalar-row1]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### strain-scalar-le-one
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_scalar_le_one
+- prose: LEAF. `D₀ A ≤ 1` from one inequality on `[0, 1]` (`main.tex` lines 2788–2818). `hκb` is the bound for the tangent remainder of `f`, and `hpoly` the bound of `D₀ + 4 κ A` when the five smaller `s_i` are equal.
+- status: leaf · parents: [strain-scalar-row1, strain-scalar-row2]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### strain-quartic-row2
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_quartic_row₂
+- prose: LEAF. The second row, `(a, b, κ, M) = (7/15, 37/375, 15/4, 7.74)` (`main.tex` line 2811).
+- status: leaf · parents: [strain-scalar-row2]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### continuouson-gradnormsq
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_gradNormSq
+- prose: `|∇f|²` is continuous off the origin.
+- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, sum-integral-gradinner-conformalfield]
+- children: [contdiffon-gradnormsq]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### continuouson-gramnormsq
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_gramNormSq
+- prose: `tr Q²` is continuous off the origin.
+- status: pending · parents: [strain-trace-inequality, continuouson-hessiannormsq, integrable-tensordensity, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram]
+- children: [contdiffon-conformalfield]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### continuouson-hessiannormsq
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_hessianNormSq
+- prose: `|∇du|²` is continuous off the origin.
+- status: pending · parents: [strain-trace-inequality]
+- children: [contdiffon-homext-conformalfield, continuouson-gradnormsq, continuouson-gramnormsq]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### gradnormsq-energydensity-le
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gradNormSq_energyDensity_le
+- prose: `|∇|∇u||² ≤ (1 - 1/d) |∇du|²` (`main.tex` line 2786, with `5/6` for `d = 6`), multiplied by `4 |∇u|²`.
+- status: pending · parents: [strain-trace-inequality]
+- children: [exists-hessian-frame, sum-sq-inner-tracefree-le]
+- sketch: exists_hessian_frame and sum_sq_inner_traceFree_le with p = 1, r = 0.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### gramnormsq-le
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gramNormSq_le
+- prose: `tr Q² ≤ |∇u|⁴`.
+- status: pending · parents: [strain-trace-inequality]
+- children: [gradnormsq-homext-eq-sum-conformalfield]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### gramnormsq-nonneg
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gramNormSq_nonneg
+- prose: `0 ≤ tr Q²`.
+- status: proven · parents: [strain-trace-inequality]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### integrable-gramnormsq-div
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.integrable_gramNormSq_div
+- prose: LEAF. `tr Q² / |∇u|²` is integrable: it is measurable and at most `|∇u|²`.
+- status: leaf · parents: [strain-trace-inequality]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### integrable-tensordensity
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.integrable_tensorDensity
+- prose: The density is integrable.
+- status: pending · parents: [strain-trace-inequality, sum-shiftedjacobiform-tensorfield]
+- children: [contdiffon-gradnormsq, contdiffon-homext-of-contdiffon, continuouson-gradinner, continuouson-gradnormsq, continuouson-gramnormsq, continuouson-hessiangram, integrable-sphere-of-continuouson-density]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### integral-hessiannormsq
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.integral_hessianNormSq
+- prose: The integrated Bochner identity (`main.tex` line 941): `∫ |∇du|² = ∫ |∇u|⁴ - (d - 1) E - ∫ tr Q²`. For `d = 6` it reads `∫ |∇du|² = (5/6) I₂ - 5 E - Z`.
+- status: pending · parents: [strain-trace-inequality]
+- children: [conformalfield-islinkvariation, contdiffon-homext-conformalfield, continuouson-gradnormsq, continuouson-gramnormsq, gradinner-self, integrable-sphere-of-continuouson-density, sum-integral-gradinner-conformalfield]
+- sketch: sum_integral_gradInner_conformalField with V_i = Z_i.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strainweight-spec
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.strainWeight_spec
+- prose: The regularized weights `a √(e + ε)` and `1 / √(e + ε)`: they are smooth, and their gradients on the sphere are multiples of `∇e`.
+- status: pending · parents: [strain-trace-inequality]
+- children: [contdiffon-gradnormsq, contdiffon-homext-of-contdiffon, gradinner-comp-comp, gradinner-self]
+- sketch: Smoothness of √ and of the inverse at positive values; gradInner_comp_comp for √(t + ε) and its inverse.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### strain-density-le
+- decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_density_le
+- prose: LEAF. The density of the test with `f = a √(e + ε)`, `ψ = 1 / √(e + ε)` at one point, for `d = 6`, `h = 25/4`. The letters stand for `e = |∇u|²`, `q = tr Q²`, `g = |∇e|²`, `N = |∇du|²`, `C = Q : C`; `hA5` is (E.A5). The term `Q : C` cancels, and everything that depends on `ε` is at most `ε` times an integrable function.
+- status: leaf · parents: [strain-trace-inequality]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sum-shiftedjacobiform-tensorfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.sum_shiftedJacobiForm_tensorField
+- prose: The trace of `H_h` over the fields `(f P - ψ Q) b` (`main.tex` lines 2731–2752).
+- status: pending · parents: [strain-trace-inequality]
+- children: [contdiffon-homext-conformalfield, contdiffon-homext-gramfield, contdiffon-homext-tensorfield, continuouson-gradinner, continuouson-gradnormsq, continuouson-gramnormsq, inner-gramfield, integrable-sphere-of-continuouson-density, integrable-tensordensity, sum-gradnormsq-tensorfield, sum-integral-gradinner-conformalfield, sum-normsq-tensorfield]
+- sketch: Integrate sum_gradNormSq_tensorField and sum_normSq_tensorField; replace ∑ ∫⟨dZ_i, d(ψ² Q Z_i)⟩ by the weak identity sum_integral_gradInner_conformalField.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### tensorfield-islinkvariation
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.tensorField_isLinkVariation
+- prose: The fields `(f P - ψ Q) b` are admissible variations.
+- status: pending · parents: [strain-trace-inequality]
+- children: [contdiffon-homext-tensorfield, inner-gramfield]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### exists-tracefree-frame
+- decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.exists_traceFree_frame
+- prose: The second derivative of a harmonic link in a diagonal tangent frame, as linear algebra. Here `L` is the derivative of the degree-0 extension at `ξ`, `A` its second derivative, `x` the value, and `A v a + ⟨ξ, v⟩ L a` the derivative of `homExt Z_a` in direction `v`. The vectors `B i j = A (b_j) (b_i) + ⟨Z_i, Z_j⟩ x` are the values of `∇du` in the frame.
+- status: pending · parents: [exists-hessian-frame]
+- children: [exists-orthonormalbasis-diagonal, sum-apply-apply-orthonormalbasis, sum-inner-apply-orthonormalbasis, sum-normsq-apply-orthonormalbasis, sum-sq-inner-apply-orthonormalbasis]
+- sketch: Orthonormal basis with first member ξ that diagonalizes (exists_orthonormalBasis_diagonal); Z_i = L b_i, B_ij = A(b_j, b_i) + ⟨Z_i, Z_j⟩ x; all sums are transported by independence of the basis, and the terms with ξ are split off.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### fderiv-homext-conformalfield
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.fderiv_homExt_conformalField
+- prose: LEAF. `∂_v (homExt Z_a) = D²(homExt u)(v, a) + ⟨ξ, v⟩ Z_a` on the sphere, since `homExt Z_a = |x| Z_a`.
+- status: leaf · parents: [exists-hessian-frame]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### fderiv-homext-gradnormsq
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.fderiv_homExt_gradNormSq
+- prose: LEAF. `∂_v e = 2 ∑_i ⟨Z_i, ∂_v Z_i⟩` for `e = |∇u|²`, all extended with degree `0`.
+- status: leaf · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### gradnormsq-homext-eq-sum-conformalfield
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gradNormSq_homExt_eq_sum_conformalField
+- prose: `|∇u|² = ∑_i |Z_i|²` in the standard basis.
+- status: pending · parents: [exists-hessian-frame, gramnormsq-le, sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
+- children: [sum-normsq-apply-orthonormalbasis]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### inner-fderiv-homext-conformalfield
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.inner_fderiv_homExt_conformalField
+- prose: LEAF. `⟨u, ∂_v Z_a⟩ = -⟨Z_v, Z_a⟩`, the derivative of `⟨u, Z_a⟩ = 0`.
+- status: leaf · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sq-sum-symm-tracefree-le
+- decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sq_sum_symm_traceFree_le
+- prose: LEAF. Cauchy–Schwarz for one row of a symmetric trace-free matrix: the trace-free symmetrization of `e_l ⊗ v` has squared norm `|v|² / 2 + (1/2 - 1/d) v_l²`.
+- status: leaf · parents: [sum-sq-inner-tracefree-le]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sum-sq-inner-div-normsq-le
+- decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sum_sq_inner_div_normSq_le
+- prose: LEAF. Bessel for an orthogonal family; zero vectors contribute `0`.
+- status: leaf · parents: [sum-sq-inner-tracefree-le]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### contdiffon-homext-conformalfield
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.contDiffOn_homExt_conformalField
+- prose: `homExt Z_a` is smooth off the origin.
+- status: pending · parents: [continuouson-hessiannormsq, integral-hessiannormsq, sum-shiftedjacobiform-tensorfield, continuouson-hessiangram, sum-integral-gradinner-conformalfield, contdiffon-homext-gramfield, sum-gradnormsq-tensorfield]
+- children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### continuouson-hessiangram
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.continuousOn_hessianGram
+- prose: `Q : C` is continuous off the origin.
+- status: pending · parents: [integrable-tensordensity]
+- children: [contdiffon-conformalfield, contdiffon-homext-conformalfield, continuouson-gramnormsq]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-integral-gradinner-conformalfield
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.sum_integral_gradInner_conformalField
+- prose: The weak form of `ΔZ_i = (d - 2 - |∇u|²) Z_i` (mod `u`), summed over the standard basis: for tangent fields `V_i`, `∑_i ∫ ⟨dZ_i, dV_i⟩ = ∫ (|∇u|² - (d - 2)) ∑_i ⟨Z_i, V_i⟩`.
+- status: pending · parents: [integral-hessiannormsq, sum-shiftedjacobiform-tensorfield]
+- children: [contdiffon-conformalfield, contdiffon-homext-conformalfield, continuouson-gradinner, continuouson-gradnormsq, integrable-sphere-of-continuouson-density, shiftedjacobibilin-conformalfield]
+- sketch: shiftedJacobiBilin_conformalField with shift 0 for each basis vector, summed.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### gradinner-comp-comp
+- decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.gradInner_comp_comp
+- prose: LEAF. The chain rule for two functions of the same scalar function.
+- status: leaf · parents: [strainweight-spec]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### contdiffon-homext-gramfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.contDiffOn_homExt_gramField
+- prose: `ξ ↦ Q W(ξ)` is smooth for smooth `W`.
+- status: pending · parents: [sum-shiftedjacobiform-tensorfield, contdiffon-homext-tensorfield]
+- children: [contdiffon-homext-conformalfield]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### contdiffon-homext-tensorfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.contDiffOn_homExt_tensorField
+- prose: `(f P - ψ Q) b` is smooth for smooth weights.
+- status: pending · parents: [sum-shiftedjacobiform-tensorfield, tensorfield-islinkvariation]
+- children: [contdiffon-homext-gramfield]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### inner-gramfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.inner_gramField
+- prose: `u · Q b = 0`.
+- status: pending · parents: [sum-shiftedjacobiform-tensorfield, tensorfield-islinkvariation]
+- children: [inner-conformalfield-eq-zero]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-gradnormsq-tensorfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.sum_gradNormSq_tensorField
+- prose: Pointwise expansion of `∑_b |d((f P - ψ Q) b)|²`. The square of `d(ψ Q)` is written with `∑_i ⟨dZ_i, d(ψ² Q Z_i)⟩`, which `sum_integral_gradInner_conformalField` integrates.
+- status: pending · parents: [sum-shiftedjacobiform-tensorfield]
+- children: [contdiffon-homext-conformalfield, fderiv-homext-gradnormsq, fderiv-homext-smul-gramfield, fderiv-homext-tensorfield, gradnormsq-homext-eq-sum-conformalfield, inner-conformalfield-eq-zero, inner-fderiv-homext-conformalfield, sum-normsq-tensor-deriv, sum-sq-inner-apply-orthonormalbasis]
+- sketch: For each direction insert the derivative formulas and the algebraic identity sum_normSq_tensor_deriv; then sum over the directions.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-normsq-tensorfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.sum_normSq_tensorField
+- prose: `∑_b |(f P - ψ Q) b|² = k f² - 2 f ψ |∇u|² + ψ² tr Q²`.
+- status: pending · parents: [sum-shiftedjacobiform-tensorfield]
+- children: [gradnormsq-homext-eq-sum-conformalfield, inner-conformalfield-eq-zero, sum-normsq-tensor-deriv]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### exists-orthonormalbasis-diagonal
+- decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.exists_orthonormalBasis_diagonal
+- prose: LEAF. A unit vector `ξ` of a space of dimension `d + 1` is the first member of an orthonormal basis whose other members have pairwise orthogonal images under `L`: they are eigenvectors of the compression of `Lᵗ L` to `ξᗮ`.
+- status: leaf · parents: [exists-tracefree-frame]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sum-apply-apply-orthonormalbasis
+- decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_apply_apply_orthonormalBasis
+- prose: The trace `∑_i A(e_i, e_i)` of a bilinear map does not depend on the orthonormal basis.
+- status: proven · parents: [exists-tracefree-frame, sum-inner-apply-orthonormalbasis, sum-normsq-apply-orthonormalbasis]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sum-inner-apply-orthonormalbasis
+- decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_inner_apply_orthonormalBasis
+- prose: The Hilbert–Schmidt product `∑_i ⟨S e_i, T e_i⟩` does not depend on the orthonormal basis.
+- status: pending · parents: [exists-tracefree-frame]
+- children: [sum-apply-apply-orthonormalbasis]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-normsq-apply-orthonormalbasis
+- decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_normSq_apply_orthonormalBasis
+- prose: The squared Hilbert–Schmidt norm `∑_i ‖T e_i‖²` does not depend on the orthonormal basis.
+- status: pending · parents: [exists-tracefree-frame, gradnormsq-homext-eq-sum-conformalfield, sum-sq-inner-apply-orthonormalbasis]
+- children: [sum-apply-apply-orthonormalbasis]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### sum-sq-inner-apply-orthonormalbasis
+- decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.sum_sq_inner_apply_orthonormalBasis
+- prose: `∑_i ⟨L e_i, w⟩²` does not depend on the orthonormal basis.
+- status: pending · parents: [exists-tracefree-frame, sum-gradnormsq-tensorfield]
+- children: [sum-normsq-apply-orthonormalbasis]
+- sketch: direct from the children, see the compiled proof.
+- audit: cv n/a · ds YES (compiled) · ac pending · gc YES (compiled)
+
+### fderiv-homext-smul-gramfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.fderiv_homExt_smul_gramField
+- prose: LEAF. The derivative of `ρ Q W` in direction `v`.
+- status: leaf · parents: [sum-gradnormsq-tensorfield]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### fderiv-homext-tensorfield
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.fderiv_homExt_tensorField
+- prose: LEAF. The derivative of `(f P - ψ Q) b` in direction `v`.
+- status: leaf · parents: [sum-gradnormsq-tensorfield]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
+
+### sum-normsq-tensor-deriv
+- decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.sum_normSq_tensor_deriv
+- prose: LEAF. One direction of the expansion of `∑_b |d((f P - ψ Q) b)|²`: `x, y` stand for `u, ∂_v u`, the families `z, z'` for `Z_i, ∂_v Z_i`, and primes for derivatives in direction `v`.
+- status: leaf · parents: [sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
+- audit: cv n/a · ds n/a · ac pending · gc n/a
 
