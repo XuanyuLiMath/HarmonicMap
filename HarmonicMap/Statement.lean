@@ -338,7 +338,24 @@ theorem main_n7_high (k : ℕ) (hk : 7 ≤ k)
     (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
     ∃ O : Matrix (Fin (k + 1)) (Fin 7) ℝ, Oᵀ * O = 1 ∧
       ∀ x, x ≠ 0 → U x = toEuclideanLin O (‖x‖⁻¹ • x) := by
-  sorry
+  have hlink := link_of_homogeneous 6 k U hU
+  have hmem : ∀ z : EuclideanSpace ℝ (Fin 7), z ≠ 0 →
+      ‖z‖⁻¹ • z ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1 := by
+    intro z hz
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+  have hhom : ∀ z : EuclideanSpace ℝ (Fin 7), z ≠ 0 → U (‖z‖⁻¹ • z) = U z := by
+    intro z hz
+    exact hU.homogeneous ‖z‖⁻¹ (inv_pos.mpr (norm_pos_iff.mpr hz)) z
+  obtain ⟨x, y, hx, hy, hxy⟩ := hnc
+  have hnc' : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, U ξ ≠ U η :=
+    ⟨‖x‖⁻¹ • x, hmem x hx, ‖y‖⁻¹ • y, hmem y hy, by rw [hhom x hx, hhom y hy]; exact hxy⟩
+  obtain ⟨O, hO, hOeq⟩ := link_classification_d6_high k hk U hlink hnc'
+  refine ⟨O, hO, ?_⟩
+  intro z hz
+  rw [← hhom z hz]
+  exact hOeq _ (hmem z hz)
 
 /-- **The hypotheses of `main_n7_high` are satisfiable** (smooth converse of `th:main` (2)). For
 `k ≥ 7` and an isometric embedding `O : ℝ⁷ → ℝ^{k+1}`, the map `x ↦ O (x / |x|)` is a stable tangent
