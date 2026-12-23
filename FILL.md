@@ -255,8 +255,6 @@ The ladder file was split first (`ce957b4`) so that its leaves form three short 
 | Link/SingleField | normSq_rotation_le |
 | LinearAlgebra/SingularFrames | exists_singular_frames |
 
-
-
 Commits of this run:
 - `b6d4268` Prove the basic properties of multiplication by a coordinate on L2 of the sphere (HarmonicMap/Sphere/SphereMul.lean)
 - `700da10` Prove that spherical harmonics are restrictions of harmonic polynomials and the splitting of x P (HarmonicMap/Sphere/HarmonicPoly.lean)
@@ -283,7 +281,36 @@ sorry sweep 0 matches; no native_decide / axiom / implemented_by / admit; `.blue
 declarations): only `[propext, Classical.choice, Quot.sound]`, `FiveBox.clear_root` only `[propext]`; statements unchanged except
 `moment_of_raw` (hypothesis dropped) and the moved ladder lemmas (`ce957b4`).
 
+---
+
+# Strain inequality (Headline 4, main.tex II.A.2): the 15 leaves
+
+Started 2026-12-23 from commit `de49083` (Phase 1 complete; build green; 34 `sorry`: 15 in scope, 19 baseline = 17 other chapter lemmas of `HarmonicMap/SixSphere/` and
+two statements of `HarmonicMap/Statement.lean`, not touched). Script `.blueprint/fillStrain.js`: one agent per leaf group in a scratch folder, at most three at a time;
+the orchestrator proves the calculus leaves, installs every proof, compiles in place, and commits per file. Independent verification of the installed files at the end.
+
+| file | leaves | by | commit |
+|---|---|---|---|
+| Link/Hessian | fderiv_homExt_conformalField, fderiv_homExt_gradNormSq, inner_fderiv_homExt_conformalField | orchestrator | `b089aa7` |
+| Link/TensorField | fderiv_homExt_tensorField, fderiv_homExt_smul_gramField | orchestrator | `052b117` |
+| SixSphere/Strain | gradInner_comp_comp, integrable_gramNormSq_div | orchestrator | `a9b1d6e` |
+| LinearAlgebra/OrthonormalTrace | exists_orthonormalBasis_diagonal | orchestrator | `9034dea` |
+| LinearAlgebra/TraceFree | sum_sq_inner_div_normSq_le, sq_sum_symm_traceFree_le | orchestrator | `ee0d013` |
+| Link/TensorField | sum_normSq_tensor_deriv | orchestrator | `a54c046` |
+| SixSphere/StrainScalar | strain_scalar_le_one, strain_quartic_row₁, strain_quartic_row₂, strain_density_le | orchestrator | `b6dd169` |
+
+All 15 are proved; no statement changed. Workflow `wf_9d2bd9a0-33e` (script `.blueprint/fillStrain.js`) was stopped after its first result: an independent second proof of the
+two quartics, not installed. The other proofs were finished here first.
+
+Remarks:
+- The quartics have certificates: after the denominators are cleared, the difference is a positive multiple of `(x² - 11/9 x + 1/5)²` (row 1) or `(x² - 287/375 x - 3/100)²`
+  (row 2) plus a positive quadratic; `nlinarith` finds the rest.
+- `strain_scalar_le_one` does not need `0 ≤ M`, and `strain_density_le` does not need `0 ≤ C`. Both hypotheses are kept (fixed statements, and every use has them), with
+  `linter.unusedVariables` switched off for these two lemmas only.
+
 ## RESUME POINTER
 
-main_n4, main_n5 and main_n6 are proved: `#print axioms` shows only `propext`, `Classical.choice`, `Quot.sound`. Next headline per
-CLAUDE.md: d = 6, k ≥ 7 (`pr:high`). Open with the user: a LICENSE file (copied Apache-2.0 code from the n = 4 work).
+Phase 2 is complete for the strain inequality (Headline 4 of BLUEPRINT.md): all 15 leaves are proved with their statements unchanged, and `strain_inequality`,
+`strain_inequality_six` and `strain_trace_inequality` depend only on `propext`, `Classical.choice` and `Quot.sound`. Independent review: run `wf_d312b38d-88b`, 15 PASS, no
+finding. 19 `sorry`s remain in the repository, none of them in the files of this tree: 17 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in
+`HarmonicMap/Statement.lean`. Next: the other chapters, in the order of PART2_PLAN.md.

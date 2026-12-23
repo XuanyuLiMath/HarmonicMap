@@ -2521,7 +2521,11 @@ or a different conclusion, STOP and tell me before changing it.
 
 **Phase 1 complete:** 2026-12-23. 50 new nodes: 33 non-leaves with compiled glue, 2 proved helpers, 15 leaves (the 15 `sorry`s of these files); depth 9.
 Audits: runs `wf_94b637a2-b53` (adversarial and degeneracy, 29 nodes) and `wf_dd9bca32-175` (completeness on 15 non-leaves, citation of the 11 reused
-nodes): 55 verdicts, all PASS, 0 BLOCKING, 0 ADVISORY. No statement changed after the audit. Next: `/fill` on the 15 leaves.
+nodes): 55 verdicts, all PASS, 0 BLOCKING, 0 ADVISORY. No statement changed after the audit.
+
+**Phase 2 complete:** 2026-12-23. All 15 leaves are proved, with the statements unchanged. `strain_inequality`, `strain_inequality_six` and
+`strain_trace_inequality` depend only on `propext`, `Classical.choice` and `Quot.sound`. Two hypotheses are not used by the proofs: `0 ≤ M` in
+`strain_scalar_le_one` and `0 ≤ C` in `strain_density_le`; they are kept, because the statements are fixed and every use has them.
 
 **The statement is true as written.** Checked by three independent derivations of all coefficients (the orchestrator and two blind decomposers). No
 extra hypothesis. `6 ≤ k` is used only for the sign of `k - 6`.
@@ -2624,19 +2628,19 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### strain-quartic-row1
 - decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_quartic_row₁
 - prose: LEAF. The first row, `(a, b, κ, M) = (2/3, 5/9, 1.44, 4.80)` (`main.tex` line 2810).
-- status: leaf · parents: [strain-scalar-row1]
+- status: proven · parents: [strain-scalar-row1]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### strain-scalar-le-one
 - decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_scalar_le_one
 - prose: LEAF. `D₀ A ≤ 1` from one inequality on `[0, 1]` (`main.tex` lines 2788–2818). `hκb` is the bound for the tangent remainder of `f`, and `hpoly` the bound of `D₀ + 4 κ A` when the five smaller `s_i` are equal.
-- status: leaf · parents: [strain-scalar-row1, strain-scalar-row2]
+- status: proven · parents: [strain-scalar-row1, strain-scalar-row2]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### strain-quartic-row2
 - decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_quartic_row₂
 - prose: LEAF. The second row, `(a, b, κ, M) = (7/15, 37/375, 15/4, 7.74)` (`main.tex` line 2811).
-- status: leaf · parents: [strain-scalar-row2]
+- status: proven · parents: [strain-scalar-row2]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### continuouson-gradnormsq
@@ -2688,7 +2692,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### integrable-gramnormsq-div
 - decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.integrable_gramNormSq_div
 - prose: LEAF. `tr Q² / |∇u|²` is integrable: it is measurable and at most `|∇u|²`.
-- status: leaf · parents: [strain-trace-inequality]
+- status: proven · parents: [strain-trace-inequality]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### integrable-tensordensity
@@ -2718,7 +2722,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### strain-density-le
 - decl: HarmonicMap/SixSphere/StrainScalar.lean:HarmonicMap.strain_density_le
 - prose: LEAF. The density of the test with `f = a √(e + ε)`, `ψ = 1 / √(e + ε)` at one point, for `d = 6`, `h = 25/4`. The letters stand for `e = |∇u|²`, `q = tr Q²`, `g = |∇e|²`, `N = |∇du|²`, `C = Q : C`; `hA5` is (E.A5). The term `Q : C` cancels, and everything that depends on `ε` is at most `ε` times an integrable function.
-- status: leaf · parents: [strain-trace-inequality]
+- status: proven · parents: [strain-trace-inequality]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sum-shiftedjacobiform-tensorfield
@@ -2748,13 +2752,13 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### fderiv-homext-conformalfield
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.fderiv_homExt_conformalField
 - prose: LEAF. `∂_v (homExt Z_a) = D²(homExt u)(v, a) + ⟨ξ, v⟩ Z_a` on the sphere, since `homExt Z_a = |x| Z_a`.
-- status: leaf · parents: [exists-hessian-frame]
+- status: proven · parents: [exists-hessian-frame]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### fderiv-homext-gradnormsq
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.fderiv_homExt_gradNormSq
 - prose: LEAF. `∂_v e = 2 ∑_i ⟨Z_i, ∂_v Z_i⟩` for `e = |∇u|²`, all extended with degree `0`.
-- status: leaf · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
+- status: proven · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### gradnormsq-homext-eq-sum-conformalfield
@@ -2768,19 +2772,19 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### inner-fderiv-homext-conformalfield
 - decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.inner_fderiv_homExt_conformalField
 - prose: LEAF. `⟨u, ∂_v Z_a⟩ = -⟨Z_v, Z_a⟩`, the derivative of `⟨u, Z_a⟩ = 0`.
-- status: leaf · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
+- status: proven · parents: [exists-hessian-frame, sum-gradnormsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sq-sum-symm-tracefree-le
 - decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sq_sum_symm_traceFree_le
 - prose: LEAF. Cauchy–Schwarz for one row of a symmetric trace-free matrix: the trace-free symmetrization of `e_l ⊗ v` has squared norm `|v|² / 2 + (1/2 - 1/d) v_l²`.
-- status: leaf · parents: [sum-sq-inner-tracefree-le]
+- status: proven · parents: [sum-sq-inner-tracefree-le]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sum-sq-inner-div-normsq-le
 - decl: HarmonicMap/LinearAlgebra/TraceFree.lean:HarmonicMap.sum_sq_inner_div_normSq_le
 - prose: LEAF. Bessel for an orthogonal family; zero vectors contribute `0`.
-- status: leaf · parents: [sum-sq-inner-tracefree-le]
+- status: proven · parents: [sum-sq-inner-tracefree-le]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### contdiffon-homext-conformalfield
@@ -2810,7 +2814,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### gradinner-comp-comp
 - decl: HarmonicMap/SixSphere/Strain.lean:HarmonicMap.gradInner_comp_comp
 - prose: LEAF. The chain rule for two functions of the same scalar function.
-- status: leaf · parents: [strainweight-spec]
+- status: proven · parents: [strainweight-spec]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### contdiffon-homext-gramfield
@@ -2856,7 +2860,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### exists-orthonormalbasis-diagonal
 - decl: HarmonicMap/LinearAlgebra/OrthonormalTrace.lean:HarmonicMap.exists_orthonormalBasis_diagonal
 - prose: LEAF. A unit vector `ξ` of a space of dimension `d + 1` is the first member of an orthonormal basis whose other members have pairwise orthogonal images under `L`: they are eigenvectors of the compression of `Lᵗ L` to `ξᗮ`.
-- status: leaf · parents: [exists-tracefree-frame]
+- status: proven · parents: [exists-tracefree-frame]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sum-apply-apply-orthonormalbasis
@@ -2892,18 +2896,18 @@ The node list is generated from the compiled proofs (`.blueprint/edgesStrain.lea
 ### fderiv-homext-smul-gramfield
 - decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.fderiv_homExt_smul_gramField
 - prose: LEAF. The derivative of `ρ Q W` in direction `v`.
-- status: leaf · parents: [sum-gradnormsq-tensorfield]
+- status: proven · parents: [sum-gradnormsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### fderiv-homext-tensorfield
 - decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.fderiv_homExt_tensorField
 - prose: LEAF. The derivative of `(f P - ψ Q) b` in direction `v`.
-- status: leaf · parents: [sum-gradnormsq-tensorfield]
+- status: proven · parents: [sum-gradnormsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 
 ### sum-normsq-tensor-deriv
 - decl: HarmonicMap/Link/TensorField.lean:HarmonicMap.sum_normSq_tensor_deriv
 - prose: LEAF. One direction of the expansion of `∑_b |d((f P - ψ Q) b)|²`: `x, y` stand for `u, ∂_v u`, the families `z, z'` for `Z_i, ∂_v Z_i`, and primes for derivatives in direction `v`.
-- status: leaf · parents: [sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
+- status: proven · parents: [sum-gradnormsq-tensorfield, sum-normsq-tensorfield]
 - audit: cv n/a · ds n/a · ac YES (2026-12-23 r1) · gc n/a
 

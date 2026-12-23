@@ -454,8 +454,11 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   strain files; `graphcheck.sh` 368 nodes, no problem; `sigSweep.sh 877c543` no CHANGED or REMOVED; frozen `Defs/SixSphere*.lean` unchanged; `main_n4`, `main_n5`,
   `main_n6` standard axioms only; no native_decide, axiom or admit. Commits `587e84e`, `31bbb54`, `3b69e57`. Phase 1 COMPLETE.
 
+- 2026-12-23: the 15 leaves are proved (commits `b089aa7` to `b6dd169`); details in FILL.md.
+
 ## RESUME POINTER
 
-Phase 1 is complete for the strain inequality (Headline 4 of BLUEPRINT.md): signatures and glue on disk, build green, two audit runs with zero BLOCKING, only the 15
-leaves remain as `sorry` there, committed. Next: `/fill` on these 15 leaves. `main_n4`, `main_n5`, `main_n6` are proved. The other chapters of `pr:high` follow
-PART2_PLAN.md (19 further `sorry`s: 17 chapter lemmas and two headline statements).
+Phase 2 is complete for the strain inequality (Headline 4 of BLUEPRINT.md): all 15 leaves are proved with their statements unchanged, and `strain_inequality`,
+`strain_inequality_six` and `strain_trace_inequality` depend only on `propext`, `Classical.choice` and `Quot.sound`. Independent review: run `wf_d312b38d-88b`, 15 PASS, no
+finding. 19 `sorry`s remain in the repository, none of them in the files of this tree: 17 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in
+`HarmonicMap/Statement.lean`. Next: the other chapters, in the order of PART2_PLAN.md.

@@ -110,7 +110,7 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.A.2 — `Strain.strain_inequality` (lines 2714–2829, II.1.1) — **shared with Part III**
 
-- **Status (2026-12-23):** proved from 15 lemmas that are still `sorry`; the glue compiles. Tree: "Headline 4" of `BLUEPRINT.md`. The statement is
+- **Status (2026-12-23):** proved; standard axioms only. Tree: "Headline 4" of `BLUEPRINT.md`. The statement is
   unchanged and true as written; no extra hypothesis is needed.
 - **Proves** both rows of (E.2) for `k ≥ 6`.
 - **For Part III:** `derivative_estimate` is (E.A5) for any constants `(a, b)` with `D₀ A ≤ 1`; `strain_trace_inequality` is equation (8), for every
@@ -121,7 +121,7 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 - **General lemmas, every dimension:** `Link/Hessian.lean` (diagonal frame, `|∇|∇u||² ≤ (1 - 1/d) |∇du|²`, integrated Bochner identity),
   `Link/TensorField.lean` (trace of `H` over `(f P - ψ Q) b`), `LinearAlgebra/TraceFree.lean`, `LinearAlgebra/OrthonormalTrace.lean`.
 - **Finite checks:** two one-variable inequalities on `[0, 1]` (lines 2810–2811), `4κ(1 + 3b)³ ≤ 675 b / 2` and `M² ≤ 16κ` in two rows.
-- **Size:** 1,600 lines so far; I expect 600–900 more for the 15 lemmas (the first estimate was 2,000–2,600). **Risk: low to medium.**
+- **Size:** 2,119 lines (the first estimate was 2,000–2,600). **Risk: none left.**
 
 ### II.A.3 — `Projection.projection_bounds` (lines 2831–2875, II.1.2) — **shared with Part III**
 
