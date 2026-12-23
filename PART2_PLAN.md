@@ -275,9 +275,7 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 ### Headline items
 
 - `main_n7_high`: glue proved (commit `ae89883`); it depends only on `link_classification_d6_high`.
-- `radial_isometry_satisfies_hypotheses`: `isStableTangentMap_linearIsometryEquiv_normalize` is square only, but `integral_radialPart_nonneg`
-  already allows any target. Split `Ψ = O X + N` with `N ⊥ range O`: the part `O X` reduces to the existing square case, and the normal
-  part needs `h - d ≥ 0`, that is `25/4 - 6 = 1/4`. 200–350 lines. Independent of everything else.
+- `radial_isometry_satisfies_hypotheses`: proved, standard axioms only (`Model/RadialIsometry.lean`, 300 lines).
 
 ## 4. Shared with Part III (`k = 6`, lines ≥ 4179)
 
