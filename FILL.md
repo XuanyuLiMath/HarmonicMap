@@ -310,7 +310,7 @@ Remarks:
 
 ## RESUME POINTER
 
-The three lemmas of `pr:high` that Part III shares are complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4) and II.A.3
-(projection bounds, Headline 6). Every declaration of the three trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 17 `sorry`s remain in the
-repository: 15 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Step 1a of PART2_PLAN.md is done; II.1 now has all its
-inputs, and II.B.1 and II.C are independent of it.
+Complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4), II.A.3 (projection bounds, Headline 6) and II.1 (initial bounds,
+Headline 7). Every declaration of the four trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 16 `sorry`s remain in the repository: 14 chapter
+lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Next in the order of PART2_PLAN.md: II.2 (needs II.1, now done), II.B.1 and
+II.C; the last two do not depend on II.1.

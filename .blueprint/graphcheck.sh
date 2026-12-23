@@ -1,7 +1,7 @@
 #!/bin/sh
 # Graph audit of BLUEPRINT.md: unique ids, existing link targets, bilateral links, orphans, childless non-leaves, cycles.
 tr -d '\r' < BLUEPRINT.md | awk -f .blueprint/graph.awk | awk '
-BEGIN{m=split("main-n4 main-n5 main-n6 strain-inequality-six reducedtrace-eq arrayforms-six reducedtrace-add-smul reducedtrace-self reducedbilin-const reducedbilin-conformal integral-currentpairing-comm integral-currentpairing-clm-bounds integrable-currentpairing projection-bounds",rr," "); for(i=1;i<=m;i++) root[rr[i]]=1}
+BEGIN{m=split("main-n4 main-n5 main-n6 strain-inequality-six reducedtrace-eq arrayforms-six reducedtrace-add-smul reducedtrace-self reducedbilin-const reducedbilin-conformal integral-currentpairing-comm integral-currentpairing-clm-bounds integrable-currentpairing projection-bounds isometry-or-initialbounds",rr," "); for(i=1;i<=m;i++) root[rr[i]]=1}
 $1=="N"{if($2 in N) print "DUP " $2; N[$2]=1} $1=="P"{P[$2","$3]=1; hp[$2]=1} $1=="C"{C[$2","$3]=1; kids[$2]=kids[$2] " " $3} $1=="S"{S[$2]=$3}
 END{n=0; for(x in N){n++; st[S[x]]++; if(!(x in hp) && !(x in root)) print "ORPHAN " x; if(S[x]=="pending" && !(x in kids)) print "NOCHILD " x}
  for(e in C){split(e,a,","); if(!(a[2] in N)) print "MISSING " a[2] " child of " a[1]; if(!((a[2]","a[1]) in P)) print "NOPARENT-LINK " a[1] " -> " a[2]}

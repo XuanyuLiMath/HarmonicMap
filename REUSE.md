@@ -323,3 +323,10 @@ polynomials, and `integral_deriv_sq_comp_div` is private in two files.
 Mathlib has no von Neumann or Ky Fan trace inequality for symmetric matrices at the pin (checked by grep). It is not needed: see the decisions
 in Headline 6 of `BLUEPRINT.md`. Used from Mathlib: `Orthonormal.sum_inner_products_le`, `Finset.sum_mul_sq_le_sq_mul_sq`, `discrim_le_zero`,
 `Complex.norm_mul_cos_arg`. Nothing was copied or ported.
+
+## 9. Initial bounds, main.tex II.1 (2026-12-23)
+
+Nothing was copied or ported. Mathlib has Birkhoff's theorem for doubly stochastic matrices, but no theorem that majorized vectors are convex combinations of
+permutations; it is not needed, because explicit weights replace that step (Headline 7 of `BLUEPRINT.md`). Used from Mathlib:
+`Orthonormal.exists_orthonormalBasis_extension_of_card_eq`, `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`, `discrim_le_zero`, `Real.le_sqrt_of_sq_le`,
+`LinearMap.IsSymmetric.eigenvalues_antitone`.

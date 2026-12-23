@@ -467,9 +467,17 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 
 - Proved in scratch and installed in one commit (`628ea66`), statement unchanged. Runs `wf_0bcf31f4-0f7` (blind derivation) and `wf_ead66d8b-640` (review, 0 BLOCKING).
 
+## Initial bounds, main.tex II.1 (Headline 7), 2026-12-23
+
+- Statement unchanged; proved in scratch and installed in the commits `b7e310e` and `40fe05f`.
+- Run `wf_60b87af9-096`: the independent derivation found no error and no missing hypothesis. Its two proof tasks did not finish: the numerical part was stopped at the start by
+  an automated filter (a false alarm), and the Hessian estimate was stopped by the orchestrator because the worker's last edits had not been applied (it called the `python`
+  stub of this machine). Both parts were completed by the orchestrator; the Hessian part uses the worker's lemmas.
+- Run `wf_d859a5da-57c`: review of the installed proof, 18 verdicts, 0 BLOCKING.
+
 ## RESUME POINTER
 
-The three lemmas of `pr:high` that Part III shares are complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4) and II.A.3
-(projection bounds, Headline 6). Every declaration of the three trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 17 `sorry`s remain in the
-repository: 15 chapter lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Step 1a of PART2_PLAN.md is done; II.1 now has all its
-inputs, and II.B.1 and II.C are independent of it.
+Complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4), II.A.3 (projection bounds, Headline 6) and II.1 (initial bounds,
+Headline 7). Every declaration of the four trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 16 `sorry`s remain in the repository: 14 chapter
+lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Next in the order of PART2_PLAN.md: II.2 (needs II.1, now done), II.B.1 and
+II.C; the last two do not depend on II.1.

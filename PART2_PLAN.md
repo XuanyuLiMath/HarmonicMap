@@ -1,7 +1,8 @@
 # PART2_PLAN: `pr:high` (`d = 6`, `k ≥ 7`)
 
 Chapter-level decomposition of `main.tex` Part II (lines 833–4177). One Lean lemma per chapter, all with
-`sorry`; the glue for `link_classification_d6_high` is written and compiles. Nothing in Part II is proved yet.
+`sorry`; the glue for `link_classification_d6_high` is written and compiles. Proved so far
+(2026-12-23): II.A.1, II.A.2, II.A.3 and II.1; the entries in §3 say so. The other chapter lemmas are open.
 The three statements in `Statement.lean` and the definitions in `HarmonicMap/Defs/SixSphere*.lean` are approved and **FROZEN** (2026-12-22, commit `877c543`; checks in `CLAUDE.md`).
 The chapter lemmas in `HarmonicMap/SixSphere/` are intermediate and are not frozen.
 
@@ -18,7 +19,7 @@ Branch `n7-high`. Baseline: `main` at `245fc58`. Pin: Lean 4.36.0, Mathlib v4.36
 | `HarmonicMap/Defs/SixSphereHarmonics.lean` | `u_j`, `q_j, M_j, N_j`, `θ`, `θ_4`, `U`, `v_*`, `r_o`, `δ_φ`, `k_e` |
 | `HarmonicMap/Defs/SixSphereComparison.lean` | every coefficient of (E.12) as a function of the test and the constants; (E.25a), (E.25b) |
 | `HarmonicMap/Defs/SixSphereExterior.lean` | exterior products, `ℛ`, `𝒥`, `L_A`, `U_A`, `D'_j`, strain quantities `Z`, `U`, `ℐ`, `ℱ` |
-| `HarmonicMap/SixSphere/*.lean` | the 17 files of §3, 18 `sorry`s |
+| `HarmonicMap/SixSphere/*.lean` | the 17 files of §3, 18 `sorry`s at the start; 14 remain on 2026-12-23 |
 
 `main_n7_high` is left `sorry` as requested. It follows from `link_of_homogeneous` and
 `link_classification_d6_high` by the glue of `main_n6` (about 20 lines).
@@ -203,17 +204,14 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.1 — `InitialBounds.isometry_or_initialBounds` (lines 885–1208)
 
+- **Status (2026-12-23):** proved; standard axioms only. Tree: "Headline 7" of `BLUEPRINT.md`. The statement is unchanged; no extra hypothesis is needed.
 - **Proves** the dichotomy "isometry, or (E.1) in a singular frame".
 - **Consumes** II.A.1–II.A.3.
-- **Existing:** `shiftedJacobiForm_linkTestField_le` (`eq:single`), `sum_residualMass`, `sum_residualExcess`, `defect_pos`,
-  `conformalField_stress`, `orthogonal_of_affine` (the case `E = 6`; already rectangular), `sq_sum_shiftedJacobiBilin_le` (projection of `P`
-  off a family of tests), `energy_defect_ge`.
-- **New:** a singular frame for rectangular `A` in decreasing order (`exists_singular_frames` is square and increasing; here the
-  spectral theorem for `AᵗA` is enough); (E.4) with the Hessian weights; majorization under two prefix bounds; the lower bound
-  for `∑ σ_i / G_i` with the four-entry constraint.
-- **Finite checks:** `F_0 > 17.46, 14.5, 9.43, 8.9` at `r = 4/3, 2.1, 148/57, 2.75`; the slope and endpoint comparisons at lines
-  1099–1118 and 1183–1203 (about 20 rational inequalities, square roots bounded by rational squares).
-- **Size:** 1,500–1,900.
+- **For later chapters:** `exists_matched_frames` (source and target bases of a rectangular matrix, decreasing), `reducedTrace_nonneg` (stability on the columns of
+  any array `Y_f + C_L`), `reducedBilin_average` and `reducedBilin_matched` (the forms that contain `ū` or `C_L`), `height_nonneg`,
+  `sq_integral_energy_laplacian_le` (stress against trace-free Hessians), `harmonicComponentSq_zero`, `harmonicComponentSq_one` and `hasSum_degree_tail`
+  (masses by degree).
+- **Size:** 3,814 lines (the first estimate was 1,500–1,900). **Risk: none left.**
 
 ### II.2 — `EightColumns.firstTest_trace_nonneg` (lines 1210–1336)
 
@@ -298,6 +296,9 @@ So the only *hard* dependencies of Part III are II.A.2 and II.A.3. **II.B is not
 page, (E.L), is restated there.
 
 ## 5. Order of work and cost
+
+The sizes below are the first estimates. The four finished items (II.A.1, II.A.2, II.A.3, II.1) have 10,114 lines together; their estimates add up to
+4,600–6,000. Only II.A.2 stayed inside its estimate.
 
 | stage | lemmas | lines | depends on |
 |---|---|---|---|

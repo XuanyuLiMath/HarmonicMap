@@ -1,0 +1,58 @@
+isometry_or_initialBounds	defect_pos and energy_splitting give c > 0 and E ≥ 6 c. If E ≤ 6, energy_mean_le and energy_eq_of_le_six give E = 6 c, so u is affine and orthogonal_of_affine applies. If E > 6, mean_scalar gives μ ≤ .073 r and B/t < .13, normalized_energy_lt gives r < 4/3, projection_bounds the two prefixes, and initial_final the rest.
+normalized_energy_lt	In the frame of exists_matched_frames: first_test_scalar with z = B + .055 E, second_test_scalar, height_nonneg with sum_height_eq, sum_weight_conformalMass_le and Bessel for the mean, inserted in exclusion_of_unnormalized.
+energy_splitting	energy_defect_ge and sphere_pythagoras with |u| = 1.
+energy_mean_le	weighted_pairing_nonneg for φ = u · ū (∫ |∇u|² φ = 0 by harmonicity) for all s, energy_variance_le and residual_le_total; the discriminant in s gives (E B)² w ≤ E (K − P E) B (E − 6 c).
+weighted_pairing_nonneg	Sum over the degrees j ≥ 2 of s² ω_j |Π_j e|² + 2 s ⟨Π_j e, Π_j φ⟩ + (λ_j − 6)/w |Π_j φ|² ≥ 0 (weighted_pair_nonneg), with ω_j (λ_j − 6) ≥ w; ω_2, ω_3 use harmonic_energy_le_stressMass, ω_j for j ≥ 4 only the variance.
+harmonic_energy_le_stressMass	sq_harmonic_pairing_le for P_2/8 + P_3/18, where P_i represents Π_i |∇u|²: Y² ≤ (15/2) Z Y for Y = (7/4) c_2 + (4/3) c_3.
+sq_harmonic_pairing_le	sq_integral_energy_laplacian_le for ψ = a P + b Q with ΔP = −14 P, ΔQ = −24 Q on the sphere and ∫ P Q = 0.
+energy_variance_le	The first row of strain_inequality with U ≥ 0 dropped.
+sum_weight_conformalMass_le	∑ w_i G_i = 3E/7 − (5/2) x with x = ∫ e P_w (conformalField_stress); x² ≤ V N and x² ≤ (30/7) Z N with N = ∫ P_w² ≤ 8/147; energy_variance_le.
+exists_weighted_quadratic	The polynomial ∑ w_i l_i² − (3/7) ∑ X_a² with l_i the linear form of e_i; its Laplacian is 2 · 3 − 14 · 3/7 = 0.
+first_test_scalar	first_test_nonneg with β_i = 6/(7 G_i) and λ = k/(1 + (k − 1) z); for G_i = 0 a large β_i forces l_i = 0.
+first_test_nonneg	reducedTrace_nonneg for P − λ Y_ū − C_L, expanded by reducedTrace_add_smul with reducedTrace_self, reducedBilin_average and reducedBilin_matched.
+second_test_scalar	second_test_nonneg with β_i = 1/M_i, λ = δ k/(1 + 25 (k − 1)/21) and every δ; the discriminant in δ.
+second_test_nonneg	reducedTrace_nonneg for Y_{Lξ} + (2/3) C_L − δ P + λ Y_ū, matched_trace_le, and the square in p_L completed with sq_integral_mean_linear_le.
+matched_trace_le	arrayForms_six for H(Y_{Lξ}), reducedBilin_matched for the terms with C_L, the lower bound in integral_currentPairing_clm_bounds, and tsum_degree_mul_le for the degrees at least two.
+tsum_degree_mul_le	j ≤ .6 + .1 λ_j for j ≥ 2, summed with hasSum_degree_tail and harmonicComponentSq_inner.
+residual_le_total	In an orthonormal basis that contains b/|b| all terms 8 R + X are nonnegative and their sum is E − 6 (1 − |ū|²).
+height_nonneg	shiftedJacobiForm_linkTestField_le with integral_gradNormSq_mul_inner_sq and integral_inner_sub_average_sq.
+exclusion_of_unnormalized	Divide by c; c (1 + μ) = 1.
+initial_exclusion	γ ≥ 0 gives k ≤ 13 and r ≤ 11/4. exists_scaled_weights; for k = 7 the first comparison if μ ≥ 1/20 and the second one if μ ≤ 1/20; for k ≥ 8 the second one.
+exists_scaled_weights	Scale to the sum 7 − 7r/8; exists_slot_weights with root_sum_ge.
+exists_slot_weights	Three cases by l_1 ≤ t/3 and l_2 ≤ (t − l_1)/2; the weights are proportional to l_i outside the full entries, and sum_three_sqrt_le compares the three slots.
+second_comparison_upper	M_i ≤ α + η σ_i + H_i since 3 κ ≥ .1 (2 + j); x/(α + η x + H) increases in x; sq_sum_sqrt_le and the sum of w_i D_i.
+first_comparison_false	sq_sum_sqrt_le with D = G and first_comparison_seven.
+exists_matched_frames	Eigenbasis of AᵗA in decreasing order; the normalized images of the eigenvectors with l_i > 0 extend to an orthonormal basis.
+sq_integral_energy_laplacian_le	sq_gram_hessian_le integrated with sq_integral_le_of_sq_le; integral_gram_hessian_eq gives ∫ (⟨FᵗF, ∇²ψ⟩ − e Δψ/6) = (1/3) ∫ e Δψ, integral_sum_sq_tangentialHessian the other factor (5/6)(∫ (Δψ)² − 6 ∫ |∇ψ|²).
+sq_gram_hessian_le	matrix_tangential_cauchy_schwarz for ⟨Z_a, Z_i⟩ and ∂_a ∂_i Ψ + ξ_a X_i + ξ_i X_a; both have rows perpendicular to ξ.
+matrix_tangential_cauchy_schwarz	Subtract the traces times I − ξ ξᵗ and use double_cauchy_schwarz.
+sq_trace_le_of_tangential	The trace is the pairing with I − ξ ξᵗ, whose squared norm is n − 1.
+integral_gram_hessian_eq	The first variation of u in the direction ∑ X_i Z_i is zero (integral_gradInner_link and u · Z_i = 0); gradInner_link_comp_gradient; Green for ∫ ⟨∇ψ, ∇e⟩.
+gradInner_link_comp_gradient	Sum of gradInner_smul_conformalField over i.
+integral_sum_sq_tangentialHessian	sum_sq_tangentialHessian_eq, Green for each X_i with laplacian_homExt_conformalField_eq, and integral_gradient_laplacian.
+integral_gradNormSq_mul_inner_eq_zero	sq_integral_energy_laplacian_le for ψ = ⟨ξ, a⟩: Δψ = −6 ψ, so the right side is zero.
+weighted_quadratic_moments	The moments ∫ ⟨ξ, e_i⟩² ⟨ξ, e_j⟩² = (1 + 2 δ_ij)/63 and ∑ w_i² ≤ ∑ w_i = 3.
+harmonicComponentSq_inner	harmonicComponentSq_zero and harmonicComponentSq_one for u · b; ∫ (u · b) ξ = Aᵗ b/(d + 1).
+harmonicComponentSq_zero	exists_harmonicProj_zero: Π₀ g is the mean of g times a unit element.
+integral_component_eq	sphere_pythagoras and integral_gradNormSq_mul_inner_sq for the component u · b.
+hasSum_degree_tail	sphere_l2_parseval and sphere_dirichlet_parseval without the first two terms.
+sum_height_eq	sum_residualMass, sum_residualExcess, sphere_pythagoras and ∑ |Aᵗ b_i|² = 7 s.
+sq_integral_mean_linear_le	∫ (u · ū)(u · Lξ) = ∫ ((u · ū)(u · Lξ) − ū · Lξ) since ∫ Lξ = 0; the Gram inequality for the parts perpendicular to u.
+reducedBilin_matched	reducedBilin_conformal with integral_currentPairing_self and integral_currentPairing_const.
+reducedBilin_average	reducedBilin_const; ∫ u · ū = |ū|² and ∫ ū · Lξ = 0.
+second_comparison_ge_eight	For each k from 8 to 13 the difference is a polynomial in x and y = .073 r − μ, bounded below with products of the constraints.
+residual_smul	The mass is quadratic in b; the excess by integral_gradNormSq_mul_inner_sq.
+contDiffOn_homExt_gradNormSq	contDiffOn_gradNormSq off the origin.
+exists_harmonicProj_zero	H₀ is spanned by the class φ of the constant 1, |φ| = 1, and ⟨φ, Π₀ g⟩ = ∫ g.
+hasSum_inner_harmonicProj	hasSum_inner_starProjection for the classes of f and g.
+harmonicComponentSq_one	norm_sq_proj_one for the class of g.
+exists_scaled_firstHarmonic	L = A ∘ sourceDiag e β.
+reducedTrace_nonneg	Stability on each column (arrayColumn_isLinkVariation); for r = k no scalar form is subtracted.
+arrayColumn_isLinkVariation	Sum of a rotation field and a conformal field.
+integral_gradient_laplacian	gradInner_homExt_laplacian and Green for ψ and Δψ.
+sum_sq_conformalField	|∇ψ|² in the coordinate vectors.
+sum_sq_tangentialHessian_eq	quad_identity for D²Ψ and X, with ∑ ξ_i ∂_a ∂_i Ψ = −X_a and ∑ ξ_a X_a = 0.
+gram_tangential	∑ ξ_a Z_a = 0, the radial derivative of a function of degree zero.
+gradInner_scalar_eq_sum	The orthonormal basis in the definition replaced by the coordinate vectors.
+gradInner_smul_conformalField	The product rule for X_i Z_i and fderiv_homExt_conformalField' for the derivative of X_i.
+sum_inner_hessian	Half the derivative of e = ∑ |Z_a|², with the symmetry of D²U.
