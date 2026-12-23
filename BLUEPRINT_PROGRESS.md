@@ -432,7 +432,23 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
   proof); no unused new lemma; frozen statements unchanged (`sigSweep.sh 58c45c8`); axioms: standard three plus sorryAx for main_n6, standard three only
   for `FiveSphereData.r_nonpos`, `FiveBox.clear_root` and the ladder estimates; no native_decide / axiom / implemented_by / admit. Phase 1 COMPLETE.
 
+
+## Strain inequality, main.tex II.A.2 (Headline 4)
+
+### 2026-12-22/23 — Phase 1
+
+- Stage A: `strain_inequality` was already on disk (`HarmonicMap/SixSphere/Strain.lean`); its statement is unchanged. Conventions unchanged.
+- Stage B: run `wf_165b5d85-d55`, two blind decompositions (vector-field route; the paper's route) and two reuse searches. Both: TRUE_AS_STATED, all
+  coefficients re-derived. No MATH CHOICE. The orchestrator's version replaces ΔQ by the weak equation of Z_i, and dominated convergence by an O(ε) bound.
+- Numerical tests before any proof (Mathlib-free Lean, `Num2.lean` in the scratch folder): trace-free inequality sharp for d = 2, 3, 6; tensor identity error 0;
+  density inequality min slack > 0 on 200,000 samples; quartics 4.7476 ≤ 4.80 and 7.6425 ≤ 7.74; D₀A ≤ .977, .969.
+- Stage C/G: signatures in final files and all glue written by the orchestrator. `lake build` green (6478 jobs), 34 `sorry` in the repository, 15 of them in
+  this tree = 15 leaves. Commits `587e84e` (Lean), `31bbb54` (tree).
+- Checks: `sigSweep.sh 877c543` no CHANGED or REMOVED; `git diff 877c543 -- 'HarmonicMap/Defs/SixSphere*.lean'` empty; `graphcheck.sh` 368 nodes, no problem;
+  `strain_inequality`: standard axioms plus sorryAx; main_n4, main_n5, main_n6 clean.
+- Stage D: run `wf_94b637a2-b53` (4 tasks, concurrency 3) launched.
+
 ## RESUME POINTER
 
-Phase 1 is complete for `main_n6`: signatures and glue on disk, build green, one audit round with zero BLOCKING, only the 24 genuine leaves of
-"Headline 3" in BLUEPRINT.md remain as `sorry`. Next: `/fill` on these 24 leaves. `main_n4` and `main_n5` are proved. After n = 6: d = 6, k ≥ 7 (`pr:high`).
+Strain inequality (Headline 4): signatures and glue on disk and committed, 15 leaves are `sorry`, audit run `wf_94b637a2-b53` in flight. Next: apply its findings,
+re-audit changed nodes, final gates, then `/fill` on the 15 leaves. `main_n4`, `main_n5`, `main_n6` are proved. The rest of `pr:high` follows PART2_PLAN.md.

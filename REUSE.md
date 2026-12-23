@@ -286,3 +286,18 @@ Negative PR/Zulip queries (nothing relevant): "spherical harmonic(s)", "Gegenbau
 Each copied file gets a header comment with source URL, commit, license and original authors. It must pass our gates: no `sorry`, no `native_decide`, axioms ⊆ `[propext, Classical.choice, Quot.sound]`.
 
 **Do not copy:** BrookWW SmallEnergy / Stratification (no license), mingfengchen99 (no license), winstonyin (no license), richardsondx (inconsistent license — ask first).
+
+## 6. Survey for the strain inequality, main.tex II.A.2 (2026-12-22)
+
+Method: grep of Mathlib at the pin and of this repository; Loogle; the GitHub API for the repositories of §2. LeanSearch did not answer.
+
+| Need | Result | Action |
+|---|---|---|
+| Bochner or Weitzenböck formula for maps, harmonic maps, second variation, `\|∇\|∇u\|\|² ≤ (1 − 1/d)\|∇du\|²` | not in Mathlib; DG has only the intrinsic, chart-based Bochner formula (unchanged since §2.1) | built, extrinsic: `Link/Hessian.lean`, `Link/TensorField.lean` |
+| Trace-free symmetric matrices, `L Lᵗ` estimate | nothing | built: `LinearAlgebra/TraceFree.lean` |
+| Independence of the orthonormal basis for `∑ ‖T eᵢ‖²`, `∑ ⟨S eᵢ, T eᵢ⟩` | no Mathlib lemma; one private lemma in `Link/FiveGram.lean` | built from `OrthonormalBasis.sum_inner_mul_inner`: `LinearAlgebra/OrthonormalTrace.lean` |
+| Orthonormal basis with a given first vector and diagonal Gram matrix | pieces in Mathlib: `LinearMap.IsSymmetric.eigenvectorBasis`, `Orthonormal.exists_orthonormalBasis_extension_of_card_eq` | to assemble (`exists_orthonormalBasis_diagonal`) |
+| Symmetry of the second derivative, product rules, `√` and inverse, Bessel, bounded integrable functions | Mathlib: `ContDiffAt.isSymmSndFDerivAt`, `HasFDerivAt.inner`, `ContDiffOn.sqrt`, `Orthonormal.sum_inner_products_le`, `Integrable.of_bound` | use |
+| Certificates for one-variable polynomials | no tactic beyond `nlinarith`; `polyrith` needs the network | `nlinarith` with hints |
+
+Nothing was copied or ported.

@@ -110,19 +110,18 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.A.2 — `Strain.strain_inequality` (lines 2714–2829, II.1.1) — **shared with Part III**
 
+- **Status (2026-12-23):** proved from 15 lemmas that are still `sorry`; the glue compiles. Tree: "Headline 4" of `BLUEPRINT.md`. The statement is
+  unchanged and true as written; no extra hypothesis is needed.
 - **Proves** both rows of (E.2) for `k ≥ 6`.
-- **Existing:** `laplacian_fderiv_apply` (`Δ` commutes with directional derivatives), `contDiffOn_gradNormSq`, `laplacian_fun_smul`,
-  `sphere_integral_laplacian_zero`, `conformalField` as the ambient `du(a)`.
-- **New (largest block of new geometry):**
-  - second derivatives of a link in ambient form, `|∇du|²`, and the identity for `Δ|∇u|²`; its integral is
-    `∫|∇du|² = (5/6) I₂ - 5E - Z`;
-  - the identity for `Δ(F Fᵗ)`;
-  - the test fields `a φ_ε P b - φ_ε⁻¹ F Fᵗ b` with `φ_ε = (|∇u|² + ε)^{1/2}` and the limit `ε → 0`. The paper's test is
-    not smooth where `∇u = 0`, and our stability hypothesis only has smooth fields, so the regularization is needed;
-  - the pointwise inequality (E.A5), by Cauchy–Schwarz with the operator `L Lᵗ`.
-- **Finite checks:** two quartics positive on `[0, 1]` (lines 2809–2812); `675 c / (4 (1 + 6c)³) ≥ κ` and `M ≤ 4√κ` in two rows;
-  the coefficients of (E.2).
-- **Size:** 2,000–2,600. **Risk: high.** I would start here: it depends on nothing else in Part II, and Part III needs it.
+- **For Part III:** `derivative_estimate` is (E.A5) for any constants `(a, b)` with `D₀ A ≤ 1`; `strain_trace_inequality` is equation (8), for every
+  `k ≥ 6`; `strain_inequality_six` is equation (7).
+- **Shorter than planned.** The second-order geometry foreseen here (`Δ|∇u|²`, `Δ(F Fᵗ)`, the Ricci term) is not needed: the weak equation of the
+  fields `Z_i` (`shiftedJacobiBilin_conformalField`, proved for `n = 5`), tested with `φ⁻² F Fᵗ Z_i`, gives the same identities. The limit `ε → 0`
+  needs no dominated convergence, because the error is at most `C ε` pointwise after (E.A5) is applied.
+- **General lemmas, every dimension:** `Link/Hessian.lean` (diagonal frame, `|∇|∇u||² ≤ (1 - 1/d) |∇du|²`, integrated Bochner identity),
+  `Link/TensorField.lean` (trace of `H` over `(f P - ψ Q) b`), `LinearAlgebra/TraceFree.lean`, `LinearAlgebra/OrthonormalTrace.lean`.
+- **Finite checks:** two one-variable inequalities on `[0, 1]` (lines 2810–2811), `4κ(1 + 3b)³ ≤ 675 b / 2` and `M² ≤ 16κ` in two rows.
+- **Size:** 1,600 lines so far; I expect 600–900 more for the 15 lemmas (the first estimate was 2,000–2,600). **Risk: low to medium.**
 
 ### II.A.3 — `Projection.projection_bounds` (lines 2831–2875, II.1.2) — **shared with Part III**
 
@@ -319,7 +318,7 @@ is about 27–37 hours of my running time. This is an extrapolation, not a measu
 **Memory.** The machine has 16 GB. A build next to two running agents failed today with unreadable `.olean` files, so I would use
 at most three Lean processes at a time for this part.
 
-**Main risks**, in order: II.A.2 (new second-order geometry and the regularized test), II.B.3 (long identity chain),
+**Main risks**, in order: II.B.3 (long identity chain),
 II.3 (bookkeeping, and the core inequality must be general enough for II.5 and II.D), II.B.2 with its second use in (E.JW).
 
 ### Reuse search (Mathlib at the pin; external projects not yet searched for Part II)
