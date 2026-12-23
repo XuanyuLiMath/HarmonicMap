@@ -308,9 +308,24 @@ Remarks:
 - `strain_scalar_le_one` does not need `0 ≤ M`, and `strain_density_le` does not need `0 ≤ C`. Both hypotheses are kept (fixed statements, and every use has them), with
   `linter.unusedVariables` switched off for these two lemmas only.
 
+# Part II, remaining chapters (one paragraph per finished chapter)
+
+**II.7, `lastSums_exclusion`** (commit `7829dc0`, `SixSphere/Exclusion.lean`). The statement is unchanged. Departures from main.tex: (a) `T = ∑ x_i p_i²` is bounded with a
+quadratic majorant of `y²/(1+y)` on `y ≥ -q` (equality for one entry `1 - q` and six entries `1 + q/6`), which is linear in `d`; the interval `.08 ≤ d < .1176` is cut at `.095`
+and `.108`, and on each part a convex quadratic in `d` is checked at the two ends, instead of the concavity of the paper's bound in `d`; (b) for `d < .08` the simpler bound
+`T ≤ 7τ²d/.307` is enough; (c) `R ≥ 1 - 6d` is proved pair by pair with Cauchy's inequality for the other five numbers. The hypothesis `x_i < 1.84` is not used (it is kept, with the
+linter switched off for this theorem). Two helper agents for this lemma were stopped at the start by an automated safeguard (`[cyber]`, a false alarm on an inequality for seven
+real numbers); the orchestrator proved it.
+
+**II.2, `firstTest_trace_nonneg`** (commit `a699fe6`). The statement is unchanged. The column formula is proved for a general function `N ξ + w₀ - (χ₀ + ⟨ξ, a⟩) u` and an arbitrary weight `λ`
+in the bound for the mixed derivative, so that II.5.1 and II.6 can use it. Departures from main.tex: (a) the omitted columns belong to a basis chosen perpendicular to the range of the first
+harmonic and to the mean, so the linear functions of the paper that measure the difference are zero; (b) the energy of `χ y` is bounded with the degrees 0 and 1 only (eigenvalue 14 from degree
+two on), with `‖Π₁(χ y)‖² ≤ (4/21)|a|² ∫ y²` from Cauchy's inequality and the fourth moments; (c) the final inequality is proved pointwise in `ξ` after the spectral bound, with
+`(34.4 χ₀ + 16.8) M` for the linear terms (the paper has `34.33 χ₀ + 16.8`) and `χ₀ ≥ .99 + 5.6 M²`.
+
 ## RESUME POINTER
 
-Complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4), II.A.3 (projection bounds, Headline 6) and II.1 (initial bounds,
-Headline 7). Every declaration of the four trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 16 `sorry`s remain in the repository: 14 chapter
-lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Next in the order of PART2_PLAN.md: II.2 (needs II.1, now done), II.B.1 and
-II.C; the last two do not depend on II.1.
+Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
+II.1, II.2, II.7 and the glue `main_n7_high`. 13 `sorry`s remain: 12 chapter lemmas in `HarmonicMap/SixSphere/` (II.B.1–II.B.5, two in II.C, II.3, II.4, II.5, II.6, II.D) and
+`radial_isometry_satisfies_hypotheses` in `HarmonicMap/Statement.lean`. In progress: the appendix estimates II.B.1–II.B.5 and the converse. PART2_PLAN.md has one entry per chapter;
+the detailed plans (targets, lemmas with statements, numerical checks) are in `.blueprint/part2/`.

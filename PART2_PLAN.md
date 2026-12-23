@@ -215,11 +215,13 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.2 — `EightColumns.firstTest_trace_nonneg` (lines 1210–1336)
 
-- **Existing:** `shiftedJacobiForm_add_smul`, `sphere_green_identity`, `rellich_inner_link`.
-- **New:** the column formula (E.8)–(E.9), stated for reuse in II.5.1 and II.6; the bound `4/21` for the degree-two part of
-  `ξ_i y` (from (E.L)); an orthonormal target basis adapted to eight retained directions.
-- **Finite checks:** `17.66`, `12.57`, `34.33 χ₀ + 16.8`; the quadratic `4.73 - 50.8 M + 177 M² > 0`.
-- **Size:** 700–900 (about 400 of them reusable).
+- **Status (2026-12-23):** proved; standard axioms only. The statement is unchanged.
+- **For later chapters:** `column_excess_ge` (the column formula (E.8)–(E.9) for any linear part, mean part and weight, also for `w₀ · b ≠ 0`),
+  `reducedTrace_nonneg_of_omitted` (omitting `k - r` columns), `exists_basis_perp` (an orthonormal target basis with many vectors perpendicular to a
+  subspace), `integral_gradNormSq_linear_mul_height` and `linear_mul_height_gap` (energy and spectral gap of `(χ₀ + ⟨ξ, a⟩) (u · b)`), `testField_eq_columnField`,
+  `normSq_normalizedHarmonic_le`, `sum_normSq_normalizedHarmonic`.
+- **Files:** `Defs/ColumnField`, `Link/ColumnForms`, `SixSphere/{ColumnFormula, OmittedColumns, LinearHeight, EightScalar, FirstColumn, EightColumns}`.
+- **Size:** 1,767 lines (the first estimate was 700–900). **Risk: none left.**
 
 ### II.3 — `Comparison.comparison_sum_nonpos` (lines 1338–1675)
 
@@ -266,14 +268,13 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.7 — `Exclusion.lastSums_exclusion` (lines 2553–2619)
 
-- Real numbers only. **New:** `R ≥ 1 - 6d`, `T ≤ 7τ²d / ((1 - t₁)(1 + t₁/6))`.
-- **Finite checks:** the two ranges, with endpoint values at `d = .08, .1176`; `4.1036d² - .82032d + .04104 > 0`.
-- A numerical search over 466,000 points found no counterexample; the smallest left sides were `.0192` and `.0161`.
-- **Size:** 200–300. The cheapest lemma, and a good first fill.
+- **Status (2026-12-23):** proved; standard axioms only. The statement is unchanged.
+- **For II.D:** `correctionMass_le`, `correctionMass_le_div` (bounds for `T = ∑ x_i p_i²`), `spread_mul_pairRatio_ge` (`R ≥ 1 - 6 d`), `sq_sub_one_le_spread`.
+- **Size:** 300 lines (the estimate was 200–300). **Risk: none left.**
 
 ### Headline items
 
-- `main_n7_high`: glue as in `main_n6`, 20–30 lines.
+- `main_n7_high`: glue proved (commit `ae89883`); it depends only on `link_classification_d6_high`.
 - `radial_isometry_satisfies_hypotheses`: `isStableTangentMap_linearIsometryEquiv_normalize` is square only, but `integral_radialPart_nonneg`
   already allows any target. Split `Ψ = O X + N` with `N ⊥ range O`: the part `O X` reduces to the existing square case, and the normal
   part needs `h - d ≥ 0`, that is `25/4 - 6 = 1/4`. 200–350 lines. Independent of everything else.

@@ -477,7 +477,7 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 
 ## RESUME POINTER
 
-Complete: II.A.1 (array formulas, Headline 5 of BLUEPRINT.md), II.A.2 (strain inequality, Headline 4), II.A.3 (projection bounds, Headline 6) and II.1 (initial bounds,
-Headline 7). Every declaration of the four trees is proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. 16 `sorry`s remain in the repository: 14 chapter
-lemmas of `pr:high` in `HarmonicMap/SixSphere/` and two statements in `HarmonicMap/Statement.lean`. Next in the order of PART2_PLAN.md: II.2 (needs II.1, now done), II.B.1 and
-II.C; the last two do not depend on II.1.
+Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
+II.1, II.2, II.7 and the glue `main_n7_high`. 13 `sorry`s remain: 12 chapter lemmas in `HarmonicMap/SixSphere/` (II.B.1–II.B.5, two in II.C, II.3, II.4, II.5, II.6, II.D) and
+`radial_isometry_satisfies_hypotheses` in `HarmonicMap/Statement.lean`. In progress: the appendix estimates II.B.1–II.B.5 and the converse. PART2_PLAN.md has one entry per chapter;
+the detailed plans (targets, lemmas with statements, numerical checks) are in `.blueprint/part2/`.
