@@ -118,4 +118,26 @@ theorem exists_orthonormalBasis_diagonal {E F : Type*} [NormedAddCommGroup E]
   refine ⟨OrthonormalBasis.mk hon hspan, by simp [hw], fun i j hij => ?_⟩
   simpa [hw, hA] using hvA i j hij
 
+/-- The trace over an orthonormal basis `b` of the product of two columns
+`p b - (y · b) f - (x · b) f'` and `q b - (y · b) g - (x · b) g'`. -/
+theorem sum_inner_rotation_deriv {F κ : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    [Fintype κ] (b : OrthonormalBasis κ ℝ F) (x y f f' g g' : F) (p q : ℝ) :
+    ∑ α, ⟪p • b α - ⟪y, b α⟫ • f - ⟪x, b α⟫ • f', q • b α - ⟪y, b α⟫ • g - ⟪x, b α⟫ • g'⟫
+      = Fintype.card κ * (p * q) - p * (⟪y, g⟫ + ⟪x, g'⟫) - q * (⟪y, f⟫ + ⟪x, f'⟫)
+        + ‖y‖ ^ 2 * ⟪f, g⟫ + ⟪x, y⟫ * (⟪f, g'⟫ + ⟪f', g⟫) + ‖x‖ ^ 2 * ⟪f', g'⟫ := by
+  have h : ∀ α, ⟪p • b α - ⟪y, b α⟫ • f - ⟪x, b α⟫ • f', q • b α - ⟪y, b α⟫ • g - ⟪x, b α⟫ • g'⟫
+      = p * q - p * (⟪y, b α⟫ * ⟪b α, g⟫ + ⟪x, b α⟫ * ⟪b α, g'⟫)
+        - q * (⟪y, b α⟫ * ⟪b α, f⟫ + ⟪x, b α⟫ * ⟪b α, f'⟫)
+        + ⟪y, b α⟫ * ⟪b α, y⟫ * ⟪f, g⟫ + ⟪x, b α⟫ * ⟪b α, y⟫ * (⟪f, g'⟫ + ⟪f', g⟫)
+        + ⟪x, b α⟫ * ⟪b α, x⟫ * ⟪f', g'⟫ := fun α => by
+    have h1 : ⟪b α, b α⟫ = 1 := by rw [real_inner_self_eq_norm_sq, b.norm_eq_one]; norm_num
+    simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, h1,
+      real_inner_comm (b α) f, real_inner_comm (b α) f', real_inner_comm (b α) y,
+      real_inner_comm (b α) x]
+    ring
+  simp only [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
+    b.sum_inner_mul_inner, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
+    real_inner_self_eq_norm_sq]
+  ring
+
 end HarmonicMap

@@ -44,6 +44,10 @@ import HarmonicMap.Link.Conformal
 import HarmonicMap.Link.Stress
 import HarmonicMap.Link.Hessian
 import HarmonicMap.Link.TensorField
+import HarmonicMap.Link.Array
+import HarmonicMap.Link.ArrayLinear
+import HarmonicMap.Sphere.CurrentOperator
+import HarmonicMap.Link.ArrayCurrent
 import HarmonicMap.Link.LowFour
 import HarmonicMap.Defs.LinkResidual
 import HarmonicMap.Defs.HarmonicLadder
@@ -84,6 +88,8 @@ import HarmonicMap.Defs.SixSphereHarmonics
 import HarmonicMap.Defs.SixSphereComparison
 import HarmonicMap.Defs.SixSphereExterior
 import HarmonicMap.Defs.TensorField
+import HarmonicMap.Defs.ArrayPairing
+import HarmonicMap.Defs.CurrentOperator
 import HarmonicMap.SixSphere.ArrayTrace
 import HarmonicMap.SixSphere.StrainScalar
 import HarmonicMap.SixSphere.Strain
