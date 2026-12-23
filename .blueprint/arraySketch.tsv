@@ -1,0 +1,38 @@
+reducedTrace_eq	The diagonal f = g, L = M of reducedBilin_eq.
+reducedBilin_eq	Split each column into Y_f b + Z_{Lᵗ b} (shiftedJacobiBilin_add_add), sum over the target basis with the three trace lemmas, and subtract k − r scalar forms: (k − 1) − (k − r) = r − 1.
+sum_shiftedJacobiBilin_rotation	Add the pointwise traces sum_gradInner_rotation and sum_inner_rotation under the integral; the terms |∇u|² f·g cancel.
+sum_gradInner_rotation	fderiv_homExt_rotation in each direction and sum_inner_rotation_deriv with x = u, y = ∂u, u·∂u = 0.
+sum_shiftedJacobiBilin_conformal_rotation	shiftedJacobiBilin_conformalField for each column, then the pointwise trace sum_inner_conformalField_rotation.
+sum_shiftedJacobiBilin_conformal	shiftedJacobiBilin_conformalField for each column.
+reducedTrace_add_smul	Linearity in both arguments and symmetry.
+reducedBilin_self	reducedBilin_eq with f = u, L = 0; the scalar form with argument u·u = 1; the weak equation of u; ∫ du : M = d/(d+1) A : M.
+reducedBilin_const	reducedBilin_eq with f = b, L = 0; −Δ(u·b) = |∇u|² u·b; the current with constant b vanishes.
+integral_currentPairing_const	Symmetry of the current (integral_wedgePairing_comm) against the constant b, whose differential is zero.
+scalarJacobiForm_clm	Insert ∫|dq|² (integral_gradNormSq_inner_clm) and 2∫ q (du : L) (two_mul_integral_inner_mul_trace).
+reducedTrace_clm	reducedBilin_eq with f = g = Lξ and L = M = 0; scalarJacobiForm_clm; ∫|Lξ|² = |L|²/(d+1); ∫|d(Lξ)|² = d ∫|Lξ|².
+arrayForms_six	reducedBilin_self_clm and reducedTrace_clm at d = 6, h = 25/4.
+vector_ladder	inner_degreeStep_sub for every pair (i, b), summed; the sums over pairs are squared norms.
+inner_degreeStep_sub	Linear combination of ladder_polar and inner_degreeStep_add_comm.
+vector_ladder_bounds	Cauchy–Schwarz for the array Π_l(ξ_b φ_i) and its transpose gives −(l+1); the same with Π_{l+2} and commutativity gives l + d.
+hasSum_degreeCurrent	Parseval for each pair (i, b); degree 0 vanishes, degree l + 1 by inner_harmonicProj_angularDeriv and degreeCurrent_succ.
+integral_currentPairing_clm_bounds	hasSum_degreeCurrent for U = Lᵗu, minus the degrees 0 and 1, compared term by term with degreeCurrent_bounds.
+integral_wedgePairing_comm	ROUTE: with W = (u·f) g − (u·g) f the difference of the two densities is ⟨du, dW⟩ pointwise; integral_gradInner_link gives ∫⟨du, dW⟩ = ∫|∇u|² u·W, and u·W = 0.
+integral_gradNormSq_inner_clm	ROUTE: Green for q = u·Lξ; Δq = Δu·Lξ + u·Δ(Lξ) + 2 ∑_i ∂_i u · ∂_i(Lξ), with Δu = −|∇u|²u, Δ(Lξ) = −d Lξ (laplacian_homExt_linear), and the radial part of ∂_i(Lξ) killed by du(ξ) = 0.
+two_mul_integral_inner_mul_trace	ROUTE: sum over i of sphere_integral_fderiv_homExt_apply for the functions q (u·L e_i) in direction e_i; expand the derivative and use fderiv_homExt_inner, conformalField_clm.
+integral_mul_angularDeriv	ROUTE: sphere_integral_fderiv_homExt_apply for ξ_i f g in direction e_b and for ξ_b f g in direction e_i; subtract.
+angularDeriv_harmonicPoly	ROUTE: Δ(X_i Q) = 2 ∂_i Q + X_i ΔQ with Q = ∂_b P harmonic, and the mixed derivatives commute; on the sphere the radial parts of ξ_i ∂_b and ξ_b ∂_i cancel.
+degreeStep_ae_eq_pderiv	ROUTE: exists_inner_mul_harmonicPoly gives ξ_b P = G + |ξ|² Q; apply the Laplacian: 2 ∂_b P = (2(d+1) + 4l) Q, so Q = ∂_b P/(2l+d+1); the projection onto degree l is Q by orthogonality.
+inner_harmonicProj_angularDeriv	Represent both projections by polynomials P, Q; move the rotation to P, project g, move it back (inner_harmonicProj_angularDeriv_poly); then ξ_a ∂_c Q through the lower parts (inner_degreeStep_eq_integral).
+harmonicProj_zero_angularDeriv	inner_harmonicProj_angularDeriv_poly in degree 0, where the polynomial is constant and its rotations vanish.
+hasSum_inner_harmonicProj_angularDeriv	ROUTE: hasSum_inner_orthogonalProjectionOnto for the L² classes of f and of the continuous function (ξ_i ∂_b − ξ_b ∂_i) g; norm and inner product of L² classes as integrals.
+ladder_polar	ROUTE: sphere_harmonicLadder for the unit vectors e_a and (e_a ± e_b)/√2, sphereMul is linear in the vector; polarize in φ, ψ.
+inner_degreeStep_add_comm	ROUTE: ξ_a φ has only degrees l and l + 2 (sphereMul_mem_of_succ), so the left side is ⟨ξ_a φ, ξ_b ψ⟩ = ∫ ξ_a ξ_b φ ψ.
+sum_normSq_degreeStep_add	ROUTE: as before with φ = ψ, a = b; ∑_b ξ_b² = 1 on the sphere.
+harmonicProj_inner_degreePart	ROUTE: ξ · U_j = ∑_i ξ_i Π_j U_i almost everywhere, coeFn_sphereMul, linearity of the projection.
+degreeCurrent_zero	ROUTE: Π_0 U is a constant c; ‖c‖² − (d+1) ‖Π_1(ξ · c)‖² = 0 by sphere_inner_moment.
+degreeCurrent_one	ROUTE: degreeCurrent_succ with l = 0; Π_1 U_i = ⟨ξ, ·⟩ component of B ξ, B = firstHarmonic U; Π_0(ξ_b (Bξ)_i) = B_{ib}/(d+1) by sphere_inner_moment.
+sum_harmonicComponentSq_basis	ROUTE: a ↦ Π_j(U · a) is linear; sum_normSq_apply_orthonormalBasis.
+trace_firstHarmonic_adjoint	ROUTE: firstHarmonic (Lᵗ u) = Lᵗ ∘ firstHarmonic u (firstHarmonic_apply), then basis independence of the two traces.
+summable_mul_harmonicComponentSq	ROUTE: j ≤ λ_j + 1; sphere_dirichlet_parseval and sphere_l2_parseval.
+inner_harmonicProj_angularDeriv_poly	integral_mul_angularDeriv twice, for g and for the polynomial Q of Π_j g; angularDeriv_harmonicPoly keeps the degree, so g may be replaced by its projection.
+inner_degreeStep_eq_integral	Move Π_l ξ_a to the other argument (inner_degreeStep_left); degreeStep_ae_eq_pderiv for Π_l ξ_c G.
