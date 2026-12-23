@@ -83,7 +83,30 @@ theorem fderiv_homExt_tensorField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) {f
                 • conformalField u (EuclideanSpace.single i 1) ξ
               + ⟪conformalField u (EuclideanSpace.single i 1) ξ, b⟫
                 • fderiv ℝ (homExt (conformalField u (EuclideanSpace.single i 1))) ξ v)) := by
-  sorry
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+  have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds ξ := isOpen_compl_singleton.mem_nhds hξ0
+  have hU := ((hu.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hF := ((hf.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hΨ := ((hψ.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hZ := fun i : Fin (d + 1) => (((contDiffOn_homExt_conformalField hu
+    (EuclideanSpace.single i 1)).contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hb := hasFDerivAt_const (𝕜 := ℝ) b ξ
+  have h := (hF.fun_smul (hb.fun_sub ((hU.inner ℝ hb).fun_smul hU))).fun_sub
+    (hΨ.fun_smul (HasFDerivAt.fun_sum (u := Finset.univ) fun i _ =>
+      ((hZ i).inner ℝ hb).fun_smul (hZ i)))
+  have hvU : homExt u ξ = u ξ := by simp [homExt, hξn]
+  have hvF : homExt f ξ = f ξ := by simp [homExt, hξn]
+  have hvΨ : homExt ψ ξ = ψ ξ := by simp [homExt, hξn]
+  have hvZ : ∀ i : Fin (d + 1), homExt (conformalField u (EuclideanSpace.single i 1)) ξ
+      = conformalField u (EuclideanSpace.single i 1) ξ := fun i => by simp [homExt, hξn]
+  rw [show conformalField u v ξ = fderiv ℝ (homExt u) ξ v from rfl]
+  refine (congrArg (fun T => T v) h.fderiv).trans ?_
+  simp only [hvU, hvF, hvΨ, hvZ, sub_apply, add_apply, smul_apply, sum_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.prod_apply, fderivInnerCLM_apply, zero_apply, inner_zero_right, zero_add,
+    zero_sub, neg_apply, Finset.sum_add_distrib]
+  module
 
 /-- The derivative of `ρ Q W` in direction `v`. -/
 theorem fderiv_homExt_smul_gramField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) {ρ : (𝔼 d) → ℝ}
@@ -96,7 +119,25 @@ theorem fderiv_homExt_smul_gramField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ)
               • conformalField u (EuclideanSpace.single i 1) ξ
             + ⟪conformalField u (EuclideanSpace.single i 1) ξ, W ξ⟫
               • fderiv ℝ (homExt (conformalField u (EuclideanSpace.single i 1))) ξ v) := by
-  sorry
+  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+  have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds ξ := isOpen_compl_singleton.mem_nhds hξ0
+  have hR := ((hρ.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hW' := ((hW.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have hZ := fun i : Fin (d + 1) => (((contDiffOn_homExt_conformalField hu
+    (EuclideanSpace.single i 1)).contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+  have h := hR.fun_smul (HasFDerivAt.fun_sum (u := Finset.univ) fun i _ =>
+    ((hZ i).inner ℝ hW').fun_smul (hZ i))
+  have hvR : homExt ρ ξ = ρ ξ := by simp [homExt, hξn]
+  have hvW : homExt W ξ = W ξ := by simp [homExt, hξn]
+  have hvZ : ∀ i : Fin (d + 1), homExt (conformalField u (EuclideanSpace.single i 1)) ξ
+      = conformalField u (EuclideanSpace.single i 1) ξ := fun i => by simp [homExt, hξn]
+  refine (congrArg (fun T => T v) h.fderiv).trans ?_
+  simp only [hvR, hvW, hvZ, add_apply, smul_apply, sum_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.prod_apply, fderivInnerCLM_apply, gramField, Finset.sum_add_distrib,
+    add_smul]
+  module
 
 /-- One direction of the expansion of `∑_b |d((f P - ψ Q) b)|²`: `x, y` stand for `u, ∂_v u`, the
 families `z, z'` for `Z_i, ∂_v Z_i`, and primes for derivatives in direction `v`. -/
