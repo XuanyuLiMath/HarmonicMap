@@ -15,6 +15,7 @@ public import HarmonicMap.Link.LowFour
 public import HarmonicMap.Link.FiveSphere
 public import HarmonicMap.Link.Rigidity
 public import HarmonicMap.LinearAlgebra.Isometry
+public import HarmonicMap.Model.RadialIsometry
 public import HarmonicMap.Model.RadialProjection
 public import HarmonicMap.SixSphere.Comparison
 public import HarmonicMap.SixSphere.EightColumns
@@ -46,9 +47,9 @@ the headlines, so these are not vacuous.
 
 The proofs for `n = 4, 5, 6` are written in full and use only proved lemmas from the imported files:
 `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. For `n = 7` the
-statements `main_n7_high` and `radial_isometry_satisfies_hypotheses` are `sorry`, and the proof of
-`link_classification_d6_high` uses the chapter lemmas of `HarmonicMap/SixSphere/`, which are `sorry`
-(see `PART2_PLAN.md`). Definitions are in `HarmonicMap/Defs/`.
+same holds for `radial_isometry_satisfies_hypotheses`; the proof of `link_classification_d6_high`,
+from which `main_n7_high` follows, uses the chapter lemmas of `HarmonicMap/SixSphere/`, some of
+which are still `sorry` (see `PART2_PLAN.md`). Definitions are in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory
@@ -364,7 +365,7 @@ theorem radial_isometry_satisfies_hypotheses (k : ℕ) (hk : 7 ≤ k)
     (O : Matrix (Fin (k + 1)) (Fin 7) ℝ) (hO : Oᵀ * O = 1) :
     IsStableTangentMap 7 k (fun x => toEuclideanLin O (‖x‖⁻¹ • x)) ∧
       ∃ x y : EuclideanSpace ℝ (Fin 7), x ≠ 0 ∧ y ≠ 0 ∧
-        toEuclideanLin O (‖x‖⁻¹ • x) ≠ toEuclideanLin O (‖y‖⁻¹ • y) := by
-  sorry
+        toEuclideanLin O (‖x‖⁻¹ • x) ≠ toEuclideanLin O (‖y‖⁻¹ • y) :=
+  isStableTangentMap_radialIsometry k hk O hO
 
 end HarmonicMap

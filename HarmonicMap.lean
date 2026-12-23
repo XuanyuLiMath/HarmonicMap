@@ -91,6 +91,7 @@ import HarmonicMap.FiveSphere.BoxCheck
 import HarmonicMap.FiveSphere.Exclusion
 import HarmonicMap.Link.FiveSphere
 import HarmonicMap.Model.RadialProjection
+import HarmonicMap.Model.RadialIsometry
 import HarmonicMap.Defs.SixSphere
 import HarmonicMap.Defs.SixSphereArray
 import HarmonicMap.Defs.SixSphereMoments
