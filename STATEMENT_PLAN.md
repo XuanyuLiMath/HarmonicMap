@@ -12,6 +12,12 @@ non-vacuity certificate for the headline hypotheses (square `A`, `4 ≤ n ≤ 7`
 `link_classification_d5` (`pr:five`) and `main_n6`. Both are proved (2026-12-17): `#print axioms main_n6` reports only `propext`,
 `Classical.choice`, `Quot.sound`. Proofs may change, statements may not.
 
+Also FROZEN (approved as stated 2026-12-22, commit `877c543`): `link_classification_d6_high` (`pr:high`, `k ≥ 7`), `main_n7_high` (`th:main` case 2,
+`n = 7`) and `radial_isometry_satisfies_hypotheses` (the converse for `O : ℝ⁷ → ℝ^{k+1}`), together with the definitions in
+`HarmonicMap/Defs/SixSphere*.lean`. Not proved yet: the glue of the first is written; the chapter lemmas in
+`HarmonicMap/SixSphere/` and the other two are `sorry`. The chapter lemmas are intermediate and are not frozen. See
+`PART2_PLAN.md`.
+
 Inventory for d = 5 (2026-12-17; main.tex I.3–I.5, lines 437–831):
 
 * Covered at d = k = 5 (checked in Lean): `7(c − s) ≤ E − 5c`, `0 ≤ 20c − 3E`, eq:conformal, eq:stress, Cauchy–Schwarz for H

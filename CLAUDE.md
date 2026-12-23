@@ -63,6 +63,12 @@ which declarations are reusable, and the porting cost. Rules:
   `ContDiff`, `fderiv`, `Matrix.orthogonalGroup`, `LinearIsometry`) over new definitions.
 - New definitions live in `HarmonicMap/Defs/`; headline statements in `HarmonicMap/Statement.lean`.
   Once I approve `Statement.lean`, its definitions and theorem statements are FROZEN.
+  Frozen on 2026-12-22 (commit `877c543`): `link_classification_d6_high`, `main_n7_high`,
+  `radial_isometry_satisfies_hypotheses` and the definitions in `HarmonicMap/Defs/SixSphere*.lean`.
+  The chapter lemmas in `HarmonicMap/SixSphere/` are intermediate and are not frozen.
+  Check with `sh .blueprint/sigSweep.sh 877c543` (no frozen name CHANGED or REMOVED) and
+  `git diff 877c543 -- 'HarmonicMap/Defs/SixSphere*.lean'` (empty): the sweep reads only the text before
+  `:=`, so it does not see a change in the body of a `def`.
 - Finite rational checks (main.tex I.5, 3D, 8 and the Python block at the end of main.tex)
   must be kernel-checked (`norm_num`, `decide`, certificates). `native_decide` is FORBIDDEN:
   it adds the axiom `Lean.ofReduceBool` and breaks the axiom gate
