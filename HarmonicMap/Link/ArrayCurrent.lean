@@ -23,6 +23,9 @@ variable {d k : ℕ} {u : EuclideanSpace ℝ (Fin (d + 1)) → EuclideanSpace �
 /-- `ℝ^{n+1}`, the ambient space of `S^n`. -/
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
+/-- `L²(S^n)`. -/
+local notation "𝓛 " n:max => Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (n + 1))))
+
 /-! ### The current of a link -/
 
 /-- `⟨u ∧ du, Lξ ∧ d(Lξ)⟩ = U · 𝒯 U` for `U = Lᵗ u`. -/
@@ -76,13 +79,78 @@ theorem currentPairing_clm_eq (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (L : (
     exact Finset.sum_congr rfl fun i _ => by ring
   · exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
+/-- `Π_j` of a linear combination of coordinates. -/
+theorem harmonicProj_inner_const (j : ℕ) {U : (𝔼 d) → 𝔼 d}
+    (hU : ContDiffOn ℝ ∞ (homExt U) {0}ᶜ) (a : 𝔼 d) :
+    harmonicProj d j (fun ξ => ⟪U ξ, a⟫) = ∑ i, a i • harmonicProj d j fun ξ => U ξ i := by
+  have hm : ∀ i : Fin (d + 1), MemLp (fun ξ : sphere (0 : 𝔼 d) 1 => U ξ i) 2
+      (sphereMeasure (𝔼 d)) := fun i => memLp_sphere_of_continuousOn_homExt d (fun ξ => U ξ i)
+    (contDiffOn_homExt_CLM_comp (EuclideanSpace.proj i : (𝔼 d) →L[ℝ] ℝ) hU).continuousOn
+  have h : (fun ξ : sphere (0 : 𝔼 d) 1 => (⟪U ξ, a⟫ : ℝ))
+      =ᵐ[sphereMeasure (𝔼 d)] (∑ i, a i • (hm i).toLp _ : 𝓛 d) := by
+    have h1 := Lp.coeFn_finsetSum Finset.univ fun i => a i • (hm i).toLp _
+    have h2 : ∀ᵐ ξ ∂(sphereMeasure (𝔼 d)), ∀ i, (a i • (hm i).toLp _ : 𝓛 d) ξ = a i * U ξ i :=
+      ae_all_iff.mpr fun i => by
+        filter_upwards [Lp.coeFn_smul (a i) ((hm i).toLp _), (hm i).coeFn_toLp] with ξ h3 h4
+        rw [h3, Pi.smul_apply, h4, smul_eq_mul]
+    filter_upwards [h1, h2] with ξ h3 h4
+    rw [h3, Finset.sum_apply, PiLp.inner_apply]
+    exact Finset.sum_congr rfl fun i _ => by rw [h4 i]; simp
+  rw [harmonicProj_of_ae_eq h, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul, harmonicProj_of_ae_eq (hm i).coeFn_toLp.symm]
+
 /-- `∑_i ‖Π_j(U · e_i)‖²` does not depend on the orthonormal basis `e`. -/
 theorem sum_harmonicComponentSq_basis (j : ℕ) {U : (𝔼 d) → 𝔼 d}
     (hU : ContDiffOn ℝ ∞ (homExt U) {0}ᶜ) {ι : Type*} [Fintype ι]
     (e : OrthonormalBasis ι ℝ (𝔼 d)) :
     ∑ i, harmonicComponentSq d j (fun ξ => ⟪U ξ, e i⟫)
       = ∑ i, harmonicComponentSq d j fun ξ => U ξ i := by
-  sorry
+  set T : (𝔼 d) →L[ℝ] 𝓛 d := ∑ i : Fin (d + 1),
+    (EuclideanSpace.proj i : (𝔼 d) →L[ℝ] ℝ).smulRight (harmonicProj d j fun ξ => U ξ i) with hT
+  have hTa : ∀ a, T a = ∑ i, a i • harmonicProj d j fun ξ => U ξ i := fun a => by
+    simp only [hT, sum_apply, ContinuousLinearMap.smulRight_apply]
+    rfl
+  have h := sum_normSq_apply_orthonormalBasis e (EuclideanSpace.basisFun (Fin (d + 1)) ℝ) T
+  simp only [harmonicComponentSq_eq_normSq, harmonicProj_inner_const j hU, ← hTa]
+  rw [h]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [hTa, Finset.sum_eq_single i]
+  · simp
+  · intro b _ hb; simp [hb]
+  · simp
+
+/-- `firstHarmonic (Lᵗ u) = Lᵗ ∘ firstHarmonic u`. -/
+theorem firstHarmonic_adjoint (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (L : (𝔼 d) →L[ℝ] 𝔼 k)
+    (y : 𝔼 d) :
+    firstHarmonic (fun ζ => L.adjoint (u ζ)) y = L.adjoint (firstHarmonic u y) := by
+  have hc : Continuous fun ξ : sphere (0 : 𝔼 d) 1 => u ξ := by
+    have h := hu.continuousOn.comp_continuous (f := fun ξ : sphere (0 : 𝔼 d) 1 => (ξ : 𝔼 d))
+      continuous_subtype_val fun ξ h0 => by
+        have := mem_sphere_zero_iff_norm.mp ξ.2
+        simp only [Set.mem_singleton_iff] at h0; simp [h0] at this
+    refine h.congr fun ξ => ?_
+    have hξn : ‖(ξ : 𝔼 d)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
+    simp [homExt, hξn]
+  have hc2 : Continuous fun ξ : sphere (0 : 𝔼 d) 1 => L.adjoint (u ξ) :=
+    L.adjoint.continuous.comp hc
+  rw [firstHarmonic_apply _ hc2, firstHarmonic_apply u hc, map_smul,
+    ← ContinuousLinearMap.integral_comp_comm]
+  · simp only [map_smul]
+  · exact integrable_sphere_of_continuous d _ ((by fun_prop : Continuous fun ξ :
+      sphere (0 : 𝔼 d) 1 => (⟪(ξ : 𝔼 d), y⟫ : ℝ)).smul hc)
+
+/-- `tr (S S)` for `S = Lᵗ A`, in an orthonormal basis. -/
+theorem sum_mul_inner_eq_adjoint (A L : (𝔼 d) →L[ℝ] 𝔼 k) {ι : Type*} [Fintype ι]
+    (e : OrthonormalBasis ι ℝ (𝔼 d)) :
+    ∑ i, ∑ j, ⟪A (e i), L (e j)⟫ * ⟪A (e j), L (e i)⟫
+      = ∑ i, ⟪(L.adjoint ∘L A) (e i), (L.adjoint ∘L A).adjoint (e i)⟫ := by
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [← e.sum_inner_mul_inner]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [ContinuousLinearMap.adjoint_inner_right, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.comp_apply, ContinuousLinearMap.adjoint_inner_left,
+    ContinuousLinearMap.adjoint_inner_left]
 
 /-- The trace terms of the first harmonic of `Lᵗ u` in an orthonormal basis of the source. -/
 theorem trace_firstHarmonic_adjoint (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (L : (𝔼 d) →L[ℝ] 𝔼 k)
@@ -92,12 +160,36 @@ theorem trace_firstHarmonic_adjoint (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) 
       ∑ i, ∑ b, firstHarmonic (fun ζ => L.adjoint (u ζ)) (EuclideanSpace.single i 1) b
           * firstHarmonic (fun ζ => L.adjoint (u ζ)) (EuclideanSpace.single b 1) i
         = ∑ i, ∑ j, ⟪firstHarmonic u (e i), L (e j)⟫ * ⟪firstHarmonic u (e j), L (e i)⟫ := by
-  sorry
+  have hb : ∀ i b : Fin (d + 1),
+      firstHarmonic (fun ζ => L.adjoint (u ζ)) (EuclideanSpace.single i 1) b
+        = ⟪firstHarmonic u (EuclideanSpace.single i 1), L (EuclideanSpace.single b 1)⟫ :=
+    fun i b => by
+      rw [firstHarmonic_adjoint hu, ← ContinuousLinearMap.adjoint_inner_left,
+        EuclideanSpace.inner_single_right]; simp
+  simp only [hb]
+  constructor
+  · have h := sum_inner_apply_orthonormalBasis (EuclideanSpace.basisFun (Fin (d + 1)) ℝ) e
+      (firstHarmonic u) L
+    simpa only [EuclideanSpace.basisFun_apply] using h
+  · have h := sum_mul_inner_eq_adjoint (firstHarmonic u) L (EuclideanSpace.basisFun (Fin (d + 1)) ℝ)
+    simp only [EuclideanSpace.basisFun_apply] at h
+    rw [sum_mul_inner_eq_adjoint _ _ e, h]
+    have h3 := sum_inner_apply_orthonormalBasis (EuclideanSpace.basisFun (Fin (d + 1)) ℝ) e
+      (L.adjoint ∘L firstHarmonic u) (L.adjoint ∘L firstHarmonic u).adjoint
+    simpa only [EuclideanSpace.basisFun_apply] using h3
 
 /-- `∑_j j ‖Π_j g‖²` converges for smooth `g`. -/
 theorem summable_mul_harmonicComponentSq {g : (𝔼 d) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     Summable fun j : ℕ => (j : ℝ) * harmonicComponentSq d j g := by
-  sorry
+  refine Summable.of_nonneg_of_le
+    (fun j => mul_nonneg j.cast_nonneg (harmonicComponentSq_nonneg d j g)) (fun j => ?_)
+    ((sphere_dirichlet_parseval d g hg).summable.add (sphere_l2_parseval d g hg).summable)
+  have h0 := harmonicComponentSq_nonneg d j g
+  have h1 : (j : ℝ) ≤ sphericalEigenvalue d j + 1 := by
+    have hd : (0 : ℝ) ≤ (j : ℝ) * d := by positivity
+    simp only [sphericalEigenvalue]
+    nlinarith [sq_nonneg ((j : ℝ) - 1)]
+  nlinarith [mul_le_mul_of_nonneg_right h1 h0]
 
 /-- **The current of a link by degrees**: the first harmonic contributes
 `((A : L)² - ∑ (A e_i · L e_j) (A e_j · L e_i)) / (d + 1)`, and degree `j ≥ 2` contributes between

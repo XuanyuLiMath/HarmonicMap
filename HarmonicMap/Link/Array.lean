@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.ArrayPairing
+public import HarmonicMap.Calculus.LinearHomExt
 public import HarmonicMap.Link.JacobiBilin
 public import HarmonicMap.Link.TensorField
 
@@ -481,25 +482,6 @@ theorem reducedTrace_add_smul (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (r h t
 
 /-! ### The current -/
 
-/-- The derivative of the degree-`0` extension of a linear map. -/
-theorem conformalField_clm {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (M : (𝔼 d) →L[ℝ] F) (v : 𝔼 d) {ξ : 𝔼 d} (hξ : ξ ∈ sphere (0 : 𝔼 d) 1) :
-    conformalField (fun ζ => M ζ) v ξ = M v - ⟪ξ, v⟫ • M ξ := by
-  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
-  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
-  have hn : HasFDerivAt (fun x : 𝔼 d => ‖x‖) (innerSL ℝ ξ) ξ := by
-    have h := (hasStrictFDerivAt_norm_sq ξ).hasFDerivAt.sqrt (by simp [hξn])
-    simp only [Real.sqrt_sq (norm_nonneg _), hξn, one_pow, Real.sqrt_one, mul_one] at h
-    convert h using 1
-    ext w; simp
-  have h1 : HasFDerivAt (homExt fun ζ => M ζ)
-      (M ∘L (‖ξ‖⁻¹ • ContinuousLinearMap.id ℝ (𝔼 d)
-        + ((-(‖ξ‖ ^ 2)⁻¹) • innerSL ℝ ξ).smulRight ξ)) ξ :=
-    M.hasFDerivAt.comp ξ (((hasDerivAt_inv (by simp [hξn])).comp_hasFDerivAt ξ hn).fun_smul
-      (hasFDerivAt_id ξ))
-  rw [conformalField, h1.fderiv]
-  simp [hξn, sub_eq_add_neg]
-
 /-- For linear `g` the density `⟨u ∧ du, f ∧ dg⟩` is `currentPairing`. -/
 theorem wedgePairing_clm (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (f : (𝔼 d) → 𝔼 k)
     (M : (𝔼 d) →L[ℝ] 𝔼 k) {ξ : 𝔼 d} (hξ : ξ ∈ sphere (0 : 𝔼 d) 1) :
@@ -539,18 +521,79 @@ theorem wedgePairing_clm (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (f : (𝔼 
     ← Finset.mul_sum, h4, h4]
   ring
 
+/-- `∫ ⟨du, dg⟩ = ∫ |∇u|² u · g`, the weak form of the equation of a harmonic link. -/
+theorem integral_gradInner_link (hu : IsSmoothLink d k u)
+    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) {g : (𝔼 d) → 𝔼 k}
+    (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
+    ∫ ξ, gradInner (homExt u) (homExt g) ξ ∂(sphereMeasure (𝔼 d))
+      = ∫ ξ, gradNormSq (homExt u) ξ * ⟪u ξ, g ξ⟫ ∂(sphereMeasure (𝔼 d)) := by
+  rw [sphere_green_identity d u g hu.contDiffOn hg, ← integral_neg]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+  have h : Δ (homExt u) (ξ : 𝔼 d) = -(gradNormSq (homExt u) ξ) • u ξ :=
+    laplacian_homExt_CLM_comp_link u hu hharm (ContinuousLinearMap.id ℝ _) ξ ξ.2
+  simp only [h, inner_smul_left, conj_trivial, neg_mul, neg_neg]
+
 /-- `u ∧ du` is co-closed: `∫ ⟨u ∧ du, f ∧ dg⟩` is symmetric in `f, g`. -/
 theorem integral_wedgePairing_comm (hu : IsSmoothLink d k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) {f g : (𝔼 d) → 𝔼 k}
     (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     ∫ ξ, wedgePairing u f g ξ ∂(sphereMeasure (𝔼 d))
       = ∫ ξ, wedgePairing u g f ξ ∂(sphereMeasure (𝔼 d)) := by
-  sorry
-
-/-- The degree-`0` extension of a linear map is smooth off the origin. -/
-theorem contDiffOn_homExt_clm {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (M : (𝔼 d) →L[ℝ] F) : ContDiffOn ℝ ∞ (homExt fun ζ => M ζ) {0}ᶜ :=
-  contDiffOn_homExt_of_contDiffOn M.contDiff.contDiffOn
+  have hU := hu.contDiffOn
+  -- the field `W = (u · f) g - (u · g) f`
+  have hW : ContDiffOn ℝ ∞ (homExt fun ζ => ⟪u ζ, f ζ⟫ • g ζ - ⟪u ζ, g ζ⟫ • f ζ) {0}ᶜ :=
+    ((hU.inner ℝ hf).smul hg).sub ((hU.inner ℝ hg).smul hf)
+  have hcont : ∀ {f g : (𝔼 d) → 𝔼 k}, ContDiffOn ℝ ∞ (homExt f) {0}ᶜ →
+      ContDiffOn ℝ ∞ (homExt g) {0}ᶜ → Integrable (fun ξ : sphere (0 : 𝔼 d) 1 =>
+        wedgePairing u f g ξ) (sphereMeasure (𝔼 d)) := fun {f g} hf hg => by
+    have hD : ∀ {f : (𝔼 d) → 𝔼 k}, ContDiffOn ℝ ∞ (homExt f) {0}ᶜ → ∀ v : 𝔼 d,
+        ContinuousOn (conformalField f v) {0}ᶜ := fun hf v =>
+      (hf.continuousOn_fderiv_of_isOpen isOpen_compl_singleton
+        (by exact_mod_cast le_top)).clm_apply continuousOn_const
+    refine (integrable_sphere_of_continuousOn d (fun x => ∑ i : Fin (d + 1),
+      (⟪homExt u x, homExt f x⟫ * ⟪conformalField u (EuclideanSpace.single i 1) x,
+          conformalField g (EuclideanSpace.single i 1) x⟫
+        - ⟪homExt u x, conformalField g (EuclideanSpace.single i 1) x⟫
+          * ⟪conformalField u (EuclideanSpace.single i 1) x, homExt f x⟫))
+      (continuousOn_finsetSum _ fun i _ =>
+        ((hU.continuousOn.inner hf.continuousOn).mul ((hD hU _).inner (hD hg _))).sub
+          ((hU.continuousOn.inner (hD hg _)).mul ((hD hU _).inner hf.continuousOn)))).congr
+      (Filter.Eventually.of_forall fun ξ => ?_)
+    have hξ : ‖(ξ : 𝔼 d)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
+    simp [homExt, hξ, wedgePairing]
+  rw [← sub_eq_zero, ← integral_sub (hcont hf hg) (hcont hg hf)]
+  have hp : ∀ ξ : sphere (0 : 𝔼 d) 1, wedgePairing u f g ξ - wedgePairing u g f ξ
+      = gradInner (homExt u) (homExt fun ζ => ⟪u ζ, f ζ⟫ • g ζ - ⟪u ζ, g ζ⟫ • f ζ) ξ := fun ξ => by
+    have hξn : ‖(ξ : 𝔼 d)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
+    have hξ0 : (ξ : 𝔼 d) ≠ 0 := by intro h0; simp [h0] at hξn
+    have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds (ξ : 𝔼 d) := isOpen_compl_singleton.mem_nhds hξ0
+    have h1 := ((hU.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+    have h2 := ((hf.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+    have h3 := ((hg.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+    have h := ((h1.inner ℝ h2).fun_smul h3).fun_sub ((h1.inner ℝ h3).fun_smul h2)
+    have hvU : homExt u ξ = u ξ := by simp [homExt, hξn]
+    have hvF : homExt f ξ = f ξ := by simp [homExt, hξn]
+    have hvG : homExt g ξ = g ξ := by simp [homExt, hξn]
+    have hd : ∀ v, fderiv ℝ (homExt fun ζ => ⟪u ζ, f ζ⟫ • g ζ - ⟪u ζ, g ζ⟫ • f ζ) ξ v
+        = ⟪u ξ, f ξ⟫ • conformalField g v ξ
+          + (⟪u ξ, conformalField f v ξ⟫ + ⟪conformalField u v ξ, f ξ⟫) • g ξ
+          - (⟪u ξ, g ξ⟫ • conformalField f v ξ
+          + (⟪u ξ, conformalField g v ξ⟫ + ⟪conformalField u v ξ, g ξ⟫) • f ξ) := fun v => by
+      refine (congrArg (fun T => T v) h.fderiv).trans ?_
+      simp only [hvU, hvF, hvG, sub_apply, add_apply, smul_apply,
+        ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.prod_apply, fderivInnerCLM_apply, conformalField]
+    rw [gradInner, sum_inner_apply_orthonormalBasis (stdOrthonormalBasis ℝ (𝔼 d))
+      (EuclideanSpace.basisFun _ ℝ)]
+    simp only [wedgePairing, EuclideanSpace.basisFun_apply, hd,
+      show ∀ v, fderiv ℝ (homExt u) (ξ : 𝔼 d) v = conformalField u v ξ from fun _ => rfl,
+      ← Finset.sum_sub_distrib, inner_sub_right, inner_add_right, real_inner_smul_right]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  simp only [hp]
+  rw [integral_gradInner_link hu hharm hW]
+  refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun ξ => ?_)
+  simp only [inner_sub_right, real_inner_smul_right, Pi.zero_apply]
+  ring
 
 /-- `∫ ⟨u ∧ du, Mξ ∧ d(Lξ)⟩` is symmetric in `L, M`. -/
 theorem integral_currentPairing_comm (hu : IsSmoothLink d k u)

@@ -18,6 +18,9 @@ import HarmonicMap.Calculus.GradInner
 import HarmonicMap.Calculus.Continuity
 import HarmonicMap.Calculus.Laplacian
 import HarmonicMap.Calculus.ConformalField
+import HarmonicMap.Calculus.LinearHomExt
+import HarmonicMap.Calculus.EvalPoly
+import HarmonicMap.Analysis.LadderSplit
 import HarmonicMap.Calculus.RaySplit
 import HarmonicMap.LinearAlgebra.Isometry
 import HarmonicMap.Analysis.RadialHardy
@@ -46,6 +49,7 @@ import HarmonicMap.Link.Hessian
 import HarmonicMap.Link.TensorField
 import HarmonicMap.Link.Array
 import HarmonicMap.Link.ArrayLinear
+import HarmonicMap.Sphere.LadderPolar
 import HarmonicMap.Sphere.CurrentOperator
 import HarmonicMap.Link.ArrayCurrent
 import HarmonicMap.Link.LowFour

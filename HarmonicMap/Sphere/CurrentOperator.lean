@@ -1,9 +1,14 @@
 module
 
 public import HarmonicMap.Defs.CurrentOperator
+public import HarmonicMap.Calculus.EvalPoly
+public import HarmonicMap.Calculus.LinearHomExt
 public import HarmonicMap.Sphere.Ladder
+public import HarmonicMap.Sphere.FirstMoment
+public import HarmonicMap.Sphere.LadderPolar
 public import HarmonicMap.Sphere.Parseval
 public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # The operator `𝒯` by degrees
@@ -43,39 +48,6 @@ theorem harmonicProj_mem (d j : ℕ) (g : sphere (0 : 𝔼 d) 1 → ℝ) :
   · exact Submodule.starProjection_apply_mem _ _
   · exact Submodule.zero_mem _
 
-/-- Rotations are skew-symmetric on `L²(S^d)`. -/
-theorem integral_mul_angularDeriv (i b : Fin (d + 1)) {f g : (𝔼 d) → ℝ}
-    (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
-    ∫ ξ, f ξ * angularDeriv i b g ξ ∂(sphereMeasure (𝔼 d))
-      = -∫ ξ, angularDeriv i b f ξ * g ξ ∂(sphereMeasure (𝔼 d)) := by
-  sorry
-
-/-- `(ξ_i ∂_b - ξ_b ∂_i) P` is a harmonic homogeneous polynomial of the same degree, and it is
-`angularDeriv i b P` on the sphere. -/
-theorem angularDeriv_harmonicPoly {j : ℕ} (i b : Fin (d + 1)) {P : MvPolynomial (Fin (d + 1)) ℝ}
-    (hP : P.IsHomogeneous j)
-    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) :
-    (MvPolynomial.X i * MvPolynomial.pderiv b P - MvPolynomial.X b * MvPolynomial.pderiv i P :
-        MvPolynomial (Fin (d + 1)) ℝ).IsHomogeneous j ∧
-      (∑ l, (MvPolynomial.pderiv l) ((MvPolynomial.pderiv l)
-        (MvPolynomial.X i * MvPolynomial.pderiv b P
-          - MvPolynomial.X b * MvPolynomial.pderiv i P))) = 0 ∧
-      ∀ ξ ∈ sphere (0 : 𝔼 d) 1,
-        angularDeriv i b (fun x => MvPolynomial.eval (fun i => x i) P) ξ
-          = MvPolynomial.eval (fun i => ξ i) (MvPolynomial.X i * MvPolynomial.pderiv b P
-            - MvPolynomial.X b * MvPolynomial.pderiv i P) := by
-  sorry
-
-/-- The lower part of `ξ_b φ` is `∂_b P / (2 l + d + 1)`, for `φ` of degree `l + 1` with
-polynomial `P`. -/
-theorem degreeStep_ae_eq_pderiv {l : ℕ} (b : Fin (d + 1)) {P : MvPolynomial (Fin (d + 1)) ℝ}
-    (hP : P.IsHomogeneous (l + 1))
-    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) {φ : 𝓛 d}
-    (hφ : φ =ᵐ[sphereMeasure (𝔼 d)] fun ξ => MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P) :
-    (fun ξ => (2 * (l : ℝ) + d + 1) * degreeStep d l b φ ξ) =ᵐ[sphereMeasure (𝔼 d)]
-      fun ξ => MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) (MvPolynomial.pderiv b P) := by
-  sorry
-
 /-- The densities `f (ξ_i ∂_b - ξ_b ∂_i) g` are integrable. -/
 theorem integrable_mul_angularDeriv (i b : Fin (d + 1)) {f g : (𝔼 d) → ℝ}
     (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
@@ -91,6 +63,183 @@ theorem integrable_mul_angularDeriv (i b : Fin (d + 1)) {f g : (𝔼 d) → ℝ}
     (Filter.Eventually.of_forall fun ξ => ?_)
   have hξ : ‖(ξ : 𝔼 d)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
   simp [homExt, hξ]
+
+/-- Rotations are skew-symmetric on `L²(S^d)`. -/
+theorem integral_mul_angularDeriv (i b : Fin (d + 1)) {f g : (𝔼 d) → ℝ}
+    (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
+    ∫ ξ, f ξ * angularDeriv i b g ξ ∂(sphereMeasure (𝔼 d))
+      = -∫ ξ, angularDeriv i b f ξ * g ξ ∂(sphereMeasure (𝔼 d)) := by
+  -- `∫ (ξ_i ∂_b - ξ_b ∂_i) (f g) = 0`
+  have hx : ∀ a : Fin (d + 1), ContDiffOn ℝ ∞ (homExt fun x : 𝔼 d => x a) {0}ᶜ := fun a =>
+    contDiffOn_homExt_clm (EuclideanSpace.proj a : (𝔼 d) →L[ℝ] ℝ)
+  have key : ∀ a c : Fin (d + 1), Integrable (fun ξ : sphere (0 : 𝔼 d) 1 =>
+        fderiv ℝ (homExt fun x => x a * (f x * g x)) ξ (EuclideanSpace.single c 1))
+        (sphereMeasure (𝔼 d)) ∧
+      ∫ ξ, fderiv ℝ (homExt fun x => x a * (f x * g x)) ξ (EuclideanSpace.single c 1)
+        ∂(sphereMeasure (𝔼 d))
+      = d * ∫ ξ, (ξ : 𝔼 d) c * ((ξ : 𝔼 d) a * (f ξ * g ξ)) ∂(sphereMeasure (𝔼 d)) := fun a c => by
+    have hs : ContDiffOn ℝ ∞ (homExt fun x => x a * (f x * g x)) {0}ᶜ := (hx a).mul (hf.mul hg)
+    refine ⟨integrable_sphere_of_continuousOn d _
+      ((hs.continuousOn_fderiv_of_isOpen isOpen_compl_singleton
+        (by exact_mod_cast le_top)).clm_apply continuousOn_const), ?_⟩
+    rw [sphere_integral_fderiv_homExt_apply hs]
+    simp only [EuclideanSpace.inner_single_right, conj_trivial, one_mul]
+  have hd : ∀ (ξ : sphere (0 : 𝔼 d) 1),
+      fderiv ℝ (homExt fun x => x i * (f x * g x)) ξ (EuclideanSpace.single b 1)
+        - fderiv ℝ (homExt fun x => x b * (f x * g x)) ξ (EuclideanSpace.single i 1)
+      = f ξ * angularDeriv i b g ξ + angularDeriv i b f ξ * g ξ := fun ξ => by
+    have hξn : ‖(ξ : 𝔼 d)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
+    have hξ0 : (ξ : 𝔼 d) ≠ 0 := by intro h0; simp [h0] at hξn
+    have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds (ξ : 𝔼 d) := isOpen_compl_singleton.mem_nhds hξ0
+    have h2 := ((hf.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+    have h3 := ((hg.contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+    have hvF : homExt f ξ = f ξ := by simp [homExt, hξn]
+    have hvG : homExt g ξ = g ξ := by simp [homExt, hξn]
+    have hvx : ∀ a : Fin (d + 1), homExt (fun x : 𝔼 d => x a) ξ = (ξ : 𝔼 d) a := fun a => by
+      simp [homExt, hξn]
+    have hdx : ∀ (a : Fin (d + 1)) (v : 𝔼 d), fderiv ℝ (homExt fun x : 𝔼 d => x a) ξ v
+        = v a - ⟪(ξ : 𝔼 d), v⟫ * (ξ : 𝔼 d) a := fun a v => by
+      have := conformalField_clm (EuclideanSpace.proj a : (𝔼 d) →L[ℝ] ℝ) v ξ.2
+      exact this
+    have h : ∀ (a : Fin (d + 1)) (v : 𝔼 d), fderiv ℝ (homExt fun x => x a * (f x * g x)) ξ v
+        = (ξ : 𝔼 d) a * (f ξ * fderiv ℝ (homExt g) ξ v + g ξ * fderiv ℝ (homExt f) ξ v)
+          + f ξ * g ξ * (v a - ⟪(ξ : 𝔼 d), v⟫ * (ξ : 𝔼 d) a) := fun a v => by
+      have h1 := (((hx a).contDiffAt hopen).differentiableAt (by simp)).hasFDerivAt
+      refine (congrArg (fun T => T v) (h1.fun_mul (h2.fun_mul h3)).fderiv).trans ?_
+      simp only [hvF, hvG, hvx, add_apply, smul_apply, smul_eq_mul, hdx]
+    rw [h, h]
+    have hs : ∀ a c : Fin (d + 1), (EuclideanSpace.single c (1 : ℝ) : 𝔼 d) a
+        = if a = c then 1 else 0 := fun a c => by simp
+    simp only [angularDeriv, EuclideanSpace.inner_single_right, conj_trivial, one_mul, hs]
+    by_cases hib : i = b
+    · subst hib; ring
+    · simp only [hib, Ne.symm hib, ite_false]; ring
+  have h0 : ∫ ξ, (f ξ * angularDeriv i b g ξ + angularDeriv i b f ξ * g ξ)
+      ∂(sphereMeasure (𝔼 d)) = 0 := by
+    simp only [← hd]
+    rw [integral_sub (key i b).1 (key b i).1, (key i b).2, (key b i).2, ← mul_sub,
+      ← sub_self (∫ ξ, (ξ : 𝔼 d) b * ((ξ : 𝔼 d) i * (f ξ * g ξ)) ∂(sphereMeasure (𝔼 d))),
+      sub_self, ← mul_zero (d : ℝ)]
+    congr 1
+    rw [sub_eq_zero]
+    exact integral_congr_ae (Filter.Eventually.of_forall fun ξ => by simp only []; ring)
+  have hi := integrable_mul_angularDeriv i b hf hg
+  have hi2 : Integrable (fun ξ : sphere (0 : 𝔼 d) 1 => angularDeriv i b f ξ * g ξ)
+      (sphereMeasure (𝔼 d)) :=
+    (integrable_mul_angularDeriv i b hg hf).congr
+      (Filter.Eventually.of_forall fun ξ => mul_comm _ _)
+  rw [integral_add hi hi2] at h0
+  linarith
+
+/-- `(ξ_i ∂_b - ξ_b ∂_i) P` is a harmonic homogeneous polynomial of the same degree, and it is
+`angularDeriv i b P` on the sphere. -/
+theorem angularDeriv_harmonicPoly {j : ℕ} (i b : Fin (d + 1)) {P : MvPolynomial (Fin (d + 1)) ℝ}
+    (hP : P.IsHomogeneous j)
+    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) :
+    (MvPolynomial.X i * MvPolynomial.pderiv b P - MvPolynomial.X b * MvPolynomial.pderiv i P :
+        MvPolynomial (Fin (d + 1)) ℝ).IsHomogeneous j ∧
+      (∑ l, (MvPolynomial.pderiv l) ((MvPolynomial.pderiv l)
+        (MvPolynomial.X i * MvPolynomial.pderiv b P
+          - MvPolynomial.X b * MvPolynomial.pderiv i P))) = 0 ∧
+      ∀ ξ ∈ sphere (0 : 𝔼 d) 1,
+        angularDeriv i b (fun x => MvPolynomial.eval (fun i => x i) P) ξ
+          = MvPolynomial.eval (fun i => ξ i) (MvPolynomial.X i * MvPolynomial.pderiv b P
+            - MvPolynomial.X b * MvPolynomial.pderiv i P) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rcases j with _ | j
+    · have h0 : ∀ c, MvPolynomial.pderiv c P = 0 := fun c => by
+        rw [MvPolynomial.totalDegree_eq_zero_iff_eq_C.mp (Nat.le_zero.mp hP.totalDegree_le),
+          MvPolynomial.pderiv_C]
+      simp only [h0, mul_zero, sub_self]
+      exact MvPolynomial.isHomogeneous_zero _ _ _
+    · have h : ∀ a c : Fin (d + 1), (MvPolynomial.X a * MvPolynomial.pderiv c P :
+          MvPolynomial (Fin (d + 1)) ℝ).IsHomogeneous (j + 1) := fun a c => by
+        have h1 := (MvPolynomial.isHomogeneous_X ℝ a).mul (hP.pderiv (i := c))
+        have h2 : 1 + (j + 1 - 1) = j + 1 := by omega
+        exact h2 ▸ h1
+      exact (h i b).sub (h b i)
+  · simp only [map_sub, Finset.sum_sub_distrib, laplacian_X_mul _ (laplacian_pderiv _ hP')]
+    rw [MvPolynomial.pderiv_comm i b, sub_self]
+  · intro ξ hξ
+    have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
+    have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
+    have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds ξ := isOpen_compl_singleton.mem_nhds hξ0
+    -- the degree-`0` extension is `P` composed with the normalization
+    have hN := (((contDiffOn_homExt_clm (ContinuousLinearMap.id ℝ (𝔼 d))).contDiffAt
+      hopen).differentiableAt (by simp)).hasFDerivAt
+    have hvN : homExt (fun ζ => ContinuousLinearMap.id ℝ (𝔼 d) ζ) ξ = ξ := by simp [homExt, hξn]
+    have hD : ∀ c : Fin (d + 1),
+        fderiv ℝ (homExt fun x : 𝔼 d => MvPolynomial.eval (fun i => x i) P) ξ
+          (EuclideanSpace.single c 1)
+        = MvPolynomial.eval (fun i => ξ i) (MvPolynomial.pderiv c P)
+          - ξ c * ∑ a, MvPolynomial.eval (fun i => ξ i) (MvPolynomial.pderiv a P) * ξ a :=
+      fun c => by
+        have h1 := (hvN.symm ▸ hasFDerivAt_evalPoly P ξ : HasFDerivAt _ _
+          (homExt (fun ζ => ContinuousLinearMap.id ℝ (𝔼 d) ζ) ξ)).comp ξ hN
+        refine (congrArg (fun T => T (EuclideanSpace.single c 1)) h1.fderiv).trans ?_
+        have h2 : fderiv ℝ (homExt fun ζ => ContinuousLinearMap.id ℝ (𝔼 d) ζ) ξ
+            (EuclideanSpace.single c 1) = EuclideanSpace.single c 1 - ξ c • ξ := by
+          have h3 := conformalField_clm (ContinuousLinearMap.id ℝ (𝔼 d))
+            (EuclideanSpace.single c 1) hξ
+          rw [EuclideanSpace.inner_single_right] at h3
+          simpa [conformalField] using h3
+        have hF : ∀ w : 𝔼 d, (∑ a, MvPolynomial.eval (fun i => ξ i) (MvPolynomial.pderiv a P)
+            • (EuclideanSpace.proj a : (𝔼 d) →L[ℝ] ℝ)) w
+            = ∑ a, MvPolynomial.eval (fun i => ξ i) (MvPolynomial.pderiv a P) * w a := fun w => by
+          simp only [sum_apply, smul_apply, smul_eq_mul]
+          rfl
+        have h4 : ∀ a, (EuclideanSpace.single c (1 : ℝ) - ξ c • ξ : 𝔼 d) a
+            = (if a = c then 1 else 0) - ξ c * ξ a := fun a => by
+          simp
+        rw [ContinuousLinearMap.comp_apply, h2, hvN, hF]
+        simp only [h4, mul_sub, mul_ite, mul_one, mul_zero, Finset.sum_sub_distrib,
+          Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.mul_sum]
+        congr 1
+        exact Finset.sum_congr rfl fun a _ => by ring
+    simp only [angularDeriv, hD, map_sub, map_mul, MvPolynomial.eval_X]
+    ring
+
+/-- The lower part of `ξ_b φ` is `∂_b P / (2 l + d + 1)`, for `φ` of degree `l + 1` with
+polynomial `P`. -/
+theorem degreeStep_ae_eq_pderiv {l : ℕ} (b : Fin (d + 1)) {P : MvPolynomial (Fin (d + 1)) ℝ}
+    (hP : P.IsHomogeneous (l + 1))
+    (hP' : (∑ i, (MvPolynomial.pderiv i) ((MvPolynomial.pderiv i) P)) = 0) {φ : 𝓛 d}
+    (hφ : φ =ᵐ[sphereMeasure (𝔼 d)] fun ξ => MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P) :
+    (fun ξ => (2 * (l : ℝ) + d + 1) * degreeStep d l b φ ξ) =ᵐ[sphereMeasure (𝔼 d)]
+      fun ξ => MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) (MvPolynomial.pderiv b P) := by
+  obtain ⟨G, Q, hG, hG', hQ, hQ', hGQ⟩ :=
+    exists_inner_mul_harmonicPoly (EuclideanSpace.single b 1 : 𝔼 d) hP hP'
+  -- the identity `X_b P = G + |X|² Q` of polynomials, and its Laplacian
+  have hpoly : MvPolynomial.X b * P
+      = G + (∑ i, MvPolynomial.X i * MvPolynomial.X i) * Q := by
+    refine MvPolynomial.funext fun x => ?_
+    have h := hGQ (WithLp.toLp 2 x)
+    rw [EuclideanSpace.inner_single_right, EuclideanSpace.real_norm_sq_eq] at h
+    simpa [pow_two] using h
+  have hlap : MvPolynomial.pderiv b P
+      = (2 * (l : MvPolynomial (Fin (d + 1)) ℝ) + (d : MvPolynomial (Fin (d + 1)) ℝ) + 1) * Q := by
+    have h := laplacian_X_mul b hP'
+    rw [hpoly] at h
+    simp only [map_add, Finset.sum_add_distrib, hG', zero_add] at h
+    rw [laplacian_normSq_mul hQ hQ'] at h
+    exact (mul_left_cancel₀ two_ne_zero h).symm
+  -- the projection onto degree `l`
+  obtain ⟨γ, hγm, hγ⟩ := exists_mem_of_harmonicPoly hG hG'
+  obtain ⟨θ, hθm, hθ⟩ := exists_mem_of_harmonicPoly hQ hQ'
+  have hstep : degreeStep d l b φ = θ := by
+    have h1 : sphereMul d (EuclideanSpace.single b 1) φ = θ + γ := by
+      refine Lp.ext ?_
+      filter_upwards [coeFn_sphereMul d (EuclideanSpace.single b 1) φ, hφ, hγ, hθ,
+        Lp.coeFn_add θ γ] with ξ h1 h2 h3 h4 h5
+      rw [h1, h2, h5, Pi.add_apply, h3, h4, hGQ, mem_sphere_zero_iff_norm.mp ξ.2]
+      ring
+    exact (congrArg _ h1).trans (starProjection_add_of_orthogonal
+      ((sphere_harmonicLadder (d := d) (e := EuclideanSpace.single (0 : Fin (d + 1)) 1)
+        (by simp)).orthogonal l (l + 2) (by omega)) hθm hγm)
+  rw [hstep]
+  filter_upwards [hθ] with ξ h1
+  rw [h1, hlap]
+  simp
 
 /-- `⟨φ, Π_j g⟩ = ∫ P g` for `φ` of degree `j` with polynomial `P`. -/
 theorem inner_harmonicProj_eq_integral {j : ℕ} {P : MvPolynomial (Fin (d + 1)) ℝ} {φ : 𝓛 d}
@@ -232,13 +381,43 @@ theorem harmonicProj_zero_angularDeriv (i b : Fin (d + 1)) {g : (𝔼 d) → ℝ
   refine integral_eq_zero_of_ae (Filter.Eventually.of_forall fun ξ => ?_)
   simp [hQR ξ ξ.2, h0]
 
+/-- `Π_j g = Π_j Φ` if `g` represents the class `Φ`. -/
+theorem harmonicProj_of_ae_eq {j : ℕ} {g : sphere (0 : 𝔼 d) 1 → ℝ} {Φ : 𝓛 d}
+    (h : g =ᵐ[sphereMeasure (𝔼 d)] Φ) :
+    harmonicProj d j g = (sphericalHarmonic d j).starProjection Φ := by
+  have hg : MemLp g 2 (sphereMeasure (𝔼 d)) := (Lp.memLp Φ).ae_eq h.symm
+  have h1 : hg.toLp g = Φ := Lp.ext (hg.coeFn_toLp.trans h)
+  unfold harmonicProj
+  rw [dite_eq_left hg, h1]
+
+/-- The inner product of two projections, in the subspace and in the whole space. -/
+theorem inner_orthogonalProjectionOnto_eq {𝓗 : Type*} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
+    (K : Submodule ℝ 𝓗) [K.HasOrthogonalProjection] (x y : 𝓗) :
+    ⟪K.orthogonalProjectionOnto x, K.orthogonalProjectionOnto y⟫
+      = ⟪K.starProjection x, K.starProjection y⟫ := rfl
+
+/-- Parseval for two classes in `L²(S^d)`, by degrees. -/
+theorem hasSum_inner_starProjection (Φ Ψ : 𝓛 d) :
+    HasSum (fun j => ⟪(sphericalHarmonic d j).starProjection Φ,
+      (sphericalHarmonic d j).starProjection Ψ⟫) ⟪Φ, Ψ⟫ := by
+  have h := hasSum_inner_orthogonalProjectionOnto (𝕜 := ℝ) (sphericalHarmonic d)
+    (sphericalHarmonic_orthogonalFamily d) (sphericalHarmonic_iSup_dense d) Φ Ψ
+  simp only [inner_orthogonalProjectionOnto_eq] at h
+  exact h
+
 /-- Parseval for the pairing of a smooth function with a rotation of a smooth function. -/
 theorem hasSum_inner_harmonicProj_angularDeriv (i b : Fin (d + 1)) {f g : (𝔼 d) → ℝ}
     (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ) (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     HasSum (fun j => ⟪harmonicProj d j (fun ξ => f ξ),
         harmonicProj d j (fun ξ => angularDeriv i b g ξ)⟫)
       (∫ ξ, f ξ * angularDeriv i b g ξ ∂(sphereMeasure (𝔼 d))) := by
-  sorry
+  have hf2 := memLp_sphere_of_continuousOn_homExt d f hf.continuousOn
+  have hg2 := memLp_angularDeriv i b hg
+  have h := hasSum_inner_starProjection (hf2.toLp _) (hg2.toLp _)
+  rw [inner_eq_integral_of_aeeq _ _ hf2.coeFn_toLp hg2.coeFn_toLp] at h
+  simp only [← harmonicProj_of_ae_eq hf2.coeFn_toLp.symm,
+    ← harmonicProj_of_ae_eq hg2.coeFn_toLp.symm] at h
+  exact h
 
 /-! ### The vector ladder -/
 
@@ -250,7 +429,18 @@ theorem ladder_polar (l : ℕ) (a b : Fin (d + 1)) {φ ψ : 𝓛 d}
       = 2 * (if a = b then ⟪φ, ψ⟫ else 0)
         + (2 * (l : ℝ) + d - 1) * (⟪degreeStep d l a φ, degreeStep d l b ψ⟫
           + ⟪degreeStep d l b φ, degreeStep d l a ψ⟫) := by
-  sorry
+  have h : (2 * (l : ℝ) + d + 3) * (⟪degreeStep d (l + 2) a φ, degreeStep d (l + 2) b ψ⟫
+        + ⟪degreeStep d (l + 2) b φ, degreeStep d (l + 2) a ψ⟫)
+      = 2 * (⟪(EuclideanSpace.single a 1 : 𝔼 d), EuclideanSpace.single b 1⟫ * ⟪φ, ψ⟫)
+        + (2 * (l : ℝ) + d - 1) * (⟪degreeStep d l a φ, degreeStep d l b ψ⟫
+          + ⟪degreeStep d l b φ, degreeStep d l a ψ⟫) :=
+    ladder_split_polar (d := d) (H := sphericalHarmonic d) (m := sphereMul d)
+      sphereMul_add sphereMul_smul (fun a ha => sphere_harmonicLadder ha) l
+      (EuclideanSpace.single a 1) (EuclideanSpace.single b 1) hφ hψ
+  have e : ⟪(EuclideanSpace.single a 1 : 𝔼 d), EuclideanSpace.single b 1⟫ * ⟪φ, ψ⟫
+      = if a = b then ⟪φ, ψ⟫ else 0 :=
+    (congrArg (fun t => t * ⟪φ, ψ⟫) (inner_single_single a b)).trans (by split_ifs <;> simp)
+  linear_combination h + 2 * e
 
 /-- Coordinates commute, and `ξ_a φ` has only the degrees `l` and `l + 2`:
 `⟨Π_{l+2} ξ_a φ, Π_{l+2} ξ_b ψ⟩ + ⟨Π_l ξ_a φ, Π_l ξ_b ψ⟩` is symmetric in `a, b`. -/
@@ -260,12 +450,23 @@ theorem inner_degreeStep_add_comm (l : ℕ) (a b : Fin (d + 1)) {φ ψ : 𝓛 d}
         + ⟪degreeStep d l a φ, degreeStep d l b ψ⟫
       = ⟪degreeStep d (l + 2) b φ, degreeStep d (l + 2) a ψ⟫
         + ⟪degreeStep d l b φ, degreeStep d l a ψ⟫ := by
-  sorry
+  have h : ⟪sphereMul d (EuclideanSpace.single a 1) φ, sphereMul d (EuclideanSpace.single b 1) ψ⟫
+      = ⟪sphereMul d (EuclideanSpace.single b 1) φ, sphereMul d (EuclideanSpace.single a 1) ψ⟫ :=
+    (sphereMul_symm d _ φ _).trans ((congrArg (fun z => ⟪φ, z⟫) (sphereMul_comm _ _ ψ)).trans
+      (sphereMul_symm d _ φ _).symm)
+  exact (inner_sphereMul_split l a b hφ hψ).symm.trans
+    (h.trans (inner_sphereMul_split l b a hφ hψ))
 
 /-- `∑_b |ξ_b φ|² = |φ|²`, split into degrees. -/
 theorem sum_normSq_degreeStep_add (l : ℕ) {φ : 𝓛 d} (hφ : φ ∈ sphericalHarmonic d (l + 1)) :
     ∑ b, ‖degreeStep d (l + 2) b φ‖ ^ 2 + ∑ b, ‖degreeStep d l b φ‖ ^ 2 = ‖φ‖ ^ 2 := by
-  sorry
+  have h : ∀ b, ‖degreeStep d (l + 2) b φ‖ ^ 2 + ‖degreeStep d l b φ‖ ^ 2
+      = ⟪φ, sphereMul d (EuclideanSpace.single b 1) (sphereMul d (EuclideanSpace.single b 1) φ)⟫ :=
+    fun b => by
+      rw [← sphereMul_symm, inner_sphereMul_split l b b hφ hφ, real_inner_self_eq_norm_sq,
+        real_inner_self_eq_norm_sq]
+  rw [← Finset.sum_add_distrib, Finset.sum_congr rfl fun b _ => h b, ← inner_sum,
+    sum_sphereMul_sphereMul, real_inner_self_eq_norm_sq]
 
 /-- `∑_b ‖Π_l(ξ_b φ)‖² = (l + 1) / (2 l + d + 1) ‖φ‖²` and
 `∑_b ‖Π_{l+2}(ξ_b φ)‖² = (l + d) / (2 l + d + 1) ‖φ‖²` for `φ` of degree `l + 1`. -/
@@ -385,7 +586,26 @@ theorem harmonicComponentSq_eq_normSq (d j : ℕ) (g : (𝔼 d) → ℝ) :
 theorem harmonicProj_inner_degreePart (j m : ℕ) (U : (𝔼 d) → 𝔼 d) :
     harmonicProj d m (fun ξ => ⟪(ξ : 𝔼 d), degreePart d j U ξ⟫)
       = ∑ i, degreeStep d m i (harmonicProj d j fun ξ => U ξ i) := by
-  sorry
+  have h : (fun ξ : sphere (0 : 𝔼 d) 1 => (⟪(ξ : 𝔼 d), degreePart d j U ξ⟫ : ℝ))
+      =ᵐ[sphereMeasure (𝔼 d)] (∑ i, sphereMul d (EuclideanSpace.single i 1)
+        (harmonicProj d j fun ξ => U ξ i) : 𝓛 d) := by
+    have h1 := Lp.coeFn_finsetSum Finset.univ fun i => sphereMul d (EuclideanSpace.single i 1)
+        (harmonicProj d j fun ξ => U ξ i)
+    have h2 : ∀ᵐ ξ ∂(sphereMeasure (𝔼 d)), ∀ i, sphereMul d (EuclideanSpace.single i 1)
+        (harmonicProj d j fun ξ => U ξ i) ξ
+          = (ξ : 𝔼 d) i * harmonicProj d j (fun ξ => U ξ i) ξ :=
+      ae_all_iff.mpr fun i => by
+        filter_upwards [coeFn_sphereMul d (EuclideanSpace.single i 1)
+          (harmonicProj d j fun ξ => U ξ i)] with ξ h3
+        rw [h3, EuclideanSpace.inner_single_right]; simp
+    filter_upwards [h1, h2] with ξ h3 h4
+    rw [h3, Finset.sum_apply, PiLp.inner_apply]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [h4 i]
+    simp only [degreePart, RCLike.inner_apply, conj_trivial]
+    exact mul_comm _ _
+  rw [harmonicProj_of_ae_eq h, map_sum]
+  rfl
 
 /-- The degree-`(l + 1)` contribution as a form in the multiplication operators. -/
 theorem degreeCurrent_succ (l : ℕ) (U : (𝔼 d) → 𝔼 d) :
@@ -404,7 +624,86 @@ theorem degreeCurrent_succ (l : ℕ) (U : (𝔼 d) → 𝔼 d) :
 
 /-- Constants do not contribute. -/
 theorem degreeCurrent_zero (U : (𝔼 d) → 𝔼 d) : degreeCurrent d 0 U = 0 := by
-  sorry
+  -- `Π_0 U` is a constant vector `c`
+  have hc : ∀ i : Fin (d + 1), ∃ c : ℝ, harmonicProj d 0 (fun ξ => U ξ i)
+      =ᵐ[sphereMeasure (𝔼 d)] fun _ => c := fun i => by
+    obtain ⟨P, hP, -, hPF⟩ := exists_harmonicPoly_of_mem (harmonicProj_mem d 0 fun ξ => U ξ i)
+    obtain ⟨c, hc⟩ := evalPoly_homogeneous_zero_const d P hP
+    exact ⟨c, hPF.trans (Filter.Eventually.of_forall fun ξ => hc ξ)⟩
+  choose c hc using hc
+  have h1 : ∑ i, harmonicComponentSq d 0 (fun ξ => U ξ i) = ∑ i, c i ^ 2 := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [harmonicComponentSq_eq_normSq, ← real_inner_self_eq_norm_sq,
+      inner_eq_integral_of_aeeq _ _ (hc i) (hc i)]
+    simp [pow_two]
+  -- `ξ · c` has degree `1` and norm `|c|² / (d + 1)`
+  set w : 𝔼 d := WithLp.toLp 2 c with hw
+  have h2 : (fun ξ : sphere (0 : 𝔼 d) 1 => (⟪(ξ : 𝔼 d), degreePart d 0 U ξ⟫ : ℝ))
+      =ᵐ[sphereMeasure (𝔼 d)] fun ξ => ⟪(ξ : 𝔼 d), w⟫ := by
+    filter_upwards [ae_all_iff.mpr hc] with ξ h3
+    simp only [degreePart, PiLp.inner_apply, h3, hw]
+  have hmem : ∃ φ ∈ sphericalHarmonic d 1, φ =ᵐ[sphereMeasure (𝔼 d)]
+      fun ξ => (⟪(ξ : 𝔼 d), w⟫ : ℝ) := by
+    have hm : MemLp (fun ξ : sphere (0 : 𝔼 d) 1 => (⟪(ξ : 𝔼 d), w⟫ : ℝ)) 2
+        (sphereMeasure (𝔼 d)) := (memLp_top_inner_sphere d w).mono_exponent le_top
+    refine ⟨hm.toLp _, ?_, hm.coeFn_toLp⟩
+    rw [sphericalHarmonic_one_eq]
+    exact Submodule.subset_span ⟨w, hm.coeFn_toLp⟩
+  obtain ⟨φ, hφm, hφ⟩ := hmem
+  have h3 : harmonicProj d 1 (fun ξ => ⟪(ξ : 𝔼 d), degreePart d 0 U ξ⟫) = φ := by
+    rw [harmonicProj_of_ae_eq (h2.trans hφ.symm)]
+    exact Submodule.starProjection_eq_self_iff.mpr hφm
+  have h4 : ‖φ‖ ^ 2 = (∑ i, c i ^ 2) / (d + 1) := by
+    rw [← real_inner_self_eq_norm_sq, inner_eq_integral_of_aeeq _ _ hφ hφ, sphere_inner_moment,
+      real_inner_self_eq_norm_sq, EuclideanSpace.real_norm_sq_eq]
+  have hd : (d : ℝ) + 1 ≠ 0 := by positivity
+  rw [degreeCurrent, h1, zero_add, h3, h4]
+  simp only [ite_true, Nat.cast_zero, mul_zero, zero_add, add_zero]
+  field_simp
+  ring
+
+/-- The first harmonic of `U_i` is `⟨ξ, a⟩` with `a_b = (B e_b)_i`, `B = firstHarmonic U`. -/
+theorem coeff_harmonicProj_one {U : (𝔼 d) → 𝔼 d} (hU : ContDiffOn ℝ ∞ (homExt U) {0}ᶜ)
+    (i b : Fin (d + 1)) {a : 𝔼 d} (ha : harmonicProj d 1 (fun ξ => U ξ i)
+      =ᵐ[sphereMeasure (𝔼 d)] fun ξ => ⟪(ξ : 𝔼 d), a⟫) :
+    a b = firstHarmonic U (EuclideanSpace.single b 1) i := by
+  have hd : (d : ℝ) + 1 ≠ 0 := by positivity
+  obtain ⟨β, hβm, hβ⟩ := exists_mem_of_harmonicPoly (d := d) (j := 1)
+    (P := MvPolynomial.X b) (MvPolynomial.isHomogeneous_X ℝ b) (by
+      refine Finset.sum_eq_zero fun c _ => ?_
+      by_cases hcb : c = b
+      · subst hcb; simp
+      · simp [MvPolynomial.pderiv_X_of_ne (Ne.symm hcb)])
+  have hU2 : MemLp (fun ξ : sphere (0 : 𝔼 d) 1 => U ξ i) 2 (sphereMeasure (𝔼 d)) :=
+    memLp_sphere_of_continuousOn_homExt d (fun ξ => U ξ i)
+      (contDiffOn_homExt_CLM_comp (EuclideanSpace.proj i : (𝔼 d) →L[ℝ] ℝ) hU).continuousOn
+  have e1 := inner_harmonicProj_eq_integral hβm hβ hU2
+  have e2 := inner_eq_integral_of_aeeq β _ hβ ha
+  have e3 := sphere_inner_moment d (EuclideanSpace.single b 1) a
+  have e4 := sphere_integral_inner_mul_inner hU (EuclideanSpace.single b 1)
+    (EuclideanSpace.single i 1)
+  simp only [MvPolynomial.eval_X] at e1 e2
+  simp only [EuclideanSpace.inner_single_right, EuclideanSpace.inner_single_left,
+    conj_trivial, one_mul, map_one] at e3 e4
+  have e5 := (e3.symm.trans (e2.symm.trans e1)).trans e4
+  field_simp at e5
+  exact e5
+
+/-- The lower part of `ξ_b Π_1 U_i` is the constant `(B e_b)_i / (d + 1)`. -/
+theorem degreeStep_zero_ae_eq {U : (𝔼 d) → 𝔼 d} (hU : ContDiffOn ℝ ∞ (homExt U) {0}ᶜ)
+    (i b : Fin (d + 1)) :
+    degreeStep d 0 b (harmonicProj d 1 fun ξ => U ξ i)
+      =ᵐ[sphereMeasure (𝔼 d)] fun _ => firstHarmonic U (EuclideanSpace.single b 1) i / (d + 1) := by
+  have hd : (d : ℝ) + 1 ≠ 0 := by positivity
+  obtain ⟨P, hP, hP', hPF⟩ := exists_harmonicPoly_of_mem (harmonicProj_mem d 1 fun ξ => U ξ i)
+  obtain ⟨a, ha⟩ := evalPoly_homogeneous_one_linear d P hP
+  have h7 := coeff_harmonicProj_one hU i b
+    (hPF.trans (Filter.Eventually.of_forall fun ξ => ha ξ))
+  filter_upwards [degreeStep_ae_eq_pderiv (l := 0) b hP hP' hPF] with ξ h8
+  rw [eval_pderiv_of_linear ha b ξ, h7] at h8
+  rw [eq_div_iff hd, ← h8]
+  push_cast
+  ring
 
 /-- The first harmonic contributes `((tr B)² - tr B²) / (d + 1)`, `B = firstHarmonic U`. -/
 theorem degreeCurrent_one {U : (𝔼 d) → 𝔼 d} (hU : ContDiffOn ℝ ∞ (homExt U) {0}ᶜ) :
@@ -412,7 +711,24 @@ theorem degreeCurrent_one {U : (𝔼 d) → 𝔼 d} (hU : ContDiffOn ℝ ∞ (ho
       = ((∑ i, firstHarmonic U (EuclideanSpace.single i 1) i) ^ 2
           - ∑ i, ∑ b, firstHarmonic U (EuclideanSpace.single i 1) b
             * firstHarmonic U (EuclideanSpace.single b 1) i) / (d + 1) := by
-  sorry
+  have hd : (d : ℝ) + 1 ≠ 0 := by positivity
+  have hin : ∀ i b i' b' : Fin (d + 1),
+      ⟪degreeStep d 0 b (harmonicProj d 1 fun ξ => U ξ i),
+        degreeStep d 0 b' (harmonicProj d 1 fun ξ => U ξ i')⟫
+      = firstHarmonic U (EuclideanSpace.single b 1) i / (d + 1)
+        * (firstHarmonic U (EuclideanSpace.single b' 1) i' / (d + 1)) := fun i b i' b' =>
+    (inner_eq_integral_of_aeeq _ _ (degreeStep_zero_ae_eq hU i b)
+      (degreeStep_zero_ae_eq hU i' b')).trans (by simp)
+  have h := degreeCurrent_succ 0 U
+  simp only [zero_add, hin] at h
+  rw [h, pow_two, Finset.sum_mul_sum, sub_div, Finset.sum_div, Finset.sum_div,
+    ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.sum_div, Finset.sum_div, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun b _ => ?_
+  push_cast
+  field_simp
+  ring
 
 /-- The eigenvalue bounds of (E.A4): `-j ≤ 𝒯 ≤ j + d - 1` on degree `j ≥ 1`. -/
 theorem degreeCurrent_bounds {j : ℕ} (hj : 1 ≤ j) (U : (𝔼 d) → 𝔼 d) :
