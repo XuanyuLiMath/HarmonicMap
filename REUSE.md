@@ -301,3 +301,19 @@ Method: grep of Mathlib at the pin and of this repository; Loogle; the GitHub AP
 | Certificates for one-variable polynomials | no tactic beyond `nlinarith`; `polyrith` needs the network | `nlinarith` with hints |
 
 Nothing was copied or ported.
+
+## 7. Survey for the array formulas, main.tex II.A.1 (2026-12-23)
+
+Method: grep of Mathlib at the pin and of this repository; Loogle; the GitHub API; the files of TauCeti (commit `0cbc0c7`) read directly. General web search
+engines gave no results from here.
+
+| Need | Result | Action |
+|---|---|---|
+| Rotations `ξ_i ∂_b − ξ_b ∂_i` acting on functions or polynomials, the operator `𝒯` of (E.A4), vector spherical harmonics | no Lean code found. Mathlib has `so(n)` only as skew matrices; TauCeti has the action of the group O(n) on harmonic polynomials (§2.7), not of its Lie algebra | built: `Defs/CurrentOperator.lean`, `Sphere/CurrentOperator.lean` |
+| Second variation or Jacobi operator of harmonic maps | no Lean code found | the project's own `Link/JacobiBilin.lean`, `Link/Conformal.lean` |
+| Traces over an orthonormal basis | Mathlib `OrthonormalBasis.sum_inner_mul_inner`, `sum_sq_inner_right`; project `LinearAlgebra/OrthonormalTrace.lean` | use; one lemma added (`sum_inner_rotation_deriv`) |
+| Multiplication by coordinates on harmonics, Parseval for projections | project `Sphere/Ladder.lean`, `Sphere/SphereMul.lean`, `Analysis/L2Parseval.lean` | use |
+| Polynomials: Euler's formula, harmonic part of `ξ_b P` | Mathlib `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`; project `exists_inner_mul_harmonicPoly` | use |
+
+Nothing was copied or ported. Possible cleanup, not done: `Sphere/HarmonicPoly.lean` and `Sphere/Parseval.lean` contain the same ten private lemmas on the Laplacian of
+polynomials, and `integral_deriv_sq_comp_div` is private in two files.
