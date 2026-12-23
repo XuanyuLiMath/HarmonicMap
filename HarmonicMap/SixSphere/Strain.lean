@@ -110,13 +110,33 @@ theorem gradInner_comp_comp {E' : Type*} [NormedAddCommGroup E'] [InnerProductSp
     (hφ : DifferentiableAt ℝ φ (G x)) (hχ : DifferentiableAt ℝ χ (G x)) :
     gradInner (fun y => φ (G y)) (fun y => χ (G y)) x
       = deriv φ (G x) * deriv χ (G x) * gradNormSq G x := by
-  sorry
+  have h1 : fderiv ℝ (fun y => φ (G y)) x = deriv φ (G x) • fderiv ℝ G x :=
+    (hφ.hasDerivAt.comp_hasFDerivAt x hG.hasFDerivAt).fderiv
+  have h2 : fderiv ℝ (fun y => χ (G y)) x = deriv χ (G x) • fderiv ℝ G x :=
+    (hχ.hasDerivAt.comp_hasFDerivAt x hG.hasFDerivAt).fderiv
+  simp only [gradInner, gradNormSq, h1, h2, smul_apply, smul_eq_mul, Finset.mul_sum,
+    Real.norm_eq_abs, sq_abs, RCLike.inner_apply, conj_trivial]
+  exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- `tr Q² / |∇u|²` is integrable: it is measurable and at most `|∇u|²`. -/
 theorem integrable_gramNormSq_div {u : (𝔼 d) → 𝔼 k} (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) :
     Integrable (fun ξ : sphere (0 : 𝔼 d) 1 => gramNormSq u ξ / gradNormSq (homExt u) ξ)
       (sphereMeasure (𝔼 d)) := by
-  sorry
+  have hc : ∀ {φ : (𝔼 d) → ℝ}, ContinuousOn φ {0}ᶜ →
+      Continuous fun ξ : sphere (0 : 𝔼 d) 1 => φ ξ := fun hφ =>
+    hφ.comp_continuous continuous_subtype_val fun ξ => by
+      simpa using ne_zero_of_mem_unit_sphere ξ
+  have h1 := hc (continuousOn_gramNormSq hu)
+  have h2 := hc (continuousOn_gradNormSq hu)
+  refine (integrable_sphere_of_continuousOn d _ (continuousOn_gradNormSq hu)).mono'
+    (h1.measurable.div h2.measurable).aestronglyMeasurable
+    (Filter.Eventually.of_forall fun ξ => ?_)
+  have he := gradNormSq_nonneg (homExt u) (ξ : 𝔼 d)
+  rw [Real.norm_of_nonneg (div_nonneg (gramNormSq_nonneg u ξ) he)]
+  rcases he.eq_or_lt with h | h
+  · rw [← h, div_zero]
+  · rw [div_le_iff₀ h, ← sq]
+    exact gramNormSq_le u ξ
 
 /-- The regularized weights `a √(e + ε)` and `1 / √(e + ε)`: they are smooth, and their gradients on
 the sphere are multiples of `∇e`. -/
