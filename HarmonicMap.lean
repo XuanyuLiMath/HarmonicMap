@@ -119,6 +119,10 @@ import HarmonicMap.SixSphere.InitialSlots
 import HarmonicMap.SixSphere.InitialComparison
 import HarmonicMap.SixSphere.InitialScalar
 import HarmonicMap.SixSphere.InitialFinal
+import HarmonicMap.Defs.QuadraticOp
+import HarmonicMap.LinearAlgebra.SymmTraceFree
+import HarmonicMap.Analysis.QuadraticLadder
+import HarmonicMap.Sphere.QuadraticEnergy
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
