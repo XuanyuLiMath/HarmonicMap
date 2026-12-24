@@ -1,6 +1,6 @@
 module
 
-public import HarmonicMap.Defs.SixSphereMoments
+public import HarmonicMap.SixSphere.LengthVariance
 
 /-!
 # II.C: the length of the first harmonic
@@ -26,15 +26,6 @@ theorem inverseMomentConstant_table {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) 
       IsInverseMomentConstant s x 0.078) ∧
     ((∀ i, 0.307 ≤ x i ∧ x i ≤ 1.693) → spread x ≤ 0.08 → 0.9769 ≤ s →
       IsInverseMomentConstant s x 0.074) := by
-  sorry
-
-/-- **II.C.2, (E.V)** (`main.tex` lines 3573–3585): the variance of `(φ - r)²`. -/
-theorem lengthVariance_le {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hX : ∀ i, x i ≤ 2.6) (hd : spread x ≤ 1.35) :
-    (∀ r, 0.85 ≤ r → r ≤ 1 → lengthVariance x r ≤ 0.018 * spread x) ∧
-    (∀ r, 0.85 ≤ r → r ≤ 1 → spread x ≤ 0.20 → lengthVariance x r ≤ 0.017 * spread x) ∧
-    (∀ r, 0.90 ≤ r → r ≤ 1 → spread x ≤ 0.1176 → lengthVariance x r ≤ 0.0136 * spread x) ∧
-    (spread x ≤ 0.1176 → lengthVariance x 1 ≤ 0.0126 * spread x) := by
   sorry
 
 end HarmonicMap
