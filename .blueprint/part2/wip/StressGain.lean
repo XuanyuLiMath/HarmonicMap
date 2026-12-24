@@ -3,7 +3,7 @@ module
 public import P2.StressDiagonal
 public import P2.StressScalar
 public import P2.StressFrame
-public import P2.EvenSums
+public import P2.LinkScalars
 public import P2.Comparison
 public import HarmonicMap.SixSphere.ThirdHarmonic
 
@@ -66,37 +66,6 @@ theorem stress_gain_scalar {δ η z w e q m s t d dS Tp Q x6 wz : ℝ} (hη : η
   have h3 : 0 ≤ η * (w * m) := mul_nonneg hη0 (mul_nonneg hw hm)
   have h4 : δ = 12.5 * η := by rw [hη]; ring
   rw [h4]
-  linarith
-
-/-- The mass of degree two is at most `1 - s - B`. -/
-theorem degreeMass_two_le (hu : IsSmoothLink 6 k u) :
-    degreeMass u 2 ≤ 1 - firstHarmonicMass u - ‖sphereAverage u‖ ^ 2 := by
-  obtain ⟨h1, -, h3, h4, h5⟩ := degreeMass_sums hu
-  have h6 := sum_le_hasSum (Finset.range 3) (fun j _ => h5 j) h1
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, h3, h4] at h6
-  linarith
-
-/-- The gap `8 (1 - B - s) ≤ t + 6 B`. -/
-theorem energy_gap (hu : IsSmoothLink 6 k u) :
-    8 * (1 - (sixHarmonics u x).B - (sixHarmonics u x).s)
-      ≤ (sixHarmonics u x).t + 6 * (sixHarmonics u x).B := by
-  have h := (energy_splitting hu).2.1
-  change 8 * (1 - ‖sphereAverage u‖ ^ 2 - firstHarmonicMass u)
-    ≤ (linkEnergy u - 6) + 6 * ‖sphereAverage u‖ ^ 2
-  linarith
-
-/-- `w / z ≤ 1/18 + (5/9) q_2 + (4/3) e_*` (`main.tex` lines 1376–1382). -/
-theorem quotient_le (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMass u)
-    (ht : 6 < linkEnergy u) :
-    (sixHarmonics u x).w / (sixHarmonics u x).z
-      ≤ 1 / 18 + 5 / 9 * (sixHarmonics u x).q 2 + 4 / 3 * (sixHarmonics u x).eStar := by
-  obtain ⟨h1, -, -, h4, h5⟩ := even_degree_identity (x := x) hu hs ht
-  have h6 : 0 ≤ ∑' i : ℕ, (sphericalEigenvalue 6 (2 * i + 4) - 24)
-      * (sixHarmonics u x).q (2 * i + 4) := tsum_nonneg fun i => by
-    refine mul_nonneg ?_ (h4 _)
-    rw [sphericalEigenvalue]
-    push_cast
-    nlinarith [(Nat.cast_nonneg i : (0 : ℝ) ≤ i)]
   linarith
 
 /-- The gain of the diagonal correction in the core inequality (`main.tex` lines 2062–2075). -/

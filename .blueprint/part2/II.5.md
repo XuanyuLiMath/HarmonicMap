@@ -325,3 +325,7 @@ E2 with `Q i = D.q (2i+2)`, `N i = D.N (2i+2)`, `A i = K.A (2i+2)`, `T i = K.tai
 4. `if`-functions `g, h` in E9: prove `Summable (g i * Q i)`, `Summable (h i * Q i)` with `(summable_nat_add_iff 4).1`; after the shift the `if`s are gone and the term is `.047*λ*Q` with `λ_{2i} ≤ λ_{2i+2}` (R5). Do not try to bound `g 0 = r₂*L₂(θ)` (there is no upper bound for `θ`).
 5. The margin of row 1 is `.013`; any change of `β, σ, κ` or of the constants `.71, .65, .11` needs `rows.py` again.
 6. Numeral casts `((6:ℕ):ℝ)`, `hShift 6 = 6.25` (`norm_num [hShift]`), as in `EightColumns.lean`.
+
+## 8. Status (added by the orchestrator)
+Everything of this chapter is DONE: `StressFrame, OddGap, StressColumn, StressScalar, StressRows, StressMean, StressDiagonal, AxisEnergy, StressGain, CoreEven, StressEven, StressCore`
+(the target `spreadBounds_of_reducedBounds` is at the end of `lib/P2/StressCore.lean`). A prover for this chapter only checks that these files compile without `sorry` and returns.

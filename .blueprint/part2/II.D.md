@@ -373,3 +373,7 @@ theorem oddReserve_gain (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x) (
 5. J3: the summation over `Fin 7 × Fin 7` must stay symbolic (`Finset.sum_comm`, never `Fin.sum_univ_seven` on integrals). In J6 keep `r₁…r₄, f` as variables; `nlinarith` only for the three polynomial facts of step 2.
 6. `norm_num` on `rowI` fields: unfold with `simp only [rowI, rowII]` first. S2 is the only place where `TestCoeffs.*` and `Core.*` are unfolded.
 7. For FILL.md (departures from the paper): explicit `f` in (E.JW); parameter `l = A_*` instead of the inversion; no (E.ZD); `(√B+√(4n₂/3))²` linearized; `C_Z(q₂+U)` instead of (E.D5).
+
+## 9. Status (added by the orchestrator)
+Group A is DONE in `lib/P2/LastAdmissible.lean`; group M and the target are DONE in `lib/P2/LastTests.lean`.
+Only group J is open: `oddReserve_gain` (J9), with the exact statement of `lib/P2/Stub_LastInputs.lean`. Do not write group A or M again.
