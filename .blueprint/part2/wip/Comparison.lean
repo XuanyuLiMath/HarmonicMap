@@ -1,6 +1,10 @@
 module
 
-public import P2.Stub_ComparisonCore
+public import P2.ComparisonCore
+public import P2.DefsPlainCore
+public import HarmonicMap.SixSphere.ThirdHarmonic
+public import HarmonicMap.SixSphere.DegreeCoupling
+public import HarmonicMap.SixSphere.LengthMoments
 
 /-!
 # II.3: the comparison (E.12) for a plain test
@@ -305,7 +309,7 @@ theorem comparison_sum_nonpos {k : ℕ} (hk : 7 ≤ k)
   have hstress := third_harmonic_inequality hu' hu.harmonic hF hs ht6
   obtain ⟨-, hM, -⟩ := degree_coupling hu' hF hs ht6
   obtain ⟨-, -, -, -, -, -, -, hcost, -⟩ := exterior_product_estimates hu' hu.harmonic hF hs ht6
-  obtain ⟨hsq, htail⟩ := summable_core_terms hu' hF hs ht6
+  obtain ⟨hsq, htail⟩ := summable_core_terms hu' hu.harmonic hF hs ht6
   obtain ⟨cost, hcost'⟩ : ∃ cost, cost = fun j => contractionCost u j / (linkEnergy u - 6) :=
     ⟨_, rfl⟩
   -- the terms that are dropped
