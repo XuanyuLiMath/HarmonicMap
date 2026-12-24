@@ -137,6 +137,8 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.B.1 — `DegreeCoupling.degree_coupling` (lines 2883–2996)
 
+**Proved** (commit `bc70a52`, statement unchanged): `Defs/QuadraticOp`, `LinearAlgebra/SymmTraceFree`, `Analysis/QuadraticLadder`, `Sphere/QuadraticEnergy`, `SixSphere/DegreeCoupling`; 1,500 lines.
+
 - **Proves** (E.PL), (E.Q) as `M_j ≤ 2j q_j / (2j + 7)`, (E.27), `θ ≥ 0`, and `θ ≥ 1 - 5 √(d/6)`. Uses no equation, only smoothness.
 - **Existing:** `sphereMul_mem_of_succ`, `sphere_ladder_identity`, `sphere_harmonicLadder` (all `d`),
   `sphere_energy_inner_mul`, `sphere_inner_moment` (second moments), `sphere_l2_parseval`, `sphere_dirichlet_parseval`.
@@ -192,6 +194,9 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 - **Size:** 1,000–1,300.
 
 ### II.C — `LengthMoments.inverseMomentConstant_table`, `lengthVariance_le` (lines 3447–3726)
+
+**II.C.2 proved** (commit `7610c12`, statement of `lengthVariance_le` unchanged, now in `SixSphere/LengthVariance.lean`): `Defs/LengthCertificate`, `Sphere/{Isometry, PowerForm, PowerFormMoments,
+PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCertificates, SpreadBounds, LengthVariance*}`; 1,850 lines. II.C.1 is in progress.
 
 - **Proves** the six admissible constants `C` and the four variance bounds (E.V). Statements about seven real numbers; no link.
 - **Existing:** `MeasureTheory` sphere integrals; Mathlib `Real.Gamma_mul_Gamma_add_half`, `Real.convexOn_log_Gamma`,
