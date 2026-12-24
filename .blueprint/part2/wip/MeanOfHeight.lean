@@ -1,6 +1,6 @@
 module
 
-public import P2.Stub_QPartForD
+public import P2.QuadraticPart
 public import P2.Isometry
 public import HarmonicMap.Link.ColumnForms
 public import HarmonicMap.Link.ArrayLinear
