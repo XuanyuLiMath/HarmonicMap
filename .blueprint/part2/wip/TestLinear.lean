@@ -1,6 +1,7 @@
 module
 
-public import P2.Stub_ClmPair
+public import P2.TestPairing
+public import P2.TestCross
 public import P2.NormalizedFrame
 public import HarmonicMap.Link.Stress
 
