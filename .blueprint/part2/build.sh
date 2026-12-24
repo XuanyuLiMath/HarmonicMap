@@ -7,7 +7,7 @@ while [ -z "$slot" ]; do mkdir -p $S/slots
   for i in 1 2 3; do mkdir $S/slots/$i 2>/dev/null && { slot=$S/slots/$i; break; }; done
   [ -z "$slot" ] && sleep 1
 done
-( while [ -d $slot ]; do touch $slot 2>/dev/null; sleep 30; done ) &
+( while [ -d $slot ]; do echo $(($(date +%s)+90)) > $slot.exp; sleep 30; done ) &
 K=$!
 cd /d/27621/lean/HarmonicMap
 LEAN_NUM_THREADS=2 lake build ${1:-HarmonicMap} > $S/build.log 2>&1

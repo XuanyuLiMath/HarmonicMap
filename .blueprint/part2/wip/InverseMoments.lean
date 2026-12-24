@@ -1,6 +1,7 @@
 module
 
 public import P2.LengthComparison
+public import P2.LengthBeta
 
 /-!
 # II.C.1: the inverse–moment constant table

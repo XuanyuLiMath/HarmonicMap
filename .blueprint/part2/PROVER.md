@@ -22,3 +22,8 @@
 8. Edit files with the Edit/Write tools, sed, or the Python of CONTEXT.md; NOT with `python` (a stub that silently does nothing). After an edit check that the file changed.
 9. No partial return: finish. At the end compile every file of yours once more in order, check that there is no `sorry` (grep) and print the axioms of the main theorems (a Work_ file with `import P2.<Name>` and `#print axioms`);
    only propext, Classical.choice, Quot.sound are allowed.
+10. "PROVEN" means: every file you deliver is free of `sorry` (run `grep -n sorry` on each), imports no Stub_ file, and `#print axioms` of the main theorems shows only propext, Classical.choice, Quot.sound.
+    Placeholders, "posited leaves", "recursion points" or "bricks present, not written" are NOT finished work: go on and prove them. If you really cannot finish, return BLOCKED and list exactly the lemmas that are missing.
+11. Several provers were interrupted on 2026-12-23. Their files are in lib/P2 (finished ones have a .olean newer than the source; Work_* files contain partial proofs). Always look there first (ls -la, grep '^theorem') and continue from
+    what exists; do not rewrite finished lemmas. You may read all Work_ files, and you own those that belong to your task.
+12. One Lean run needs about 3.5 GB; never start more than one at a time yourself.

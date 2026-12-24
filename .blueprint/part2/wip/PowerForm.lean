@@ -112,4 +112,104 @@ theorem integral_le_of_zeroMean {Ω : Type*} [MeasurableSpace Ω] {ν : Measure 
       add_zero]
   linarith
 
+
+/-- Mean-zero identity for one coordinate from integration by parts (`main.tex` lines 3600–3620).
+For a smooth `F` near the sphere values of `s = powerForm a 1`, the coordinate contribution
+`(1 - 7 ξ_i²) F(s) + 2 ξ_i² (a_i - s) F'(s)` has mean zero on `S⁶`. -/
+theorem zeroMean_coord_ibp (a : Fin 7 → ℝ) (i : Fin 7) {F F' : ℝ → ℝ}
+    (hF : ∀ ξ ∈ sphere (0 : 𝔼 6) 1, ContDiffAt ℝ ∞ F (powerForm a 1 ξ))
+    (hF' : ∀ ξ ∈ sphere (0 : 𝔼 6) 1, HasDerivAt F (F' (powerForm a 1 ξ)) (powerForm a 1 ξ)) :
+    Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => (1 - 7 * (ξ : 𝔼 6) i ^ 2) * F (powerForm a 1 ξ)
+        + 2 * (ξ : 𝔼 6) i ^ 2 * (a i - powerForm a 1 ξ) * F' (powerForm a 1 ξ))
+        (sphereMeasure (𝔼 6)) ∧
+      ∫ ξ, ((1 - 7 * (ξ : 𝔼 6) i ^ 2) * F (powerForm a 1 ξ)
+          + 2 * (ξ : 𝔼 6) i ^ 2 * (a i - powerForm a 1 ξ) * F' (powerForm a 1 ξ))
+          ∂(sphereMeasure (𝔼 6)) = 0 := by
+  classical
+  set g : (𝔼 6) → ℝ := fun y => y i * F (powerForm a 1 y) with hgdef
+  set e : 𝔼 6 := EuclideanSpace.single i (1 : ℝ) with hedef
+  have hproj : ∀ (v : 𝔼 6) (j : Fin 7), (EuclideanSpace.proj j : (𝔼 6) →L[ℝ] ℝ) v = v j :=
+    fun _ _ => rfl
+  have hinner : ∀ ζ : 𝔼 6, (⟪ζ, e⟫ : ℝ) = ζ i := fun ζ => by
+    rw [hedef, EuclideanSpace.inner_single_right]; simp
+  have hesingle : ∀ j : Fin 7, e j = if j = i then (1 : ℝ) else 0 := fun j => by
+    rw [hedef, EuclideanSpace.single, PiLp.single_apply]
+  have hei : e i = (1 : ℝ) := by rw [hesingle i]; simp
+  have hgd : ∀ ζ ∈ sphere (0 : 𝔼 6) 1, ContDiffAt ℝ ∞ g ζ := by
+    intro ζ hζ
+    have h1 : ContDiffAt ℝ ∞ (fun y : 𝔼 6 => y i) ζ :=
+      (EuclideanSpace.proj i : (𝔼 6) →L[ℝ] ℝ).contDiff.contDiffAt
+    have h2 : ContDiffAt ℝ ∞ (fun y : 𝔼 6 => F (powerForm a 1 y)) ζ :=
+      (hF ζ hζ).comp ζ (contDiff_powerForm a 1).contDiffAt
+    exact h1.mul h2
+  have hg : ContDiffOn ℝ ∞ (homExt g) ({0}ᶜ : Set (𝔼 6)) := by
+    intro y hy
+    simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hy
+    have hInv : ContDiffAt ℝ ∞ (fun z : 𝔼 6 => ‖z‖⁻¹) y :=
+      (contDiffAt_norm ℝ hy).inv (norm_pos_iff.mpr hy).ne'
+    have hnorm : ContDiffAt ℝ ∞ (fun z : 𝔼 6 => ‖z‖⁻¹ • z) y := hInv.smul contDiffAt_id
+    have hmem : (‖y‖⁻¹ • y) ∈ sphere (0 : 𝔼 6) 1 := by
+      rw [mem_sphere_zero_iff_norm]; exact norm_smul_inv_norm hy
+    have hcomp : ContDiffAt ℝ ∞ (g ∘ (fun z : 𝔼 6 => ‖z‖⁻¹ • z)) y :=
+      ContDiffAt.comp (f := fun z : 𝔼 6 => ‖z‖⁻¹ • z) y (hgd _ hmem) hnorm
+    exact hcomp.contDiffWithinAt
+  have hpt : ∀ ξ : sphere (0 : 𝔼 6) 1,
+      (1 - 7 * (ξ : 𝔼 6) i ^ 2) * F (powerForm a 1 ξ)
+        + 2 * (ξ : 𝔼 6) i ^ 2 * (a i - powerForm a 1 ξ) * F' (powerForm a 1 ξ)
+      = fderiv ℝ (homExt g) (ξ : 𝔼 6) e - 6 * ((ξ : 𝔼 6) i * g ξ) := by
+    intro ξ
+    have hξ := ξ.2
+    have hci : HasFDerivAt (fun y : 𝔼 6 => y i) (EuclideanSpace.proj i : (𝔼 6) →L[ℝ] ℝ)
+        (ξ : 𝔼 6) := (EuclideanSpace.proj i : (𝔼 6) →L[ℝ] ℝ).hasFDerivAt
+    have hq := hasFDerivAt_powerForm a 1 (ξ : 𝔼 6)
+    have hFcomp : HasFDerivAt (fun y : 𝔼 6 => F (powerForm a 1 y))
+        (F' (powerForm a 1 ↑ξ)
+          • (∑ j, (2 * a j ^ 1 * (ξ : 𝔼 6) j) • (EuclideanSpace.proj j : (𝔼 6) →L[ℝ] ℝ)))
+        (ξ : 𝔼 6) := (hF' ξ hξ).comp_hasFDerivAt (ξ : 𝔼 6) hq
+    have hgfd : HasFDerivAt g
+        ((ξ : 𝔼 6) i • (F' (powerForm a 1 ↑ξ)
+            • (∑ j, (2 * a j ^ 1 * (ξ : 𝔼 6) j) • (EuclideanSpace.proj j : (𝔼 6) →L[ℝ] ℝ)))
+          + F (powerForm a 1 ↑ξ) • (EuclideanSpace.proj i : (𝔼 6) →L[ℝ] ℝ)) (ξ : 𝔼 6) :=
+      hci.mul hFcomp
+    have hDqe : (∑ j, (2 * a j ^ 1 * (ξ : 𝔼 6) j) • (EuclideanSpace.proj j : (𝔼 6) →L[ℝ] ℝ)) e
+        = 2 * a i * (ξ : 𝔼 6) i := by
+      simp only [sum_apply, smul_apply, smul_eq_mul, hproj, hesingle, pow_one, mul_ite, mul_one,
+        mul_zero]
+      rw [Finset.sum_ite_eq' Finset.univ i (fun j => 2 * a j * (ξ : 𝔼 6) j)]
+      simp
+    have hDqxi : (∑ j, (2 * a j ^ 1 * (ξ : 𝔼 6) j) • (EuclideanSpace.proj j : (𝔼 6) →L[ℝ] ℝ))
+        (ξ : 𝔼 6) = 2 * powerForm a 1 (ξ : 𝔼 6) := by
+      simp only [sum_apply, smul_apply, smul_eq_mul, hproj, powerForm, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    have hA : fderiv ℝ (homExt g) (ξ : 𝔼 6) e
+        = (1 - (ξ : 𝔼 6) i ^ 2) * F (powerForm a 1 ↑ξ)
+          + 2 * (ξ : 𝔼 6) i ^ 2 * (a i - powerForm a 1 ↑ξ) * F' (powerForm a 1 ↑ξ) := by
+      rw [fderiv_homExt_of_differentiableAt hξ hgfd.differentiableAt e, hgfd.fderiv, hinner]
+      simp only [add_apply, smul_apply, smul_eq_mul, map_sub, map_smul, hDqe, hDqxi, hproj, hei]
+      ring
+    rw [hA, hgdef]
+    simp only []
+    ring
+  have intA : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => fderiv ℝ (homExt g) (ξ : 𝔼 6) e)
+      (sphereMeasure (𝔼 6)) :=
+    integrable_sphere_of_continuousOn 6 _ (contDiffOn_conformalField hg e).continuousOn
+  have hgcont : Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => g (ξ : 𝔼 6)) :=
+    continuous_sphere_restrict hg.continuousOn
+  have hcoord : Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i) :=
+    (EuclideanSpace.proj i : (𝔼 6) →L[ℝ] ℝ).continuous.comp continuous_subtype_val
+  have intB : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => 6 * ((ξ : 𝔼 6) i * g (ξ : 𝔼 6)))
+      (sphereMeasure (𝔼 6)) :=
+    integrable_sphere_of_continuous 6 _ (continuous_const.mul (hcoord.mul hgcont))
+  refine ⟨?_, ?_⟩
+  · exact (intA.sub intB).congr (Filter.Eventually.of_forall fun ξ => (hpt ξ).symm)
+  · rw [integral_congr_ae (Filter.Eventually.of_forall hpt), integral_sub intA intB,
+      sphere_integral_fderiv_homExt_apply (d := 6) hg e]
+    rw [show (∫ ξ, 6 * ((ξ : 𝔼 6) i * g ξ) ∂(sphereMeasure (𝔼 6)))
+        = 6 * ∫ ξ, ((ξ : 𝔼 6) i * g ξ) ∂(sphereMeasure (𝔼 6)) from integral_const_mul 6 _]
+    have hmatch : ∫ ξ, (⟪(ξ : 𝔼 6), e⟫ : ℝ) * g ξ ∂(sphereMeasure (𝔼 6))
+        = ∫ ξ, ((ξ : 𝔼 6) i * g ξ) ∂(sphereMeasure (𝔼 6)) :=
+      integral_congr_ae (Filter.Eventually.of_forall fun ξ => by simp only [hinner])
+    rw [hmatch]; push_cast; ring
+
+
 end HarmonicMap

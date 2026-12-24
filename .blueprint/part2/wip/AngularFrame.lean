@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.Defs.SixSphereMoments
 public import HarmonicMap.Link.ArrayLinear
+public import P2.Isometry
 
 /-!
 # The singular frame of a link  (`main.tex` II.B.5, lines 3453-3466)
@@ -119,5 +120,84 @@ theorem axis_pos_of_spread_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
     nlinarith [sq_nonneg (x 0 - x 1), hd, hsum]
   exact ⟨lt_of_lt_of_le hpos2 (hanti (show (0 : Fin 7) ≤ 2 by decide)),
     lt_of_lt_of_le hpos2 (hanti (show (1 : Fin 7) ≤ 2 by decide)), hpos2⟩
+
+/-- **Length moments in the frame** (D2). The length moments `μ, Γᵢ, χᵢ, Var` defined in standard
+coordinates equal the frame-coordinate integrals of `|V ξ|`, and mixed frame moments vanish. -/
+theorem length_moments (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) :
+    lengthMean x = ∫ ξ, ‖normalizedHarmonic u ξ‖ ∂(sphereMeasure (𝔼 6)) ∧
+    (∀ i, lengthGamma x i
+      = 7 * ∫ ξ, ⟪e i, ξ⟫ ^ 2 / ‖normalizedHarmonic u ξ‖ ∂(sphereMeasure (𝔼 6))) ∧
+    (∀ i, lengthChi x i
+      = 7 * ∫ ξ, ⟪e i, ξ⟫ ^ 2 / ‖normalizedHarmonic u ξ‖ ^ 2 ∂(sphereMeasure (𝔼 6))) ∧
+    (∀ r, lengthVariance x r
+      = (∫ ξ, ((‖normalizedHarmonic u ξ‖ - r) ^ 2) ^ 2 ∂(sphereMeasure (𝔼 6)))
+        - (∫ ξ, (‖normalizedHarmonic u ξ‖ - r) ^ 2 ∂(sphereMeasure (𝔼 6))) ^ 2) ∧
+    (∀ i j, i ≠ j → ∀ hh : ℝ → ℝ,
+      ∫ ξ, ⟪e i, ξ⟫ * ⟪e j, ξ⟫ * hh ‖normalizedHarmonic u ξ‖ ∂(sphereMeasure (𝔼 6)) = 0) := by
+  obtain ⟨-, -, -, hVnorm, -⟩ := frame_facts hF hs
+  set V := normalizedHarmonic u with hVdef
+  set σ := sphereMeasure (𝔼 6) with hσ
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · -- lengthMean
+    have e1 : (∫ ξ, ‖V (ξ : 𝔼 6)‖ ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => firstLength x η) (e.repr (ξ : 𝔼 6)) ∂σ :=
+      integral_congr_ae (Filter.Eventually.of_forall fun ξ => hVnorm (ξ : 𝔼 6))
+    rw [lengthMean, e1, sphere_integral_comp_isometry e.repr (fun η : 𝔼 6 => firstLength x η)]
+  · -- lengthGamma
+    intro i
+    have e1 : (∫ ξ, ⟪e i, (ξ : 𝔼 6)⟫ ^ 2 / ‖V (ξ : 𝔼 6)‖ ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => η i ^ 2 / firstLength x η) (e.repr (ξ : 𝔼 6)) ∂σ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      show ⟪e i, (ξ : 𝔼 6)⟫ ^ 2 / ‖V (ξ : 𝔼 6)‖
+        = (e.repr (ξ : 𝔼 6)) i ^ 2 / firstLength x (e.repr (ξ : 𝔼 6))
+      rw [hVnorm (ξ : 𝔼 6), e.repr_apply_apply]
+    rw [lengthGamma, e1, sphere_integral_comp_isometry e.repr
+      (fun η : 𝔼 6 => η i ^ 2 / firstLength x η)]
+  · -- lengthChi
+    intro i
+    have e1 : (∫ ξ, ⟪e i, (ξ : 𝔼 6)⟫ ^ 2 / ‖V (ξ : 𝔼 6)‖ ^ 2 ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => η i ^ 2 / firstLength x η ^ 2) (e.repr (ξ : 𝔼 6)) ∂σ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      show ⟪e i, (ξ : 𝔼 6)⟫ ^ 2 / ‖V (ξ : 𝔼 6)‖ ^ 2
+        = (e.repr (ξ : 𝔼 6)) i ^ 2 / firstLength x (e.repr (ξ : 𝔼 6)) ^ 2
+      rw [hVnorm (ξ : 𝔼 6), e.repr_apply_apply]
+    rw [lengthChi, e1, sphere_integral_comp_isometry e.repr
+      (fun η : 𝔼 6 => η i ^ 2 / firstLength x η ^ 2)]
+  · -- lengthVariance
+    intro r
+    have e1 : (∫ ξ, ((‖V (ξ : 𝔼 6)‖ - r) ^ 2) ^ 2 ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => ((firstLength x η - r) ^ 2) ^ 2) (e.repr (ξ : 𝔼 6)) ∂σ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      show ((‖V (ξ : 𝔼 6)‖ - r) ^ 2) ^ 2 = ((firstLength x (e.repr (ξ : 𝔼 6)) - r) ^ 2) ^ 2
+      rw [hVnorm (ξ : 𝔼 6)]
+    have e2 : (∫ ξ, (‖V (ξ : 𝔼 6)‖ - r) ^ 2 ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => (firstLength x η - r) ^ 2) (e.repr (ξ : 𝔼 6)) ∂σ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      show (‖V (ξ : 𝔼 6)‖ - r) ^ 2 = (firstLength x (e.repr (ξ : 𝔼 6)) - r) ^ 2
+      rw [hVnorm (ξ : 𝔼 6)]
+    rw [lengthVariance, e1, e2,
+      sphere_integral_comp_isometry e.repr (fun η : 𝔼 6 => ((firstLength x η - r) ^ 2) ^ 2),
+      sphere_integral_comp_isometry e.repr (fun η : 𝔼 6 => (firstLength x η - r) ^ 2)]
+  · -- mixed moments vanish
+    intro i j hij hh
+    have e1 : (∫ ξ, ⟪e i, (ξ : 𝔼 6)⟫ * ⟪e j, (ξ : 𝔼 6)⟫ * hh ‖V (ξ : 𝔼 6)‖ ∂σ)
+        = ∫ ξ, (fun η : 𝔼 6 => η i * η j * hh (firstLength x η)) (e.repr (ξ : 𝔼 6)) ∂σ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
+      show ⟪e i, (ξ : 𝔼 6)⟫ * ⟪e j, (ξ : 𝔼 6)⟫ * hh ‖V (ξ : 𝔼 6)‖
+        = (e.repr (ξ : 𝔼 6)) i * (e.repr (ξ : 𝔼 6)) j * hh (firstLength x (e.repr (ξ : 𝔼 6)))
+      rw [hVnorm (ξ : 𝔼 6), e.repr_apply_apply, e.repr_apply_apply]
+    rw [e1, sphere_integral_comp_isometry e.repr
+      (fun η : 𝔼 6 => η i * η j * hh (firstLength x η))]
+    refine sphere_integral_eq_zero_of_flip (f := fun y : 𝔼 6 => y i * y j * hh (firstLength x y))
+      i fun p q hqi hql => ?_
+    have hfl : firstLength x q = firstLength x p := by
+      rw [firstLength, firstLength]
+      congr 1
+      refine Finset.sum_congr rfl fun l _ => ?_
+      by_cases hl : l = i
+      · subst hl; rw [hqi]; ring
+      · rw [hql l hl]
+    show q i * q j * hh (firstLength x q) = -(p i * p j * hh (firstLength x p))
+    rw [hfl, hql j (Ne.symm hij), hqi]; ring
 
 end HarmonicMap

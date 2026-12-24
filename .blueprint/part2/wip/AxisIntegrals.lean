@@ -1,6 +1,8 @@
 module
 
 public import HarmonicMap.Sphere.CurrentOperator
+public import HarmonicMap.Defs.SixSphereMoments
+public import P2.Isometry
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Analysis.IntegralCauchySchwarz
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -286,5 +288,18 @@ theorem sum_sq_integral_le_of_orthogonal {α : Type*} [MeasurableSpace α] {μ :
   · rw [← hS0]; exact mul_nonneg hκ hIwnn
   · refine le_of_mul_le_mul_right ?_ hSpos
     nlinarith [hCS]
+
+/-- **A.e. the length is nonzero** (D5). If the largest eigenvalue is positive, the length
+`φ(ξ) = (∑ xₖ ξₖ²)^{1/2}` is almost everywhere nonzero. -/
+theorem ae_firstLength_ne_zero {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hx0 : 0 < x 0) :
+    ∀ᵐ ξ : sphere (0 : 𝔼 6) 1 ∂(sphereMeasure (𝔼 6)), firstLength x (ξ : 𝔼 6) ≠ 0 := by
+  filter_upwards [ae_coord_ne_zero (d := 6) 0] with ξ hξ
+  rw [firstLength]
+  intro h
+  rw [Real.sqrt_eq_zero'] at h
+  have hpos : 0 < ∑ k, x k * (ξ : 𝔼 6) k ^ 2 := by
+    refine Finset.sum_pos' (fun k _ => mul_nonneg (hx k) (sq_nonneg _)) ⟨0, Finset.mem_univ 0, ?_⟩
+    exact mul_pos hx0 ((sq_nonneg _).lt_of_ne (Ne.symm (pow_ne_zero 2 hξ)))
+  linarith
 
 end HarmonicMap
