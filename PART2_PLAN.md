@@ -230,6 +230,10 @@ PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCer
 
 ### II.3 — `Comparison.comparison_sum_nonpos` (lines 1338–1675)
 
+**Proved** (commit `f188fc8`, statement unchanged) from `degree_coupling`, `lengthVariance_le` and the statements of `third_harmonic_inequality`, `exterior_product_estimates`, `angular_energy` and `angular_inverse_estimates`, which are
+still open: `Defs/{ComparisonCore, PlainCore}`, `Calculus/Bivector`, `Analysis/BandOperator`, `Sphere/{VectorArrays, TensorStep}`, `SixSphere/{Test*, Core*, Even*, Exterior{Density, Identities, Tail}, TensorLink, ThetaIdentity,
+FrameBounds, NormalizedFrame, AngularFrame, MeanCoupling, ComparisonCore, Comparison}`; 9,200 lines (about 4,000 of them belong to II.B.3 and II.B.2). `core_comparison` is the inequality for every test, used again in II.5 and II.D.
+
 - **Proves** (E.12) for a plain test (`p = 0`, `a + b = 1`, `c > 0`, `r ∈ {6, 7}`) and every admissible choice of constants.
 - **Consumes** (E.1), II.A.1, all of II.B.
 - **Existing:** `reducedTrace` algebra from II.A.1; `sphere_l2_parseval` for the even series.
@@ -253,6 +257,9 @@ PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCer
 - **Size:** 1,000–1,300.
 
 ### II.5 — `StressTest.spreadBounds_of_reducedBounds` (lines 1919–2288)
+
+**Proved** (commit `eff0c23`, statement unchanged) from the core inequality of II.3 and the statements of the appendix lemmas that are still open: `Defs/StressCore`, `SixSphere/{StressFrame, OddGap, StressColumn, CoreUses, StressScalar,
+StressRows, StressMean, StressDiagonal, AxisEnergy, LinkScalars, StressGain, CoreEven, StressEven, StressCore, StressTest}`; 3,500 lines.
 
 - **Consumes** (E.1), (E.13), the core inequality of II.3 with `p ≠ 0`, the column formula, II.B.1–II.B.5, II.C (row 4).
 - **New:** the diagonal correction (E.18)–(E.19); the gain `.060 R m` from `H_*`.
