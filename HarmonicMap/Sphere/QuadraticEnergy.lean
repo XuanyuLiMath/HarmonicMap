@@ -190,38 +190,6 @@ private theorem gradNormSq_quadratic {ξ : EuclideanSpace ℝ (Fin (d + 1))}
     ← Finset.mul_sum, hy]
   ring
 
-/-- The pointwise Leibniz split of the Dirichlet density of a product of two scalar fields. -/
-private theorem energy_split' {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] {φ G : E → ℝ} {ξ : E}
-    (hφ : DifferentiableAt ℝ φ ξ) (hG : DifferentiableAt ℝ G ξ) :
-    gradNormSq (fun ζ => φ ζ * G ζ) ξ
-      = gradInner G (fun ζ => φ ζ ^ 2 * G ζ) ξ + G ξ ^ 2 * gradNormSq φ ξ := by
-  have hφ2 : DifferentiableAt ℝ (fun ζ => φ ζ ^ 2) ξ := by
-    have hrw : (fun ζ => φ ζ ^ 2) = fun ζ => φ ζ * φ ζ := funext fun ζ => pow_two (φ ζ)
-    rw [hrw]; exact hφ.mul hφ
-  simp only [gradNormSq, gradInner]
-  set b := stdOrthonormalBasis ℝ E with hb
-  have hd1 : ∀ i, fderiv ℝ (fun ζ => φ ζ * G ζ) ξ (b i)
-      = φ ξ * fderiv ℝ G ξ (b i) + G ξ * fderiv ℝ φ ξ (b i) := by
-    intro i
-    rw [fderiv_fun_mul hφ hG]
-    simp only [add_apply, smul_apply, smul_eq_mul]
-  have hdsq : ∀ i, fderiv ℝ (fun ζ => φ ζ ^ 2) ξ (b i) = 2 * φ ξ * fderiv ℝ φ ξ (b i) := by
-    intro i
-    have hrw : (fun ζ => φ ζ ^ 2) = fun ζ => φ ζ * φ ζ := funext fun ζ => pow_two (φ ζ)
-    rw [hrw, fderiv_fun_mul hφ hφ]
-    simp only [add_apply, smul_apply, smul_eq_mul]; ring
-  have hd2 : ∀ i, fderiv ℝ (fun ζ => φ ζ ^ 2 * G ζ) ξ (b i)
-      = φ ξ ^ 2 * fderiv ℝ G ξ (b i) + G ξ * (2 * φ ξ * fderiv ℝ φ ξ (b i)) := by
-    intro i
-    rw [fderiv_fun_mul hφ2 hG]
-    simp only [add_apply, smul_apply, smul_eq_mul, hdsq i]
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hd1 i, hd2 i]
-  simp only [Real.norm_eq_abs, sq_abs, RCLike.inner_apply, conj_trivial]
-  ring
-
 /-- The energy of `(∑ cᵢ ⟨ξ, eᵢ⟩²) g` on `Sᵈ`: the Green split with the quadratic multiplier. -/
 private theorem sphere_energy_quadratic_mul {g : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
@@ -305,7 +273,7 @@ private theorem sphere_energy_quadratic_mul {g : EuclideanSpace ℝ (Fin (d + 1)
             + homExt g ↑ξ ^ 2
               * gradNormSq (homExt fun x : EuclideanSpace ℝ (Fin (d + 1)) =>
                   ∑ i, c i * ⟪x, e i⟫ ^ 2) ↑ξ :=
-          energy_split' hφd hGd
+          gradNormSq_mul_eq hφd hGd
       _ = gradInner (homExt g) (homExt fun ζ => (∑ i, c i * ⟪ζ, e i⟫ ^ 2) ^ 2 * g ζ) ↑ξ
             + 4 * (∑ i, c i ^ 2 * ⟪(↑ξ : 𝔼 d), e i⟫ ^ 2
                 - (∑ i, c i * ⟪(↑ξ : 𝔼 d), e i⟫ ^ 2) ^ 2) * g ↑ξ ^ 2 := by

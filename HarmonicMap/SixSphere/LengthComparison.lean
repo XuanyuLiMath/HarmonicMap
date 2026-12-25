@@ -6,7 +6,7 @@ public import HarmonicMap.SixSphere.LengthCrossing
 # The four inverse-moment comparisons (E.IM)
 
 `main.tex` lines 3464–3516.  For `x_i ≥ 0`, `∑ x_i = 7` and `d = spread x ≤ 1.35`, the negative
-moments of `φ = (∑ x_i ξ_i²)^{1/2}` on `S⁶` satisfy `Γ_i > 0`; the reverse-Hölder bound
+moments of `φ = (∑ x_i ξ_i²)^{1/2}` on `S⁶` satisfy the reverse-Hölder bound
 `χ_i ≤ chiRatioBound(m)·Γ_i²` for `2 < m ≤ k_i`; the diagonal bound `ν_ii ≤ b(x_i)·χ_i·Γ_i²`; and
 the Cauchy bound `ν_ij ≤ √ν_ii·√ν_jj` for `i ≠ j`.  The reverse-Hölder bound is imported from the
 single-crossing comparison; the other three are assembled here from the Laplace bridges, the AM–GM
@@ -39,11 +39,6 @@ theorem lengthChi_nonneg (i : Fin 7) : 0 ≤ lengthChi x i := by
   refine mul_nonneg (by norm_num) (integral_nonneg (fun ξ => ?_))
   exact div_nonneg (sq_nonneg _) (sq_nonneg _)
 
-/-- (E.IM, positivity) `Γ_i > 0`. -/
-theorem lengthGamma_pos (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i : Fin 7) : 0 < lengthGamma x i :=
-  lengthGamma_pos_lap hx hsum hd i
-
 /-- (E.IM, Cauchy) `ν_ij ≤ √ν_ii·√ν_jj` for `i ≠ j`. -/
 theorem lengthNu_le_sqrt (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
     (hd : spread x ≤ 1.35) (i j : Fin 7) (hij : i ≠ j) :
@@ -61,7 +56,7 @@ theorem lengthNu_le_sqrt (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
   exact (Real.le_sqrt (lengthNu_nonneg i j) (mul_nonneg (lengthNuDiag_nonneg i)
     (lengthNuDiag_nonneg j))).mpr hsq
 
-/-- `ν_ii · μ_i ≤ b(x_i) · χ_i` (`main.tex` lines 3510–3516). -/
+/-- `ν_ii · μ_i ≤ b(x_i) · χ_i` (`main.tex` lines 3516–3531). -/
 theorem lengthNuDiag_mu_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
     (hd : spread x ≤ 1.35) (i : Fin 7) :
     lengthNuDiag x i * ((7 + 2 * x i) / 9) ≤ bVal (x i) * lengthChi x i := by
@@ -87,7 +82,7 @@ theorem lengthNuDiag_mu_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
   · -- `x_i > 0`: correlation + Q–bound
     have hI4 : (∫ t in Ioi (0:ℝ), (1 + μ * t) ^ (-(9:ℝ)/2)) = 2 / (7 * μ) := tInt9 hμpos
     have hcorr := chebyshev_corr hx hsum hd i hpos
-    have hqb := qbound hx i hpos
+    have hqb := qbound hx i
     rw [← hμdef] at hcorr hqb
     rw [hI4] at hcorr
     have hI4pos : (0:ℝ) < 2 / (7 * μ) := by positivity

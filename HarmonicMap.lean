@@ -135,6 +135,7 @@ import HarmonicMap.SixSphere.LengthCertOneLarge
 import HarmonicMap.SixSphere.LengthCertLowSmall
 import HarmonicMap.SixSphere.LengthCertLowLarge
 import HarmonicMap.SixSphere.LengthCertificates
+import HarmonicMap.SixSphere.SpreadBasic
 import HarmonicMap.SixSphere.SpreadBounds
 import HarmonicMap.SixSphere.LengthVarianceBound
 import HarmonicMap.SixSphere.LengthVarianceConvex

@@ -26,7 +26,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {x : Fin 7 → ℝ}
 
 /-- The Tonelli swap for a nonnegative sphere × `(0,∞)` integrand of the shape
-`W(ξ) · t^α · (1 + t s(ξ))^{-p}` (`main.tex` line 3531). -/
+`W(ξ) · t^α · (1 + t s(ξ))^{-p}` (`main.tex` lines 3493–3507). -/
 theorem bridge_swap (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7)
     (W : sphere (0 : 𝔼 6) 1 → ℝ) (hWc : Continuous W) (hWnn : ∀ ξ, 0 ≤ W ξ)
     {q α : ℝ} (Mval : ℝ → ℝ)
@@ -165,7 +165,7 @@ private theorem momentSq9 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : �
   have h := iKer_moment2 hx hsum ht i
   rw [eq_div_iff (by norm_num : (7:ℝ) ≠ 0)]; linarith [h]
 
-/-- (`main.tex` line 3516): `χ_i = (7/2) ∫₀^∞ J(t)/(1 + x_i t) dt`. -/
+/-- (`main.tex` lines 3493–3507): `χ_i = (7/2) ∫₀^∞ J(t)/(1 + x_i t) dt`. -/
 theorem bridgeChi (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
     lengthChi x i = (7/2) * ∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) := by
   set σ := sphereMeasure (𝔼 6) with hσ
@@ -198,7 +198,7 @@ theorem bridgeChi (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x
   rw [hLHS, hRHS] at hbr
   linarith [hbr]
 
-/-- (`main.tex` line 3516): `Γ_i = (35/32) ∫₀^∞ t^{-1/2} J(t)/(1 + x_i t) dt`. -/
+/-- (`main.tex` lines 3493–3507): `Γ_i = (35/32) ∫₀^∞ t^{-1/2} J(t)/(1 + x_i t) dt`. -/
 theorem bridgeGamma (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
     lengthGamma x i = (35/32) * ∫ t in Ioi (0:ℝ), t ^ (-(1:ℝ)/2) * (jKer x t / (1 + x i * t)) := by
   set σ := sphereMeasure (𝔼 6) with hσ
@@ -254,7 +254,7 @@ private theorem momentSq11_diag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) 
   have h := moment4_diag hx hsum ht i
   rw [eq_div_iff (by norm_num : (21:ℝ) ≠ 0)]; linarith [h]
 
-/-- (`main.tex` line 3516) Off the diagonal: `ν_{ij} = (9/2) ∫₀^∞ J/((1+x_i t)(1+x_j t))`. -/
+/-- (`main.tex` lines 3511–3513) Off the diagonal: `ν_{ij} = (9/2) ∫₀^∞ J/((1+x_i t)(1+x_j t))`. -/
 theorem bridgeNu (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
     {i j : Fin 7} (hij : i ≠ j) :
     lengthNu x i j = (9/2) * ∫ t in Ioi (0:ℝ), jKer x t / ((1 + x i * t) * (1 + x j * t)) := by
@@ -291,7 +291,7 @@ theorem bridgeNu (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x 
   rw [hLHS, hRHS] at hbr
   linarith [hbr]
 
-/-- (`main.tex` line 3516) On the diagonal: `21 ∫_S ξ_i⁴/φ² = (9/2) ∫₀^∞ J/(1+x_i t)²`. -/
+/-- (`main.tex` lines 3511–3513) On the diagonal: `21 ∫_S ξ_i⁴/φ² = (9/2) ∫₀^∞ J/(1+x_i t)²`. -/
 theorem bridgeNuDiag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
     21 * (∫ ξ, (ξ : 𝔼 6) i ^ 4 / firstLength x (ξ : 𝔼 6) ^ 2 ∂(sphereMeasure (𝔼 6)))
       = (9/2) * ∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) ^ 2 := by

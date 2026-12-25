@@ -22,43 +22,6 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {d : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {ψ : (𝔼 d) → ℝ}
 
-/-- The derivative of `homExt (∂_a (homExt w))` on the sphere, for any target space. -/
-theorem fderiv_homExt_conformalField' {w : (𝔼 d) → F}
-    (hw : ContDiffOn ℝ ∞ (homExt w) {0}ᶜ) (a v : 𝔼 d) {ξ : 𝔼 d} (hξ : ξ ∈ sphere 0 1) :
-    fderiv ℝ (homExt (conformalField w a)) ξ v
-      = fderiv ℝ (fderiv ℝ (homExt w)) ξ v a + ⟪ξ, v⟫ • conformalField w a ξ := by
-  have hξn : ‖ξ‖ = 1 := mem_sphere_zero_iff_norm.mp hξ
-  have hξ0 : ξ ≠ 0 := by rintro rfl; simp at hξn
-  have hopen : ({0}ᶜ : Set (𝔼 d)) ∈ nhds ξ := isOpen_compl_singleton.mem_nhds hξ0
-  have hev : homExt (conformalField w a) =ᶠ[nhds ξ] fun y => ‖y‖ • conformalField w a y := by
-    filter_upwards [hopen] with y hy using homExt_conformalField w a hy
-  have hN : DifferentiableAt ℝ (fun y : 𝔼 d => ‖y‖) ξ :=
-    (contDiffAt_norm ℝ hξ0 (n := 1)).differentiableAt (by simp)
-  have hZ : DifferentiableAt ℝ (conformalField w a) ξ :=
-    ((contDiffOn_conformalField hw a).contDiffAt hopen).differentiableAt (by simp)
-  have hgr : gradient (fun y : 𝔼 d => ‖y‖) ξ = ξ := by
-    have h := gradient_comp_norm (E := 𝔼 d) (fun r => r) hξ0 differentiableAt_id
-    simpa [hξn] using h
-  have hNv : fderiv ℝ (fun y : 𝔼 d => ‖y‖) ξ v = ⟪ξ, v⟫ := by
-    rw [← InnerProductSpace.toDual_symm_apply]
-    change ⟪gradient (fun y : 𝔼 d => ‖y‖) ξ, v⟫ = _
-    rw [hgr]
-  have hD : DifferentiableAt ℝ (fderiv ℝ (homExt w)) ξ :=
-    ((hw.contDiffAt hopen).fderiv_right (m := 1) (by norm_cast)).differentiableAt (by simp)
-  have hDv : fderiv ℝ (conformalField w a) ξ v = fderiv ℝ (fderiv ℝ (homExt w)) ξ v a := by
-    have h := (hD.hasFDerivAt.clm_apply (hasFDerivAt_const a ξ)).fderiv
-    change fderiv ℝ (fun y => fderiv ℝ (homExt w) y a) ξ v = _
-    rw [h]; simp
-  rw [hev.fderiv_eq, fderiv_fun_smul hN hZ]
-  simp [hξn, hNv, hDv]
-
-/-- `|∇w|²` in the coordinate vectors, for any target space. -/
-theorem gradNormSq_homExt_eq_sum_conformalField' (w : (𝔼 d) → F) (ξ : 𝔼 d) :
-    gradNormSq (homExt w) ξ = ∑ i, ‖conformalField w (EuclideanSpace.single i 1) ξ‖ ^ 2 := by
-  have h := sum_normSq_apply_orthonormalBasis (stdOrthonormalBasis ℝ (𝔼 d))
-    (EuclideanSpace.basisFun (Fin (d + 1)) ℝ) (fderiv ℝ (homExt w) ξ)
-  simpa only [gradNormSq, conformalField, EuclideanSpace.basisFun_apply] using h
-
 /-- `Δ (homExt X_a) = ∂_a (Δ (homExt w)) + (d - 2) X_a` on the sphere for `X_a = ∂_a (homExt w)`. -/
 theorem laplacian_homExt_conformalField_eq {w : (𝔼 d) → F}
     (hw : ContDiffOn ℝ ∞ (homExt w) {0}ᶜ) (a : 𝔼 d) {ξ : 𝔼 d} (hξ : ξ ∈ sphere 0 1) :

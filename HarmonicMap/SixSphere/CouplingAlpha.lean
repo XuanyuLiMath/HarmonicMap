@@ -54,7 +54,8 @@ theorem oddResidual_moment_zero (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) (a 
 theorem memLp_oddResidual (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) :
     MemLp (fun ξ : sphere (0 : 𝔼 6) 1 => oddPart u (ξ : 𝔼 6) α - firstHarmonic u (ξ : 𝔼 6) α) 2
       (sphereMeasure (𝔼 6)) :=
-  memLp_sphere_cont (((EuclideanSpace.proj α).continuous.comp (continuous_sphere_oddPart hu)).sub
+  memLp_of_continuous_sphere
+    (((EuclideanSpace.proj α).continuous.comp (continuous_sphere_oddPart hu)).sub
     ((EuclideanSpace.proj α).continuous.comp
       ((firstHarmonic u).continuous.comp continuous_subtype_val)))
 
@@ -62,7 +63,7 @@ theorem memLp_oddResidual (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) :
 theorem memLp_evenResidual (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) :
     MemLp (fun ξ : sphere (0 : 𝔼 6) 1 => evenPart u (ξ : 𝔼 6) α - sphereAverage u α) 2
       (sphereMeasure (𝔼 6)) :=
-  memLp_sphere_cont
+  memLp_of_continuous_sphere
     (((EuclideanSpace.proj α).continuous.comp (continuous_sphere_evenPart hu)).sub continuous_const)
 
 /-- The `L²` class of the odd residual is orthogonal to the degree-one harmonics. -/

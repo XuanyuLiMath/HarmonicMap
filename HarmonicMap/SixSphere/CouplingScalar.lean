@@ -53,12 +53,6 @@ theorem firstHarmonicMass_scalar {g : 𝔼 6 → ℝ}
     sphere_inner_moment 6 y y, real_inner_self_eq_norm_sq]
   ring
 
-/-- A continuous scalar field on the sphere is in `L²`. -/
-theorem memLp_sphere_cont {F : sphere (0 : 𝔼 6) 1 → ℝ} (hF : Continuous F) :
-    MemLp F 2 (sphereMeasure (𝔼 6)) := by
-  have : CompactSpace (sphere (0 : 𝔼 6) 1) := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
-  exact hF.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
 /-- The degree-0 extension of the even part's `α`-coordinate is smooth off the origin. -/
 theorem contDiffOn_homExt_evenPart_coord (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) :
     ContDiffOn ℝ ∞ (homExt (fun ξ => evenPart u ξ α)) {0}ᶜ := by

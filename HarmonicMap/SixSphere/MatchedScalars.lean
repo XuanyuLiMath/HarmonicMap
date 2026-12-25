@@ -23,7 +23,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
 /-- **The height inequality** `C_i ≥ 0` for a unit target vector `b`, not divided by `c = 1 - |ū|²`
-(`main.tex` lines 1178–1184). -/
+(`main.tex` lines 1158–1167). -/
 theorem height_nonneg (hu : IsStableLink 6 k u) {b : 𝔼 k} (hb : ‖b‖ = 1) :
     0 ≤ 6.25 * (1 - ‖sphereAverage u‖ ^ 2) - linkEnergy u
       + 47 / 28 * ‖(firstHarmonic u).adjoint b‖ ^ 2 + 35.75 * residualMass u b
@@ -42,7 +42,7 @@ theorem height_nonneg (hu : IsStableLink 6 k u) {b : 𝔼 k} (hb : ‖b‖ = 1) 
   push_cast at h2
   linarith
 
-/-- The sum of the heights over an orthonormal basis of the target (`main.tex` line 1181). -/
+/-- The sum of the heights over an orthonormal basis of the target (`main.tex` lines 1163–1168). -/
 theorem sum_height_eq (hu : IsSmoothLink 6 k u)
     (b : OrthonormalBasis (Fin (k + 1)) ℝ (𝔼 k)) :
     ∑ i, (6.25 * (1 - ‖sphereAverage u‖ ^ 2) - linkEnergy u

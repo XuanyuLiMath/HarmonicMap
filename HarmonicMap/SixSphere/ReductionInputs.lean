@@ -9,7 +9,7 @@ public import HarmonicMap.Link.Hessian
 /-!
 # Inputs of the first reductions
 
-`main.tex` lines 1500–1505 and 1707–1718: the trivial bound `D_f = 12.25 r` for the linear
+`main.tex` lines 1500–1505 and appendix II.C: the trivial bound `D_f = 12.25 r` for the linear
 functions, and the mean length `μ ∈ (0, 1]`.
 -/
 

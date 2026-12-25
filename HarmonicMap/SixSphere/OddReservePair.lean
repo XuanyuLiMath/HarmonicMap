@@ -19,19 +19,6 @@ from one unordered pair of axes of the singular frame, in terms of the symmetric
 
 namespace HarmonicMap
 
-/-- The cross-term identity of the two pair contributions of (E.JW). -/
-theorem pair_cross_identity {τ l b X Y b' : ℝ} (hX : 0 < X) (hY : 0 < Y)
-    (hd : b' = b + τ * (X - Y) / (X * Y)) :
-    b' * ((1 - l) * X - Y) / (X + 2 * Y) - b * ((1 - l) * Y - X) / (Y + 2 * X)
-      = (X - Y) * (b * (3 - 2 * l) * (X + Y) / ((X + 2 * Y) * (Y + 2 * X))
-        + τ * ((1 - l) * X - Y) / (X * Y * (X + 2 * Y))) := by
-  subst hd
-  have hX2Y : X + 2 * Y ≠ 0 := by positivity
-  have hY2X : Y + 2 * X ≠ 0 := by positivity
-  have hXY : X * Y ≠ 0 := by positivity
-  field_simp
-  ring
-
 /-- The sum of the two pair contributions, after factoring the common `(X - Y)^2`. -/
 theorem pairTerm_sum_eq {β τ l X Y b b' f : ℝ} (hX : 0 < X) (hY : 0 < Y)
     (hd : b' = b + τ * (X - Y) / (X * Y)) :

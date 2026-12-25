@@ -156,12 +156,6 @@ theorem harmonicProj_one_even_sub_mean (hu : IsSmoothLink 6 k u) (V : (𝔼 6) �
     rw [harmonicProj_bivector 1 V hG p, harmonicProj_bivector 1 V (harmonicPart_ae 2) p, wedgeStep,
       wedgeStep, ht, ht]
 
-/-- Continuous functions on the sphere are square integrable. -/
-private theorem memLp_of_continuous {f : sphere (0 : 𝔼 6) 1 → ℝ} (hf : Continuous f) :
-    MemLp f 2 (sphereMeasure (𝔼 6)) := by
-  have : CompactSpace (sphere (0 : 𝔼 6) 1) := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
-  exact hf.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
 /-- The norm of the class of a square integrable function. -/
 private theorem normSq_toLp {f : sphere (0 : 𝔼 6) 1 → ℝ} (hf : MemLp f 2 (sphereMeasure (𝔼 6))) :
     ‖hf.toLp f‖ ^ 2 = ∫ ξ, f ξ ^ 2 ∂(sphereMeasure (𝔼 6)) := by
@@ -172,7 +166,7 @@ private theorem normSq_toLp {f : sphere (0 : 𝔼 6) 1 → ℝ} (hf : MemLp f 2 
 theorem firstHarmonicMass_eq_normSq_proj {h : (𝔼 6) → ℝ}
     (hh : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => h ξ) :
     firstHarmonicMass h = ‖harmonicProj 6 1 fun ξ => h ξ‖ ^ 2 := by
-  have hm := memLp_of_continuous hh
+  have hm := memLp_of_continuous_sphere hh
   have h1 : ∀ y, firstHarmonic h y
       = ⟪y, (7 : ℝ) • ∫ ξ, h ξ • (ξ : 𝔼 6) ∂(sphereMeasure (𝔼 6))⟫ := fun y => by
     have hi : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => h ξ • (ξ : 𝔼 6)) (sphereMeasure (𝔼 6)) :=
@@ -232,8 +226,8 @@ theorem integral_sq_contraction_mean (hu : IsSmoothLink 6 k u) :
       (⟪normalizedHarmonic u ξ, evenPart u ξ - sphereAverage u⟫ : ℝ) :=
     cV.inner (cp.sub continuous_const)
   have c2 : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => evenContraction u ξ := cV.inner cp
-  have m1 := memLp_of_continuous c1
-  have m2 := memLp_of_continuous c2
+  have m1 := memLp_of_continuous_sphere c1
+  have m2 := memLp_of_continuous_sphere c2
   obtain ⟨v, hv, hv1, -⟩ := exists_linear_mem (d := 6)
     ((normalizedHarmonic u).adjoint (sphereAverage u))
   have h1 : m1.toLp _ - m2.toLp _ = -v := by

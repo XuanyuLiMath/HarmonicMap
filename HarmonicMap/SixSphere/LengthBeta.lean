@@ -8,8 +8,9 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # II.C.1: the one-dimensional Beta integrals
 
-`main.tex` line 3531.  The one-dimensional integrals `lapB m = ∫₀^∞ t^{-1/2} (1+t)^{-m/2} dt` are
-evaluated by the substitution `v = √(t/(1+t))`, under which `lapB m = 2 ∫₀¹ (1-v²)^{(m-3)/2} dv`.
+`main.tex` lines 3533–3543.  The one-dimensional integrals
+`lapB m = ∫₀^∞ t^{-1/2} (1+t)^{-m/2} dt` are evaluated by the substitution `v = √(t/(1+t))`, for
+which `lapB m = 2 ∫₀¹ (1-v²)^{(m-3)/2} dv`.
 For `m = 5` and `m = 7` the integrand is a polynomial in `v` and the value is rational:
 `lapB 5 = 4/3`, `lapB 7 = 16/15`.  These are proved here from the explicit antiderivatives
 `2v - (2/3) v³` and `2v - (4/3) v³ + (2/5) v⁵` of `t^{-1/2}(1+t)^{-5/2}` and
@@ -99,31 +100,6 @@ private theorem alg7 (t : ℝ) (ht : 0 < t) :
   field_simp
   linear_combination 2 * ((b ^ 2 - a ^ 2) ^ 2 + (b ^ 2 - a ^ 2) + 1) * hrel
 
-/-- The antiderivative `v = √(t/(1+t))` tends to `1` at infinity (`main.tex` line 3496). -/
-private theorem v_tendsto :
-    Tendsto (fun t : ℝ => t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2)) atTop (𝓝 1) := by
-  have hq : Tendsto (fun t : ℝ => t * (1 + t)⁻¹) atTop (𝓝 1) := by
-    have h0 : Tendsto (fun t : ℝ => (1 + t)⁻¹) atTop (𝓝 0) :=
-      Tendsto.inv_tendsto_atTop (tendsto_atTop_add_const_left atTop 1 tendsto_id)
-    have hs : Tendsto (fun t : ℝ => 1 - (1 + t)⁻¹) atTop (𝓝 (1 - 0)) :=
-      tendsto_const_nhds.sub h0
-    rw [sub_zero] at hs
-    refine hs.congr' ?_
-    filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
-    have : (1:ℝ) + t ≠ 0 := by positivity
-    field_simp
-    ring
-  have hcont : ContinuousAt (fun u : ℝ => u ^ ((1:ℝ)/2)) 1 :=
-    Real.continuousAt_rpow_const 1 ((1:ℝ)/2) (Or.inl one_ne_zero)
-  have hcomp := hcont.tendsto.comp hq
-  rw [Real.one_rpow] at hcomp
-  refine hcomp.congr' ?_
-  filter_upwards [eventually_gt_atTop (0:ℝ)] with t ht
-  have ht1 : (0:ℝ) < 1 + t := by linarith
-  rw [Function.comp_apply, Real.mul_rpow ht.le (inv_nonneg.mpr ht1.le), Real.inv_rpow ht1.le,
-    ← Real.rpow_neg ht1.le]
-  ring_nf
-
 /-- `lapB 5 = 4/3` (`main.tex` line 3496). -/
 theorem lapB_five_eq : lapB 5 = 4 / 3 := by
   have hderiv : ∀ t ∈ Ioi (0:ℝ),
@@ -152,7 +128,7 @@ theorem lapB_five_eq : lapB 5 = 4 / 3 := by
     exact (hv.const_mul 2).sub ((hv.pow 3).const_mul (2/3))
   have hlim : Tendsto (fun t : ℝ => 2 * (t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2))
       - (2/3) * (t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2)) ^ 3) atTop (𝓝 (4/3)) := by
-    have hcm := (v_tendsto.const_mul 2).sub ((v_tendsto.pow 3).const_mul (2/3))
+    have hcm := (vfun_tendsto.const_mul 2).sub ((vfun_tendsto.pow 3).const_mul (2/3))
     convert hcm using 2
     norm_num
   have key := integral_Ioi_of_hasDerivAt_of_nonneg hcont hderiv
@@ -193,8 +169,8 @@ theorem lapB_seven_eq : lapB 7 = 16 / 15 := by
   have hlim : Tendsto (fun t : ℝ => 2 * (t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2))
       - ((4/3) * (t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2)) ^ 3
         - (2/5) * (t ^ ((1:ℝ)/2) * (1 + t) ^ (-(1:ℝ)/2)) ^ 5)) atTop (𝓝 (16/15)) := by
-    have hcm := (v_tendsto.const_mul 2).sub
-      (((v_tendsto.pow 3).const_mul (4/3)).sub ((v_tendsto.pow 5).const_mul (2/5)))
+    have hcm := (vfun_tendsto.const_mul 2).sub
+      (((vfun_tendsto.pow 3).const_mul (4/3)).sub ((vfun_tendsto.pow 5).const_mul (2/5)))
     convert hcm using 2
     norm_num
   have key := integral_Ioi_of_hasDerivAt_of_nonneg hcont hderiv
@@ -268,7 +244,7 @@ theorem lapB_356_ge : 73 * π / 192 ≤ lapB (35 / 6) := by
   rw [hLval, hsum] at hmono
   exact hmono
 
-/-- `lapB 6 ≥ 3π/8` (`main.tex` line 3531).  Recursion point: `lapB 6 = 2 ∫₀¹ (1-v²)^{3/2} dv =
+/-- `lapB 6 ≥ 3π/8` (`main.tex` line 3542).  Recursion point: `lapB 6 = 2 ∫₀¹ (1-v²)^{3/2} dv =
 2 · 3π/16`. -/
 theorem lapB_six_ge : 3 * π / 8 ≤ lapB 6 := le_of_eq lapB_six_eq.symm
 

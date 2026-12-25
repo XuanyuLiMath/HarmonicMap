@@ -102,7 +102,7 @@ theorem reducedRowB_pos_energy {z d T E : ℝ} (hz : 0.54 ≤ z) (hz' : z ≤ 0.
 
 /-- Row C, first conclusion `z < .32`. From the reduced inequality `hS ≤ 0` with `.4755 d² ≤ T`,
 `0 ≤ d`, `0 < z ≤ .54`, `0 ≤ y` (`y = z e_*`), the value `z ≥ .32` would make the left side strictly
-positive (`main.tex` lines 1828–1833, row C). -/
+positive (`main.tex` lines 1905–1914, row C). -/
 theorem reducedRowC_z_lt {z d T y : ℝ} (hd : 0 ≤ d) (hz : 0 < z) (hz' : z ≤ 0.54)
     (hy : 0 ≤ y) (hT : 0.4755 * d ^ 2 ≤ T)
     (hS : 0.73981 * z ^ 2 - 0.10534 * z - 0.02455 - 0.0765 * d + T - 0.04359 * (d * z)
@@ -114,7 +114,7 @@ theorem reducedRowC_z_lt {z d T y : ℝ} (hd : 0 ≤ d) (hz : 0 < z) (hz' : z �
     mul_nonneg hd (by linarith : (0 : ℝ) ≤ 0.54 - z), hT, hy, hS, hd]
 
 /-- Row C, second conclusion `z e_* < .0036`. From the same inequality `hS ≤ 0` the even cost `y`
-is at most `.00312` (`main.tex` lines 1828–1833, row C). -/
+is at most `.0036` (`main.tex` lines 1828–1833, row C). -/
 theorem reducedRowC_mean_lt {z d T y : ℝ} (hd : 0 ≤ d) (hz' : z ≤ 0.54)
     (hT : 0.4755 * d ^ 2 ≤ T)
     (hS : 0.73981 * z ^ 2 - 0.10534 * z - 0.02455 - 0.0765 * d + T - 0.04359 * (d * z)
@@ -125,7 +125,7 @@ theorem reducedRowC_mean_lt {z d T y : ℝ} (hd : 0 ≤ d) (hz' : z ≤ 0.54)
 
 /-- The reciprocal-weight bound for `r_φ`. For `β ∈ {3/10, 2/5}`, `0 < μ ≤ 1` and `1/μ ≤ α ≤
 1.1402`, with `G = .36 + 1.06125 β`, `L = 58.125 β`, `W = 11.16 + 32.73 β`, the weight `(28 G μ + L
-α) / (2 W)` lies in `[.85, 1]` (`main.tex` lines 1707–1718). -/
+α) / (2 W)` lies in `[.85, 1]` (`main.tex` lines 1705–1706 and 1752–1755). -/
 theorem reduced_rphi_bounds {β μ α : ℝ} (hβ : β = 3 / 10 ∨ β = 2 / 5) (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     (hα0 : 1 / μ ≤ α) (hα1 : α ≤ 1.1402) :
     0.85 ≤ (28 * (0.36 + 1.06125 * β) * μ + 58.125 * β * α) / (2 * (11.16 + 32.73 * β))

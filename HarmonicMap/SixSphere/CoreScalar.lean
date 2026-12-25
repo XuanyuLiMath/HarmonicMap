@@ -140,7 +140,7 @@ theorem mean_square_ge {s t B c D F Y j jZ : ℝ} (hs : 0 < s) (ht : 0 < t) (hD 
 
 end TestCoeffs
 
-/-- The tangent line of the reciprocal at `u₀` (`main.tex` lines 1455–1466). -/
+/-- The tangent line of the reciprocal at `u₀` (`main.tex` lines 1471–1487). -/
 theorem reciprocal_ge_tangent {u₀ z w τ : ℝ} (hu1 : u₀ < 1) (hz : 0 < z)
     (hD : 0 < 1 + w - τ * z) :
     (1 - 2 * u₀ + (τ - 1 / 18) * z) / (1 - u₀) ^ 2
@@ -153,18 +153,6 @@ theorem reciprocal_ge_tangent {u₀ z w τ : ℝ} (hu1 : u₀ < 1) (hz : 0 < z)
     ring
   rw [h2, div_le_div_iff₀ (by positivity) hD]
   linarith [sq_nonneg (τ * z - w - u₀)]
-
-/-- The exact value of the reciprocal as a function of `1 - 18 w / z`. -/
-theorem reciprocal_eq_exact {z w τ : ℝ} (hz : 0 < z) (hD : 0 < 1 + w - τ * z)
-    (h1 : 0 < 1 - (τ - 1 / 18) * z) :
-    1 / (1 - (τ - 1 / 18) * z)
-        + 1 / (1 + w - τ * z) * z / (18 * (1 - (τ - 1 / 18) * z)) * (1 - 18 * (w / z))
-      = 1 / (1 + w - τ * z) := by
-  have h2 : 1 / (1 + w - τ * z) * z / (18 * (1 - (τ - 1 / 18) * z)) * (1 - 18 * (w / z))
-      = (z / 18 - w) / ((1 + w - τ * z) * (1 - (τ - 1 / 18) * z)) := by
-    field_simp
-  rw [h2, div_add_div _ _ h1.ne' (by positivity), div_eq_div_iff (by positivity) hD.ne']
-  ring
 
 /-- Splitting four series over the even degrees after the degrees zero and two. -/
 theorem tsum_split_degrees {f₁ f₂ f₃ f₄ g a : ℕ → ℝ} (h₁ : Summable f₁) (h₂ : Summable f₂)
@@ -188,7 +176,7 @@ theorem tsum_split_degrees {f₁ f₂ f₃ f₄ g a : ℕ → ℝ} (h₁ : Summa
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   ring
 
-/-- The degree-two exterior terms (`main.tex` lines 1504–1515). -/
+/-- The degree-two exterior terms (`main.tex` lines 1619–1627). -/
 theorem degree_two_exterior_le {L₀ J X θn n U' dp dm W₂ Dm' : ℝ} (hL : 0 ≤ L₀)
     (hLJ : 2.5 * L₀ ≤ J) (hD : Dm' ≤ (110 * L₀ + 5 * J) / 7)
     (h1 : 9 * (W₂ + dm) = 2 * θn + U' + 7 * dm - 11 * dp) (h2 : U' ≤ X * n)
@@ -256,7 +244,7 @@ theorem slope_form_nonneg {A : Fin 7 → ℝ} {g D Z : Fin 7 → ℝ} {k₁ k₂
         = (1 + 1 / ω') * k₂ ^ 2 * T₀ / Amin * P₀ := by ring
     linarith
 
-/-- (E.D1): the projection cost (`main.tex` lines 1537–1547). `P₁` is the mass of the first harmonic
+/-- (E.D1): the projection cost (`main.tex` lines 1556–1565). `P₁` is the mass of the first harmonic
 of `V · p` and `PP` its total mass. -/
 theorem projection_cost_ge {D₀ DH DF P₁ PP a₁ a₂ : ℝ} (h0 : 0 ≤ P₁) (h1 : P₁ ≤ PP) (hD : DH ≤ DF)
     (h2 : PP ≤ a₁) (h3 : P₁ ≤ a₂) :

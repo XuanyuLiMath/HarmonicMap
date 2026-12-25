@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.MeanEnergy
 /-!
 # II.1.3: the constraint on the masses `G_i`
 
-`main.tex` lines 1064–1071. For an orthonormal basis `e` of the source and `G_i = ∫ |Z_{e_i}|²`,
+`main.tex` lines 1059–1062. For an orthonormal basis `e` of the source and `G_i = ∫ |Z_{e_i}|²`,
 the stress identity (E.3) gives `∑ w_i G_i = 3 E / 7 - (5/2) ∫ |∇u|² P_w` with the quadratic
 harmonic `P_w = ∑ w_i ⟨ξ, e_i⟩² - 3/7`. The paper states the constraint for the sum of four
 entries; the form with weights is what the comparison uses.
@@ -90,7 +90,7 @@ theorem exists_weighted_quadratic (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {w
     simp only [map_sub, map_sum, map_mul, map_pow, eval_C, eval_X, hel, h1]
     ring
 
-/-- `∫ P² ≤ 8/147` for weights between `0` and `1` of sum `3` (`main.tex` lines 1068–1070). -/
+/-- `∫ P² ≤ 8/147` for weights between `0` and `1` of sum `3` (`main.tex` lines 1060–1062). -/
 theorem weighted_quadratic_moments (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {w : Fin 7 → ℝ}
     (h0 : ∀ i, 0 ≤ w i) (h1 : ∀ i, w i ≤ 1) (hw : ∑ i, w i = 3) :
     ∫ ξ, (∑ i, w i * ⟪(ξ : 𝔼 6), e i⟫ ^ 2 - 3 / 7) ∂(sphereMeasure (𝔼 6)) = 0 ∧
@@ -166,7 +166,7 @@ theorem weighted_quadratic_moments (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {
     linarith
 
 /-- **The constraint on the masses `G_i = ∫ |Z_{e_i}|²`**, in place of the paper's bound for four
-entries (`main.tex` lines 1064–1071): for weights `0 ≤ w_i ≤ 1` of sum `3`, `∑ w_i G_i` differs from
+entries (`main.tex` lines 1059–1062): for weights `0 ≤ w_i ≤ 1` of sum `3`, `∑ w_i G_i` differs from
 `3 E / 7` by at most `(5/2) √(8/147) ‖Π₂ |∇u|²‖`. -/
 theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
     (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {w : Fin 7 → ℝ} (h0 : ∀ i, 0 ≤ w i)

@@ -63,7 +63,7 @@ theorem energy_eq_of_le_six {j E B : ℝ} (hj : 1 ≤ j) (hB : 0 ≤ B) (hB1 : 0
     · rcases mul_eq_zero.mp h8 with h9 | h9 <;> linarith
   rw [h5, h6]; norm_num
 
-/-- The remaining bounds of (E.1), from `r < 4/3` (`main.tex` lines 1202–1205). -/
+/-- The remaining bounds of (E.1), from `r < 4/3` (`main.tex` lines 1205–1208). -/
 theorem initial_final {s B E : ℝ} {x : Fin 7 → ℝ} (hB1 : 0 < 1 - B)
     (hx : Antitone x) (hx0 : ∀ i, 0 ≤ x i) (hsx : ∑ i, x i = 7) (hE : 6 < E)
     (hr : E / (1 - B) - 6 < 4 / 3)

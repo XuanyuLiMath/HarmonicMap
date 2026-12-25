@@ -15,7 +15,7 @@ link is involved. `inverseMomentConstant_table` is the table after (E.IM) (II.C.
 
 namespace HarmonicMap
 
-/-- **II.C.1, the table after (E.IM)** (`main.tex` lines 3519–3530): admissible constants `C` in
+/-- **II.C.1, the table after (E.IM)** (`main.tex` lines 3549–3558): admissible constants `C` in
 (E.ID) on six ranges of `x` and `s`. -/
 theorem inverseMomentConstant_table {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
     {s : ℝ} :

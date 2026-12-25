@@ -36,7 +36,7 @@ theorem firstTest_coeffs :
 
 variable (β σ C : ℝ) (D : SixHarmonics)
 
-/-- The constants of the reduced comparison, as functions of `β` (`main.tex` lines 1685–1698):
+/-- The constants of the reduced comparison, as functions of `β` (`main.tex` lines 1700–1713):
 `G = .36 + 1.06125 β`, `L₀ = .3 β`, `J_* = 6.21 β`, `L_c = 58.125 β`, `W = 11.16 + 32.73 β`,
 `D_H = 14.085 β`, `D_- = 9.15 β`, `A_f = 12.53125 β`, `D_F = (89703/3208) β`, `D₀` and `V_c`. -/
 theorem reductionTest_constants (hβ : 0 < β) :
@@ -85,7 +85,7 @@ theorem reductionTest_constants (hβ : 0 < β) :
     ring
 
 /-- The constant `B_*` of (E.11) for the reduced test, as a function of `z`, `w` and `d`
-(`main.tex` line 1692). -/
+(`main.tex` line 1484). -/
 theorem reductionTest_H :
     (reductionTest β σ C D).H
       = β * (361 / 16 + 6 / 25 * D.z + 36 / 25 * (D.w + D.z / 18) + 849 / 800 * spread D.x
@@ -95,7 +95,7 @@ theorem reductionTest_H :
     TestCoeffs.C₁, TestCoeffs.Dc]
   ring
 
-/-- The constant `F₀` of (E.11) for the reduced test (`main.tex` line 1692). -/
+/-- The constant `F₀` of (E.11) for the reduced test (`main.tex` line 1481). -/
 theorem reductionTest_F₀ :
     (reductionTest β σ C D).F₀
       = 339769 / 245025 + 89730137 / 48514950 * D.z - 27 / 440 / D.z := by
@@ -104,14 +104,14 @@ theorem reductionTest_F₀ :
     TestCoeffs.b₂]
   ring
 
-/-- The constant `F₁` of (E.11) for the reduced test (`main.tex` line 1692). -/
+/-- The constant `F₁` of (E.11) for the reduced test (`main.tex` line 1483). -/
 theorem reductionTest_F₁ : (reductionTest β σ C D).F₁ = 2.32125 + 1.06125 * D.z / 18 := by
   simp only [Comparison.F₁, reductionTest, reductionParams, firstTest, TestCoeffs.A', TestCoeffs.T₀,
     TestCoeffs.b₂, TestCoeffs.h₀]
   ring
 
 /-- The coefficient `Q_2` of the comparison for the reduced test, with `H` left symbolic
-(`main.tex` lines 1708–1718). -/
+(`main.tex` lines 1585–1587). -/
 theorem reductionTest_Q₂ :
     (reductionTest β σ C D).Q₂ = 24 / 25 + 7861 / 440 * β - D.x 0 * β / 2
       - 10 * (reductionTest β σ C D).H + (486 / 125 - 187433 / 198000 * β) * D.θ := by
@@ -121,14 +121,14 @@ theorem reductionTest_Q₂ :
   ring
 
 /-- The off-diagonal coefficient `A_j = .18 j² + 1.26 j - 11.16 - 45.15 β` of the comparison for the
-reduced test (`main.tex` line 1721). -/
+reduced test (`main.tex` line 1592). -/
 theorem reductionTest_A (j : ℕ) :
     (reductionTest β σ C D).A j = 0.18 * (j : ℝ) ^ 2 + 1.26 * j - 11.16 - 45.15 * β := by
   simp only [Comparison.A, Comparison.G, Comparison.L₀, Comparison.JStar, cDegree, reductionTest,
     reductionParams, firstTest, TestCoeffs.T₀, TestCoeffs.b₂, TestCoeffs.h₀, TestCoeffs.A']
   ring
 
-/-- The coefficient `Q_4` of the comparison (`main.tex` line 1719), for any test. -/
+/-- The coefficient `Q_4` of the comparison (`main.tex` line 1588), for any test. -/
 theorem Q_four (K : Comparison) :
     K.Q 4 = 12 * K.H + 1.032 + (56 / 15 - 0.4 * spread K.D.x) * K.G + 7 / 15 * K.JStar
       + K.L₀ * (19.25 - 85 / 8 * K.D.x 0) := by
@@ -136,7 +136,7 @@ theorem Q_four (K : Comparison) :
   push_cast
   ring
 
-/-- The coefficient `Q_6` of the comparison (`main.tex` line 1719), for any test. -/
+/-- The coefficient `Q_6` of the comparison (`main.tex` line 1588), for any test. -/
 theorem Q_six (K : Comparison) :
     K.Q 6 = 42 * K.H + 1638 / 475 + (56 / 19 - 0.4 * spread K.D.x) * K.G + 7 / 19 * K.JStar
       + K.L₀ * (1115 / 76 - 85 / 8 * K.D.x 0) := by
@@ -145,7 +145,7 @@ theorem Q_six (K : Comparison) :
   ring
 
 /-- A lower bound for `Q_j` valid at every degree, for any test with `G, J_*, L₀ ≥ 0`
-(`main.tex` lines 1719–1724). -/
+(`main.tex` lines 1588–1591). -/
 theorem Q_ge (K : Comparison) (hG : 0 ≤ K.G) (hJ : 0 ≤ K.JStar) (hL : 0 ≤ K.L₀) (j : ℕ) :
     K.H * (sphericalEigenvalue 6 j - 24) + 0.03 * sphericalEigenvalue 6 j - 7.02
         - 0.4 * K.G * spread K.D.x - 85 / 8 * K.D.x 0 * K.L₀ ≤ K.Q j := by
@@ -176,7 +176,7 @@ theorem Q_ge (K : Comparison) (hG : 0 ≤ K.G) (hJ : 0 ≤ K.JStar) (hL : 0 ≤ 
   linarith
 
 /-- An upper bound for `Q_j` valid at every degree `j ≥ 1`, for any test with `H, G, J_*, L₀, d, X`
-nonnegative (`main.tex` lines 1719–1724). -/
+nonnegative (`main.tex` lines 1588–1591). -/
 theorem Q_le (K : Comparison) (hG : 0 ≤ K.G) (hJ : 0 ≤ K.JStar) (hL : 0 ≤ K.L₀) (hH : 0 ≤ K.H)
     (hd : 0 ≤ spread K.D.x) (hX : 0 ≤ K.D.x 0) {j : ℕ} (hj : 1 ≤ j) :
     K.Q j ≤ (K.H + 0.3 + 8 * K.G + K.JStar + 137 * K.L₀) * sphericalEigenvalue 6 j := by
@@ -250,7 +250,7 @@ theorem reduction_facts (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) :
     rw [heq, ← mul_div_assoc, lt_div_iff₀ hs]
     nlinarith [hI.l_zero_lt]
 
-/-- The lower bound for the mean of the reduced test (`main.tex` lines 1719–1724):
+/-- The lower bound for the mean of the reduced test (`main.tex` lines 1730–1732):
 `ℳ - κ t R₀ ≥ 43.17 β - 3.96 - (4/3) G d`. -/
 theorem reductionTest_mean_ge (hβ : 0 < β) (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) :
     43.17 * β - 3.96 - 4 / 3 * (0.36 + 1.06125 * β) * spread D.x
@@ -287,7 +287,7 @@ theorem reductionTest_mean_ge (hβ : 0 < β) (h : D.Coupled) (hI : D.toSixScalar
   have hp6 : (0 : ℝ) ≤ β * (D.z * D.eStar) := mul_nonneg hβ.le hze
   nlinarith [hp1, hp2, hp3, hp4, hp5, hp6, hβ.le]
 
-/-- The bound for the projection cost (`main.tex` lines 1719–1724): if `(D_H - D₀)(1 - v)
+/-- The bound for the projection cost (`main.tex` lines 1562–1563): if `(D_H - D₀)(1 - v)
 ≤ a` and `D_F - max(D₀, D_H) ≤ p`, then `𝒟 ≤ R₀ (a/(18 s) + .006675 p z)`. -/
 theorem projectionCost_le {K : Comparison} (h : K.D.Coupled) (hz : 0 < K.D.z) (he0 : 0 ≤ K.D.eStar)
     (he : K.D.eStar ≤ 0.13) {a p : ℝ} (ha : 0 ≤ a) (hp : 0 ≤ p)

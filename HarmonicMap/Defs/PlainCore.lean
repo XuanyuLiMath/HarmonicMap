@@ -14,7 +14,7 @@ core inequality with the correction constants equal to zero.
 namespace HarmonicMap
 
 /-- The constants of (E.12) for a plain test, as constants of the core inequality: the reciprocal is
-bounded by its tangent at `u₀`, and there is no diagonal correction (`main.tex` lines 1455–1466). -/
+bounded by its tangent at `u₀`, and there is no diagonal correction (`main.tex` lines 1471–1487). -/
 noncomputable def Comparison.toCore (K : Comparison) : Core where
   T := K.T
   P :=

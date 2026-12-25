@@ -70,7 +70,7 @@ theorem summable_contractionCost (hu : IsSmoothLink 6 k u)
   · exact contractionCost_nonneg hs (by omega)
   · exact h8 i
 
-/-- The sum of the four series (`main.tex` lines 1548–1566). -/
+/-- The sum of the four series (`main.tex` lines 1585–1612). -/
 theorem core_series (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u)
     (hx : 0 ≤ x 0) (K : Core) (hK : K.D = sixHarmonics u x) :

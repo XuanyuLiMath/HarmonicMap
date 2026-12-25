@@ -150,7 +150,7 @@ theorem hasDerivAt_iKer' (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t₀ :
   rw [show (-(7:ℝ)/2 - 1) = -(9:ℝ)/2 by ring]
   ring
 
-/-- (`main.tex` line 3516): `I(t) = 7(1 + x_i t) ∫ ξ_i² (1 + t·s)^{-9/2}`. -/
+/-- (`main.tex` lines 3493–3495): `I(t) = 7(1 + x_i t) ∫ ξ_i² (1 + t·s)^{-9/2}`. -/
 theorem iKer_ibp (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (ht : 0 < t) (i : Fin 7) :
     iKer x t = 7 * (1 + x i * t) * ∫ ξ, (ξ : 𝔼 6) i ^ 2
       * (1 + t * powerForm x 1 (ξ : 𝔼 6)) ^ (-(9:ℝ)/2) ∂(sphereMeasure (𝔼 6)) := by
@@ -239,7 +239,7 @@ theorem iKer_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (ht :
         rw [integral_const, probReal_univ, one_smul]
     _ ≤ iKer x t := integral_mono (integrable_const _) hIntA hle
 
-/-- **The Laplace ODE** (`main.tex` line 3516): `I'(t) = -(1/2) I(t) ∑ x_i/(1 + x_i t)`. -/
+/-- **The Laplace ODE** (`main.tex` lines 3493–3495): `I'(t) = -(1/2) I(t) ∑ x_i/(1 + x_i t)`. -/
 theorem hasDerivAt_iKer_ode (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (iKer x) (-(1/2) * iKer x t * ∑ i, x i / (1 + x i * t)) t := by
   set σ := sphereMeasure (𝔼 6) with hσ
@@ -386,7 +386,7 @@ private theorem prodKernel_logderiv (hx : ∀ k, 0 ≤ x k) {t : ℝ} (ht : 0 < 
   rw [hfac]
   field_simp
 
-/-- (`main.tex` line 3516): `I(t) = J(t) = (∏_k (1 + x_k t))^{-1/2}` for `t > 0`. -/
+/-- (`main.tex` lines 3493–3495): `I(t) = J(t) = (∏_k (1 + x_k t))^{-1/2}` for `t > 0`. -/
 theorem iKer_eq_jKer (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (ht : 0 < t) :
     iKer x t = jKer x t := by
   set W : ℝ → ℝ := fun s => iKer x s ^ 2 * prodKernel x s with hW
@@ -454,7 +454,7 @@ theorem iKer_eq_jKer (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (
   · linarith [sub_eq_zero.mp h]
   · linarith
 
-/-- (`main.tex` line 3516): `7 ∫ ξ_i² (1+t·s)^{-9/2} = J(t)/(1 + x_i t) = Z_i(t)`. -/
+/-- (`main.tex` lines 3493–3495): `7 ∫ ξ_i² (1+t·s)^{-9/2} = J(t)/(1 + x_i t) = Z_i(t)`. -/
 theorem iKer_moment2 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : ℝ} (ht : 0 < t) (i : Fin 7) :
     7 * ∫ ξ, (ξ : 𝔼 6) i ^ 2 * (1 + t * powerForm x 1 (ξ : 𝔼 6)) ^ (-(9:ℝ)/2)
       ∂(sphereMeasure (𝔼 6)) = jKer x t / (1 + x i * t) := by

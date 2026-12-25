@@ -7,7 +7,7 @@ public import HarmonicMap.Defs.SixSphere
 
 `main.tex` lines 2290–2551 (the seven-column test).  These are the real-number facts behind the
 test `sevenTest` of chapter II.6: the lower bound `1 + 0.23 Z ≤ χ₀` on the shift (`seven_chi_ge`,
-line 2312), the bound `∑ 1/x_i ≤ 11.52` on the inverse moments (`sum_inv_le`), the elementary
+line 2313), the bound `∑ 1/x_i ≤ 11.52` on the inverse moments (`sum_inv_le`), the elementary
 bounds on the column coefficients `c_i = (0.6 + τ(1/x_i - 1))² x_i` (`seven_coeff_bounds`), and
 the final quadratic form in `(|β|, G, H)` that closes the test (`seven_column_scalar`, the
 sum-of-squares certificate of lines 2520–2551).
@@ -19,7 +19,7 @@ open scoped BigOperators
 
 namespace HarmonicMap
 
-/-- The shift lower bound (`main.tex` line 2312): with `s > 0.976`, `0 ≤ B`, `t > 0`, the gap
+/-- The shift lower bound (`main.tex` line 2313): with `s > 0.976`, `0 ≤ B`, `t > 0`, the gap
 `8(1 - B - s) ≤ t + 6B`, `Z = (t + 6B)/s < 0.16` and `ρ = √s`, one has
 `1 + 0.23 Z ≤ (13.5 s + 58.125 B) / ((13.5 - 4 t) ρ)`. -/
 theorem seven_chi_ge {s B t ρ Z : ℝ} (hs : 0.976 < s) (hs1 : s + B ≤ 1) (hB : 0 ≤ B)
@@ -142,7 +142,7 @@ private theorem seven_coeff_point {x τ : ℝ} (hx : 0.16 < x) (hx1 : x < 1.84)
       _ = 0.1296 * (x - 1) ^ 2 := by ring
 
 /-- The bounds on the column coefficients `c_i = (0.6 + τ(1/x_i - 1))² x_i` (`main.tex` lines
-2305–2320): each lies in `[0.086, 0.6326]`, `∑ (c_i - 0.36)² ≤ 0.10669`, `2.52 ≤ ∑ c_i ≤ 2.5279`
+2305–2340): each lies in `[0.086, 0.6326]`, `∑ (c_i - 0.36)² ≤ 0.10669`, `2.52 ≤ ∑ c_i ≤ 2.5279`
 and `∑ (0.6 + τ(1/x_i - 1)) x_i = 4.2`. -/
 theorem seven_coeff_bounds {x : Fin 7 → ℝ} {τ : ℝ} (hx : ∀ i, 0.16 < x i)
     (hx1 : ∀ i, x i < 1.84) (hsum : ∑ i, x i = 7) (hd : spread x < 0.1176)

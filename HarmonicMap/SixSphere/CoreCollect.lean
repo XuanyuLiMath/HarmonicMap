@@ -14,7 +14,7 @@ All quantities of the link enter as real numbers.
 
 namespace HarmonicMap
 
-/-- The absorption of the mean (`main.tex` lines 1568–1650 and 2077–2108). `X₁`, `X₂`, `X₃` are the
+/-- The absorption of the mean (`main.tex` lines 1568–1675 and 2077–2108). `X₁`, `X₂`, `X₃` are the
 pairings of the mean in `sq_mean_harmonic_pairing_le`, `sq_mean_pairing_le` and
 `sq_mean_linear_pairing_le`, `P₀ = ‖p - ū‖²`, `ρt = t R₀` and `r = 1 / √s`. -/
 theorem mean_absorption {B P₀ s r κ σ ρt v L W Y CQ V Vc Tp X₁ X₂ X₃ : ℝ} (hB : 0 ≤ B)
@@ -75,7 +75,7 @@ theorem mean_absorption {B P₀ s r κ σ ρt v L W Y CQ V Vc Tp X₁ X₂ X₃ 
     linarith
   linarith
 
-/-- The terms of degree two (`main.tex` lines 1504–1515): `Q_2 q_2` after (E.PE2), (E.CT). -/
+/-- The terms of degree two (`main.tex` lines 1619–1627): `Q_2 q_2` after (E.PE2), (E.CT). -/
 theorem collect_degree_two {G H L₀ J Dm Dm' Q₂ θ X n2 M2 D2 W2 dm : ℝ}
     (eQ₂ : Q₂ = 2.4 - 10 * H + 8 * G + J + L₀ * (36.25 + 100 / 18 - 5 * X / 3)
       - 4 / 11 * (1 - θ) * (9 + 8 * G + J + L₀ * (36.25 + 12.5 / 18))
@@ -89,7 +89,7 @@ theorem collect_degree_two {G H L₀ J Dm Dm' Q₂ θ X n2 M2 D2 W2 dm : ℝ}
   subst eQ₂ hM2
   linear_combination h7
 
-/-- The series and the exterior and angular estimates (`main.tex` lines 1548–1566). `g₀`, `g₁`, `a₀`
+/-- The series and the exterior and angular estimates (`main.tex` lines 1604–1675). `g₀`, `g₁`, `a₀`
 are the terms of the degrees zero and two and of the pair `(0, 2)`. -/
 theorem collect_series {t G H L₀ J B μ N0 w PP P1 Q φ₁ pω ω₂ ω₃ kδ PE Y₃ Y₄ S₁ S₃ S₄ S₅ S₆ g₀ g₁ a₀
     rO wz : ℝ} (hG : 0 ≤ G) (hL : 0 ≤ L₀) (hJ : 0 ≤ J) (hB : 0 ≤ B) (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ 1)

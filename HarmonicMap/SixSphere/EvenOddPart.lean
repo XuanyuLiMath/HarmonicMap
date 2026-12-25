@@ -7,8 +7,8 @@ public import Mathlib.Analysis.Normed.Group.BallSphere
 /-!
 # The even and the odd part of a link
 
-`main.tex` lines 1366–1374: `u = p + z_o` with `p(-ξ) = p(ξ)` and `z_o(-ξ) = -z_o(ξ)`. On the unit
-sphere both parts are continuous, orthogonal, and `|p|² + |z_o|² = 1`.
+`main.tex` lines 1361–1362 and 1396: `u = p + z_o` with `p(-ξ) = p(ξ)` and `z_o(-ξ) = -z_o(ξ)`.
+On the unit sphere both parts are continuous, orthogonal, and `|p|² + |z_o|² = 1`.
 -/
 
 open Metric

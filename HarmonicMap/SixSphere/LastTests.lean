@@ -140,7 +140,7 @@ theorem lastRow_degree_two (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x
     rw [eX] at h1
     linarith
 
-/-- **The even degrees of the two last tests** (`main.tex` lines 3895–3960). -/
+/-- **The even degrees of the two last tests** (`main.tex` lines 3988–4014). -/
 theorem lastRow_even_nonneg (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) {R : LastRow}
@@ -188,7 +188,7 @@ theorem lastRow_even_nonneg (hu : IsSmoothLink 6 k u)
     linarith
 
 /-- A lower bound for the right-hand side of the core inequality in the two last rows (`main.tex`
-lines 3850–3960). -/
+lines 4134–4142). -/
 theorem lastRow_sum_ge (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u)
     {R : LastRow} (hR : R = rowI ∨ R = rowII) (h : R.Region (sixHarmonics u x)) :
@@ -274,7 +274,7 @@ theorem lastRow_diag_le (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homE
   ring
 
 /-- **The comparison for the two last tests**, before the constants of a row are inserted
-(`main.tex` lines 3960–4020). The hypothesis `hb` bounds `a + p_i`, and `c` bounds `1 + x_i`. -/
+(`main.tex` lines 4134–4142). The hypothesis `hb` bounds `a + p_i`, and `c` bounds `1 + x_i`. -/
 theorem lastRow_total (hu : IsStableLink 6 k u) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) {R : LastRow}
     (hR : R = rowI ∨ R = rowII) (h : R.Region (sixHarmonics u x))

@@ -5,7 +5,7 @@ public import HarmonicMap.Defs.LastRows
 /-!
 # The final collection of terms for the two last tests
 
-`main.tex` lines 3960–4020: the diagonal terms of the two rows, and the passage from the sum of all
+`main.tex` lines 4132–4177: the diagonal terms of the two rows, and the passage from the sum of all
 terms to the right-hand sides of (E.25a) and (E.25b). These are statements about real numbers.
 -/
 

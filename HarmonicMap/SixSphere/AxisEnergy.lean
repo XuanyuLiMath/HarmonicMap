@@ -3,12 +3,11 @@ module
 public import HarmonicMap.SixSphere.CoreUses
 
 /-!
-# The axis energy for the diagonal test (`main.tex` lines 1508–1519)
+# The linear bound for the diagonal test (`main.tex` lines 1508–1519)
 
-The numerical specializations of the general bounds for the test of II.5: the linear
-bound with `D_f = 70` and the energy of a conformal field along one axis. The bounds on the scalars
-`t`, `B` and `n₂ = degreeMass u 2` are the hypotheses supplied by (E.1), (E.13) and the degree
-masses.
+The numerical specialization of the general bound for the test of II.5: the linear bound with
+`D_f = 70`. The bounds on the scalars `t`, `B` and `n₂ = degreeMass u 2` are the hypotheses supplied
+by (E.1), (E.13) and the degree masses.
 -/
 
 open MeasureTheory Metric
@@ -41,16 +40,5 @@ theorem isLinearBound_seven (hu : IsSmoothLink 6 k u)
     rw [hAV]
     nlinarith [mul_le_mul_of_nonneg_left h1 hs.le, hsx]
   nlinarith [hax, hAb, hB, hn2]
-
-/-- The energy of the conformal field along axis `e_i` is below `0.57 + (5/7) s x_i` (`main.tex`
-line 2068). -/
-theorem integral_normSq_conformalField_bound (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x) (i : Fin 7)
-    (ht : linkEnergy u - 6 ≤ 0.32) (hB : ‖sphereAverage u‖ ^ 2 ≤ 0.0036)
-    (hn2 : degreeMass u 2 ≤ 0.0443) :
-    ∫ ξ, ‖conformalField u (e i) ξ‖ ^ 2 ∂(sphereMeasure (𝔼 6))
-      ≤ 0.57 + 5 / 7 * (firstHarmonicMass u * x i) := by
-  have h := integral_normSq_conformalField_le hu hharm hF i
-  nlinarith [h, ht, hB, hn2]
 
 end HarmonicMap

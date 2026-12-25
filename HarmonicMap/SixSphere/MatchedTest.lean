@@ -192,7 +192,7 @@ theorem first_test_nonneg {u : (𝔼 6) → 𝔼 k} (hu : IsStableLink 6 k u)
   rw [g1, g2, hs6] at h
   linarith
 
-/-- `|∫ (u · Lξ) (u · ū)|² ≤ (|ū|² - ∫ (u · ū)²) p_L` (`main.tex` lines 1152–1155). -/
+/-- `|∫ (u · Lξ) (u · ū)|² ≤ (|ū|² - ∫ (u · ū)²) p_L` (`main.tex` lines 1143–1145). -/
 theorem sq_integral_mean_linear_le {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u)
     (L : (𝔼 6) →L[ℝ] 𝔼 k) :
     0 ≤ ‖sphereAverage u‖ ^ 2 - ∫ ξ, ⟪u ξ, sphereAverage u⟫ ^ 2 ∂(sphereMeasure (𝔼 6)) ∧

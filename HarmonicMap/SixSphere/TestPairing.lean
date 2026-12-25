@@ -30,14 +30,6 @@ section General
 
 variable {u : (𝔼 d) → 𝔼 k}
 
-/-- `⟨∇u, ∇(Lξ)⟩ = du : L = ∑ ⟨Z_{e_i}, L e_i⟩` on the sphere (the block `htr` of (E.A3)). -/
-theorem gradInner_homExt_clm (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ) (L : (𝔼 d) →L[ℝ] 𝔼 k)
-    {ξ : 𝔼 d} (hξ : ξ ∈ sphere (0 : 𝔼 d) 1) :
-    gradInner (homExt u) (homExt fun ζ => L ζ) ξ
-      = ∑ i, ⟪conformalField u (EuclideanSpace.single i 1) ξ, L (EuclideanSpace.single i 1)⟫ := by
-  rw [gradInner]
-  exact sum_inner_conformalField_clm hu L hξ
-
 /-- `∫ ⟨ξ,g⟩ ⟨Z_a ξ, b⟩ = (d+1) ∫ ⟨ξ,a⟩⟨ξ,g⟩⟨u,b⟩ - ⟨a,g⟩⟨ū,b⟩` for a direction `a` and a constant
 target vector `b`, where `Z_a = conformalField u a`. -/
 theorem integral_inner_mul_conformalField (hu : IsSmoothLink d k u) (g a : 𝔼 d) (b : 𝔼 k) :

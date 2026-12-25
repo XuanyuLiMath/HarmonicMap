@@ -38,7 +38,7 @@ theorem sphericalEigenvalue_six_ge {j : ℕ} (hj : 4 ≤ j) : 36 ≤ sphericalEi
   nlinarith
 
 /-- `1 - 18 w / z = r_o - 24 e_* - 10 q_2 + ∑ (λ_j - 24) q_j`, the sum over even `j ≥ 4`
-(`main.tex` lines 1376–1382), with the convergence of the series. -/
+(`main.tex` lines 3007–3009), with the convergence of the series. -/
 theorem even_degree_identity (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMass u)
     (ht : 6 < linkEnergy u) :
     1 - 18 * ((sixHarmonics u x).w / (sixHarmonics u x).z)

@@ -9,7 +9,7 @@ public import HarmonicMap.SixSphere.LengthMoments
 /-!
 # The variance in the first reductions
 
-`main.tex` lines 1707–1718: with the test (E.10) the radius `r_φ` lies in the range of (E.V), so the
+`main.tex` lines 1751–1757: with the test (E.10) the radius `r_φ` lies in the range of (E.V), so the
 variance of `(φ - r_φ)²` is at most `.018 d`.
 -/
 

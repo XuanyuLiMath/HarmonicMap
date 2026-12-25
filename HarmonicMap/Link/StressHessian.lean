@@ -100,9 +100,9 @@ theorem sum_sq_tangentialHessian_eq (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ
       = ∑ a, (fderiv ℝ (fderiv ℝ (homExt ψ)) ξ (EuclideanSpace.single a 1)
             (EuclideanSpace.single i 1)
           + ξ a * conformalField ψ (EuclideanSpace.single i 1) ξ) ^ 2 := fun i => by
-    rw [gradNormSq_homExt_eq_sum_conformalField']
+    rw [gradNormSq_homExt_eq_sum_conformalField]
     refine Finset.sum_congr rfl fun a _ => ?_
-    have h := fderiv_homExt_conformalField' hψ (EuclideanSpace.single i 1)
+    have h := fderiv_homExt_conformalField hψ (EuclideanSpace.single i 1)
       (EuclideanSpace.single a 1) hξ
     rw [inner_single_coord, smul_eq_mul] at h
     rw [show conformalField (conformalField ψ (EuclideanSpace.single i 1))
@@ -111,7 +111,7 @@ theorem sum_sq_tangentialHessian_eq (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ
           + ξ a * conformalField ψ (EuclideanSpace.single i 1) ξ from h, Real.norm_eq_abs, sq_abs]
   have hR2 : gradNormSq (homExt ψ) ξ
       = ∑ a, (conformalField ψ (EuclideanSpace.single a 1) ξ) ^ 2 := by
-    rw [gradNormSq_homExt_eq_sum_conformalField']
+    rw [gradNormSq_homExt_eq_sum_conformalField]
     exact Finset.sum_congr rfl fun a _ => by rw [Real.norm_eq_abs, sq_abs]
   rw [Finset.sum_congr rfl (fun i _ => hR1 i), hR2]
   conv_rhs => rw [Finset.sum_comm]
@@ -170,7 +170,7 @@ theorem gradInner_smul_conformalField (hu : ContDiffOn ℝ ∞ (homExt u) {0}ᶜ
               fderiv ℝ (fderiv ℝ (homExt u)) ξ (EuclideanSpace.single a 1)
                 (EuclideanSpace.single i 1)⟫ := fun a => by
     rw [fderiv_homExt_smul_field hφi hYi hξ0 (EuclideanSpace.single a 1),
-      fderiv_homExt_conformalField' hψ (EuclideanSpace.single i 1) (EuclideanSpace.single a 1) hξ,
+      fderiv_homExt_conformalField hψ (EuclideanSpace.single i 1) (EuclideanSpace.single a 1) hξ,
       fderiv_homExt_conformalField hu (EuclideanSpace.single i 1) (EuclideanSpace.single a 1) hξ,
       homExt_conformalField_sphere u (EuclideanSpace.single i 1) hξ,
       homExt_conformalField_sphere ψ (EuclideanSpace.single i 1) hξ]
@@ -344,7 +344,7 @@ theorem integral_gradient_laplacian (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ
 /-- `∑_i X_i²` is `|∇ψ|²`. -/
 theorem sum_sq_conformalField (ξ : 𝔼 d) :
     (∑ i, conformalField ψ (EuclideanSpace.single i 1) ξ ^ 2) = gradNormSq (homExt ψ) ξ := by
-  rw [gradNormSq_homExt_eq_sum_conformalField']
+  rw [gradNormSq_homExt_eq_sum_conformalField]
   exact Finset.sum_congr rfl fun i _ => by rw [Real.norm_eq_abs, sq_abs]
 
 /-- **The Bochner identity** `∫ |∇²ψ|² = ∫ (Δψ)² - (d - 1) ∫ |∇ψ|²`. -/

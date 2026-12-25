@@ -8,7 +8,7 @@ public import HarmonicMap.SixSphere.InitialBounds
 /-!
 # II.4: the elementary relations of a link are a `Coupled` instance
 
-`main.tex` lines 1680–1690. The lemma `degree_coupling`, the degree sums `degreeMass_sums` and
+`main.tex` lines 1346–1374. The lemma `degree_coupling`, the degree sums `degreeMass_sums` and
 `reducedScalar_relations`, and `energy_splitting` together say that the scalars of a smooth link
 with `s > 0` and `t > 0` satisfy every elementary relation collected in `SixHarmonics.Coupled`.
 -/
@@ -20,7 +20,7 @@ namespace HarmonicMap
 /-- The scalars of a smooth link `S⁶ → S^k` in a singular frame, with `s > 0` and `E > 6`, satisfy
 the elementary relations of `SixHarmonics.Coupled`: the masses and pairings are nonnegative, the
 spectral series converges, `0 ≤ v_* ≤ 1`, `w ≤ z/8 + 1.75 z e_*`, and `(E.PL)`, `(E.27)`, `θ ≥ 0`
-hold (`main.tex` lines 1680–1690). -/
+hold (`main.tex` lines 1346–1374). -/
 theorem coupled_sixHarmonics {k : ℕ}
     {u : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin (k + 1))} (hu : IsSmoothLink 6 k u)
     {e : OrthonormalBasis (Fin 7) ℝ (EuclideanSpace ℝ (Fin 7))} {x : Fin 7 → ℝ}

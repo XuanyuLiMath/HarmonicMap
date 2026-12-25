@@ -19,10 +19,6 @@ Tools used throughout Part II for changes of variable by an isometry of the ambi
 * an integral vanishes when the integrand changes sign under a coordinate reflection or under the
   antipodal map (the vector-valued form of `sphere_integral_eq_zero_of_odd`);
 * almost every point of the sphere has nonzero `i`-th coordinate.
-
-The private measure-preserving lemmas are the isometry specialization already present (privately) in
-`Sphere/Moments.lean`; they are reproduced here with the original attribution so that this file does
-not depend on that one.
 -/
 
 open MeasureTheory Metric

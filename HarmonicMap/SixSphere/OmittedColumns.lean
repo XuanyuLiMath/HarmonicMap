@@ -25,7 +25,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
 /-- The energy of a function on `S⁶` by degrees, with the eigenvalues `6, 14, 24, 36` and `36` for
-all degrees at least four (`main.tex` lines 1267–1277 and 2456–2457). -/
+all degrees at least four (`main.tex` lines 1267–1277 and 2436–2437). -/
 theorem integral_gradNormSq_ge_degrees {g : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) :
     36 * (∫ ξ, g ξ ^ 2 ∂(sphereMeasure (𝔼 6))) - 36 * harmonicComponentSq 6 0 g
         - 30 * harmonicComponentSq 6 1 g - 22 * harmonicComponentSq 6 2 g

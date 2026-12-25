@@ -41,7 +41,7 @@ theorem pm_elementary {x y c α β : ℝ} (hc : c ^ 2 ≤ α * β) (hα : 0 ≤ 
       mul_nonneg (sub_nonneg.2 hc) (by positivity : (0 : ℝ) ≤ y ^ 2 + β), hβpos]
 
 /-- Squared Cauchy–Schwarz in a real inner product space. -/
-theorem cs_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (x y : H) :
+private theorem cs_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (x y : H) :
     ⟪x, y⟫ ^ 2 ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2 := by
   have h := abs_real_inner_le_norm x y
   nlinarith [h, sq_abs (⟪x, y⟫ : ℝ), abs_nonneg (⟪x, y⟫ : ℝ), norm_nonneg x, norm_nonneg y,

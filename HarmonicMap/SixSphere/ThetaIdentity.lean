@@ -94,7 +94,7 @@ theorem weightedMass_zero (j : ℕ) (h0 : degreeMass u j = 0) : weightedMass u j
   simp
 
 /-- The weighted-average identities `θ n₂ = n₂ - (11/4) M'₂` and
-`θ₄ n₄ = n₄ - (15/8) M'₄` (`main.tex` lines 1368–1369, 2202). -/
+`θ₄ n₄ = n₄ - (15/8) M'₄` (`main.tex` lines 1368–1369, 2186). -/
 theorem theta_mul (ht : 6 < linkEnergy u) (x : Fin 7 → ℝ) :
     (sixHarmonics u x).θ * degreeMass u 2 = degreeMass u 2 - 11 / 4 * weightedMass u 2
       ∧ (sixHarmonics u x).θ₄ * degreeMass u 4 = degreeMass u 4 - 15 / 8 * weightedMass u 4 := by

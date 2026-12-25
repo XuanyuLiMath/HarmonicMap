@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.Defs.QuadraticOp
 public import HarmonicMap.LinearAlgebra.SymmTraceFree
+public import HarmonicMap.Analysis.BandOperator
 public import HarmonicMap.Analysis.HarmonicLadder
 public import HarmonicMap.Analysis.LadderSplit
 
@@ -21,11 +22,6 @@ open scoped RealInnerProductSpace
 
 variable {𝓗 ι : Type*} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗] [Fintype ι]
   {H : ℕ → Submodule ℝ 𝓗} [∀ j, (H j).HasOrthogonalProjection] {d : ℕ} {m : ι → 𝓗 →L[ℝ] 𝓗}
-
-/-- `⟨r, P_K w⟩ = ⟨r, w⟩` when `r ∈ K`. -/
-theorem inner_starProjection_of_mem {K : Submodule ℝ 𝓗} [K.HasOrthogonalProjection] {r : 𝓗}
-    (hr : r ∈ K) (w : 𝓗) : ⟪r, K.starProjection w⟫ = ⟪r, w⟫ := by
-  rw [← Submodule.inner_starProjection_left_eq_right, Submodule.starProjection_eq_self_iff.mpr hr]
 
 /-- `quadraticOp m c φ = ∑ i, c i • m i (m i φ)`. -/
 theorem quadraticOp_apply (m : ι → 𝓗 →L[ℝ] 𝓗) (c : ι → ℝ) (φ : 𝓗) :

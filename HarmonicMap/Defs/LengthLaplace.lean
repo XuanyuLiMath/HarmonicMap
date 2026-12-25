@@ -31,14 +31,14 @@ noncomputable def lapB (m : ℝ) : ℝ :=
 noncomputable def chiRatioBound (m : ℝ) : ℝ :=
   7168 / 1225 / ((m - 2) * lapB m ^ 2)
 
-/-- `k_i = (7 + 2 x_i)² / (7 (1 + d) + 2 x_i²)` with `d = spread x` (`main.tex` line 3473). -/
+/-- `k_i = (7 + 2 x_i)² / (7 (1 + d) + 2 x_i²)` with `d = spread x` (`main.tex` line 3476). -/
 noncomputable def kVal (x : Fin 7 → ℝ) (i : Fin 7) : ℝ :=
   (7 + 2 * x i) ^ 2 / (7 * (1 + spread x) + 2 * (x i) ^ 2)
 
-/-- `b(x) = 1 + 8 x (x - 1) / (49 + 50 x)` (`main.tex` line 3471). -/
+/-- `b(x) = 1 + 8 x (x - 1) / (49 + 50 x)` (`main.tex` line 3470). -/
 noncomputable def bVal (x : ℝ) : ℝ := 1 + 8 * x * (x - 1) / (49 + 50 * x)
 
-/-- `ν_ii = 21 ∫ ξ_i⁴ / φ²` (`main.tex` line 3466), the diagonal companion of `lengthNu`. -/
+/-- `ν_ii = 21 ∫ ξ_i⁴ / φ²` (`main.tex` line 3467), the diagonal companion of `lengthNu`. -/
 noncomputable def lengthNuDiag (x : Fin 7 → ℝ) (i : Fin 7) : ℝ :=
   21 * ∫ ξ, (ξ : EuclideanSpace ℝ (Fin 7)) i ^ 4 / firstLength x ξ ^ 2
     ∂(sphereMeasure (EuclideanSpace ℝ (Fin 7)))

@@ -27,7 +27,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
 /-- The degree-zero component of `g = (χ₀ + ⟨ξ, a⟩) (u · b)` vanishes and its degree-one component
-is at most `(4/21) |a|² ∫ (u · b)²`, when `b ⟂ ū` and `b ⟂ A v` (`main.tex` lines 1304–1312; a copy
+is at most `(4/21) |a|² ∫ (u · b)²`, when `b ⟂ ū` and `b ⟂ A v` (`main.tex` lines 1272–1280; a copy
 of the degree bounds of `linear_mul_height_gap`). -/
 theorem linear_mul_height_low (hu : IsSmoothLink 6 k u) (a : 𝔼 6) (χ₀ : ℝ) {b : 𝔼 k}
     (hb0 : ⟪sphereAverage u, b⟫ = 0) (hb1 : ∀ v, ⟪firstHarmonic u v, b⟫ = 0)

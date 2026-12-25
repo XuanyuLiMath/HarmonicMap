@@ -26,7 +26,7 @@ theorem length_integrals_small {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum
   have hdnn : 0 ≤ spread x := by unfold spread; positivity
   have hp1 : ∀ i, -1 ≤ x i - 1 := fun i => by linarith [hx i]
   have hb : ∀ i, x i - 1 ≤ 11 / 10 := fun i => by
-    nlinarith [sub_one_sq_le_six_mul_spread hsum i, hd, hp1 i]
+    nlinarith [sq_sub_one_le_spread hsum i, hd, hp1 i]
   obtain ⟨hA3l, hA3u, hA4u⟩ := power_sums_bounds hp1 hb
   have hsp : ∑ i, (x i - 1) ^ 2 = 7 * spread x := by unfold spread; field_simp
   have hd2 : spread x ^ 2 ≤ spread x / 5 := by nlinarith [mul_nonneg hdnn (sub_nonneg.2 hd)]

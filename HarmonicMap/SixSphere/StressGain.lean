@@ -121,7 +121,7 @@ theorem stress_gain (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u
   · ring
   · ring
 
-/-- The reserve of the inequality for the third harmonic (`main.tex` lines 2077–2098). -/
+/-- The reserve of the inequality for the third harmonic (`main.tex` lines 2119–2129). -/
 theorem stressSum_le (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (h1 : (sixScalars u x).InitialBounds)
     (h13 : (sixScalars u x).ReducedBounds) :

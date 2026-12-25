@@ -31,7 +31,7 @@ variable {d k : ℕ}
 
 /-! ### The first harmonic of a continuous field -/
 
-/-- `s = (d + 1) ∑ |∫ ⟨ξ, e i⟩ w|²` for an orthonormal basis `e` (`main.tex` line 343). -/
+/-- `s = (d + 1) ∑ |∫ ⟨ξ, e i⟩ w|²` for an orthonormal basis `e` (`main.tex` line 344). -/
 theorem firstHarmonicMass_eq_sum {w : 𝔼 d → 𝔼 k}
     (hw : Continuous fun ξ : sphere (0 : 𝔼 d) 1 => w (ξ : 𝔼 d))
     (e : OrthonormalBasis (Fin (d + 1)) ℝ (𝔼 d)) :
@@ -334,8 +334,8 @@ theorem gradNormSq_homExt_smul_unit {ψ : 𝔼 d → ℝ} {u : 𝔼 d → 𝔼 k
   have hux : ‖u ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ)
   have huξ : homExt u ξ = u ξ := by simp only [homExt, hξn, inv_one, one_smul]
   have hψξ : homExt ψ ξ = ψ ξ := by simp only [homExt, hξn, inv_one, one_smul]
-  rw [gradNormSq_homExt_eq_sum_conformalField', gradNormSq_homExt_eq_sum_conformalField',
-    gradNormSq_homExt_eq_sum_conformalField', Finset.mul_sum, ← Finset.sum_add_distrib]
+  rw [gradNormSq_homExt_eq_sum_conformalField, gradNormSq_homExt_eq_sum_conformalField,
+    gradNormSq_homExt_eq_sum_conformalField, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hfd : conformalField (fun ζ => ψ ζ • u ζ) (EuclideanSpace.single i 1) ξ
       = (conformalField ψ (EuclideanSpace.single i 1) ξ) • u ξ

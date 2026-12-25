@@ -201,7 +201,7 @@ theorem even_degrees_ge {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.
   linarith [hmain]
 
 /-- Crude eigenvalue bound for the off-diagonal coefficient `A_j = .18 j² + 1.26 j - a₀`
-(`main.tex` line 1721): `|A_j| ≤ 40 λ_j` for `j ≥ 2`. -/
+(`main.tex` line 1812): `|A_j| ≤ 40 λ_j` for `j ≥ 2`. -/
 theorem rowA_abs {a0 : ℝ} (ha : 14 ≤ a0) (ha' : a0 ≤ 30) {j : ℕ} (hj : 2 ≤ j) :
     |0.18 * (j : ℝ) ^ 2 + 1.26 * j - a0| ≤ 40 * sphericalEigenvalue 6 j := by
   have hjr : (2 : ℝ) ≤ (j : ℝ) := by exact_mod_cast hj
@@ -211,7 +211,7 @@ theorem rowA_abs {a0 : ℝ} (ha : 14 ≤ a0) (ha' : a0 ≤ 30) {j : ℕ} (hj : 2
   refine ⟨?_, ?_⟩ <;> nlinarith [hjr, sq_nonneg ((j : ℝ) - 2)]
 
 /-- Tight tail bound `(A_j X / 8)² ≤ (.07 λ_j)²` for `j ≥ 8`, `X² ≤ 6.76`, from `|A_j| ≤ .2 λ_j`
-(`main.tex` lines 1719–1724). -/
+(`main.tex` lines 1812). -/
 theorem rowA_tail {a0 X : ℝ} (ha : 20 ≤ a0) (ha' : a0 ≤ 30) (hX2 : X ^ 2 ≤ 6.76)
     {j : ℕ} (hj : 8 ≤ j) :
     ((0.18 * (j : ℝ) ^ 2 + 1.26 * j - a0) * X / 8) ^ 2 ≤ (0.07 * sphericalEigenvalue 6 j) ^ 2 := by

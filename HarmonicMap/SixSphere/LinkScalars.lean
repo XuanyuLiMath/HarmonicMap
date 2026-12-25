@@ -43,7 +43,7 @@ theorem energy_gap (hu : IsSmoothLink 6 k u) :
     ≤ (linkEnergy u - 6) + 6 * ‖sphereAverage u‖ ^ 2
   linarith
 
-/-- `w / z ≤ 1/18 + (5/9) q_2 + (4/3) e_*` (`main.tex` lines 1376–1382). -/
+/-- `w / z ≤ 1/18 + (5/9) q_2 + (4/3) e_*` (`main.tex` lines 3007–3009). -/
 theorem quotient_le (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMass u)
     (ht : 6 < linkEnergy u) :
     (sixHarmonics u x).w / (sixHarmonics u x).z

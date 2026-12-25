@@ -1,7 +1,7 @@
 module
 
 public import HarmonicMap.Defs.SixSphereComparison
-public import Mathlib.Algebra.Order.Chebyshev
+public import HarmonicMap.SixSphere.SpreadBasic
 
 /-!
 # II.7: contradiction in the seven-column test
@@ -15,23 +15,6 @@ three parts.
 @[expose] public section
 
 namespace HarmonicMap
-
-/-- `(x_i - 1)² ≤ 6 d` for seven numbers with sum seven. -/
-theorem sq_sub_one_le_spread {x : Fin 7 → ℝ} (hsum : ∑ i, x i = 7) (i : Fin 7) :
-    (x i - 1) ^ 2 ≤ 6 * spread x := by
-  have h1 : ∑ j ∈ Finset.univ.erase i, (x j - 1) = -(x i - 1) := by
-    have h := Finset.add_sum_erase Finset.univ (fun j => x j - 1) (Finset.mem_univ i)
-    simp only [Finset.sum_sub_distrib, hsum, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-      nsmul_eq_mul, mul_one] at h ⊢
-    push_cast at h ⊢
-    linarith
-  have h2 := sq_sum_le_card_mul_sum_sq (s := Finset.univ.erase i) (f := fun j => x j - 1)
-  rw [h1, Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ, Fintype.card_fin] at h2
-  have h3 := Finset.add_sum_erase Finset.univ (fun j => (x j - 1) ^ 2) (Finset.mem_univ i)
-  have h4 : ∑ j, (x j - 1) ^ 2 = 7 * spread x := by rw [spread]; ring
-  rw [h4] at h3
-  push_cast at h2
-  linarith
 
 /-- `T ≤ 7 τ² (α d + γ)` if every `x_i ≥ 1 - q`: the quadratic majorant of `y² / (1 + y)`. -/
 theorem correctionMass_le {x : Fin 7 → ℝ} (hsum : ∑ i, x i = 7) (hx : ∀ i, 0 < x i) (τ : ℝ)
@@ -90,7 +73,7 @@ theorem sum_pair_sq {x : Fin 7 → ℝ} (hsum : ∑ i, x i = 7) :
   norm_num [Fin.lt_def]
   ring
 
-/-- `d R ≥ d (1 - 6 d)` (`main.tex` lines 2562–2566). -/
+/-- `d R ≥ d (1 - 6 d)` (`main.tex` lines 2568–2574). -/
 theorem spread_mul_pairRatio_ge {x : Fin 7 → ℝ} (hsum : ∑ i, x i = 7) (hx : ∀ i, 0 < x i)
     (hd : spread x < 0.1176) :
     spread x * (1 - 6 * spread x) ≤ spread x * pairRatio x := by

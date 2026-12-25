@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 /-!
 # The diagonal and Cauchy comparisons of the inverse moments
 
-`main.tex` lines 3317–3324 and 3510–3516.  The AM–GM tangent bound gives `1 ≤ μ_i Γ_i²`,
+`main.tex` lines 3477–3516.  The AM–GM tangent bound gives `1 ≤ μ_i Γ_i²`,
 `μ_i = (7+2x_i)/9`, hence `Γ_i > 0`.  With `P(t) = (1+μ_i t)^{-9/2}`, the ratio `Z_i/P` is
 nondecreasing and `1/(1+x_i t)` nonincreasing, so the single-crossing form of Chebyshev's inequality
 gives `ν_ii·μ_i ≤ b(x_i)·χ_i`; and Cauchy–Schwarz with weight `J(t) dt` gives `ν_ij² ≤ ν_ii ν_jj`.
@@ -348,7 +348,7 @@ private theorem integrable_sqrtinv_lower {μ : ℝ} (hμ : 0 < μ) :
     refine mul_le_mul_of_nonneg_left ?_ (Real.rpow_nonneg ht0.le _)
     exact Real.rpow_le_rpow_of_exponent_le hMt (by norm_num)
 
-/-- **Tangent–line bound** (`main.tex` lines 3317–3324): `1 ≤ μ_i Γ_i²`, `μ_i = (7+2x_i)/9`. -/
+/-- **Tangent–line bound** (`main.tex` line 3477): `1 ≤ μ_i Γ_i²`, `μ_i = (7+2x_i)/9`. -/
 theorem lengthGamma_tangent (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
     (i : Fin 7) : 1 ≤ (7 + 2 * x i) / 9 * lengthGamma x i ^ 2 := by
   set μ : ℝ := (7 + 2 * x i) / 9 with hμdef

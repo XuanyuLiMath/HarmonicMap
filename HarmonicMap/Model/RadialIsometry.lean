@@ -41,19 +41,6 @@ private theorem gradNormSq_linearIsometry_comp {E F G : Type*} [NormedAddCommGro
   simp only [gradNormSq, hc.fderiv, ContinuousLinearMap.comp_apply,
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometry.norm_map]
 
-/-- A function continuous off `0` and vanishing outside a compact set avoiding `0` is integrable. -/
-private theorem integrable_of_continuousOn_compl_zero {E : Type*} [NormedAddCommGroup E]
-    [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure] {f : E → ℝ} {K : Set E}
-    (hK : IsCompact K) (h0 : (0 : E) ∉ K) (hf : ContinuousOn f {0}ᶜ) (hz : ∀ x ∉ K, f x = 0) :
-    Integrable f (volume : Measure E) := by
-  have hc : Continuous f := continuous_iff_continuousAt.mpr fun x => by
-    rcases eq_or_ne x 0 with rfl | hx
-    · have hev : f =ᶠ[nhds (0 : E)] fun _ => 0 :=
-        Filter.eventually_of_mem (hK.isClosed.isOpen_compl.mem_nhds h0) fun y hy => hz y hy
-      exact continuousAt_const.congr hev.symm
-    · exact hf.continuousAt (isOpen_compl_singleton.mem_nhds hx)
-  exact hc.integrable_of_hasCompactSupport (HasCompactSupport.intro hK hz)
-
 /-- `x ↦ L (x / |x|)` is a smooth stable harmonic map `ℝ⁷ \ {0} → Sᵏ`, homogeneous of degree zero,
 for every linear isometric embedding `L : ℝ⁷ → ℝ^{k+1}`. -/
 private theorem isStableTangentMap_linearIsometry_normalize {k : ℕ}

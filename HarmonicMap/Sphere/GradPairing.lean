@@ -76,7 +76,7 @@ theorem one_form_bessel {d : ℕ} {om : Fin (d + 1) → (𝔼 d) → ℝ} {y : (
         - gradNormSq (homExt y) ξ ≤ ∑ i, om i ξ ^ 2 := fun ξ => by
     have hg : gradNormSq (homExt y) (ξ : 𝔼 d)
         = ∑ i, (fderiv ℝ (homExt y) ξ (EuclideanSpace.single i 1)) ^ 2 := by
-      rw [gradNormSq_homExt_eq_sum_conformalField']
+      rw [gradNormSq_homExt_eq_sum_conformalField]
       exact Finset.sum_congr rfl fun i _ => by
         rw [conformalField, Real.norm_eq_abs, sq_abs]
     rw [hg]

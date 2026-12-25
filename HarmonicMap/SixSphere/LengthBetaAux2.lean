@@ -4,7 +4,7 @@ public import HarmonicMap.SixSphere.LengthBetaAux
 public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 
 /-!
-# II.C.1: one-dimensional Beta integrals, part II (`main.tex` line 3531)
+# II.C.1: one-dimensional Beta integrals, part II (`main.tex` lines 3533–3543)
 
 The remaining one-dimensional facts: `∫₀^∞ t^{1/2}(1+t)^{-4} dt = π/16` (antiderivative with an
 arctan term), integrability of `t^{-1/2}(1+t)^{-c}` for `c ≥ 1` (dominated by the integrable

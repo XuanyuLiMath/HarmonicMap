@@ -8,7 +8,7 @@ public import HarmonicMap.Sphere.Parseval
 # The odd tail of the stress identities
 
 The nonnegativity of the far-odd part of the recombined stress identity (`main.tex` lines
-3045–3118). The operator `R = ∑_i (x_0 - x_i) m_i²` is positive semidefinite and connects a degree
+3035–3047). The operator `R = ∑_i (x_0 - x_i) m_i²` is positive semidefinite and connects a degree
 `2i+5` only to its neighbours; a tridiagonal partial-summation then bounds the odd tail from below:
 `-13 (x_0 - 1) ∑ (λ_j - 24) n_j ≤ ∑ [13 (λ_j - 24) M_j + 18 (c_j - 22) N_j]` over `j = 2 i + 5`.
 -/

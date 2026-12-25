@@ -145,7 +145,7 @@ theorem two_mul_projection_energy_le (hu : IsSmoothLink 6 k u)
     exact integral_congr_ae (Filter.Eventually.of_forall fun ξ => by simp only []; ring)
   linarith
 
-/-- The integrated trace bound against `Z` and `U` (`main.tex` lines 1002–1004), with
+/-- The integrated trace bound against `Z` and `U` (`main.tex` lines 998–1001), with
 `C = ∫ x`, `w = ∫ |∇u|² x`, `x = ∑_a (u · b_a)²`. -/
 theorem projection_mass_bounds {p : ℕ} (hp : p = 1 ∨ p = 2) (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) {b : Fin p → 𝔼 k} (hb : Orthonormal ℝ b)

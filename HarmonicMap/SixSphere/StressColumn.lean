@@ -25,7 +25,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
-/-- The constant `χ₀` of the stress test is at least `0.99` (`main.tex` lines 2318–2321). Here
+/-- The constant `χ₀` of the stress test is at least `0.99` (`main.tex` lines 1961). Here
 `ρ = √s`. -/
 theorem stress_chi_ge {s B t ρ : ℝ} (hs : 0.9557 ≤ s) (hs1 : s + B ≤ 1) (hB : 0 ≤ B)
     (ht : 0 < t) (ht1 : t < 0.33) (hgap : 8 * (1 - B - s) ≤ t + 6 * B) (hρ : 0 < ρ)

@@ -79,7 +79,7 @@ theorem continuous_powerForm_sphere (a : Fin 7 → ℝ) (j : ℕ) :
     Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => powerForm a j ↑ξ) :=
   (contDiff_powerForm a j).continuous.comp continuous_subtype_val
 
-/-- `T1 = s` has mean zero (`main.tex` line 3630). -/
+/-- `T1 = s` has mean zero (`main.tex` lines 3604–3616). -/
 theorem zeroMean_powerForm_one {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => powerForm p 1 ↑ξ) (sphereMeasure (𝔼 6)) ∧
       ∫ ξ, powerForm p 1 ↑ξ ∂(sphereMeasure (𝔼 6)) = 0 := by
@@ -90,7 +90,7 @@ theorem zeroMean_powerForm_one {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
   simp only [pow_one, pow_zero, Nat.cast_zero, mul_one, mul_zero, zero_mul]
   rw [h0]; ring
 
-/-- `T2 = s² - 2 A₂/63` has mean zero (`main.tex` line 3631). -/
+/-- `T2 = s² - 2 A₂/63` has mean zero (`main.tex` line 3612). -/
 theorem zeroMean_powerForm_two {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => powerForm p 1 ↑ξ ^ 2 - 2 * (∑ i, p i ^ 2) / 63)
         (sphereMeasure (𝔼 6)) ∧
@@ -105,7 +105,7 @@ theorem zeroMean_powerForm_two {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     rw [h0]; ring
 
 
-/-- `T3 = s³ - 8 A₃/693` has mean zero (`main.tex` line 3632). -/
+/-- `T3 = s³ - 8 A₃/693` has mean zero (`main.tex` line 3453). -/
 theorem zeroMean_powerForm_three {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => powerForm p 1 ↑ξ ^ 3 - 8 * (∑ i, p i ^ 3) / 693)
         (sphereMeasure (𝔼 6)) ∧
@@ -123,7 +123,7 @@ theorem zeroMean_powerForm_three {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     mul_zero, zero_mul]
   rw [h0]; ring
 
-/-- `T4 = s⁴ - (12 A₂² + 48 A₄)/9009` has mean zero (`main.tex` line 3633). -/
+/-- `T4 = s⁴ - (12 A₂² + 48 A₄)/9009` has mean zero (`main.tex` lines 3604–3616). -/
 theorem zeroMean_powerForm_four {p : Fin 7 → ℝ} (h0 : ∑ i, p i = 0) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => powerForm p 1 ↑ξ ^ 4
         - (12 * (∑ i, p i ^ 2) ^ 2 + 48 * ∑ i, p i ^ 4) / 9009) (sphereMeasure (𝔼 6)) ∧

@@ -7,7 +7,7 @@ public import HarmonicMap.SixSphere.AngularInverse
 /-!
 # The coupling of the mean
 
-`main.tex` lines 1568–1650 and 2077–2108: the pairings of the mean `ū` with `(V · u) u`, with
+`main.tex` lines 1568–1675 and 2077–2108: the pairings of the mean `ū` with `(V · u) u`, with
 `φ (p - ū)`, with the weight `ζ`, and with the diagonal correction, and their absorption by the
 costs `κ t R₀ B`, `σ B` and `V_c ‖p - ū‖²`.
 -/
@@ -117,7 +117,7 @@ theorem integral_length_smul_evenPart (hu : IsSmoothLink 6 k u) (hF : IsSingular
   simp only [← smul_add, add_sub_cancel]
 
 /-- The variance bound for the pairings of the mean with `φ (p - ū)` and `ζ (p - ū)`
-(`main.tex` lines 1590–1612). -/
+(`main.tex` lines 1656–1666). -/
 theorem sq_mean_pairing_le (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ρ : ℝ) :
     (2 * ρ * ⟪sphereAverage u, weightedEvenMean u⟫
@@ -214,7 +214,7 @@ theorem sq_mean_pairing_le (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x
   rw [hpair, neg_sq]
   exact hCS
 
-/-- (E.PM) for the pairing of the mean with `(V · u) u` (`main.tex` lines 1568–1589). -/
+/-- (E.PM) for the pairing of the mean with `(V · u) u` (`main.tex` lines 1655–1669). -/
 theorem sq_mean_harmonic_pairing_le (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) (hd : spread x ≤ 1.35) {C : ℝ}

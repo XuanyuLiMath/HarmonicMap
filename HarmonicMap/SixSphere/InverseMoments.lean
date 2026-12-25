@@ -11,7 +11,7 @@ reverse–Hölder constant `chiRatioBound` and the factor `b` of `HarmonicMap.Le
 control the negative moments `χ_i, Γ_i, ν_ij` of `φ`. This file assembles the four comparisons of
 (E.IM) into the conditions on the constant `C` in (E.ID), and bounds `k_i` and `b(x_i)` from below
 and above. No gamma functions are used: the ratio bounds come from the one–dimensional Beta
-integrals `lapB` of `main.tex` line 3531.
+integrals `lapB` of `main.tex` line 3496.
 -/
 
 open MeasureTheory Real
@@ -21,12 +21,6 @@ open MeasureTheory Real
 namespace HarmonicMap
 
 /-! ### Arithmetic of `spread`, `k_i` and `b` -/
-
-/-- `spread x ≥ 0`. -/
-theorem spread_nonneg (x : Fin 7 → ℝ) : 0 ≤ spread x := by
-  rw [spread]
-  apply div_nonneg _ (by norm_num)
-  exact Finset.sum_nonneg fun i _ => by positivity
 
 /-- `b(x) > 0` for `x ≥ 0`. -/
 theorem bVal_pos {x : ℝ} (hx : 0 ≤ x) : 0 < bVal x := by

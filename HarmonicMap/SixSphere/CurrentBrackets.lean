@@ -11,7 +11,7 @@ public import HarmonicMap.Sphere.ProjectionParity
 /-!
 # The parts of the current paired with a test gradient
 
-`main.tex` lines 3165–3178. For the one-form `u ∧ du - v ∧ dv - (5/2) (u - v) ∧ dv` the part `u ∧
+`main.tex` lines 3186–3194. For the one-form `u ∧ du - v ∧ dv - (5/2) (u - v) ∧ dv` the part `u ∧
 du` is co-closed, and the parts with `dv` reduce to pairings of the coordinates of `u` and `v` with
 the gradients of linear functions.
 -/

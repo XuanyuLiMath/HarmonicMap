@@ -129,8 +129,8 @@ private theorem continuous_restrict_of_contDiffOn {g : 𝔼 d → ℝ}
     Continuous (fun ξ : sphere (0 : 𝔼 d) 1 => g (ξ : 𝔼 d)) :=
   continuous_sphere_restrict hg.continuousOn
 
-/-- The compact-support MemLp from continuity on the sphere. -/
-private theorem memLp_of_continuous_sphere {F : sphere (0 : 𝔼 d) 1 → ℝ} (hF : Continuous F) :
+/-- A continuous function on the sphere is square integrable. -/
+theorem memLp_of_continuous_sphere {F : sphere (0 : 𝔼 d) 1 → ℝ} (hF : Continuous F) :
     MemLp F 2 (sphereMeasure (𝔼 d)) := by
   have : CompactSpace (sphere (0 : 𝔼 d) 1) := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
   exact hF.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

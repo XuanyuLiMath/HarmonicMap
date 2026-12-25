@@ -214,7 +214,7 @@ theorem residual_smul {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u)
   linarith
 
 /-- `8 R(b) + X(b) ≤ |b|² (E - 6 (1 - |ū|²))`: each target direction carries at most the total
-(`main.tex` line 975). -/
+(`main.tex` line 968). -/
 theorem residual_le_total {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (b : 𝔼 k) :
     0 ≤ 8 * residualMass u b + residualExcess u b ∧

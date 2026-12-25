@@ -18,8 +18,7 @@ public import HarmonicMap.Analysis.L2Parseval
 The measure-theoretic and Laplacian facts behind the stress identities of the third harmonic
 (`main.tex` lines 2998–3035): the eigencomponent rule `Π_j(-Δ g) = λ_j Π_j g`, the smoothness and
 `L²` membership of the components of `u`, `|∇u|² u` and `-Δ(|∇u|² u)`, the pairing of the
-harmonic-map equation with `u`, the length-defect multiplier `T = ∑_i (1 - x_i) ⟨·, e_i⟩²` as an
-integral, and the fact `ζ ∈ H₂`, so `∫ ζ (-Δ g) = 14 ∫ ζ g`.
+harmonic-map equation with `u`, and the fact `ζ ∈ H₂`, so `∫ ζ (-Δ g) = 14 ∫ ζ g`.
 -/
 
 open MeasureTheory Metric
@@ -138,24 +137,6 @@ theorem sum_mul_laplacian_energy (hu : IsSmoothLink 6 k u)
   ring
 
 variable {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
-
-/-- The length-defect multiplier `T = ∑ᵢ (1 - xᵢ) ⟨·, eᵢ⟩²` as an integral pairing. -/
-theorem inner_lengthDefect_toLp (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    {f g : sphere (0 : 𝔼 6) 1 → ℝ} (hf : MemLp f 2 (sphereMeasure (𝔼 6)))
-    (hg : MemLp g 2 (sphereMeasure (𝔼 6))) :
-    ⟪quadraticOp (fun i => sphereMul 6 (e i)) (fun i => 1 - x i) (hf.toLp f), hg.toLp g⟫
-      = ∫ ξ, lengthDefect u ξ * (f ξ * g ξ) ∂(sphereMeasure (𝔼 6)) := by
-  have hae1 : ⇑(quadraticOp (fun i => sphereMul 6 (e i)) (fun i => 1 - x i) (hf.toLp f))
-      =ᵐ[sphereMeasure (𝔼 6)]
-        fun ξ => (∑ i, (1 - x i) * ⟪(ξ : 𝔼 6), e i⟫ ^ 2) * f ξ := by
-    filter_upwards [coeFn_quadraticOp e (fun i => 1 - x i) (hf.toLp f), hf.coeFn_toLp]
-      with ξ h1 h2
-    rw [h1, h2]
-  rw [inner_eq_integral_of_aeeq _ _ hae1 hg.coeFn_toLp]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
-  change (∑ i, (1 - x i) * ⟪(ξ : 𝔼 6), e i⟫ ^ 2) * f ξ * g ξ = lengthDefect u ξ * (f ξ * g ξ)
-  rw [lengthDefect_eq hF hs (mem_sphere_zero_iff_norm.mp ξ.2)]
-  ring
 
 /-- `ζ ∈ H₂`, so `∫ ζ (-Δ g) = λ₂ ∫ ζ g = 14 ∫ ζ g`. -/
 theorem integral_lengthDefect_laplacian (hF : IsSingularFrame u e x)

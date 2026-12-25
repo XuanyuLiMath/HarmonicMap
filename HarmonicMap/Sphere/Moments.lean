@@ -1,8 +1,8 @@
 module
 
 public import HarmonicMap.Defs.Sphere
+public import HarmonicMap.Sphere.Isometry
 public import HarmonicMap.Sphere.Measure
-public import Mathlib.Analysis.Normed.Group.BallSphere
 
 /-!
 # First and second moments of the normalized sphere measure
@@ -18,175 +18,16 @@ open scoped RealInnerProductSpace Pointwise
 
 namespace HarmonicMap
 
-/-- The antipodal map on the unit sphere of `E`, packaged as a measurable equivalence.
-It is its own inverse (the sphere's negation is involutive) and continuous in both
-directions, so it is a measurable self-equivalence of the sphere. -/
-private noncomputable def sphereNegEquiv {E : Type*} [NormedAddCommGroup E]
-    [MeasurableSpace E] [BorelSpace E] :
-    sphere (0 : E) 1 ≃ᵐ sphere (0 : E) 1 where
-  toEquiv := Function.Involutive.toPerm Neg.neg fun x => neg_neg x
-  measurable_toFun := continuous_neg.measurable
-  measurable_invFun := continuous_neg.measurable
-
-@[simp] private theorem sphereNegEquiv_apply {E : Type*} [NormedAddCommGroup E]
-    [MeasurableSpace E] [BorelSpace E] (ξ : sphere (0 : E) 1) :
-    sphereNegEquiv ξ = -ξ := rfl
-
-/-- The Lebesgue (Haar) measure of a finite-dimensional real inner product space is invariant
-under the pointwise negation of a set: `volume (-X) = volume X`, obtained from the fact that
-negation is a linear isometry and hence measure-preserving. -/
-private theorem volume_neg_set {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (X : Set E) :
-    (volume : Measure E) (-X) = (volume : Measure E) X := by
-  have hmap : Measure.map (LinearIsometryEquiv.neg ℝ (E := E)).toMeasurableEquiv
-      (volume : Measure E) = volume := by
-    simpa using (LinearIsometryEquiv.neg ℝ (E := E)).measurePreserving.map_eq
-  have happ := (LinearIsometryEquiv.neg ℝ (E := E)).toMeasurableEquiv.map_apply (μ := volume) X
-  rw [hmap] at happ
-  rw [happ]
-  rfl
-
-/-- The antipodal map preserves the (unnormalized) surface measure `volume.toSphere`: it is a
-measure-preserving self-map of the sphere.  This is the smooth half of the `O(d + 1)`-invariance
-specialized to the central symmetry `ξ ↦ -ξ`. -/
-private theorem measurePreserving_toSphere_neg {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] :
-    MeasurePreserving (sphereNegEquiv : sphere (0 : E) 1 ≃ᵐ sphere (0 : E) 1)
-      ((volume : Measure E).toSphere) ((volume : Measure E).toSphere) := by
-  refine ⟨sphereNegEquiv.measurable, ?_⟩
-  refine Measure.ext fun s hs => ?_
-  rw [Measure.map_apply sphereNegEquiv.measurable hs,
-      Measure.toSphere_apply' volume (hs.preimage sphereNegEquiv.measurable),
-      Measure.toSphere_apply' volume hs]
-  congr 1
-  have h1 : ((↑) : sphere (0 : E) 1 → E) '' (sphereNegEquiv ⁻¹' s)
-      = -(((↑) : sphere (0 : E) 1 → E) '' s) := by
-    ext x
-    simp only [Set.mem_image, Set.mem_preimage, Set.mem_neg, sphereNegEquiv_apply]
-    constructor
-    · rintro ⟨ξ, hξ, rfl⟩
-      exact ⟨-ξ, hξ, by rw [coe_neg_sphere]⟩
-    · rintro ⟨ω, hω, hx⟩
-      refine ⟨-ω, ?_, ?_⟩
-      · rwa [neg_neg]
-      · rw [coe_neg_sphere, hx, neg_neg]
-  have h2 : Set.Ioo (0 : ℝ) 1 • (-(((↑) : sphere (0 : E) 1 → E) '' s))
-      = -(Set.Ioo (0 : ℝ) 1 • (((↑) : sphere (0 : E) 1 → E) '' s)) := by
-    ext z
-    simp only [Set.mem_smul, Set.mem_neg]
-    constructor
-    · rintro ⟨r, hr, y, hy, rfl⟩
-      exact ⟨r, hr, -y, hy, by rw [smul_neg]⟩
-    · rintro ⟨r, hr, y, hy, hz⟩
-      exact ⟨r, hr, -y, by rwa [neg_neg], by rw [smul_neg, hz, neg_neg]⟩
-  rw [h1, h2, volume_neg_set]
-
-/-- The integral of an odd function over `S^d` vanishes. -/
+/-- The integral of an odd function over the sphere vanishes. -/
 theorem sphere_integral_eq_zero_of_odd {d : ℕ} {f : EuclideanSpace ℝ (Fin (d + 1)) → ℝ}
     (hf : ∀ x, f (-x) = -f x) :
-    ∫ ξ, f ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
-  have hMP : MeasurePreserving
-      (sphereNegEquiv : sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1 ≃ᵐ _)
-      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
-      (sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-    refine ⟨sphereNegEquiv.measurable, ?_⟩
-    have hdef : sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))
-        = ((volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere Set.univ)⁻¹
-            • (volume : Measure (EuclideanSpace ℝ (Fin (d + 1)))).toSphere := rfl
-    rw [hdef, Measure.map_smul _ sphereNegEquiv.measurable.aemeasurable,
-        measurePreserving_toSphere_neg.map_eq]
-  have key := hMP.integral_comp' (fun ξ => f (ξ : EuclideanSpace ℝ (Fin (d + 1))))
-  simp only [sphereNegEquiv_apply, coe_neg_sphere, hf] at key
-  rw [integral_neg] at key
-  linarith [key]
-
+    ∫ ξ, f ξ ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 :=
+  sphere_integral_eq_zero_of_odd' hf
 /-- First sphere moment: `∫_{S^d} ⟪ξ, a⟫ = 0`. -/
 theorem sphere_inner_mean_zero (d : ℕ) (a : EuclideanSpace ℝ (Fin (d + 1))) :
     ∫ ξ, ⟪(ξ : EuclideanSpace ℝ (Fin (d + 1))), a⟫
       ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 :=
   sphere_integral_eq_zero_of_odd (f := fun x => (⟪x, a⟫ : ℝ)) fun x => inner_neg_left x a
-
-/-- A linear isometry equivalence `R` of `E`, restricted to the unit sphere as a measurable
-self-equivalence: `R` preserves the norm, so it maps the unit sphere to itself, and it and its
-inverse are continuous, hence measurable. -/
-private noncomputable def sphereIsoEquiv {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (R : E ≃ₗᵢ[ℝ] E) :
-    sphere (0 : E) 1 ≃ᵐ sphere (0 : E) 1 where
-  toEquiv := Equiv.subtypeEquiv R.toEquiv fun x => by
-    rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm, show R.toEquiv x = R x from rfl,
-      LinearIsometryEquiv.norm_map]
-  measurable_toFun := R.continuous.measurable.subtype_map fun x hx => by
-    rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, ← mem_sphere_zero_iff_norm]
-    exact hx
-  measurable_invFun := R.symm.continuous.measurable.subtype_map fun x hx => by
-    rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, ← mem_sphere_zero_iff_norm]
-    exact hx
-
-@[simp] private theorem sphereIsoEquiv_coe {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (R : E ≃ₗᵢ[ℝ] E)
-    (ξ : sphere (0 : E) 1) : ((sphereIsoEquiv R ξ : sphere (0 : E) 1) : E) = R (ξ : E) := rfl
-
-/-- The Lebesgue (Haar) measure of a finite-dimensional real inner product space is invariant
-under the preimage by a linear isometry: `volume (R ⁻¹' X) = volume X`, since `R` is
-measure-preserving. -/
-private theorem volume_iso_preimage {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] (R : E ≃ₗᵢ[ℝ] E) (X : Set E) :
-    (volume : Measure E) (R ⁻¹' X) = (volume : Measure E) X := by
-  have hmap : Measure.map R.toMeasurableEquiv (volume : Measure E) = volume := by
-    simpa using R.measurePreserving.map_eq
-  have happ := R.toMeasurableEquiv.map_apply (μ := (volume : Measure E)) X
-  rw [hmap] at happ
-  exact happ.symm
-
-/-- The surface measure `volume.toSphere` is preserved by any linear isometry equivalence `R`,
-restricted to the sphere.  The cone over `R`-preimage of a set is the `R`-preimage of the cone,
-and `volume` is `R`-preimage invariant. (Adapted from `LinearIsometryEquiv.map_toSphere` in
-TauCetiProject/TauCeti (https://github.com/TauCetiProject/TauCeti) at commit
-0cbc0c7478bfe63a61e0380dde483d6e9017c1c2, file
-`TauCeti/MeasureTheory/Constructions/HaarToSphere.lean`, Apache-2.0. Authors: The Tau Ceti
-contributors, Axel Delaval, Zhiyuan Zhang, Leheng Chen, Giada Franz.) -/
-private theorem measurePreserving_toSphere_iso {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
-    (R : E ≃ₗᵢ[ℝ] E) :
-    MeasurePreserving (sphereIsoEquiv R) ((volume : Measure E).toSphere)
-      ((volume : Measure E).toSphere) := by
-  refine ⟨(sphereIsoEquiv R).measurable, ?_⟩
-  refine Measure.ext fun s hs => ?_
-  rw [Measure.map_apply (sphereIsoEquiv R).measurable hs,
-      Measure.toSphere_apply' volume (hs.preimage (sphereIsoEquiv R).measurable),
-      Measure.toSphere_apply' volume hs]
-  congr 1
-  have hcone : Set.Ioo (0 : ℝ) 1 • (((↑) : sphere (0 : E) 1 → E) '' (sphereIsoEquiv R ⁻¹' s))
-      = R ⁻¹' (Set.Ioo (0 : ℝ) 1 • (((↑) : sphere (0 : E) 1 → E) '' s)) := by
-    ext x
-    simp only [Set.mem_preimage, Set.mem_smul, Set.mem_image, exists_exists_and_eq_and]
-    constructor
-    · rintro ⟨r, hr, u, hu, rfl⟩
-      exact ⟨r, hr, sphereIsoEquiv R u, hu, by simp [map_smul]⟩
-    · rintro ⟨r, hr, v, hv, hx⟩
-      have hmem : R.symm (v : E) ∈ sphere (0 : E) 1 := by
-        rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, ← mem_sphere_zero_iff_norm]
-        exact v.2
-      refine ⟨r, hr, ⟨R.symm (v : E), hmem⟩, ?_, ?_⟩
-      · have hveq : (sphereIsoEquiv R ⟨R.symm (v : E), hmem⟩ : sphere (0 : E) 1) = v :=
-          Subtype.ext (by rw [sphereIsoEquiv_coe, LinearIsometryEquiv.apply_symm_apply])
-        rw [hveq]; exact hv
-      · have h := congrArg R.symm hx
-        rwa [map_smul, LinearIsometryEquiv.symm_apply_apply] at h
-  rw [hcone]
-  exact volume_iso_preimage R _
-
-/-- The normalized sphere measure is preserved by any linear isometry equivalence, restricted to
-the sphere. -/
-private theorem measurePreserving_sphereMeasure_iso {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
-    (R : E ≃ₗᵢ[ℝ] E) :
-    MeasurePreserving (sphereIsoEquiv R) (sphereMeasure E) (sphereMeasure E) := by
-  refine ⟨(sphereIsoEquiv R).measurable, ?_⟩
-  have hdef : sphereMeasure E
-      = ((volume : Measure E).toSphere Set.univ)⁻¹ • (volume : Measure E).toSphere := rfl
-  rw [hdef, Measure.map_smul _ (sphereIsoEquiv R).measurable.aemeasurable,
-      (measurePreserving_toSphere_iso R).map_eq]
 
 /-- The real inner product on `EuclideanSpace` is the sum of coordinatewise products. -/
 private theorem inner_eq_sum (d : ℕ) (x y : EuclideanSpace ℝ (Fin (d + 1))) :
@@ -194,23 +35,6 @@ private theorem inner_eq_sum (d : ℕ) (x y : EuclideanSpace ℝ (Fin (d + 1))) 
   rw [PiLp.inner_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [RCLike.inner_apply', RCLike.conj_to_real]
-
-/-- Coordinate reflection: the isometry of `EuclideanSpace` that flips the `k`-th coordinate. -/
-private noncomputable def reflCoord (d : ℕ) (k : Fin (d + 1)) :
-    EuclideanSpace ℝ (Fin (d + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (d + 1)) :=
-  LinearIsometryEquiv.piLpCongrRight 2
-    fun j => if j = k then LinearIsometryEquiv.neg ℝ else LinearIsometryEquiv.refl ℝ ℝ
-
-private theorem reflCoord_self (d : ℕ) (k : Fin (d + 1))
-    (x : EuclideanSpace ℝ (Fin (d + 1))) : reflCoord d k x k = -x k := by
-  change (if k = k then LinearIsometryEquiv.neg ℝ else LinearIsometryEquiv.refl ℝ ℝ) (x k) = -x k
-  simp
-
-private theorem reflCoord_other (d : ℕ) (k : Fin (d + 1))
-    (x : EuclideanSpace ℝ (Fin (d + 1))) {m : Fin (d + 1)} (h : m ≠ k) :
-    reflCoord d k x m = x m := by
-  change (if m = k then LinearIsometryEquiv.neg ℝ else LinearIsometryEquiv.refl ℝ ℝ) (x m) = x m
-  simp [h]
 
 /-- Coordinate transposition: the isometry of `EuclideanSpace` that swaps coordinates `0` and
 `k`. -/
@@ -248,19 +72,9 @@ private theorem moment_offdiag (d : ℕ) {i j : Fin (d + 1)} (hij : i ≠ j) :
     ∫ ξ, (ξ : EuclideanSpace ℝ (Fin (d + 1))) i * (ξ : EuclideanSpace ℝ (Fin (d + 1))) j
       ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) = 0 := by
   have hji : j ≠ i := Ne.symm hij
-  have hinv := (measurePreserving_sphereMeasure_iso (reflCoord d i)).integral_comp'
-    (fun ξ => (ξ : EuclideanSpace ℝ (Fin (d + 1))) i * (ξ : EuclideanSpace ℝ (Fin (d + 1))) j)
-  have hL : ∫ ξ, (↑(sphereIsoEquiv (reflCoord d i) ξ) : EuclideanSpace ℝ (Fin (d + 1))) i
-        * (↑(sphereIsoEquiv (reflCoord d i) ξ) : EuclideanSpace ℝ (Fin (d + 1))) j
-        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
-      = - ∫ ξ, (ξ : EuclideanSpace ℝ (Fin (d + 1))) i * (ξ : EuclideanSpace ℝ (Fin (d + 1))) j
-        ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-    rw [← integral_neg]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
-    simp only [sphereIsoEquiv_coe]
-    rw [reflCoord_self, reflCoord_other d i (ξ : EuclideanSpace ℝ (Fin (d + 1))) hji]; ring
-  rw [hL] at hinv
-  linarith [hinv]
+  refine sphere_integral_eq_zero_of_flip i (f := fun x => x i * x j) fun x y hi hl => ?_
+  simp only
+  rw [hi, hl j hji]; ring
 
 /-- All diagonal second coordinate moments agree: `∫ ξₖ² = ∫ ξ₀²`, by the transposition of
 coordinates `0` and `k`. -/
@@ -269,9 +83,8 @@ private theorem moment_diag (d : ℕ) (k : Fin (d + 1)) :
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1))))
       = ∫ ξ, (ξ : EuclideanSpace ℝ (Fin (d + 1))) 0 * (ξ : EuclideanSpace ℝ (Fin (d + 1))) 0
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin (d + 1)))) := by
-  have hinv := (measurePreserving_sphereMeasure_iso (swapCoord d k)).integral_comp'
-    (fun ξ => (ξ : EuclideanSpace ℝ (Fin (d + 1))) k * (ξ : EuclideanSpace ℝ (Fin (d + 1))) k)
-  simp only [sphereIsoEquiv_coe, swapCoord_apply, Equiv.swap_apply_right] at hinv
+  have hinv := sphere_integral_comp_isometry (swapCoord d k) fun x => x k * x k
+  simp only [swapCoord_apply, Equiv.swap_apply_right] at hinv
   exact hinv.symm
 
 /-- The trace of the second moment matrix is `1`: `∑ₖ ∫ ξₖ² = ∫ ‖ξ‖² = ∫ 1 = 1`. -/

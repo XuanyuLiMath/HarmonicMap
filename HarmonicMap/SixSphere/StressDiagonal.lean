@@ -5,9 +5,9 @@ public import HarmonicMap.SixSphere.CoreUses
 /-!
 # The diagonal square of the test with a correction (`main.tex` lines 2007–2075)
 
-The specializations of the general bounds (`integral_currentPairing_corrMap_le`,
-`diagSquare_le`) to the test `stressTest x` of II.5. The scalar bounds on `s`, `t`, `B` and
-`n₂ = degreeMass u 2` are the hypotheses from (E.1), (E.13) and the degree masses.
+The specialization of the general bound `diagSquare_le` to the test `stressTest x` of II.5. The
+scalar bounds on `s`, `t`, `B` and `n₂ = degreeMass u 2` are the hypotheses from (E.1), (E.13) and
+the degree masses.
 -/
 
 open MeasureTheory Metric
@@ -22,17 +22,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (EuclideanSpace ℝ (Fin 7))}
   {x : Fin 7 → ℝ}
 
-/-- The current of the diagonal correction for the stress test (`main.tex` line 2043). -/
-theorem integral_currentPairing_stressTest_le (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (h0 : ∑ i, x i * (stressTest x).p i = 0) :
-    ∫ ξ, currentPairing (d := 6) u (fun ζ => corrMap u e (stressTest x) ζ)
-        (corrMap u e (stressTest x)) ξ ∂(sphereMeasure (𝔼 6))
-      ≤ -(firstHarmonicMass u / 7) * ∑ i, (x i * (stressTest x).p i) ^ 2
-        + 7 / 8 * (linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) * (stressTest x).correction x :=
-  integral_currentPairing_corrMap_le hu hharm hF hs h0
-
-/-- The diagonal square of the stress test is `≤ 12 T_p + 6.2 ∑ (x_i p_i)²` (`main.tex` line 2062).
+/-- The diagonal square of the stress test is `≤ 12 T_p + 6.2 ∑ (x_i p_i)²` (`main.tex` line 2044).
 The bounds on the scalars are those of (E.1), (E.13) and the degree masses. -/
 theorem diagSquare_stressTest_le (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)

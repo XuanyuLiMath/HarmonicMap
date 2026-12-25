@@ -9,7 +9,7 @@ public import HarmonicMap.SixSphere.NormalizedFrame
 /-!
 # Pointwise densities and integrals for the exterior-product identities
 
-`main.tex` II.B.3, lines 3134–3136. The contraction identities for the differential of a linear
+`main.tex` II.B.3, lines 3133–3161. The contraction identities for the differential of a linear
 map, the frame diagonalization of `AᵗA`, the pointwise densities of `ℛ` and `𝒥`, and the nine
 integrals that enter the two identities (E.D).
 -/
@@ -159,7 +159,7 @@ theorem normSq_comb {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
   ring
 
 /-- The pointwise density of `ℛ`: the sum of `|ω_i|²` for `ω = u ∧ du - v ∧ dv - (5/2)(u-v) ∧ dv`,
-`v = A ξ`, in the nine scalars of `main.tex` line 3135. -/
+`v = A ξ`, in the nine scalars of `main.tex` lines 3150–3161. -/
 theorem currentDefect_density (hu : IsSmoothLink 6 k u) (A : (𝔼 6) →L[ℝ] 𝔼 k)
     {ξ : 𝔼 6} (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) :
     ∑ i, ‖bivector (u ξ) (conformalField u (EuclideanSpace.single i 1) ξ)
@@ -293,7 +293,7 @@ theorem sum_inner_conformalField_radial (hu : IsSmoothLink 6 k u) (A : (𝔼 6) 
       rw [real_inner_smul_left, EuclideanSpace.inner_single_right]; simp
   rw [hcomm, h0, inner_zero_left]
 
-/-- The pointwise density of `𝒥` (`main.tex` line 3136). -/
+/-- The pointwise density of `𝒥` (`main.tex` line 3134). -/
 theorem wedgeDefect_density (hu : IsSmoothLink 6 k u) (A : (𝔼 6) →L[ℝ] 𝔼 k)
     {ξ : 𝔼 6} (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) :
     (∑ i, ‖bivector (conformalField u (EuclideanSpace.single i 1) ξ) (A ξ)

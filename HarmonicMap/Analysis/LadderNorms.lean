@@ -90,10 +90,9 @@ theorem up_six_2 (hm : HarmonicLadder 6 H m) {φ p q : 𝓗} (hφ : φ ∈ H 3) 
   push_cast at h1
   linarith
 
-set_option linter.unusedVariables false in
 /-- The scalar core of the coupling estimate. -/
-theorem coupling_scalar {Q r a β ω ω' : ℝ} (hQ : 0 ≤ Q) (hr : 0 ≤ r) (ha : 0 ≤ a) (hβ : 0 ≤ β)
-    (hω' : 0 ≤ ω') (hQ2 : Q ^ 2 ≤ 7 / 33 * ω ^ 2) (hr2 : r ^ 2 ≤ 32 / 143 * ω ^ 2) :
+theorem coupling_scalar {Q r a β ω ω' : ℝ} (hQ2 : Q ^ 2 ≤ 7 / 33 * ω ^ 2)
+    (hr2 : r ^ 2 ≤ 32 / 143 * ω ^ 2) :
     (Q * a + r * β + ω' * β) ^ 2
       ≤ (18 * ω ^ 2 + 44 * ω' ^ 2) * (3 / 1400 * (8 * a ^ 2 + 30 * β ^ 2)) := by
   -- `T = c₁ a² + c₂ β²` with `c₁ = 54/175`, `c₂ = 288/385`.
@@ -207,7 +206,6 @@ theorem coupling_le (hm : HarmonicLadder 6 H m) {w P : 𝓗} (h1 : ∀ φ ∈ H 
     exact pow_le_pow_left₀ (abs_nonneg _) hbound 2
   refine hsq.trans ?_
   rw [← hwnorm, ← hPnorm]
-  exact coupling_scalar (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
-    (norm_nonneg _) hqr hrr
+  exact coupling_scalar hqr hrr
 
 end HarmonicMap.HarmonicLadder

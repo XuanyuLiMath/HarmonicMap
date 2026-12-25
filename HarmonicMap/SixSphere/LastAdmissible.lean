@@ -114,7 +114,7 @@ theorem isLinearBound_six (hu : IsSmoothLink 6 k u)
   linarith
 
 /-- The cross term of `V` and a diagonal correction, for `-ε ≤ p_i ≤ P - ε` (`main.tex` lines
-3790–3800). -/
+3855–3876). -/
 theorem cross_bound (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) {T : TestCoeffs}
     {P ε : ℝ} (hP : 0 < P) (hp : ∀ i, 0 ≤ T.p i + ε ∧ T.p i + ε ≤ P) (ξ : 𝔼 6) (y : 𝔼 k) :
     ⟪normalizedHarmonic u ξ, y⟫ * ⟪corrMap u e T ξ, y⟫
@@ -181,7 +181,7 @@ theorem lastRow_p_bounds {R : LastRow} (hR : R = rowI ∨ R = rowII) (hlo : ∀ 
     · linarith
 
 /-- The cross term of `V` and the correction for the two last tests (`main.tex` lines
-3790–3800). -/
+3855–3876). -/
 theorem lastRow_cross (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) {R : LastRow}
     (hR : R = rowI ∨ R = rowII) (hlo : ∀ i, R.lo ≤ x i) (hhi : ∀ i, x i ≤ R.hi) :
     ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, ∀ y : EuclideanSpace ℝ (Fin (k + 1)),

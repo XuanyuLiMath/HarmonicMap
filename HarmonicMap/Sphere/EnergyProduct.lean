@@ -20,7 +20,7 @@ namespace HarmonicMap
 
 /-- The pointwise Leibniz split of the Dirichlet density of a product of two scalar fields:
 `|∇(φ G)|² = ⟨∇G, ∇(φ² G)⟩ + G² |∇φ|²`, computed in the standard orthonormal basis. -/
-private theorem energy_split {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem gradNormSq_mul_eq {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] {φ G : E → ℝ} {ξ : E}
     (hφ : DifferentiableAt ℝ φ ξ) (hG : DifferentiableAt ℝ G ξ) :
     gradNormSq (fun ζ => φ ζ * G ζ) ξ
@@ -154,7 +154,7 @@ theorem sphere_energy_inner_mul {d : ℕ} {e : EuclideanSpace ℝ (Fin (d + 1))}
                 * homExt g ζ) ↑ξ
             + homExt g ↑ξ ^ 2
               * gradNormSq (homExt fun x : EuclideanSpace ℝ (Fin (d + 1)) => (⟪x, e⟫ : ℝ)) ↑ξ :=
-          energy_split hφd hGd
+          gradNormSq_mul_eq hφd hGd
       _ = gradInner (homExt g) (homExt fun ζ => (⟪ζ, e⟫ : ℝ) ^ 2 * g ζ) ↑ξ
             + (1 - ⟪(↑ξ : EuclideanSpace ℝ (Fin (d + 1))), e⟫ ^ 2) * g ↑ξ ^ 2 := by
           rw [hgi, hGξ, hkeyA]; ring

@@ -218,7 +218,7 @@ theorem eight (h : StressRow β G H d r₂ h₄ g₄ h₆ r₆ θ₀ r ch) {X l 
     · linarith
     · linarith
 
-/-- Degree two of the stress test (`main.tex` lines 2160–2185). -/
+/-- Degree two of the stress test (`main.tex` lines 2206–2231). -/
 theorem two (h : StressRow β G H d r₂ h₄ g₄ h₆ r₆ θ₀ r ch) {X θ : ℝ} (hX : X ≤ 1.95)
     (hθ₀ : θ₀ ≤ θ) :
     r₂ * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * θ)

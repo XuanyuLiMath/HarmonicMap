@@ -6,7 +6,7 @@ public import HarmonicMap.Defs.CurrentStep
 /-!
 # The pairing of one component of the current with a test gradient
 
-`main.tex` lines 3165–3178. The component `(α, β)` of the current pairs with the gradient of a test
+`main.tex` lines 3186–3194. The component `(α, β)` of the current pairs with the gradient of a test
 function as the projections of `u_{2i} ∧ V` and `u_{2i+2} ∧ V` onto the degree `2 i + 1`, with the
 coefficients `2 i + 6` and `-(2 i + 1)`.
 -/

@@ -144,7 +144,7 @@ theorem integral_sq_inner_split (hu : IsSmoothLink 6 k u) (w : 𝔼 k) :
     rw [h2, integral_add i1 i3, h1, add_zero]
 
 /-- `∫ (u · w)² ≤ s ∫ (V · w)² + (1 - s) |w|²` and `∫ (V · w) (u · w) = √s ∫ (V · w)²`
-(`main.tex` lines 1472–1480). -/
+(`main.tex` lines 1493–1494 and 1630). -/
 theorem integral_sq_link_le (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMass u) (w : 𝔼 k) :
     ∫ ξ, ⟪u ξ, w⟫ ^ 2 ∂(sphereMeasure (𝔼 6))
       ≤ firstHarmonicMass u * (∫ ξ, ⟪normalizedHarmonic u (ξ : 𝔼 6), w⟫ ^ 2 ∂(sphereMeasure (𝔼 6)))

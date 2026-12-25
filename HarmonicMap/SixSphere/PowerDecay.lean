@@ -1,7 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.LengthKernel
-public import HarmonicMap.Defs.SixSphere
+public import HarmonicMap.SixSphere.SpreadBasic
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.MeanInequalities
 
@@ -23,11 +23,6 @@ open scoped ContDiff
 namespace HarmonicMap
 
 variable {x : Fin 7 → ℝ}
-
-/-- `spread x ≥ 0`. -/
-theorem spread_nonneg' (x : Fin 7 → ℝ) : 0 ≤ spread x := by
-  rw [spread]
-  exact div_nonneg (Finset.sum_nonneg fun i _ => sq_nonneg _) (by norm_num)
 
 /-- `∑ x_k² = 7 (1 + spread x)` when `∑ x_k = 7`. -/
 theorem sumSq_eq (hsum : ∑ k, x k = 7) : ∑ k, x k ^ 2 = 7 * (1 + spread x) := by
@@ -63,7 +58,7 @@ theorem three_le_card_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : 
       _ ≤ (P.card : ℝ) * ∑ k ∈ P, x k ^ 2 := hcs
       _ ≤ (P.card : ℝ) * (7 * (1 + spread x)) :=
           mul_le_mul_of_nonneg_left hsqP (Nat.cast_nonneg _)
-  have hsp : (0:ℝ) ≤ spread x := spread_nonneg' x
+  have hsp : (0:ℝ) ≤ spread x := spread_nonneg x
   have : (49:ℝ) ≤ (P.card : ℝ) * (7 * (1 + 1.35)) := by
     refine le_trans hbound (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
     nlinarith [hd]

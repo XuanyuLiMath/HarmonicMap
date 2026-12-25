@@ -311,39 +311,6 @@ theorem normSq_adjoint_normalizedHarmonic (hF : IsSingularFrame u e x)
   rw [Finset.sum_ite_eq' Finset.univ i]
   simp
 
-/-- Each target direction `w` carries at most its share of the mean and the residual (`main.tex`
-line 464, inner step of (E.A5)). -/
-theorem integral_component_le (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (w : 𝔼 k) :
-    ∫ ξ, ⟪u ξ, w⟫ ^ 2 ∂(sphereMeasure (𝔼 6))
-      ≤ ‖(firstHarmonic u).adjoint w‖ ^ 2 / 7
-        + ‖w‖ ^ 2 * (‖sphereAverage u‖ ^ 2
-            + (linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) / 8) := by
-  obtain ⟨h1, -⟩ := integral_component_eq hu hharm w
-  have hcs : ⟪sphereAverage u, w⟫ ^ 2 ≤ ‖w‖ ^ 2 * ‖sphereAverage u‖ ^ 2 := by
-    have h2 : ⟪sphereAverage u, w⟫ ^ 2 ≤ (‖sphereAverage u‖ * ‖w‖) ^ 2 := by
-      rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (abs_real_inner_le_norm _ w) 2
-    nlinarith [h2]
-  have hle := residual_le_total hu hharm w
-  have hR : 0 ≤ residualMass u w := residualMass_nonneg w
-  have hle2 : 8 * residualMass u w ≤ ‖w‖ ^ 2 * (linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) := by
-    have heq : ‖w‖ ^ 2 * ((∫ ξ, gradNormSq (homExt u) ξ ∂(sphereMeasure (𝔼 6)))
-        - 6 * (1 - ‖sphereAverage u‖ ^ 2))
-        = ‖w‖ ^ 2 * (linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) := by
-      rw [linkEnergy]; ring
-    have hX : 0 ≤ residualExcess u w := residualExcess_nonneg hu.contDiffOn w
-    linarith [hle.2, heq]
-  have hR8 : residualMass u w
-      ≤ ‖w‖ ^ 2 * ((linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) / 8) := by
-    rw [← mul_div_assoc]; linarith [hle2]
-  rw [h1]
-  have h7 : ‖(firstHarmonic u).adjoint w‖ ^ 2 / (((6 : ℕ) : ℝ) + 1)
-      = ‖(firstHarmonic u).adjoint w‖ ^ 2 / 7 := by norm_num
-  rw [h7, show ⟪sphereAverage u, w⟫ ^ 2 + ‖(firstHarmonic u).adjoint w‖ ^ 2 / 7 + residualMass u w
-      = ‖(firstHarmonic u).adjoint w‖ ^ 2 / 7 + (⟪sphereAverage u, w⟫ ^ 2 + residualMass u w)
-      from by ring]
-  exact add_le_add (le_refl _) (by rw [mul_add]; exact add_le_add hcs hR8)
-
 /-- The energy of the conformal field along axis `e_i` (`main.tex` line 1518, used for the diagonal
 square). -/
 theorem integral_normSq_conformalField_le (hu : IsSmoothLink 6 k u)
@@ -362,7 +329,7 @@ theorem integral_normSq_conformalField_le (hu : IsSmoothLink 6 k u)
   linarith [hstress, hM]
 
 /-- The degrees `j ≥ 2` of `u · b` on `S⁶`, weighted by `j + 7`, are bounded by `(7/8) ‖b‖²
-(t + 6 B)` (`main.tex` line 975). -/
+(t + 6 B)` (`main.tex` line 968). -/
 theorem tsum_seven_degree_le (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (b : 𝔼 k) :
     ∑' j : ℕ, ((j : ℝ) + 6 + 1) * harmonicComponentSq 6 (j + 2) (fun ξ => ⟪u ξ, b⟫)

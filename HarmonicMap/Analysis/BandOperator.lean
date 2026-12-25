@@ -12,8 +12,8 @@ public import Mathlib.Analysis.Real.Sqrt
 Abstract machinery for the degree bookkeeping of the third-harmonic estimate (`main.tex`
 2998–3125). A symmetric operator `T` is a *band* operator relative to a grading `H : ℕ →
 Submodule` when `⟪T φ, ψ⟫ = 0` whenever the degrees of `φ`, `ψ` differ by more than two. For such
-operators the spectral sums `∑ (λ_j M_j + ...)` converge to inner products of `T` with the ladder
-images `W = L Φ`, `W' = L² Φ`, giving five spectral identities. The file also proves the recursive
+operators the sum over the three bands of the projections converges to `⟪T Φ, Ψ⟫`
+(`hasSum_inner_band`). The file also proves the recursive
 Cauchy bound for a tridiagonal nonnegative form, the elementary projection inequality, and the
 abstract fourth-moment test used for the cubic coupling.
 
@@ -31,11 +31,9 @@ variable {𝓗 : Type*} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
   {H : ℕ → Submodule ℝ 𝓗} [∀ j, (H j).HasOrthogonalProjection]
 
 /-- `⟪r, P w⟫ = ⟪r, w⟫` when `r` lies in the subspace. -/
-private theorem inner_starProjection_of_mem {K : Submodule ℝ 𝓗} [K.HasOrthogonalProjection]
+theorem inner_starProjection_of_mem {K : Submodule ℝ 𝓗} [K.HasOrthogonalProjection]
     {r : 𝓗} (hr : r ∈ K) (w : 𝓗) : ⟪r, K.starProjection w⟫ = ⟪r, w⟫ := by
-  have h := K.starProjection_inner_eq_zero w r hr
-  rw [inner_sub_left, sub_eq_zero] at h
-  rw [real_inner_comm, ← h, real_inner_comm]
+  rw [← Submodule.inner_starProjection_left_eq_right, Submodule.starProjection_eq_self_iff.mpr hr]
 
 /-- A band term `⟪T P_jΦ, P_{j+m}Ψ⟫` is summable in `j`. -/
 theorem summable_inner_band
@@ -186,70 +184,6 @@ theorem hasSum_inner_band
     ((s_diag.hasSum).add (s_super.hasSum)).add (s_sub.hasSum)
   rw [← htot] at htarget
   exact htarget
-
-/-- The five spectral identities of a symmetric band operator, with respect to a
-weight sequence `l` encoding `W = L Φ`, `W' = L² Φ`. -/
-theorem band_spectral_identities
-    (hP : ∀ Φ Ψ : 𝓗, HasSum (fun j => ⟪(H j).starProjection Φ, (H j).starProjection Ψ⟫) ⟪Φ, Ψ⟫)
-    {T : 𝓗 →L[ℝ] 𝓗} (hT : ∀ φ ψ, ⟪T φ, ψ⟫ = ⟪φ, T ψ⟫)
-    (hband : ∀ i j, i ≠ j → i ≠ j + 2 → j ≠ i + 2 → ∀ φ ∈ H i, ∀ ψ ∈ H j, ⟪T φ, ψ⟫ = 0)
-    {l : ℕ → ℝ} {Φ W W' : 𝓗}
-    (hW : ∀ j, (H j).starProjection W = l j • (H j).starProjection Φ)
-    (hW' : ∀ j, (H j).starProjection W' = l j ^ 2 • (H j).starProjection Φ) :
-    Summable (fun j => ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫) ∧
-    Summable (fun j => l j * ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫) ∧
-    HasSum (fun j => ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫
-        + 2 * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫) ⟪T Φ, Φ⟫ ∧
-    HasSum (fun j => l j * ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫
-        + (l j + l (j + 2)) * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫)
-      ⟪T Φ, W⟫ ∧
-    HasSum (fun j => (l (j + 2) - l j) ^ 2
-        * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫)
-      (⟪T Φ, W'⟫ - ⟪T W, W⟫) := by
-  have symmoff : ∀ j, ⟪T ((H (j + 2)).starProjection Φ), (H j).starProjection Φ⟫
-      = ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫ := by
-    intro j; rw [hT, real_inner_comm]
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · simpa only [Nat.add_zero] using summable_inner_band hP T 0 Φ Φ
-  · have hs := summable_inner_band hP T 0 Φ W
-    simp only [Nat.add_zero] at hs
-    refine hs.congr (fun j => ?_)
-    rw [hW j, real_inner_smul_right]
-  · have hA := hasSum_inner_band hP hT hband Φ Φ
-    have hfun : (fun j => ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫
-        + ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫
-        + ⟪T ((H (j + 2)).starProjection Φ), (H j).starProjection Φ⟫)
-        = fun j => ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫
-        + 2 * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫ := by
-      funext j; rw [symmoff j]; ring
-    rwa [hfun] at hA
-  · have hA := hasSum_inner_band hP hT hband Φ W
-    have hfun : (fun j => ⟪T ((H j).starProjection Φ), (H j).starProjection W⟫
-        + ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection W⟫
-        + ⟪T ((H (j + 2)).starProjection Φ), (H j).starProjection W⟫)
-        = fun j => l j * ⟪T ((H j).starProjection Φ), (H j).starProjection Φ⟫
-        + (l j + l (j + 2)) * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫ := by
-      funext j
-      rw [hW j, hW (j + 2)]
-      simp only [real_inner_smul_right]
-      rw [symmoff j]; ring
-    rwa [hfun] at hA
-  · have hA := hasSum_inner_band hP hT hband Φ W'
-    have hB := hasSum_inner_band hP hT hband W W
-    have hfun : (fun j => (⟪T ((H j).starProjection Φ), (H j).starProjection W'⟫
-          + ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection W'⟫
-          + ⟪T ((H (j + 2)).starProjection Φ), (H j).starProjection W'⟫)
-        - (⟪T ((H j).starProjection W), (H j).starProjection W⟫
-          + ⟪T ((H j).starProjection W), (H (j + 2)).starProjection W⟫
-          + ⟪T ((H (j + 2)).starProjection W), (H j).starProjection W⟫))
-        = fun j => (l (j + 2) - l j) ^ 2
-          * ⟪T ((H j).starProjection Φ), (H (j + 2)).starProjection Φ⟫ := by
-      funext j
-      rw [hW' j, hW' (j + 2), hW j, hW (j + 2)]
-      simp only [map_smul, real_inner_smul_left, real_inner_smul_right]
-      rw [symmoff j]; ring
-    rw [← hfun]
-    exact hA.sub hB
 
 /-- A tridiagonal nonnegativity: a Cauchy-controlled off-diagonal family is dominated by the
 diagonal, via the recursive partial sums `S_n`. -/

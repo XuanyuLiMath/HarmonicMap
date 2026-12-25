@@ -25,7 +25,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (EuclideanSpace ℝ (Fin 7))}
   {x : Fin 7 → ℝ}
 
-/-- The exterior terms of degree two (`main.tex` lines 1504–1515). -/
+/-- The exterior terms of degree two (`main.tex` lines 1619–1627). -/
 theorem core_degree_two (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u)
     {L₀ J Dm' : ℝ} (hL : 0 ≤ L₀) (hLJ : 2.5 * L₀ ≤ J)
@@ -121,7 +121,7 @@ theorem core_slopes (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
   simp only [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
   ring
 
-/-- The projection cost (`main.tex` lines 1537–1547). -/
+/-- The projection cost (`main.tex` lines 1556–1565). -/
 theorem core_projections (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) (K : Core) (hK : K.D = sixHarmonics u x)
@@ -142,7 +142,7 @@ theorem core_projections (hu : IsSmoothLink 6 k u)
   rw [Core.projectionCost, hK, h7]
   field_simp
 
-/-- The series for `1 - 18 w / z`, multiplied by `t` (`main.tex` lines 1376–1382). -/
+/-- The series for `1 - 18 w / z`, multiplied by `t` (`main.tex` lines 3007–3009). -/
 theorem core_mean_series (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) (hx : 0 ≤ x 0) :
     (linkEnergy u - 6) * (1 - 18 * ((sixHarmonics u x).w / (sixHarmonics u x).z))

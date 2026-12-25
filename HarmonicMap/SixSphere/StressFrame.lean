@@ -48,7 +48,7 @@ theorem stress_axis {x : Fin 7 → ℝ} {δ : ℝ} (hx : ∀ i, 0 ≤ x i) (ha :
     simp [h, hd0]
   · field_simp
 
-/-- The per-axis estimates of the correction (`main.tex` lines 1990–2000): `-0.0064 ≤ p ≤ 0.08`,
+/-- The per-axis estimates of the correction (`main.tex` lines 1938–1967): `-0.0064 ≤ p ≤ 0.08`,
 `x p² ≤ 0.0064 δ (x-1)²`, `x p² ≤ 0.0064 δ`, and `(0.56 + p)² x ≤ 0.6116`. -/
 theorem stress_scalar {δ y p : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 0.16) (hy : δ ≤ y) (hy1 : y ≤ 1.95)
     (hp : p = 0.08 * δ * (1 / y - 1)) :
@@ -86,11 +86,7 @@ theorem stress_scalar {δ y p : ℝ} (hδ0 : 0 ≤ δ) (hδ : δ ≤ 0.16) (hy :
 private theorem sum_sq_sub_one_eq (x : Fin 7 → ℝ) : ∑ i, (x i - 1) ^ 2 = 7 * spread x := by
   rw [spread]; ring
 
-/-- The spread is nonnegative. -/
-private theorem spread_nonneg' (x : Fin 7 → ℝ) : 0 ≤ spread x :=
-  div_nonneg (Finset.sum_nonneg fun i _ => sq_nonneg _) (by norm_num)
-
-/-- The sums of the diagonal correction (`main.tex` lines 1990–2000 and 2010): `∑ x_i p_i = 0`,
+/-- The sums of the diagonal correction (`main.tex` lines 1938–1965): `∑ x_i p_i = 0`,
 `∑ x_i p_i² ≤ 0.0448 δ d`, `∑ (x_i p_i)² = 7 (0.08 δ)² d`, and, for `d ≤ 0.20`,
 `∑ (0.56 + p_i)² x_i ≤ 2.19664`. -/
 theorem stress_sums {x : Fin 7 → ℝ} {δ : ℝ} (hx : ∀ i, 0 ≤ x i) (ha : Antitone x)
@@ -101,7 +97,7 @@ theorem stress_sums {x : Fin 7 → ℝ} {δ : ℝ} (hx : ∀ i, 0 ≤ x i) (ha :
       (∑ i, (0.56 + (stressTest x).p i) ^ 2 * x i ≤ 2.19664) := by
   obtain ⟨hδ0, hδ16, hδx, hx195, hpi⟩ := stress_axis hx ha hX hδ
   have hsp := sum_sq_sub_one_eq x
-  have sp0 := spread_nonneg' x
+  have sp0 := spread_nonneg x
   have claim1 : ∑ i, x i * (stressTest x).p i = 0 := by
     have c1 : ∑ i, x i * (stressTest x).p i = 0.08 * δ * ∑ i, (1 - x i) := by
       rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => (hpi i).2
@@ -128,7 +124,7 @@ theorem stress_sums {x : Fin 7 → ℝ} {δ : ℝ} (hx : ∀ i, 0 ≤ x i) (ha :
   rw [c4, hsum, claim1]
   nlinarith [claim2, hδ0, hδ16, sp0, hd]
 
-/-- The dichotomy for the spread (`main.tex` lines 1923 and 2288): either `d < 0.1176`, forcing
+/-- The dichotomy for the spread (`main.tex` lines 1923 and 2252): either `d < 0.1176`, forcing
 `δ = 0.16`, or `(1 - δ)² / 6 ≤ d`. -/
 theorem stress_delta {x : Fin 7 → ℝ} {δ : ℝ} (hsum : ∑ i, x i = 7) (hδ : δ = min (x 6) 0.16) :
     (spread x < 0.1176 → δ = 0.16) ∧ (0.1176 ≤ spread x → (1 - δ) ^ 2 / 6 ≤ spread x) := by
@@ -182,7 +178,7 @@ theorem stress_pair {x : Fin 7 → ℝ} {δ : ℝ} (hx : ∀ i, 0 ≤ x i) (ha :
     (hsum : ∑ i, x i = 7) (hX : x 0 < 1.95) (hδ : δ = min (x 6) 0.16) (hspread : spread x ≠ 0) :
     0.195 * δ ≤ pairAverage x (fun a b => a * b / ((a + 2 * b) * (b + 2 * a))) := by
   obtain ⟨hδ0, hδ16, hδx, hx195, _⟩ := stress_axis hx ha hX hδ
-  have sp0 : 0 < spread x := lt_of_le_of_ne (spread_nonneg' x) (Ne.symm hspread)
+  have sp0 : 0 < spread x := lt_of_le_of_ne (spread_nonneg x) (Ne.symm hspread)
   have hw : ∑ i, ∑ j ∈ Finset.Ioi i, (x i - x j) ^ 2 / (49 * spread x) = 1 := by
     simp_rw [← Finset.sum_div]
     rw [sum_pair_sq hsum, div_self (mul_ne_zero (by norm_num) hspread)]
@@ -252,7 +248,7 @@ theorem normSq_normalizedHarmonic_sourceDiag {e : OrthonormalBasis (Fin 7) ℝ (
     exact h1
 
 /-- The operator-norm estimates for the stress matrices `N = V ∘ diag(0.56 + p)` and
-`Z = V ∘ diag(p)` (`main.tex` lines 1990–2010): `‖N v‖² ≤ 0.6116 ‖v‖²`,
+`Z = V ∘ diag(p)` (`main.tex` lines 1942–1967): `‖N v‖² ≤ 0.6116 ‖v‖²`,
 `∑ ‖N e_i‖² ≤ 2.19664`, `‖Z v‖² ≤ 0.001024 ‖v‖²`, and `-0.01216 ‖v‖² ≤ ⟨V v, Z v⟩`. -/
 theorem stress_matrix_bounds {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) (hx : ∀ i, 0 ≤ x i)

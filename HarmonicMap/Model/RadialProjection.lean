@@ -31,7 +31,7 @@ namespace HarmonicMap
 
 /-- A function that is continuous off `0` and vanishes outside a compact set avoiding `0` is
 integrable. -/
-private theorem integrable_of_continuousOn_compl_zero {E : Type*} [NormedAddCommGroup E]
+theorem integrable_of_continuousOn_compl_zero {E : Type*} [NormedAddCommGroup E]
     [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure] {f : E → ℝ} {K : Set E}
     (hK : IsCompact K) (h0 : (0 : E) ∉ K) (hf : ContinuousOn f {0}ᶜ) (hz : ∀ x ∉ K, f x = 0) :
     Integrable f (volume : Measure E) := by

@@ -74,7 +74,7 @@ private theorem stress_meanCoeff_ge_row2 {D : SixHarmonics} (h1 : D.toSixScalars
   linarith [h596, h4598, hR0, hz0, hzlt, hw0, hwub, heStar0, hze0, hze_le, htB, hBze, hspread0,
     hspreadlt, htle, hmin0, hmin16, h1.B_nonneg]
 
-/-- (`main.tex` lines 2270–2288) The coefficient of the mean after its own costs, for the
+/-- (`main.tex` lines 2167–2178) The coefficient of the mean after its own costs, for the
 two rows (`β = .28`, `Ke = 0` and `β = .39`, `Ke = 4`). -/
 theorem stress_meanCoeff_ge {D : SixHarmonics} (h1 : D.toSixScalars.InitialBounds)
     (h13 : D.toSixScalars.ReducedBounds) (hgap : 8 * (1 - D.B - D.s) ≤ D.t + 6 * D.B)
@@ -118,7 +118,7 @@ private theorem stress_paid_aux {G v β : ℝ} (hβ : β = 0.28 ∨ β = 0.39)
         le_div_iff₀ (by norm_num : (0:ℝ) < 0.082 * (32 * (36 * 0.39)))]
       nlinarith [hGlo, hv1]
 
-/-- (`main.tex` lines 2270–2288) For the eight-column test the projection cost `𝒟` vanishes
+/-- (`main.tex` lines 2150–2160) For the eight-column test the projection cost `𝒟` vanishes
 and the absorption condition (E.ID) `G / C ≥ L_c² v_* / (32 κ)` holds. -/
 theorem stress_projectionCost_paid {D : SixHarmonics}
     (hv1 : D.vStar ≤ 1) {β : ℝ} (hβ : β = 0.28 ∨ β = 0.39) :
@@ -192,7 +192,7 @@ private theorem stress_rφ_aux {G μ α dd β : ℝ} (hβ : β = 0.28 ∨ β = 0
           + (2 * (19.7568 * β + 16 * G + 5.4) - 28 * G - 65.1 * β * (1 + dd / 9)) := by ring
     rw [← sub_nonneg, hid]; exact add_nonneg (add_nonneg hQ1 hQ2) hGW2
 
-/-- (`main.tex` lines 2270–2288) The reference radius `r_φ` of the length variance lies in
+/-- (`main.tex` lines 2161–2164) The reference radius `r_φ` of the length variance lies in
 `[.85, 1]`. The bounds on the angular weight `a_* / √s` and `0 < μ ≤ 1` come from (E.INV). -/
 theorem stress_rφ_bounds {D : SixHarmonics} (h1 : D.toSixScalars.InitialBounds)
     (hμ0 : 0 < lengthMean D.x) (hμ1 : lengthMean D.x ≤ 1)
@@ -252,7 +252,7 @@ private theorem stress_variance_sq {W d Tp s β : ℝ} (hβ : β = 0.28 ∨ β =
   have hrhs : (4.7247 * √d) ^ 2 = 4.7247 ^ 2 * d := by rw [mul_pow, Real.sq_sqrt hd0]
   nlinarith [hsq, hrhs, hd0]
 
-/-- (`main.tex` lines 2270–2288) The length variance of `φ` relative to `r_φ` is covered by
+/-- (`main.tex` lines 2150–2165) The length variance of `φ` relative to `r_φ` is covered by
 `σ` and `V_c` with `V_φ = .017 d`. The variance is bounded by (E.V). -/
 theorem stress_variance {D : SixHarmonics} {β : ℝ} (hx : ∀ i, 0 ≤ D.x i)
     (hsum : ∑ i, D.x i = 7) (hX : ∀ i, D.x i ≤ 2.6) (hd : spread D.x ≤ 0.20) (hs : 0.9557 ≤ D.s)
@@ -287,7 +287,7 @@ theorem stress_variance {D : SixHarmonics} {β : ℝ} (hx : ∀ i, 0 ≤ D.x i)
   rw [hc1, hc4]
   exact stress_variance_sq hβ hWnn hWle hspread0 hTp hs
 
-/-- (`main.tex` lines 2270–2288) The cross term between the normalized first harmonic and
+/-- (`main.tex` lines 2056–2066) The cross term between the normalized first harmonic and
 the diagonal correction is bounded by `1.25 ⟪V, y⟫² + .685 ‖y‖²`. The two inputs on the correction
 `Z = corrMap u e (stressTest x)` are the norm bound `‖Z v‖² ≤ .001024 ‖v‖²` and the inner-product
 bound `⟪V v, Z v⟫ ≥ -.01216 ‖v‖²`. -/

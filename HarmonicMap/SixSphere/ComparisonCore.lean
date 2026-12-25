@@ -65,7 +65,7 @@ theorem integral_correction_oddPart (hu : IsSmoothLink 6 k u)
       ← evenPart_add_oddPart (u := u) (ξ : 𝔼 6), add_sub_cancel_left]
   rw [h6, integral_sub i1 i2, h1, h5, sub_zero]
 
-/-- The absorption of the mean (`main.tex` lines 1568–1650 and 2077–2108). -/
+/-- The absorption of the mean (`main.tex` lines 1568–1675 and 2077–2108). -/
 theorem core_mean (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u)
     (hd : spread x ≤ 1.35) {T : TestCoeffs} {P : CoreParams}

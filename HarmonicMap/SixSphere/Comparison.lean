@@ -214,7 +214,7 @@ theorem toCore_admissible (hT : T.IsPlain) (h1 : (sixScalars u x).InitialBounds)
     change _ = 4 * P.σ * (_ / (4 * P.σ))
     field_simp
 
-/-- One term of degree `j ≥ 4` (`main.tex` lines 1548–1566): (E.Q), the bound `17/8 X` for the
+/-- One term of degree `j ≥ 4` (`main.tex` lines 1588–1591): (E.Q), the bound `17/8 X` for the
 contraction cost, and `.40 d G` for the variance. -/
 theorem toCore_tail_ge {K : Comparison} (hG : 0 < K.G) (hJ : 0 ≤ K.JStar) (hL : 0 ≤ K.L₀)
     {cost : ℕ → ℝ} {j : ℕ} (hj : 4 ≤ j) (hM : K.D.M j ≤ 2 * (j : ℝ) / (2 * (j : ℝ) + 7) * K.D.q j)

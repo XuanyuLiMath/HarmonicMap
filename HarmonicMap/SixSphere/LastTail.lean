@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.LastScalar
 /-!
 # The even degrees of the two last tests, in real numbers
 
-`main.tex` lines 3895–3960: lower bounds for the coefficient of degree two and for the terms of
+`main.tex` lines 3988–4014: lower bounds for the coefficient of degree two and for the terms of
 degree four, six and at least eight.
 -/
 

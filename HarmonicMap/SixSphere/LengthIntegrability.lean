@@ -234,21 +234,6 @@ theorem tInt13 {r : ℝ} (hr : 0 < r) :
       (by have ht0 : (0:ℝ) < t := ht; nlinarith [mul_pos hr ht0]) _).le) hlim
   rw [key, hA]; norm_num
 
-/-- `(1+μt)^{-p}` is integrable on `(0,∞)` for `μ > 0` and `3/2 ≤ p`. -/
-theorem integrable_rpowP {μ p : ℝ} (hμ : 0 < μ) (hp : 3 / 2 ≤ p) :
-    IntegrableOn (fun t => (1 + μ * t) ^ (-p)) (Ioi 0) := by
-  refine (integrable_decay32 hμ).mono' ?_ ?_
-  · refine ContinuousOn.aestronglyMeasurable (ContinuousOn.rpow_const
-      ((continuous_const.add (continuous_const.mul continuous_id)).continuousOn) ?_)
-      measurableSet_Ioi
-    intro t ht; exact Or.inl (by nlinarith [mul_pos hμ (show (0:ℝ) < t from ht)] : _ ≠ _)
-  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
-    have ht0 : (0:ℝ) < t := ht
-    have hMt : (1:ℝ) ≤ 1 + μ * t := by nlinarith [mul_pos hμ ht0]
-    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity),
-      show (-(3:ℝ)/2) = -(3/2) by ring]
-    exact Real.rpow_le_rpow_of_exponent_le hMt (by linarith)
-
 /-- `t (1+μt)^{-11/2}` is integrable on `(0,∞)`. -/
 theorem integrable_tA11 {μ : ℝ} (hμ : 0 < μ) :
     IntegrableOn (fun t => t * (1 + μ * t) ^ (-(11:ℝ)/2)) (Ioi 0) := by
@@ -360,8 +345,8 @@ theorem intT2A13 {μ : ℝ} (hμ : 0 < μ) :
     tInt9 hμ, tInt11 hμ, tInt13 hμ]
   field_simp; ring
 
-/-- **Q–bound** (`main.tex` line 3516): `∫ (1+x_i t)⁻¹ P ≤ 2(7+4x_i)/((49+50x_i)μ)`. -/
-theorem qbound (hx : ∀ k, 0 ≤ x k) (i : Fin 7) (hxi : 0 < x i) :
+/-- **Q–bound** (`main.tex` lines 3516–3530): `∫ (1+x_i t)⁻¹ P ≤ 2(7+4x_i)/((49+50x_i)μ)`. -/
+theorem qbound (hx : ∀ k, 0 ≤ x k) (i : Fin 7) :
     (∫ t in Ioi (0:ℝ), (1 + x i * t)⁻¹ * (1 + (7 + 2 * x i) / 9 * t) ^ (-(9:ℝ)/2))
       ≤ 2 * (7 + 4 * x i) / ((49 + 50 * x i) * ((7 + 2 * x i) / 9)) := by
   set μ : ℝ := (7 + 2 * x i) / 9 with hμdef
@@ -394,7 +379,7 @@ theorem qbound (hx : ∀ k, 0 ≤ x k) (i : Fin 7) (hxi : 0 < x i) :
             * (1 + μ * t) ^ (-(13:ℝ)/2) by ring]
     refine mul_le_mul_of_nonneg_right ?_ hA13
     rw [inv_mul_eq_div, div_le_iff₀ hpe, hd1def, hd2def]
-    nlinarith [mul_nonneg (mul_nonneg hxi.le ht0.le)
+    nlinarith [mul_nonneg (mul_nonneg (hx i) ht0.le)
       (sq_nonneg ((1 - lam) * (1 + μ * t) - lam * (x i - μ) * t))]
   -- integrability of the RHS
   have hRHSint : IntegrableOn (fun t => (1 + μ * t) ^ (-(9:ℝ)/2)
@@ -414,8 +399,10 @@ theorem qbound (hx : ∀ k, 0 ≤ x k) (i : Fin 7) (hxi : 0 < x i) :
   refine hmono.trans (le_of_eq ?_)
   -- the optimal–weight algebraic identity
   rw [hd1def, hd2def, hlamdef, hμdef]
-  have h7 : (0:ℝ) < 7 + 2 * x i := by have := hx i; linarith
-  field_simp
-  ring
+  rcases (hx i).eq_or_lt with h0 | hxi
+  · rw [← h0]; norm_num
+  · have h7 : (0:ℝ) < 7 + 2 * x i := by linarith
+    field_simp
+    ring
 
 end HarmonicMap

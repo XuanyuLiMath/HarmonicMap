@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.ExteriorDensity
 /-!
 # The two differential identities (E.D)
 
-`main.tex` II.B.3, lines 3134–3135. For a harmonic link `u : S⁶ → S^k` with `s > 0` and
+`main.tex` II.B.3, lines 3139–3146. For a harmonic link `u : S⁶ → S^k` with `s > 0` and
 `t = E - 6 > 0`, the current defect `ℛ` and the current loss `L_A` have the closed forms (E.D),
 obtained by integrating the pointwise densities of `ExteriorDensity` against the nine integrals.
 -/
@@ -21,7 +21,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k}
 
-/-- **(E.D), first identity** (`main.tex` line 3135): the closed form of `ℛ`. -/
+/-- **(E.D), first identity** (`main.tex` line 3141): the closed form of `ℛ`. -/
 theorem currentDefect_eq {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
     (hu : IsSmoothLink 6 k u) (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
     (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) :
@@ -221,7 +221,7 @@ theorem currentDefect_eq {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 
     integral_add J0 Ib1, iE, Cb1, Cb2, Cg5, Cg6, Cb3, htrA]
   ring
 
-/-- **(E.D), second identity** (`main.tex` line 3134): the closed form of `L_A = currentLoss`. -/
+/-- **(E.D), second identity** (`main.tex` line 3143): the closed form of `L_A = currentLoss`. -/
 theorem currentLoss_eq {x : Fin 7 → ℝ}
     (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) :
     currentLoss u = firstHarmonicMass u * (linkEnergy u - 6) * (sixHarmonics u x).kE
