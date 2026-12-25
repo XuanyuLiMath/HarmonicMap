@@ -394,7 +394,14 @@ limit; (d) the planar vectors `b_j` of the odd tail are replaced by a recursion 
 (b) (E.JW) is proved with one explicit symmetric function `f_ij = (.985 τ / (x_i x_j) + .132 / (x_i + x_j)) / 1.432` instead of the maximum on each pair, so `L_ij`, `D_ij`, `U`, `A'` do not appear; (c) at degree four the bound
 `D'_j ≤ (17/8) X n_j` is enough, so (E.ZD) and `θ_4` are not needed; (d) the square root in (E.AX) is replaced by `(√B + √(4 n_2 / 3))² ≤ 4 B + (16/9) n_2`.
 
+**Review of all of Part II** (2026-12-25, corrections in commit `859f37d`; 20 independent agents). Seven reviewers, one for each of: the frozen statements, the assembly, axioms and cleanliness, II.A and II.1–II.4, II.B.2 and II.C.1, II.5, II.7 and II.D, library quality; two more agents checked
+the serious findings. No mathematical finding, no P0 or P1. The reviewer of II.B.2 and II.C.1 had not opened 13 of the 27 files; three more reviewers read these files completely, again without a mathematical finding. Corrected after the reviews: duplicate lemmas
+(two derivative lemmas of `Link/Hessian.lean` now hold for any target space; the facts on the spread are in `SixSphere/SpreadBasic.lean`; the isometry invariance of the sphere measure is only in `Sphere/Isometry.lean`), hypotheses that are not needed
+(`coupling_scalar`, `qbound`), and ten lemmas that nothing used or that repeated another one. Eight agents compared the 488 docstrings of Part II that cite `main.tex` with the paper; 99 wrong references and one wrong constant in a docstring are corrected, in addition to the 14 references found by the reviewers.
+Seventeen unused lemmas are kept on purpose (rules for bivectors and tensor steps, tables of constants of the tests, `strain_inequality_six`). Open with the user, as before: a LICENSE file (the copied code is Apache-2.0).
+
 ## RESUME POINTER
 
-Branch `n7-high`. All of Part II (`pr:high`) is proved: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
-`Quot.sound`, and `HarmonicMap/` has no `sorry`. What remains: the independent review of all of Part II and the merge of `n7-high` into `main` (nothing is pushed).
+Part II (`pr:high`) is finished: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
+`Quot.sound`; `HarmonicMap/` has no `sorry`; the full build has no error and no warning; the independent review is done. Branch `n7-high` is merged into `main` (local, nothing is pushed). Next in the order of `CLAUDE.md`:
+`d = 6`, `k = 6` (`pr:self`, Part III), which uses the results of II.A and II.B for the same dimension.

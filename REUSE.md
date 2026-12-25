@@ -333,7 +333,7 @@ permutations; it is not needed, because explicit weights replace that step (Head
 
 ## 10. The remaining chapters of Part II, main.tex II.2–II.7 and II.B–II.D (2026-12-24)
 
-Nothing new was copied or ported; the attributed code from earlier surveys (`Sphere/Moments.lean`, `Sphere/HarmonicPoly.lean`) is used again, and `Sphere/Isometry.lean` repeats a few attributed lines of it. Checked by grep at the pin:
+Nothing new was copied or ported; the attributed code from earlier surveys (`Sphere/Moments.lean`, `Sphere/HarmonicPoly.lean`) is used again; the attributed lines of `Sphere/Moments.lean` on isometries are now in `Sphere/Isometry.lean`, which the former imports. Checked by grep at the pin:
 
 - **Spherical harmonics, ladder identities, tridiagonal forms:** Mathlib has none. The ladder on `L²(S^d)` was already in the repository (`Sphere/Ladder.lean`, `Analysis/HarmonicLadder.lean`); `Analysis/BandOperator.lean`,
   `Analysis/QuadraticLadder.lean` and `Sphere/TensorStep.lean` are new.

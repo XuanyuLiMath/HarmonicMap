@@ -2,7 +2,7 @@
 
 Chapter-level decomposition of `main.tex` Part II (lines 833–4177), one Lean lemma per chapter. **Finished on 2026-12-25: every chapter lemma, the glue for `link_classification_d6_high`, `main_n7_high` and
 `radial_isometry_satisfies_hypotheses` are proved** (axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorry` in `HarmonicMap/`). The entries in §3 give the commit and the files of each chapter; the text below the status
-line of an entry is the plan written before the proof. Departures from the paper are in `FILL.md`.
+line of an entry is the plan written before the proof. Departures from the paper and the review of all of Part II are in `FILL.md`.
 The three statements in `Statement.lean` and the definitions in `HarmonicMap/Defs/SixSphere*.lean` are approved and **FROZEN** (2026-12-22, commit `877c543`; checks in `CLAUDE.md`).
 The chapter lemmas in `HarmonicMap/SixSphere/` are intermediate and are not frozen.
 

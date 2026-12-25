@@ -477,5 +477,6 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 
 ## RESUME POINTER
 
-Branch `n7-high`. All of Part II (`pr:high`) is proved: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
-`Quot.sound`, and `HarmonicMap/` has no `sorry`. What remains: the independent review of all of Part II and the merge of `n7-high` into `main` (nothing is pushed).
+Part II (`pr:high`) is finished: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
+`Quot.sound`; `HarmonicMap/` has no `sorry`; the full build has no error and no warning; the independent review is done. Branch `n7-high` is merged into `main` (local, nothing is pushed). Next in the order of `CLAUDE.md`:
+`d = 6`, `k = 6` (`pr:self`, Part III), which uses the results of II.A and II.B for the same dimension.

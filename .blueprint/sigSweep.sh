@@ -13,8 +13,9 @@ hdr() {
         if (i > 0) { h = substr($0, 1, i - 1); flush() } } }
     END { flush() }'
 }
+T=$(mktemp -d) || exit 2; trap 'rm -rf "$T"' EXIT
 for f in $(git ls-files 'HarmonicMap/*.lean'); do
-  git show "$B:$f" 2>/dev/null | hdr | sort > /tmp/a.tsv; hdr < "$f" | sort > /tmp/b.tsv
+  git show "$B:$f" 2>/dev/null | hdr | sort > "$T/a.tsv"; hdr < "$f" | sort > "$T/b.tsv"
   awk -F'\t' -v f="$f" 'NR==FNR { w[$1]=$3; v[$1]=$2; next } { o[$1]=1; if (!($1 in w)) print f ": REMOVED " $1; else if (w[$1] != $3) print f ": CHANGED " $1 }
-    END { for (k in w) if (!(k in o)) if (v[k] == "public") print f ": NEW PUBLIC " k; else n++; if (n) printf "%s: %d new private helpers\n", f, n }' /tmp/b.tsv /tmp/a.tsv
+    END { for (k in w) if (!(k in o)) if (v[k] == "public") print f ": NEW PUBLIC " k; else n++; if (n) printf "%s: %d new private helpers\n", f, n }' "$T/b.tsv" "$T/a.tsv"
 done

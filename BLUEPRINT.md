@@ -4734,7 +4734,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesInitial.le
 - prose: The density of the first variation in the direction `X_i Z_i`.
 - status: proven · parents: [gradinner-link-comp-gradient]
 - children: [contdiffon-conformalfield, contdiffon-homext-of-contdiffon, fderiv-homext-conformalfield, fderiv-homext-conformalfield', fderiv-homext-smul-field, gram-tangential, homext-conformalfield-sphere, inner-single-coord, sum-inner-apply-orthonormalbasis, sum-inner-hessian]
-- sketch: The product rule for X_i Z_i and fderiv_homExt_conformalField' for the derivative of X_i.
+- sketch: The product rule for X_i Z_i and fderiv_homExt_conformalField for the derivative of X_i.
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### gradinner-homext-laplacian
@@ -4746,7 +4746,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesInitial.le
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### gradnormsq-homext-eq-sum-conformalfield'
-- decl: HarmonicMap/Link/HomExtHessian.lean:HarmonicMap.gradNormSq_homExt_eq_sum_conformalField'
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.gradNormSq_homExt_eq_sum_conformalField
 - prose: `|∇w|²` in the coordinate vectors, for any target space.
 - status: proven · parents: [sum-sq-conformalfield, sum-sq-tangentialhessian-eq]
 - children: [sum-normsq-apply-orthonormalbasis]
@@ -4754,7 +4754,7 @@ The node list is generated from the compiled proofs (`.blueprint/edgesInitial.le
 - audit: cv n/a · ds YES (compiled) · ac YES (2026-12-23 r1) · gc YES (compiled)
 
 ### fderiv-homext-conformalfield'
-- decl: HarmonicMap/Link/HomExtHessian.lean:HarmonicMap.fderiv_homExt_conformalField'
+- decl: HarmonicMap/Link/Hessian.lean:HarmonicMap.fderiv_homExt_conformalField
 - prose: The derivative of `homExt (∂_a (homExt w))` on the sphere, for any target space.
 - status: proven · parents: [sum-sq-tangentialhessian-eq, gradinner-smul-conformalfield]
 - children: [contdiffon-conformalfield, gradient-comp-norm, homext-conformalfield]
