@@ -1,7 +1,9 @@
 module
 
-public import HarmonicMap.Defs.SixSphereComparison
-public import HarmonicMap.Defs.SixSphereExterior
+public import HarmonicMap.SixSphere.ExteriorCurrent
+public import HarmonicMap.SixSphere.ExteriorDegree
+public import HarmonicMap.SixSphere.ExteriorGap
+public import HarmonicMap.SixSphere.ExteriorIdentities
 
 /-!
 # II.B.3: two differential identities and exterior products
@@ -47,7 +49,9 @@ theorem exterior_product_estimates {k : ℕ}
         ∂(sphereMeasure (EuclideanSpace ℝ (Fin 7))))
       - loweredWedgeMass u - loweredMass u 2
       - (evenContractionMass u - firstHarmonicMass (evenContraction u))
-      ≤ wedgeDefect u / (18 * firstHarmonicMass u)) := by
-  sorry
+      ≤ wedgeDefect u / (18 * firstHarmonicMass u)) :=
+  ⟨currentDefect_eq hu hharm hF hs, currentLoss_eq hu hs ht, series_current_le hu hharm hF hs,
+    nine_mul_lowered_two hs ht, loweredWedgeMass_le hF hs ht, loweredMass_two_le hF hs ht,
+    contractionCost_four_le hF hs ht, contractionCost_le hF hs, exterior_tail_le hu hs⟩
 
 end HarmonicMap

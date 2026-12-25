@@ -237,6 +237,14 @@ import HarmonicMap.SixSphere.CouplingSums
 import HarmonicMap.SixSphere.CouplingAlpha
 import HarmonicMap.SixSphere.CouplingGeom
 import HarmonicMap.SixSphere.CouplingMass
+import HarmonicMap.Defs.CurrentStep
+import HarmonicMap.Sphere.GradPairing
+import HarmonicMap.Sphere.OddTestFunction
+import HarmonicMap.SixSphere.CurrentBrackets
+import HarmonicMap.SixSphere.CurrentPairing
+import HarmonicMap.SixSphere.CurrentBessel
+import HarmonicMap.SixSphere.ExteriorSeries
+import HarmonicMap.SixSphere.ExteriorCurrent
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
