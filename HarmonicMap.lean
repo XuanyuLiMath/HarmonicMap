@@ -278,6 +278,15 @@ import HarmonicMap.SixSphere.CubicMoments
 import HarmonicMap.SixSphere.ThirdHarmonicScalar
 import HarmonicMap.SixSphere.CubicCoupling
 import HarmonicMap.SixSphere.ThirdHarmonicCore
+import HarmonicMap.Defs.LastRows
+import HarmonicMap.SixSphere.LastScalar
+import HarmonicMap.SixSphere.LastAdmissible
+import HarmonicMap.SixSphere.LastTail
+import HarmonicMap.SixSphere.LastCollect
+import HarmonicMap.Defs.OddReserve
+import HarmonicMap.SixSphere.OddReservePair
+import HarmonicMap.SixSphere.OddReserveSums
+import HarmonicMap.SixSphere.OddReserve
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
