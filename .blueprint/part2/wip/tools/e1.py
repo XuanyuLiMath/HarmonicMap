@@ -1,0 +1,12 @@
+E={'TestPairing':[('key, real_inner_comm a g, real_inner_comm (ξ : 𝔼 d) g]','key, real_inner_comm a g,\n        real_inner_comm (ξ : 𝔼 d) g]'),
+('(ξ : 𝔼 d) a = ⟪conformalField u a ξ, b⟫ := by','(ξ : 𝔼 d) a\n        = ⟪conformalField u a ξ, b⟫ := by'),
+('  have cu : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => u ξ := continuous_sphere_restrict hU.continuousOn\n','  have cu : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => u ξ :=\n    continuous_sphere_restrict hU.continuousOn\n'),
+('    integrable_sphere_of_continuous 6 _ (cg.mul (cu.inner (M.continuous.comp continuous_subtype_val)))','    integrable_sphere_of_continuous 6 _\n      (cg.mul (cu.inner (M.continuous.comp continuous_subtype_val)))'),
+('  rw [e1] at hmain\n  push_cast at hmain\n','  rw [e1] at hmain\n'),('then apply (T2) termwise','then use the previous lemma termwise')],
+'TestRotation':[('with the array of the link, with\nthe mean and','with the array of the link,\nwith the mean and'),
+('⟪(ξ : 𝔼 6), g⟫) ∂(sphereMeasure (𝔼 6)) = 0 := by\n','⟪(ξ : 𝔼 6), g⟫)\n        ∂(sphereMeasure (𝔼 6)) = 0 := by\n'),
+('    rw [integral_congr_ae (Filter.Eventually.of_forall hint), integral_sub i1 i2, hz1, hz2, sub_zero]','    rw [integral_congr_ae (Filter.Eventually.of_forall hint), integral_sub i1 i2, hz1, hz2,\n      sub_zero]'),
+('        (sphereMeasure (𝔼 6)) := integrable_sphere_of_continuous 6 _ (continuous_const.mul (cg.pow 2))','        (sphereMeasure (𝔼 6)) :=\n      integrable_sphere_of_continuous 6 _ (continuous_const.mul (cg.pow 2))'),
+('    have iB : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => gradNormSq (homExt u) ξ * ⟪(ξ : 𝔼 6), g⟫ ^ 2)','    have iB : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>\n        gradNormSq (homExt u) ξ * ⟪(ξ : 𝔼 6), g⟫ ^ 2)'),
+('    have hz : ∀ ξ : sphere (0 : 𝔼 6) 1, (∑ α, ⟪conformalField u (M.adjoint (EuclideanSpace.single α 1)) ξ,','    have hz : ∀ ξ : sphere (0 : 𝔼 6) 1,\n        (∑ α, ⟪conformalField u (M.adjoint (EuclideanSpace.single α 1)) ξ,')],
+'TestTrace':[('  have hsnn : (0 : ℝ) ≤ s := by rw [hs, firstHarmonicMass]; exact integral_nonneg fun ξ => sq_nonneg _\n','  have hsnn : (0 : ℝ) ≤ s := by\n    rw [hs, firstHarmonicMass]\n    exact integral_nonneg fun ξ => sq_nonneg _\n')]}
