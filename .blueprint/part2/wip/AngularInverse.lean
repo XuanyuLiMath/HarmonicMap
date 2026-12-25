@@ -1,7 +1,7 @@
 module
 
 public import P2.ProductMean
-public import P2.Stub_DBlock
+public import P2.InverseDefect
 public import P2.Stub_LengthPairing
 public import HarmonicMap.Link.ArrayLinear
 public import HarmonicMap.SixSphere.EightColumns
@@ -9,9 +9,9 @@ public import HarmonicMap.SixSphere.EightColumns
 /-!
 # II.B.5: inverting the angular weight
 
-`main.tex` lines 3333–3445: (E.INV), (E.ID), (E.PM) and (E.EM2).  The five estimates of II.B.5 are
-assembled from block E (`productMean_general`), block D (the moment estimates), block F (the
-energy–momentum estimate) and one frame identity proved here (`integral_inner_V_oddPart`).
+`main.tex` lines 3333–3445: (E.INV), (E.ID), (E.PM) and (E.EM2). The bounds for `a_*` and the two
+estimates (E.ID) come from the inverse moments, (E.PM) from `productMean_general` and the identity
+`∫ ⟨V, z_o⟩ = √s`, and (E.EM2) from the pairing of `φ` with the even part.
 -/
 
 open MeasureTheory Metric
@@ -52,7 +52,7 @@ theorem integral_inner_V_oddPart (hu : IsSmoothLink 6 k u)
   have hxnorm : ∀ i, ‖normalizedHarmonic u (e i)‖ ^ 2 = x i := fun i => by
     rw [normalizedHarmonic, smul_apply, norm_smul, mul_pow, norm_inv, Real.norm_eq_abs, inv_pow,
       sq_abs, Real.sq_sqrt hs.le, ← real_inner_self_eq_norm_sq, hF.inner_firstHarmonic i i,
-      if_pos rfl]
+      ite_eq_left rfl]
     field_simp
   have hsum7 : ∑ i, x i = 7 := by
     rw [← sum_normSq_normalizedHarmonic hs e]
@@ -64,7 +64,7 @@ theorem integral_inner_V_oddPart (hu : IsSmoothLink 6 k u)
   have hterm : ∀ i, ⟪firstHarmonic u (e i), normalizedHarmonic u (e i)⟫
       = (√(firstHarmonicMass u))⁻¹ * (firstHarmonicMass u * x i) := fun i => by
     rw [normalizedHarmonic, smul_apply, real_inner_smul_right, hF.inner_firstHarmonic i i,
-      if_pos rfl]
+      ite_eq_left rfl]
   have hcomm : ∫ ξ, (⟪normalizedHarmonic u (ξ : 𝔼 6), u (ξ : 𝔼 6)⟫ : ℝ) ∂μS
       = ∫ ξ, (⟪u (ξ : 𝔼 6), normalizedHarmonic u (ξ : 𝔼 6)⟫ : ℝ) ∂μS :=
     integral_congr_ae (Filter.Eventually.of_forall fun ξ : sphere (0 : 𝔼 6) 1 =>
@@ -81,7 +81,8 @@ theorem integral_inner_V_oddPart (hu : IsSmoothLink 6 k u)
       (f := fun y => ⟪normalizedHarmonic u y, evenPart u y⟫) fun y => ?_
     rw [map_neg, evenPart_neg, inner_neg_left]
   -- combine
-  have hpt : (fun ξ : sphere (0 : 𝔼 6) 1 => (⟪normalizedHarmonic u (ξ : 𝔼 6), oddPart u (ξ : 𝔼 6)⟫ : ℝ))
+  have hpt : (fun ξ : sphere (0 : 𝔼 6) 1 =>
+        (⟪normalizedHarmonic u (ξ : 𝔼 6), oddPart u (ξ : 𝔼 6)⟫ : ℝ))
       = fun ξ : sphere (0 : 𝔼 6) 1 => ⟪normalizedHarmonic u (ξ : 𝔼 6), u (ξ : 𝔼 6)⟫
           - ⟪normalizedHarmonic u (ξ : 𝔼 6), evenPart u (ξ : 𝔼 6)⟫ := by
     funext ξ
@@ -128,14 +129,15 @@ theorem angular_inverse_estimates {k : ℕ}
     14 * ‖weightedEvenMean u‖ ^ 2 / (linkEnergy u - 6)
       ≤ 1.2 * (sixHarmonics u x).θ * (sixHarmonics u x).q 2
         + 21 * lengthVariance x 1 * (sixHarmonics u x).U := by
-  refine ⟨inverse_moment_weight_bounds hu hF hs hd, ?_, ?_, ?_,
-    energy_momentum_estimate hu hharm hF hs ht⟩
-  · exact fun C hC => inverse_moment_id_estimates hu hharm hF hs ht hd C hC
+  obtain ⟨hxnn, hsum7, -, -, -⟩ := frame_facts hF hs
+  obtain ⟨hp0, hp1, hp2⟩ := axis_pos_of_spread_le hxnn hsum7 hF.antitone hd
+  refine ⟨(lengthWeight_bounds hxnn hp0 hp1 hp2 hsum7 hs.le).1,
+    fun C hC => ⟨inverse_defect_bound hu hF hs hd hC, evenContractionMass_le_defect hu hF hs hd hC⟩,
+    ?_, ?_, energy_momentum_estimate hu hharm hF hs ht⟩
   · -- (E.PM) for `L = V`, using `∫⟪V, z⟫ = √s` and `∫‖V‖ = μ`
     intro e₀ he₀ a
     have h3 := productMean_general hu (normalizedHarmonic u) he₀ a
-    rw [integral_inner_V_oddPart hu hharm hF hs,
-      lengthMean_eq_integral_normalizedHarmonic hu hF hs] at h3
+    rw [integral_inner_V_oddPart hu hharm hF hs, ← (length_moments hF hs).1] at h3
     exact h3
   · -- (E.PM) for general `L`, `a = 0`
     intro L e₀ he₀
@@ -145,7 +147,7 @@ theorem angular_inverse_estimates {k : ℕ}
         = ∫ ξ, ‖L (ξ : 𝔼 6)‖ ^ 2 * ‖oddPart u (ξ : 𝔼 6)‖ ^ 2 ∂μS :=
       integral_congr_ae (Filter.Eventually.of_forall fun ξ : sphere (0 : 𝔼 6) 1 => by
         simp only [zero_sub, norm_neg, norm_smul, Real.norm_eq_abs, abs_norm, mul_pow])
-    simp only [zero_smul, sub_zero, zero_mul, mul_zero, heq] at h4
+    simp only [zero_smul, sub_zero, zero_mul, heq] at h4
     exact h4
 
 end HarmonicMap

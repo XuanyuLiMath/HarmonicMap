@@ -66,7 +66,7 @@ theorem sum_sphereMul_sphereMul_basis {ι : Type*} [Fintype ι] (b : Orthonormal
     rw [b.sum_sq_inner_left (ξ : 𝔼 d), mem_sphere_zero_iff_norm.mp ξ.2]; norm_num
   rw [h3, Finset.sum_apply, Finset.sum_congr rfl fun i _ => h4 i, ← Finset.sum_mul, h5, one_mul]
 
-/-- **B9.** The second directional step commutes on a degree-`l+2` field. -/
+/-- The second directional step commutes on a degree-`l+2` field. -/
 theorem dirStep_second_comm {l : ℕ} (a b : 𝔼 d) {φ : 𝓛 d}
     (hφ : φ ∈ sphericalHarmonic d (l + 2)) :
     dirStep d l a (dirStep d (l + 1) b φ) = dirStep d l b (dirStep d (l + 1) a φ) := by
@@ -79,7 +79,7 @@ theorem dirStep_second_comm {l : ℕ} (a b : 𝔼 d) {φ : 𝓛 d}
   rw [hb, ha, map_sub, map_sub, dirStep_gap_zero, dirStep_gap_zero, sub_zero, sub_zero]
   exact dirStep_sphereMul_comm a b φ
 
-/-- **B9.** The trace of the second directional step over an orthonormal frame vanishes on a
+/-- The trace of the second directional step over an orthonormal frame vanishes on a
 degree-`l+2` field. -/
 theorem sum_dirStep_second {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (𝔼 d)) {l : ℕ}
     {φ : 𝓛 d} (hφ : φ ∈ sphericalHarmonic d (l + 2)) :
@@ -186,7 +186,7 @@ private theorem sum_inner_cross_zero {d : ℕ} (l : ℕ) {f g : 𝓛 d}
     Finset.sum_congr rfl fun a _ => inner_f_sphereMul_low_zero l hf a (degreeStep_mem l a g),
     Finset.sum_const_zero, sub_zero]
 
-/-- **B9 (I5).** For a degree-`l+2` family `h`, the weighted squared raised and lowered contractions
+/-- For a degree-`l+2` family `h`, the weighted squared raised and lowered contractions
 `∑_a Π_{l+3} ξ_a (h a)` and `∑_a Π_{l+1} ξ_a (h a)` are bounded by the sum of the squared source
 norms (the Bessel inequality of the array). -/
 theorem sum_normSq_ge_steps (hd : 0 < d) (l : ℕ) {h : Fin (d + 1) → 𝓛 d}
