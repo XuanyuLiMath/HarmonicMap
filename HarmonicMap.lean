@@ -225,6 +225,17 @@ import HarmonicMap.Sphere.DirStepSums
 import HarmonicMap.SixSphere.ExteriorDegree
 import HarmonicMap.SixSphere.ExteriorWedge
 import HarmonicMap.SixSphere.ExteriorGap
+import HarmonicMap.Analysis.LadderNorms
+import HarmonicMap.Sphere.ParametricIntegral
+import HarmonicMap.SixSphere.SpectralGapParity
+import HarmonicMap.SixSphere.AngularGapRegularized
+import HarmonicMap.SixSphere.AngularGap
+import HarmonicMap.SixSphere.CouplingScalar
+import HarmonicMap.SixSphere.CouplingResidual
+import HarmonicMap.SixSphere.CouplingSums
+import HarmonicMap.SixSphere.CouplingAlpha
+import HarmonicMap.SixSphere.CouplingGeom
+import HarmonicMap.SixSphere.CouplingMass
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
