@@ -245,6 +245,14 @@ import HarmonicMap.SixSphere.CurrentPairing
 import HarmonicMap.SixSphere.CurrentBessel
 import HarmonicMap.SixSphere.ExteriorSeries
 import HarmonicMap.SixSphere.ExteriorCurrent
+import HarmonicMap.Sphere.DegreeGap
+import HarmonicMap.SixSphere.SevenScalar
+import HarmonicMap.Link.MeanOfHeight
+import HarmonicMap.SixSphere.SeventhExcess
+import HarmonicMap.SixSphere.SeventhProduct
+import HarmonicMap.SixSphere.SeventhPairings
+import HarmonicMap.SixSphere.SeventhMean
+import HarmonicMap.SixSphere.SeventhColumn
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
