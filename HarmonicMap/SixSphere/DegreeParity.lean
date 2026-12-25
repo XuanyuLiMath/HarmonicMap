@@ -11,7 +11,7 @@ public import HarmonicMap.Defs.SixSphereExterior
 /-!
 # Even and odd degree masses of a link `u : S⁶ → S^k`
 
-`main.tex` II.B.3 and II.B.45. The even (resp. odd) part `p` (resp. `z_o`) of a link carries exactly
+`main.tex` II.B.3 and II.B.4. The even (resp. odd) part `p` (resp. `z_o`) of a link carries exactly
 the even (resp. odd) degree components, so the sums `∑_{even j} n_j = ∫ |p|²` and
 `∑_{odd j} n_j = ∫ |z_o|²` with `n_j = ‖Π_j u‖²` (the degree masses).  The first harmonic sees only
 the odd part, so `∫ |z_o - v|² = ∫ |z_o|² - s` with `v = Π₁ u` and `s = ‖v‖²`.  These parity

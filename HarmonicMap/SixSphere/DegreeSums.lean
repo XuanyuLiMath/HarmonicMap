@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.DegreeParity
 /-!
 # Degree sums for a link `u : S⁶ → S^k`
 
-`main.tex` II.1 and II.B.45.  The masses `n_j = ‖Π_j u‖²` sum to one, the eigenvalue-weighted masses
+`main.tex` II.1 and II.B.4. The masses `n_j = ‖Π_j u‖²` sum to one, the eigenvalue-weighted masses
 sum to the energy `E`, and the reduced comparison scalars `R₀`, `U`, `v_*` of chapter II.B.4 are the
 corresponding partial sums.  These are the series behind the comparison (E.12).
 -/

@@ -20,7 +20,7 @@ the splitting bound for `v_*`, the energy-splitting bound for `w`, and the off-d
 namespace HarmonicMap
 
 /-- The elementary relations between the scalars of a link `S⁶ → S^k` with `s > 0`, `t > 0`
-(`main.tex` lines 1346–1374, (E.PL) line 1782, (E.27) line 1800). -/
+(`main.tex` lines 1346–1374, (E.PL) line 2948, (E.27) line 2995). -/
 structure SixHarmonics.Coupled (D : SixHarmonics) : Prop where
   /-- `s = ‖Π₁ u‖² > 0`. -/
   s_pos : 0 < D.s
@@ -40,9 +40,9 @@ structure SixHarmonics.Coupled (D : SixHarmonics) : Prop where
   v_le : D.vStar ≤ 1
   /-- `w ≤ z / 8 + 1.75 z e_*`, from the energy splitting `8 (1 - s) ≤ t + 14 B`. -/
   w_le : D.w ≤ D.z / 8 + 1.75 * (D.z * D.eStar)
-  /-- `|N_j| ≤ (X / 4) √(q_j q_{j+2})` for `j ≥ 2` ((E.PL), `main.tex` line 1782). -/
+  /-- `|N_j| ≤ (X / 4) √(q_j q_{j+2})` for `j ≥ 2` ((E.PL), `main.tex` line 2948). -/
   N_le : ∀ j, 2 ≤ j → |D.N j| ≤ D.x 0 / 4 * √(D.q j * D.q (j + 2))
-  /-- `N_2² ≤ q_2 q_4 (.098 d + .036 + (.146 + .056 (X - 2)) θ)` ((E.27), `main.tex` line 1800). -/
+  /-- `N_2² ≤ q_2 q_4 (.098 d + .036 + (.146 + .056 (X - 2)) θ)` ((E.27), `main.tex` line 2995). -/
   N_two : D.N 2 ^ 2
     ≤ D.q 2 * D.q 4 * (0.098 * spread D.x + 0.036 + (0.146 + 0.056 * (D.x 0 - 2)) * D.θ)
   /-- `θ ≥ 0`. -/
@@ -50,7 +50,8 @@ structure SixHarmonics.Coupled (D : SixHarmonics) : Prop where
 
 /-- The auxiliary constants of the reduced test of chapter II.4: the tangent point `u₀ = 1/10`, the
 mean weight `κ = 24 β`, `D_-' = 5 β`, the trivial linear bound `D_f = 85.75 = 12.25 · 7`, and the
-variance bound `V_φ = .018 d` (`main.tex` lines 1677–1917). -/
+variance bound `V_φ = .018 d`. The paper (`main.tex` lines 1677–1917) takes other values; these
+serve all three rows. -/
 noncomputable def reductionParams (β σ C d : ℝ) : ComparisonParams where
   β := β
   u₀ := 1 / 10
