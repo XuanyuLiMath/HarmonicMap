@@ -178,6 +178,9 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.B.4 — `AngularEnergy.angular_energy_estimates` (lines 3297–3331)
 
+**Proved** (commit `87711a2`, statement unchanged, no open input): `Analysis/LadderNorms`, `Sphere/ParametricIntegral`, `SixSphere/{SpectralGapParity, AngularGapRegularized, AngularGap, CouplingScalar, CouplingResidual, CouplingSums,
+CouplingAlpha, CouplingGeom, CouplingMass, AngularEnergy}`; 1,550 lines.
+
 - **Proves** (E.AP) and (E.D1).
 - **Existing:** `sphere_l2_parseval`, `sphere_dirichlet_parseval`, `sphere_bessel_one`, `shiftedJacobiForm` algebra.
 - **New:** `φ = |V|` is only Lipschitz where `V = 0`; use `(φ² + ε)^{1/2}` or work with `φ u` in `W^{1,2}` through its cutoffs. The
