@@ -24,7 +24,7 @@ variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (
   {x : Fin 7 → ℝ}
 
 /-- **(E.AX), the linear bound for the diagonal test**: `H^{[7]}(f P) ≤ 70 ‖f‖²` on linear `f`
-(`main.tex` line 2075, with `D_f = 70`). -/
+(`main.tex` line 1514, with `D_f = 70` from line 1998). -/
 theorem isLinearBound_seven (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (hsx : firstHarmonicMass u * x 0 ≤ 1.95)
