@@ -522,7 +522,7 @@ theorem sum_normSq_degree_four_le {m : Fin 7 → 𝓗 →L[ℝ] 𝓗} (hm : ∀ 
   exact degree_four_scalar hn0 hD0 hX0 hθ0 h1 hT hC hB hM h0 hθ h2
 
 /-- **The abstract degree coupling.** For a link-like family `φ j α ∈ H j` with its pairings
-`a j, M j, N j`, the four estimates (E.27), (E.Q), (E.27-θ) and the lower bound for `θ` hold. -/
+`a j, M j, N j`, the four estimates (E.PL), (E.Q), (E.27) and the lower bound for `θ` hold. -/
 theorem ladder_coupling {m : Fin 7 → 𝓗 →L[ℝ] 𝓗} (hm : ∀ i, HarmonicLadder 6 H (m i))
     (hsum : ∀ φ, ∑ i, m i (m i φ) = φ) (hcomm : ∀ i k φ, m i (m k φ) = m k (m i φ)) {o : 𝓗}
     (ho : o ∈ H 0) (h1 : ∀ χ, ‖(H 1).starProjection χ‖ ^ 2 = 7 * ∑ k, ⟪χ, m k o⟫ ^ 2)
@@ -601,7 +601,7 @@ theorem ladder_coupling {m : Fin 7 → 𝓗 →L[ℝ] 𝓗} (hm : ∀ i, Harmoni
       rw [Finset.sum_comm, Finset.mul_sum]
     rw [e1, e2]; exact Finset.sum_le_sum fun α _ => per α
   refine ⟨fun j => ?_, fun l => ?_, fun θ hθ0 hθrel => ?_, ?_⟩
-  · -- Part 1: (E.27), `|N_j| ≤ (X/4) √(q_j q_{j+2})`
+  · -- Part 1: (E.PL), `|N_j| ≤ (X/4) √(q_j q_{j+2})`
     rw [hN j, ha j, ha (j + 2)]
     have hup : ∑ α, ‖(H (j + 2)).starProjection (quadraticOp m (fun i => 1 - x i) (φ j α))‖ ^ 2
         ≤ (x 0 / 4) ^ 2 * ∑ α, ‖φ j α‖ ^ 2 := by

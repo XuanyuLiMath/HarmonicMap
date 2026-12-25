@@ -1,6 +1,6 @@
 module
 
-public import P2.Stub_DegreeSums
+public import P2.DegreeSums
 public import P2.DefsComparisonCore
 public import HarmonicMap.Link.DegreeMass
 public import HarmonicMap.SixSphere.EightColumns

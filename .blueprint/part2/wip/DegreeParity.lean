@@ -1,5 +1,6 @@
 module
 
+public import P2.ProjectionParity
 public import P2.ParityParts
 public import P2.AngularLength
 public import HarmonicMap.Link.DegreeMass
@@ -29,14 +30,6 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : 𝔼 6 → 𝔼 k}
 
-/-- Smoothness of the `α`-th coordinate of a smooth link. -/
-theorem contDiffOn_homExt_coord (hu : IsSmoothLink 6 k u) (α : Fin (k + 1)) :
-    ContDiffOn ℝ ∞ (homExt (fun ξ => u ξ α)) {0}ᶜ := by
-  have heq : (fun ξ : 𝔼 6 => u ξ α) = fun ξ => ⟪u ξ, EuclideanSpace.single α 1⟫ := by
-    funext ξ; rw [EuclideanSpace.inner_single_right]; simp
-  rw [heq]
-  exact ContDiffOn.inner ℝ hu.contDiffOn contDiffOn_const
-
 /-- The degree-`j` mass of a link is nonnegative. -/
 theorem degreeMass_nonneg (u : 𝔼 6 → 𝔼 k) (j : ℕ) : 0 ≤ degreeMass u j :=
   Finset.sum_nonneg fun α _ => harmonicComponentSq_nonneg 6 j (fun ξ => u ξ α)
@@ -63,7 +56,7 @@ theorem continuous_sphere_oddPart (hu : IsSmoothLink 6 k u) :
   simp only [oddPart]
   exact ((continuous_sphere_u hu).sub (continuous_sphere_u_neg hu)).const_smul (1 / 2 : ℝ)
 
-/-- **B2** (II.B.45 §4.2): the even and odd degree sums are the masses of the even and odd parts:
+/-- The even and odd degree sums are the masses of the even and odd parts:
 `∑_{even j} n_j = ∫ |p|²` and `∑_{odd j} n_j = ∫ |z_o|²`. -/
 theorem hasSum_even_odd_degreeMass (hu : IsSmoothLink 6 k u) :
     HasSum (fun j => if Even j then degreeMass u j else 0)
@@ -122,7 +115,7 @@ theorem hasSum_even_odd_degreeMass (hu : IsSmoothLink 6 k u) :
       funext j; simp only [degreeMass, Finset.sum_ite_irrel, Finset.sum_const_zero]
     rw [hfo] at hod; exact hod
 
-/-- **B3** (II.B.45 §4.2): the first harmonic of a link sees only its odd part. -/
+/-- The first harmonic of a link sees only its odd part. -/
 theorem firstHarmonic_oddPart (hu : IsSmoothLink 6 k u) :
     firstHarmonic (oddPart u) = firstHarmonic u := by
   have hcu := continuous_sphere_u hu
@@ -161,7 +154,7 @@ theorem firstHarmonicMass_oddPart (hu : IsSmoothLink 6 k u) :
     firstHarmonicMass (oddPart u) = firstHarmonicMass u := by
   simp only [firstHarmonicMass, firstHarmonic_oddPart hu]
 
-/-- **B3** (II.B.45 §4.2), the residual form: `∫ |z_o - v|² = ∫ |z_o|² - s`, with `z_o = oddPart u`,
+/-- The residual form: `∫ |z_o - v|² = ∫ |z_o|² - s`, with `z_o = oddPart u`,
 `v = firstHarmonic u`, `s = firstHarmonicMass u = n₁`. -/
 theorem integral_normSq_oddPart_sub_firstHarmonic (hu : IsSmoothLink 6 k u) :
     ∫ ξ, ‖oddPart u ξ - firstHarmonic u ξ‖ ^ 2 ∂(sphereMeasure (𝔼 6))

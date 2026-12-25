@@ -1,5 +1,7 @@
 module
 
+public import P2.EvenWeighted
+public import P2.EvenSums
 public import P2.Stub_CoreInputs
 public import P2.CoreCollect
 public import HarmonicMap.SixSphere.ExteriorProducts

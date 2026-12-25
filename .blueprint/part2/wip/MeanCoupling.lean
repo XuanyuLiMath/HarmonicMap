@@ -1,7 +1,7 @@
 module
 
 public import P2.TestSlopes
-public import P2.Stub_LengthMoments
+public import P2.AngularFrame
 public import HarmonicMap.SixSphere.AngularInverse
 
 /-!
@@ -154,7 +154,7 @@ theorem sq_mean_pairing_le (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x
           - 2 * c * (‖normalizedHarmonic u (ξ : 𝔼 6)‖ - ρ) ^ 2) + c ^ 2 := by
       funext ξ; ring
     rw [h, integral_add i12 (integrable_const _), integral_sub i1 i2, integral_const_mul, ← hc,
-      (length_moments hF hs).2.2.2 ρ, ← hc]
+      (length_moments hF hs).2.2.2.1 ρ, ← hc]
     simp only [integral_const, probReal_univ, one_smul]
     ring
   -- the pairing as one integral

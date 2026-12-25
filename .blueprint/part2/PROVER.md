@@ -27,3 +27,7 @@
 11. Several provers were interrupted on 2026-12-23. Their files are in lib/P2 (finished ones have a .olean newer than the source; Work_* files contain partial proofs). Always look there first (ls -la, grep '^theorem') and continue from
     what exists; do not rewrite finished lemmas. You may read all Work_ files, and you own those that belong to your task.
 12. One Lean run needs about 3.5 GB; never start more than one at a time yourself.
+13. (2026-12-24) lean.sh now uses the options of the project, so it prints the style warnings of the final build: deliver files without any warning. Modules that are already installed in the repository are
+    one-line forwarders in lib/P2 (for example P2.DegreeCoupling, P2.Isometry, P2.PowerForm): import them as before. Shared new modules: `EvenOddPart` (parity of u, continuity of the even and odd part),
+    `ProjectionParity` (projections of the even part, of constants, coordinates of a link), `EvenWeighted`, `LinkScalars`, `CoreEven`. Use them, do not prove these facts again and do not edit them.
+14. Do not write planning labels (B7, "group F", "step 3 of the plan", names of provers) in docstrings, section names or comments.

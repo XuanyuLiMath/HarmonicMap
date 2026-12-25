@@ -383,3 +383,9 @@ Totals: about 64 lemmas, about 2900 lines (definitions 40, A 390, B 390, T 380, 
 * `rw`/unification on `Lp` is slow (project memory): keep groups A and the ends of B7, B10, T4, D6, E9 in an abstract Hilbert space or replace sums by real variables with `generalize` before `field_simp; ring`; use term proofs `(h1.trans h2)` instead of `rw` chains.
 * Highest risk: E5 (100 lines, three brackets), then D6 and E2. E can be started before D is finished: it only uses the statement D1.
 * II.B.1, II.B.2 and II.B.4 can reuse B1–B13, T2, T7, T8, D3 (the exact formulas (E.L), (E.Q) in any direction `a` are B3 and D2's first line). If another planner introduces an operator like `dirStep`, keep one definition.
+
+## 9. Status (2026-12-24, second half of the day)
+Finished: groups A (`VectorArrays`), B1–B8, B11–B13 (`DirStep`, `ProjectionParity`), T1–T6 (`TensorStep`), T7 (`Work_T7`), T8 (`Work_T8`), D2 and D7 (`ThetaIdentity`), F (`ExteriorDensity`, `ExteriorIdentities`), B7 (`dirStep_eq_neighbours` in `ExteriorTail`).
+Group D prover: first turn `Work_T7`, `Work_T8` into the final file `TensorLink`; then B9, B10 (file `DirStepSums`), D1, D4 (partial proof in `ZD45`), D5, D6, D8, D9, D10 in `ExteriorDegree`.
+Group E prover: E1–E4 first (no T needed), then E5–E10, files `ExteriorTest` (E1–E4) and `ExteriorCurrent`. E7 is `harmonicProj_evenPart` in `ProjectionParity`.
+The orchestrator writes group G (`ExteriorTail`) and the assembly (`ExteriorProducts`).
