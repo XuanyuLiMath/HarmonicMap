@@ -30,7 +30,7 @@ theorem contDiffOn_homExt_inner_left (a : 𝔼 6) :
   rw [he]; exact contDiffOn_homExt_of_contDiffOn (innerSL ℝ a).contDiff.contDiffOn
 
 /-- Linearity of the Dirichlet pairing in the right field over a finite sum. -/
-theorem gradInner_homExt_finsum_right {f : (𝔼 6) → ℝ} {N : ℕ} {g : ℕ → (𝔼 6) → ℝ}
+private theorem gradInner_homExt_finsum_right {f : (𝔼 6) → ℝ} {N : ℕ} {g : ℕ → (𝔼 6) → ℝ}
     (hg : ∀ i ∈ Finset.range N, ContDiffOn ℝ ∞ (homExt (g i)) {0}ᶜ)
     {ξ : 𝔼 6} (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) :
     gradInner (homExt f) (homExt fun x => ∑ i ∈ Finset.range N, g i x) ξ

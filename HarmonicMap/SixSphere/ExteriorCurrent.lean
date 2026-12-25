@@ -6,7 +6,7 @@ public import HarmonicMap.SixSphere.CurrentBessel
 /-!
 # The estimate (E.PE) for the even exterior product
 
-`main.tex` lines 3150–3238. Each term of the series is the sum of three squares and of a telescoping
+`main.tex` lines 3156–3238. Each term of the series is the sum of three squares and of a telescoping
 difference, by the balances of the projections at a fixed degree. The finite sums of the squares are
 bounded by Bessel's inequality. No convergence has to be proved: if the series does not converge,
 its value is `0` by convention, and the claim holds because the masses are nonnegative.
@@ -101,7 +101,7 @@ private theorem series_term_scalar {i W d Wm dm W' d' X Y T D n M ν : ℝ} (hi 
   field_simp
   ring
 
-/-- **(E.PE)**, `main.tex` lines 3150–3178: the series over the even degrees is at most
+/-- **(E.PE)**, `main.tex` lines 3173–3184: the series over the even degrees is at most
 `(31.25 ‖p ∧ v‖² + .8 ℛ) / s + 26.25 ‖V · p‖²`. -/
 theorem series_current_le (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)

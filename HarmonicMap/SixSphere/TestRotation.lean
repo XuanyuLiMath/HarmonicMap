@@ -29,7 +29,7 @@ theorem reducedBilin_inner_smul_self (hu : IsSmoothLink 6 k u)
           (fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) 0
         = 6.25 * r * ∫ ξ, ⟪(ξ : 𝔼 6), g⟫ * ⟪u ξ, sphereAverage u⟫ ∂(sphereMeasure (𝔼 6)) := by
   have hsh6 : hShift 6 = 6.25 := by norm_num [hShift]
-  have hρc := contDiffOn_homExt_innerLeft g
+  have hρc := contDiffOn_homExt_inner_left g
   have hfu : ContDiffOn ℝ ∞ (homExt fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) {0}ᶜ := hρc.smul hu.contDiffOn
   have cg : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => (⟪(ξ : 𝔼 6), g⟫ : ℝ) :=
     continuous_subtype_val.inner continuous_const
@@ -75,7 +75,7 @@ private theorem gradNormSq_inner_smul (hu : IsSmoothLink 6 k u) (g : 𝔼 6)
     gradNormSq (homExt fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) (ξ : 𝔼 6)
       = gradNormSq (homExt fun ζ : 𝔼 6 => (⟪ζ, g⟫ : ℝ)) (ξ : 𝔼 6)
         + ⟪(ξ : 𝔼 6), g⟫ ^ 2 * gradNormSq (homExt u) (ξ : 𝔼 6) := by
-  have hρc := contDiffOn_homExt_innerLeft g
+  have hρc := contDiffOn_homExt_inner_left g
   have hn : ‖u ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ ξ.2)
   have d1 := hasFDerivAt_homExt_sphere hρc ξ.2
   have d2 := hasFDerivAt_homExt_sphere hu.contDiffOn ξ.2
@@ -105,7 +105,7 @@ theorem reducedTrace_inner_smul (hu : IsSmoothLink 6 k u)
       = 12.25 * r * (∫ ξ, ⟪(ξ : 𝔼 6), g⟫ ^ 2 ∂(sphereMeasure (𝔼 6)))
         - (r - 2) * ∫ ξ, gradNormSq (homExt u) ξ * ⟪(ξ : 𝔼 6), g⟫ ^ 2
             ∂(sphereMeasure (𝔼 6)) := by
-  have hρc := contDiffOn_homExt_innerLeft g
+  have hρc := contDiffOn_homExt_inner_left g
   have hfu : ContDiffOn ℝ ∞ (homExt fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) {0}ᶜ := hρc.smul hu.contDiffOn
   have hsh6 : hShift 6 = 25 / 4 := by norm_num [hShift]
   have cg : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => (⟪(ξ : 𝔼 6), g⟫ : ℝ) :=
@@ -192,7 +192,7 @@ theorem reducedTrace_inner_smul (hu : IsSmoothLink 6 k u)
           (fun ξ hξ => by rw [real_inner_smul_right, real_inner_self_eq_norm_sq,
             mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ), one_pow, mul_one])]
     rw [hcongr, ← scalarJacobiBilin_self,
-      scalarJacobiBilin_linear hu.contDiffOn (hShift 6) g (contDiffOn_homExt_innerLeft g)]
+      scalarJacobiBilin_linear hu.contDiffOn (hShift 6) g (contDiffOn_homExt_inner_left g)]
     have e : ∀ ξ : sphere (0 : 𝔼 6) 1, (⟪(ξ : 𝔼 6), g⟫ : ℝ)
           * (((6 : ℕ) + hShift 6 - gradNormSq (homExt u) ξ) * ⟪(ξ : 𝔼 6), g⟫)
         = ((6 : ℕ) + hShift 6) * ⟪(ξ : 𝔼 6), g⟫ ^ 2
@@ -215,7 +215,7 @@ theorem reducedBilin_clm_inner_smul (hu : IsSmoothLink 6 k u)
         - 14 * (r - 1) * (∫ ξ, ⟪(ξ : 𝔼 6), g⟫ * ⟪u ξ - sphereAverage u, L ξ⟫
             ∂(sphereMeasure (𝔼 6)))
         + 15.75 * ∫ ξ, ⟪(ξ : 𝔼 6), g⟫ * ⟪u ξ - sphereAverage u, M ξ⟫ ∂(sphereMeasure (𝔼 6)) := by
-  have hρc := contDiffOn_homExt_innerLeft g
+  have hρc := contDiffOn_homExt_inner_left g
   have hfu : ContDiffOn ℝ ∞ (homExt fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) {0}ᶜ := hρc.smul hu.contDiffOn
   have hLc := contDiffOn_homExt_clm (d := 6) L
   have cg : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => (⟪(ξ : 𝔼 6), g⟫ : ℝ) :=
@@ -266,7 +266,7 @@ theorem reducedBilin_clm_inner_smul (hu : IsSmoothLink 6 k u)
           (fun ξ hξ => by rw [real_inner_smul_right, real_inner_self_eq_norm_sq,
             mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ), one_pow, mul_one]),
         scalarJacobiBilin_comm]
-    rw [hcongr, scalarJacobiBilin_inner_clm hu hharm (hShift 6) L (contDiffOn_homExt_innerLeft g)]
+    rw [hcongr, scalarJacobiBilin_inner_clm hu hharm (hShift 6) L (contDiffOn_homExt_inner_left g)]
     have e : ∀ ξ : sphere (0 : 𝔼 6) 1, (⟪(ξ : 𝔼 6), g⟫ : ℝ)
           * (((6 : ℕ) + hShift 6) * ⟪u ξ, L ξ⟫ - 2 * ∑ i,
             ⟪conformalField u (EuclideanSpace.single i 1) ξ, L (EuclideanSpace.single i 1)⟫)

@@ -60,7 +60,7 @@ theorem seven_chi_ge {s B t ρ Z : ℝ} (hs : 0.976 < s) (hs1 : s + B ≤ 1) (hB
   rw [hlhs]
   exact (div_le_div_iff₀ hs0 hden).mpr key
 
-/-- The bound on the inverse moments (`main.tex` lines 2290–2300): for `x_i > 0.16`, `∑ x_i = 7`
+/-- The bound on the inverse moments (`main.tex` line 2384): for `x_i > 0.16`, `∑ x_i = 7`
 and spread `< 0.1176`, one has `∑ 1/x_i ≤ 11.52`. -/
 theorem sum_inv_le {x : Fin 7 → ℝ} (hx : ∀ i, 0.16 < x i) (hsum : ∑ i, x i = 7)
     (hd : spread x < 0.1176) : ∑ i, 1 / x i ≤ 11.52 := by

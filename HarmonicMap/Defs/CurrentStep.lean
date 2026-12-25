@@ -7,7 +7,7 @@ public import HarmonicMap.Defs.GradInner
 /-!
 # The components of the current of degree `2 i + 1`
 
-`main.tex` lines 3168–3178: the projection of the current onto the gradients of the harmonics of
+`main.tex` lines 3186–3194: the projection of the current onto the gradients of the harmonics of
 degree `2 i + 1` is a multiple of the vector `(2 i + 6) B_{2i}^+ - (2 i + 1) B_{2i+2}^-`.
 `TestPairing` is the property of the test function that is used to find it.
 -/

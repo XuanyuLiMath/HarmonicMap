@@ -69,7 +69,7 @@ theorem testTrace_expand (hu : IsSmoothLink 6 k u)
   -- the smooth fields of the four-term decomposition
   have hU := hu.contDiffOn
   have hρc : ContDiffOn ℝ ∞ (homExt fun ζ : 𝔼 6 => (⟪ζ, g0⟫ : ℝ)) {0}ᶜ :=
-    contDiffOn_homExt_innerLeft g0
+    contDiffOn_homExt_inner_left g0
   have hLaC : ContDiffOn ℝ ∞ (homExt fun ξ => La ξ) {0}ᶜ := contDiffOn_homExt_clm La
   have hF2 : ContDiffOn ℝ ∞ (homExt fun ξ => La ξ + c0 • ū) {0}ᶜ := hLaC.add contDiffOn_const
   have hF1 : ContDiffOn ℝ ∞ (homExt fun ξ => (La ξ + c0 • ū) + (-χ) • u ξ) {0}ᶜ :=

@@ -4,6 +4,7 @@ public import HarmonicMap.SixSphere.MatchedTest
 public import HarmonicMap.SixSphere.MeanEnergy
 public import HarmonicMap.Link.ColumnForms
 public import HarmonicMap.Sphere.FirstMoment
+public import HarmonicMap.Sphere.OddTestFunction
 
 /-!
 # Pairings of the test array for a real trace dimension
@@ -227,12 +228,6 @@ theorem integral_inner_mul_sum_conformalField (hu : IsSmoothLink 6 k u) (g : �
       rw [← mul_sub, ← integral_sub i1 i2]
       exact congrArg _ (integral_congr_ae (Filter.Eventually.of_forall hsub))]
   push_cast; ring
-
-/-- Smoothness of `⟨·,g⟩`. -/
-theorem contDiffOn_homExt_innerLeft (g : 𝔼 6) :
-    ContDiffOn ℝ ∞ (homExt fun ζ : 𝔼 6 => (⟪ζ, g⟫ : ℝ)) {0}ᶜ := by
-  have := contDiffOn_homExt_clm (d := 6) (innerSL ℝ g)
-  simpa only [innerSL_apply_apply, real_inner_comm] using this
 
 /-- General-`r` forms of `Y_ū` (the general-`r` `reducedBilin_average`). -/
 theorem reducedBilin_average_r (hu : IsSmoothLink 6 k u)
