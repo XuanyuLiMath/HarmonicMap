@@ -45,11 +45,10 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 `radial_isometry_satisfies_hypotheses` say that the maps `x ↦ A (x / |x|)` satisfy the hypotheses of
 the headlines, so these are not vacuous.
 
-The proofs for `n = 4, 5, 6` are written in full and use only proved lemmas from the imported files:
-`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. For `n = 7` the
-same holds for `radial_isometry_satisfies_hypotheses`; the proof of `link_classification_d6_high`,
-from which `main_n7_high` follows, uses the chapter lemmas of `HarmonicMap/SixSphere/`, some of
-which are still `sorry` (see `PART2_PLAN.md`). Definitions are in `HarmonicMap/Defs/`.
+All proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
+reports only `propext`, `Classical.choice` and `Quot.sound`. The proof of
+`link_classification_d6_high`, from which `main_n7_high` follows, uses one lemma for each chapter of
+Part II of `main.tex`; they are in `HarmonicMap/SixSphere/`. Definitions are in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory

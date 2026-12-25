@@ -477,7 +477,5 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 
 ## RESUME POINTER
 
-Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
-II.B.1, II.B.3, II.B.4, II.B.5, II.C.2, II.1, II.2, II.6, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2 and II.C.1. 3 `sorry`s
-remain, all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.D (complete up to the statements of II.B.2). The detailed plans are in `.blueprint/part2/`;
-finished modules that are not yet installed are in `.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when everything is installed).
+Branch `n7-high`. All of Part II (`pr:high`) is proved: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
+`Quot.sound`, and `HarmonicMap/` has no `sorry`. What remains: the independent review of all of Part II and the merge of `n7-high` into `main` (nothing is pushed).

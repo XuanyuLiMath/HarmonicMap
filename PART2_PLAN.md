@@ -1,8 +1,8 @@
 # PART2_PLAN: `pr:high` (`d = 6`, `k ≥ 7`)
 
-Chapter-level decomposition of `main.tex` Part II (lines 833–4177). One Lean lemma per chapter, all with
-`sorry`; the glue for `link_classification_d6_high` is written and compiles. Proved so far
-(2026-12-23): II.A.1, II.A.2, II.A.3 and II.1; the entries in §3 say so. The other chapter lemmas are open.
+Chapter-level decomposition of `main.tex` Part II (lines 833–4177), one Lean lemma per chapter. **Finished on 2026-12-25: every chapter lemma, the glue for `link_classification_d6_high`, `main_n7_high` and
+`radial_isometry_satisfies_hypotheses` are proved** (axioms `propext`, `Classical.choice`, `Quot.sound`; no `sorry` in `HarmonicMap/`). The entries in §3 give the commit and the files of each chapter; the text below the status
+line of an entry is the plan written before the proof. Departures from the paper are in `FILL.md`.
 The three statements in `Statement.lean` and the definitions in `HarmonicMap/Defs/SixSphere*.lean` are approved and **FROZEN** (2026-12-22, commit `877c543`; checks in `CLAUDE.md`).
 The chapter lemmas in `HarmonicMap/SixSphere/` are intermediate and are not frozen.
 
@@ -12,17 +12,16 @@ Branch `n7-high`. Baseline: `main` at `245fc58`. Pin: Lean 4.36.0, Mathlib v4.36
 
 | file | content |
 |---|---|
-| `HarmonicMap/Statement.lean` | `link_classification_d6_high` (glue proof), `main_n7_high` (`sorry`), `radial_isometry_satisfies_hypotheses` (`sorry`); header docstring updated. No existing statement changed. |
+| `HarmonicMap/Statement.lean` | `link_classification_d6_high`, `main_n7_high`, `radial_isometry_satisfies_hypotheses`; header docstring updated. No existing statement changed. |
 | `HarmonicMap/Defs/SixSphere.lean` | `s, B, t, z, w, e_*, R₀, Z₀, m`, `d`, `A_*`, `R`, singular frame; the bounds (E.1), (E.13), (E.17) |
 | `HarmonicMap/Defs/SixSphereArray.lean` | arrays `Y_f + C_L`, reduced trace `H^{[r]}`, the family `TestCoeffs` with the tests (E.10), II.5, (E.20) |
 | `HarmonicMap/Defs/SixSphereMoments.lean` | `φ`, `μ`, `Γ_i`, `χ_i`, `ν_ij`, `a_*`, `Var((φ - r)²)`, admissible constants `C` in (E.ID) |
 | `HarmonicMap/Defs/SixSphereHarmonics.lean` | `u_j`, `q_j, M_j, N_j`, `θ`, `θ_4`, `U`, `v_*`, `r_o`, `δ_φ`, `k_e` |
 | `HarmonicMap/Defs/SixSphereComparison.lean` | every coefficient of (E.12) as a function of the test and the constants; (E.25a), (E.25b) |
 | `HarmonicMap/Defs/SixSphereExterior.lean` | exterior products, `ℛ`, `𝒥`, `L_A`, `U_A`, `D'_j`, strain quantities `Z`, `U`, `ℐ`, `ℱ` |
-| `HarmonicMap/SixSphere/*.lean` | the 17 files of §3, 18 `sorry`s at the start; 14 remain on 2026-12-23 |
+| `HarmonicMap/SixSphere/*.lean` | the 17 files of §3 (18 `sorry`s at the start, none now) and the files with their proofs |
 
-`main_n7_high` is left `sorry` as requested. It follows from `link_of_homogeneous` and
-`link_classification_d6_high` by the glue of `main_n6` (about 20 lines).
+`main_n7_high` follows from `link_of_homogeneous` and `link_classification_d6_high` by the glue of `main_n6` (about 20 lines).
 
 ### Conventions introduced (approved 2026-12-22)
 
@@ -152,6 +151,9 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.B.2 — `ThirdHarmonic.third_harmonic_inequality` (lines 2998–3125)
 
+**Proved** (commit `9189ba2`, statement unchanged, no open input): `Defs/CubicCoupling`, `Analysis/BandOperator`, `Sphere/QuadraticClasses`, `SixSphere/{ThirdHarmonicScalar, Spectral*, Cubic*, ThirdHarmonic*}`. 2,400 lines. `third_harmonic_core` is the
+inequality before the estimate of the third harmonic; II.D uses it.
+
 - **Proves** (E.B1), with the `H_*` term of (E.TC) kept (II.5 and II.D need it; II.3 drops it).
 - **Consumes** (E.L), (E.Q) from II.B.1.
 - **Existing:** `sphere_green_identity`, `sphere_l2_parseval`, `sphere_dirichlet_parseval`; `HarmonicMap/Link/LinkMoment.lean`
@@ -205,8 +207,10 @@ InverseDefect, ProductMean, QuadraticLength, LengthPairing, WeightedMean, Angula
 
 ### II.C — `LengthMoments.inverseMomentConstant_table`, `lengthVariance_le` (lines 3447–3726)
 
+**II.C.1 proved** (commit `b994844`, statement of `inverseMomentConstant_table` unchanged, no open input): `Defs/LengthLaplace` and the files `SixSphere/{LengthLaplace*, LengthKernel*, LengthBeta*, LengthCrossing*, LengthComparison*,
+InverseMoments}` (see the commit for the exact list); 4,400 lines.
 **II.C.2 proved** (commit `7610c12`, statement of `lengthVariance_le` unchanged, now in `SixSphere/LengthVariance.lean`): `Defs/LengthCertificate`, `Sphere/{Isometry, PowerForm, PowerFormMoments,
-PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCertificates, SpreadBounds, LengthVariance*}`; 1,850 lines. II.C.1 is in progress.
+PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCertificates, SpreadBounds, LengthVariance*}`; 1,850 lines.
 
 - **Proves** the six admissible constants `C` and the four variance bounds (E.V). Statements about seven real numbers; no link.
 - **Existing:** `MeasureTheory` sphere integrals; Mathlib `Real.Gamma_mul_Gamma_add_half`, `Real.convexOn_log_Gamma`,
@@ -289,6 +293,9 @@ StressRows, StressMean, StressDiagonal, AxisEnergy, LinkScalars, StressGain, Cor
 - **Size:** 1,100–1,500.
 
 ### II.D — `LastTests.lastSums_nonpos` (lines 3728–4177)
+
+**Proved** (commit `f9e0952`, statement unchanged, no open input): `Defs/{LastRows, OddReserve}`, `SixSphere/{OddReservePair, OddReserveSums, OddReserve, LastScalar, LastTail, LastCollect, LastAdmissible, LastTests}` on top of the core inequality
+of II.3; 3,100 lines.
 
 - **Consumes** (E.1), (E.13), (E.17), (E.20), the core inequality of II.3, the general square completion of II.B.2, II.C (rows 5–6).
 - **New:** (E.D2)–(E.D3); the odd exterior product (E.JW).

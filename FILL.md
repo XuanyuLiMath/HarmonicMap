@@ -379,9 +379,22 @@ quartic inequality are not needed; (c) the mean is estimated by `36 β² ≤ Z�
 degrees; (d) `χ₀ ≥ 1 + .23 Z₀` is used where the paper uses `χ₀ ≥ 1` (it pays for the cruder estimate of the mean); (e) the retained square enters through `u · N ξ = (.36 + |N ξ|² - |.6 u - N ξ|²) / 1.2` and the fourth moments of the
 sphere; (f) the final inequality is a quadratic form in `(|β|, G, H)`, proved by two explicit sums of squares, at `Z₀ = 0` and `Z₀ = .16`. All constants were checked in exact arithmetic before the proof was written.
 
+**II.C.1, `inverseMomentConstant_table`** (commit `b994844`). The statement is unchanged; axioms `propext`, `Classical.choice`, `Quot.sound` only. Departures from main.tex: (a) no gamma functions and no Gaussian integrals: the Laplace
+formula `∫ (1 + t φ²)^(-7/2) = ∏ (1 + x_k t)^(-1/2)` is proved by an integration by parts on the sphere and a differential equation in `t`; (b) the constant `R(k)` is replaced by numbers `(7168/1225) / ((m - 2) B²)` at five
+exponents `m`, where `B` is an elementary integral over `(0, ∞)`; so the monotonicity and the convexity of `R` are not needed; (c) the reverse Hölder inequality is proved by comparing `Z^(-2/m)`, which is convex, with a linear
+function (single crossing); (d) in two rows of the table the auxiliary numbers `η`, `c_inv` differ slightly from the paper (rows 3 and 4: `.0699, .0714` and `.0699, .0665`), because `R(35/6) ≤ 1.0699` is used; the constants `C` of
+the table are those of the paper.
+
+**II.B.2, `third_harmonic_inequality`** (commit `9189ba2`). The statement is unchanged; axioms `propext`, `Classical.choice`, `Quot.sound` only. Departures from main.tex: (a) (E.S) is not solved for `m` and `k_e`; two termwise linear
+combinations of the three spectral identities, over all degrees `j ≥ 0`, replace (E.S) and (E.S1), so `P_3` and `Ψ` do not appear; (b) (E.TR) is proved by testing `Π_2(ξ_i u_3)` with explicit quadratic harmonics, which needs only
+fourth moments of the sphere, not the tensor of third-order coefficients; (c) the inversion of the rank-one form and the following Cauchy step are replaced by the explicit parameter `l = A_*`, so singular values equal to zero need no
+limit; (d) the planar vectors `b_j` of the odd tail are replaced by a recursion for a tridiagonal nonnegative form; (e) the target follows from `third_harmonic_core`, the inequality before the third harmonic is estimated.
+
+**II.D, `lastSums_nonpos`** (commit `f9e0952`). The statement is unchanged; axioms `propext`, `Classical.choice`, `Quot.sound` only. Departures from main.tex: (a) the two rows are the core inequality of II.3 with explicit rational constants;
+(b) (E.JW) is proved with one explicit symmetric function `f_ij = (.985 τ / (x_i x_j) + .132 / (x_i + x_j)) / 1.432` instead of the maximum on each pair, so `L_ij`, `D_ij`, `U`, `A'` do not appear; (c) at degree four the bound
+`D'_j ≤ (17/8) X n_j` is enough, so (E.ZD) and `θ_4` are not needed; (d) the square root in (E.AX) is replaced by `(√B + √(4 n_2 / 3))² ≤ 4 B + (16/9) n_2`.
+
 ## RESUME POINTER
 
-Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
-II.B.1, II.B.3, II.B.4, II.B.5, II.C.2, II.1, II.2, II.6, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2 and II.C.1. 3 `sorry`s
-remain, all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.D (complete up to the statements of II.B.2). The detailed plans are in `.blueprint/part2/`;
-finished modules that are not yet installed are in `.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when everything is installed).
+Branch `n7-high`. All of Part II (`pr:high`) is proved: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
+`Quot.sound`, and `HarmonicMap/` has no `sorry`. What remains: the independent review of all of Part II and the merge of `n7-high` into `main` (nothing is pushed).
