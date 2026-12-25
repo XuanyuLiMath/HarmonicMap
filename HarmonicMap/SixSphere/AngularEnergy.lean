@@ -64,7 +64,7 @@ theorem linkEnergy_sub_mul_deltaPhi (hu : IsSmoothLink 6 k u) {x : Fin 7 → ℝ
   field_simp
   ring
 
-/-- **Conjunct 3**: pointwise `s (V · p)² = ⟨v, p⟩² = ⟨v - z, p⟩² ≤ |z - v|²`, integrated. -/
+/-- Pointwise `s (V · p)² = ⟨v, p⟩² = ⟨v - z, p⟩² ≤ |z - v|²`, integrated. -/
 theorem firstHarmonicMass_mul_evenContractionMass_le (hu : IsSmoothLink 6 k u)
     (hs : 0 < firstHarmonicMass u) :
     firstHarmonicMass u * evenContractionMass u

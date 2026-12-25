@@ -1,5 +1,6 @@
 module
 
+public import HarmonicMap.Defs.InitialBracket
 public import HarmonicMap.SixSphere.InitialSlots
 public import Mathlib.Tactic.IntervalCases
 
@@ -37,14 +38,6 @@ theorem root_sum_ge {x p q t : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 17 / 12)
     rw [ht] at h
     have h3 := Real.sqrt_nonneg (t - q)
     refine ⟨by rw [hp, hq, ht]; linarith, by rw [hp, hq, ht]; linarith, by linarith⟩
-
-/-- The right side of the second comparison: `3 α + η t₀ + a n + (5 + j) μ + κ γ` for `n = 22/3 + x`
-and a bound `a n` of `∑ w_i G_i`. -/
-noncomputable def secondBracket (j x μ a : ℝ) : ℝ :=
-  3 * ((5.5 + 0.75 * j) * (1 + μ) + (9 + 3 * j) / 35.75 * (13 / 12 + x))
-    + (1 + 2 * j / 7 - 47 / 28 * ((9 + 3 * j) / 35.75)) * (35 / 6 - 7 / 8 * x)
-    + a * (22 / 3 + x) + (5 + j) * μ
-    + (9 + 3 * j) / 35.75 * (13.5 + j / 4 - (4 + j) * (4 / 3 + x))
 
 /-- The second comparison for `k = 7` and `μ ≤ 1/20` (`main.tex` lines 1185–1200). -/
 theorem second_comparison_seven {x μ g : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 17 / 12) (hμ : 0 ≤ μ)

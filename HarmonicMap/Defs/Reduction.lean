@@ -67,4 +67,9 @@ scalars `D` of a link, as a `Comparison`. -/
 noncomputable def reductionTest (β σ C : ℝ) (D : SixHarmonics) : Comparison :=
   ⟨firstTest, reductionParams β σ C (spread D.x), D⟩
 
+/-- The factor of `q_2 q_4` in the bound (E.27) for `N_2²`:
+`.098 d + .036 + (.146 + .056 (X - 2)) θ` (`main.tex` line 2995). -/
+noncomputable def rowDefect (K : Comparison) : ℝ :=
+  0.098 * spread K.D.x + 0.036 + (0.146 + 0.056 * (K.D.x 0 - 2)) * K.D.θ
+
 end HarmonicMap

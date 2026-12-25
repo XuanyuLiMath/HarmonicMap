@@ -9,6 +9,7 @@ import HarmonicMap.Defs.RoundHarmonics
 import HarmonicMap.Defs.LinkTestField
 import HarmonicMap.Defs.Harmonics
 import HarmonicMap.Defs.ConformalField
+import HarmonicMap.Defs.InitialBracket
 import HarmonicMap.Defs.JacobiBilin
 import HarmonicMap.Port.Polar
 import HarmonicMap.Port.RadialHardySharp

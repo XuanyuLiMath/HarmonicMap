@@ -20,10 +20,6 @@ namespace HarmonicMap
 
 open scoped Topology
 
-/-- The pointwise even-degree defect `L₂` of (E.27). -/
-noncomputable def rowDefect (K : Comparison) : ℝ :=
-  0.098 * spread K.D.x + 0.036 + (0.146 + 0.056 * (K.D.x 0 - 2)) * K.D.θ
-
 /-- `L₂ ≥ 0`. -/
 theorem rowDefect_nonneg {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.D.x) :
     0 ≤ rowDefect K := by
