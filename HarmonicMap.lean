@@ -269,6 +269,15 @@ import HarmonicMap.SixSphere.LengthConvex
 import HarmonicMap.SixSphere.LengthCrossing
 import HarmonicMap.SixSphere.LengthComparison
 import HarmonicMap.SixSphere.InverseMoments
+import HarmonicMap.Sphere.QuadraticClasses
+import HarmonicMap.SixSphere.SpectralInputs
+import HarmonicMap.SixSphere.SpectralIdentities
+import HarmonicMap.SixSphere.SpectralOddTail
+import HarmonicMap.Defs.CubicCoupling
+import HarmonicMap.SixSphere.CubicMoments
+import HarmonicMap.SixSphere.ThirdHarmonicScalar
+import HarmonicMap.SixSphere.CubicCoupling
+import HarmonicMap.SixSphere.ThirdHarmonicCore
 import HarmonicMap.SixSphere.DegreeCoupling
 import HarmonicMap.SixSphere.ThirdHarmonic
 import HarmonicMap.SixSphere.ExteriorProducts
