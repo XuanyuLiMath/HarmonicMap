@@ -262,7 +262,7 @@ theorem seven_column_scalar {β G H χ₀ Z S J J5 J' J5' I1 I2 E M : ℝ} (hG :
         + 6 * J + 12 * I1 + 12 * I2 + 6 * χ₀ * (β ^ 2 + G ^ 2) - 3 * (β ^ 2 + G ^ 2)
         - (0.13 + 23 / 4 * S) * (β ^ 2 + G ^ 2 + H ^ 2) + M - β * E := by
   have hχ0 : (0:ℝ) ≤ χ₀ := by linarith
-  -- the three collected quadratic forms (B2, B1 and B0 of the plan)
+  -- the three collected quadratic forms `B2`, `B1` and `B0`
   -- positivity `0 ≤ χ₀² B2 + χ₀ B1 + B0`
   have hB2 : 0 ≤ -37 / 4 * β ^ 2 + 169 / 12 * G ^ 2 + 123 / 4 * H ^ 2 := by
     nlinarith [hβ, mul_nonneg (show (0:ℝ) ≤ 0.16 - Z by linarith)

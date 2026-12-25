@@ -38,7 +38,6 @@ namespace HarmonicMap
 /-- `ℝ^{n+1}`, the ambient space of `S^n`. -/
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-
 /-- **Fourth moments**, fully polarized, in every dimension:
 `(d + 1) (d + 3) ∫ ⟨ξ, v⟩ ⟨ξ, w⟩ ⟨ξ, a⟩ ⟨ξ, b⟩ = ⟨v, w⟩ ⟨a, b⟩ + ⟨v, a⟩ ⟨w, b⟩ + ⟨v, b⟩ ⟨w, a⟩`.
 (`main.tex` lines 650–653, polarized.) -/
@@ -102,7 +101,6 @@ theorem sphere_fourth_moment {d : ℕ} (v w a b : 𝔼 d) :
   linear_combination (((d : ℝ) + 1) * ((d : ℝ) + 3) / 16) * hint
     + (1 / 16) * s1 - (1 / 16) * s2 - (1 / 16) * s3 + (1 / 16) * s4
 
-
 /-- `ζ ↦ ⟨ζ, T ζ⟩` has a `C^∞` degree-0 extension off the origin. -/
 theorem contDiffOn_homExt_quadratic (T : (𝔼 6) →L[ℝ] 𝔼 6) :
     ContDiffOn ℝ ∞ (homExt fun ζ : 𝔼 6 => (⟪ζ, T ζ⟫ : ℝ)) ({0}ᶜ : Set (𝔼 6)) :=
@@ -127,7 +125,6 @@ theorem fderiv_homExt_quadratic {T : (𝔼 6) →L[ℝ] 𝔼 6} (hT : ∀ v w, �
 section
 
 variable {y : (𝔼 6) → ℝ} {β : ℝ} {T : (𝔼 6) →L[ℝ] 𝔼 6} {h : (𝔼 6) → ℝ}
-
 
 /-- `⟨ξ, T ξ⟩` is continuous on the sphere. -/
 theorem continuous_sphere_quadratic (T : (𝔼 6) →L[ℝ] 𝔼 6) :
@@ -236,7 +233,8 @@ theorem QuadraticSplit.integral_sq (hs : QuadraticSplit y β T h) :
   have i2 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       2 * β * ⟪(ξ : 𝔼 6), T ξ⟫ + 2 * β * h (ξ : 𝔼 6) + 2 * (⟪(ξ : 𝔼 6), T ξ⟫ * h (ξ : 𝔼 6)))
       (sphereMeasure (𝔼 6)) := integrable_sphere_of_continuous 6 _
-    (((continuous_const.mul cq).add (continuous_const.mul ch)).add (continuous_const.mul (cq.mul ch)))
+    (((continuous_const.mul cq).add (continuous_const.mul ch)).add
+      (continuous_const.mul (cq.mul ch)))
   have i3 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => (⟪(ξ : 𝔼 6), T ξ⟫ : ℝ) ^ 2)
       (sphereMeasure (𝔼 6)) := integrable_sphere_of_continuous 6 _ (cq.pow 2)
   have i4 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => h (ξ : 𝔼 6) ^ 2)
@@ -246,7 +244,8 @@ theorem QuadraticSplit.integral_sq (hs : QuadraticSplit y β T h) :
   have j2 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => 2 * β * h (ξ : 𝔼 6))
       (sphereMeasure (𝔼 6)) := integrable_sphere_of_continuous 6 _ (continuous_const.mul ch)
   have j3 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => 2 * (⟪(ξ : 𝔼 6), T ξ⟫ * h (ξ : 𝔼 6)))
-      (sphereMeasure (𝔼 6)) := integrable_sphere_of_continuous 6 _ (continuous_const.mul (cq.mul ch))
+      (sphereMeasure (𝔼 6)) :=
+        integrable_sphere_of_continuous 6 _ (continuous_const.mul (cq.mul ch))
   have j12 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       2 * β * ⟪(ξ : 𝔼 6), T ξ⟫ + 2 * β * h (ξ : 𝔼 6)) (sphereMeasure (𝔼 6)) := j1.add j2
   have i34 : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => (⟪(ξ : 𝔼 6), T ξ⟫ : ℝ) ^ 2 + h (ξ : 𝔼 6) ^ 2)
@@ -260,7 +259,6 @@ theorem QuadraticSplit.integral_sq (hs : QuadraticSplit y β T h) :
     integral_add i3 i4, integral_const]
   simp only [probReal_univ, one_smul]
   ring
-
 
 /-- `‖T v‖² ≤ 27 ‖v‖² ∫ ⟨ξ, T ξ⟩²`. -/
 theorem QuadraticSplit.normSq_apply_le (hs : QuadraticSplit y β T h) (v : 𝔼 6) :
@@ -297,7 +295,6 @@ theorem QuadraticSplit.sq_quadratic_le (hs : QuadraticSplit y β T h) {ξ : 𝔼
     rw [hξ, one_mul] at hb
     nlinarith [hb, abs_nonneg (⟪ξ, T ξ⟫ : ℝ), sq_abs (⟪ξ, T ξ⟫ : ℝ)]
   nlinarith [h1, h2]
-
 
 /-- The second moment of a linear factor against the quadratic part:
 `11 ∫ (⟨ξ, v⟩ ⟨ξ, T ξ⟩)² = ‖v‖² ∫ ⟨ξ, T ξ⟩² + (8/63) ‖T v‖²`. -/
@@ -362,7 +359,6 @@ theorem QuadraticSplit.integral_sq_linear_mul (hs : QuadraticSplit y β T h) (v 
         rw [hs.moment v (T v), real_inner_self_eq_norm_sq]] at hfd
   linarith [hfd]
 
-
 open MvPolynomial in
 /-- `⟨ξ, T ξ⟩` agrees a.e. on `S⁶` with a harmonic polynomial of degree two. -/
 theorem QuadraticSplit.exists_mem (hs : QuadraticSplit y β T h) :
@@ -416,7 +412,7 @@ theorem QuadraticSplit.exists_mem (hs : QuadraticSplit y β T h) :
   refine ⟨φ, hφmem, hφae.trans (Filter.Eventually.of_forall fun ξ => ?_)⟩
   have he_coord : ∀ i, (⟪(ξ : 𝔼 6), e i⟫ : ℝ) = (ξ : 𝔼 6) i := fun i => by
     rw [hedef, EuclideanSpace.basisFun_apply, EuclideanSpace.inner_single_right]; simp
-  show MvPolynomial.eval (fun k => (ξ : 𝔼 6) k) P = ⟪(ξ : 𝔼 6), T ξ⟫
+  change MvPolynomial.eval (fun k => (ξ : 𝔼 6) k) P = ⟪(ξ : 𝔼 6), T ξ⟫
   rw [hPdef]
   simp only [map_sum, MvPolynomial.eval_mul, MvPolynomial.eval_X]
   rw [hs.quadratic_sum e (ξ : 𝔼 6)]
@@ -429,7 +425,6 @@ theorem QuadraticSplit.exists_mem (hs : QuadraticSplit y β T h) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← he_coord j]; ring
 
-
 /-- Abstract cubic bound: for `φ` of degree two and `γ` orthogonal to degree one,
 `⟨γ, m φ⟩² ≤ ‖Π₃ γ‖² (‖φ‖² + 7 ‖m φ‖²)/18`, where `m φ = p + r` with `p` of degree three. -/
 private theorem ladder_cubic_bound {𝓗 : Type*} [NormedAddCommGroup 𝓗] [InnerProductSpace ℝ 𝓗]
@@ -440,7 +435,8 @@ private theorem ladder_cubic_bound {𝓗 : Type*} [NormedAddCommGroup 𝓗] [Inn
   obtain ⟨p, hp, r, hr, hpr, hid⟩ := hm.succ 1 φ hφ
   have hnorm := hm.norm_sq_add (show (3 : ℕ) ≠ 1 by norm_num) hp hr
   rw [← hpr] at hnorm
-  have hpval : ‖p‖ ^ 2 = (‖φ‖ ^ 2 + 7 * ‖m φ‖ ^ 2) / 18 := by push_cast at hid; nlinarith [hid, hnorm]
+  have hpval : ‖p‖ ^ 2 = (‖φ‖ ^ 2 + 7 * ‖m φ‖ ^ 2) / 18 := by
+      push_cast at hid; nlinarith [hid, hnorm]
   have hinner : (⟪γ, m φ⟫ : ℝ) = ⟪p, γ⟫ := by
     rw [hpr, inner_add_right, real_inner_comm r γ, hγ r hr, add_zero, real_inner_comm p γ]
   rw [hinner, ← sq_abs, ← hpval]
@@ -484,7 +480,7 @@ theorem QuadraticSplit.sq_integral_cubic_le (hs : QuadraticSplit y β T h) {g : 
   have hbound := ladder_cubic_bound (sphere_harmonicLadder hε) hφmem
     (hk.toLp _) hγ1
   rw [hinnerγ, hproj, hnphi, hnmφ] at hbound
-  -- B5 with the unit vector `ε`
+  -- the bound for `T` with the unit vector `ε`
   have hB5 := hs.integral_sq_linear_mul ε
   rw [hε, one_pow, one_mul] at hB5
   -- the scaling `⟨ξ, v⟩ = ‖v‖ ⟨ξ, ε⟩`
@@ -518,7 +514,6 @@ theorem QuadraticSplit.sq_integral_cubic_le (hs : QuadraticSplit y β T h) {g : 
   refine (by nlinarith [hstep] : (‖v‖ * I) ^ 2 ≤ ‖v‖ ^ 2
       * (harmonicComponentSq 6 3 g * ((Q + 4 / 81 * ‖T ε‖ ^ 2) / 11))).trans (le_of_eq ?_)
   rw [← hTε]; ring
-
 
 /-- The pairing `∫ ⟨ξ, v⟩ ⟨ξ, T ξ⟩ h` is controlled by the quadratic and the rest masses:
 `(∫ ⟨ξ, v⟩ ⟨ξ, T ξ⟩ h)² ≤ (7/33) ‖v‖² (∫ ⟨ξ, T ξ⟩²) (∫ h²)`. -/
@@ -561,9 +556,7 @@ theorem QuadraticSplit.sq_integral_linear_mul_le (hs : QuadraticSplit y β T h) 
     _ ≤ R * (7 / 33 * ‖v‖ ^ 2 * Q) := mul_le_mul_of_nonneg_right hCR hbrpos
     _ = 7 / 33 * ‖v‖ ^ 2 * Q * R := by ring
 
-
 end
-
 
 /-- Existence of the second-order splitting `y = β + ⟨ξ, T ξ⟩ + h` for a smooth function on `S⁶`
 with vanishing first moments.  `main.tex` lines 2290–2551 (the construction of the degree-two
@@ -623,7 +616,7 @@ theorem exists_quadraticSplit {y : (𝔼 6) → ℝ}
           congr 1
           refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
           have hξ : ‖(ξ : 𝔼 6)‖ = 1 := mem_sphere_zero_iff_norm.mp ξ.2
-          show (∑ i, ⟪(ξ : 𝔼 6), E i⟫ * ⟪(ξ : 𝔼 6), E i⟫ * (y (ξ : 𝔼 6) - β)) = y (ξ : 𝔼 6) - β
+          change (∑ i, ⟪(ξ : 𝔼 6), E i⟫ * ⟪(ξ : 𝔼 6), E i⟫ * (y (ξ : 𝔼 6) - β)) = y (ξ : 𝔼 6) - β
           rw [show (fun i => ⟪(ξ : 𝔼 6), E i⟫ * ⟪(ξ : 𝔼 6), E i⟫ * (y (ξ : 𝔼 6) - β))
               = fun i => ⟪(ξ : 𝔼 6), E i⟫ ^ 2 * (y (ξ : 𝔼 6) - β) from by funext i; ring,
             ← Finset.sum_mul, E.sum_sq_inner_left, hξ, one_pow, one_mul]

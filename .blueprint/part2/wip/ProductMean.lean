@@ -6,7 +6,8 @@ public import HarmonicMap.Calculus.HomExt
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Sphere.Moments
 public import HarmonicMap.Analysis.IntegralCauchySchwarz
-public import P2.Stub_Isometry
+public import P2.Isometry
+public import P2.EvenOddPart
 
 /-!
 # II.B.5, block E: the product-mean estimate (E.PM)
@@ -77,7 +78,6 @@ theorem integral_Dshape {P Q X Y : sphere (0 : 𝔼 6) 1 → ℝ} (hP : Integrab
   rw [integral_add t3 (integrable_const _), integral_add t2 hY, integral_add t1 hX,
     integral_add hrP hsQ, integral_const_mul, integral_const_mul, integral_const]
   simp only [smul_eq_mul, hμ1, one_mul]
-
 
 section
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -160,64 +160,6 @@ theorem productMean_cauchy {p z e V : H} (hpz : ⟪p, z⟫ = 0) (he : ‖e‖ = 
 end
 
 variable {k : ℕ} {u : 𝔼 6 → EuclideanSpace ℝ (Fin (k + 1))}
-
-/-- `p(-ξ) = p(ξ)`. -/
-theorem evenPart_neg (ξ : 𝔼 6) : evenPart u (-ξ) = evenPart u ξ := by
-  show (1 / 2 : ℝ) • (u (-ξ) + u (-(-ξ))) = (1 / 2 : ℝ) • (u ξ + u (-ξ))
-  rw [neg_neg, add_comm (u (-ξ)) (u ξ)]
-
-/-- `z(-ξ) = -z(ξ)`. -/
-theorem oddPart_neg (ξ : 𝔼 6) : oddPart u (-ξ) = - oddPart u ξ := by
-  show (1 / 2 : ℝ) • (u (-ξ) - u (-(-ξ))) = -((1 / 2 : ℝ) • (u ξ - u (-ξ)))
-  rw [neg_neg, ← smul_neg, neg_sub]
-
-/-- `u = p + z`. -/
-theorem evenPart_add_oddPart (ξ : 𝔼 6) : evenPart u ξ + oddPart u ξ = u ξ := by
-  simp only [evenPart, oddPart, ← smul_add]
-  rw [show u ξ + u (-ξ) + (u ξ - u (-ξ)) = (2 : ℝ) • u ξ by rw [two_smul]; abel]
-  rw [smul_smul]; norm_num
-
-/-- On the sphere `⟪p, z⟫ = 0` because `|u ξ| = |u (-ξ)| = 1`. -/
-theorem inner_evenPart_oddPart (hu : IsSmoothLink 6 k u) {ξ : 𝔼 6}
-    (hξ : ξ ∈ sphere (0 : 𝔼 6) 1) : ⟪evenPart u ξ, oddPart u ξ⟫ = 0 := by
-  have h1 : ‖u ξ‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ hξ)
-  have hξ' : -ξ ∈ sphere (0 : 𝔼 6) 1 := by
-    rw [mem_sphere_zero_iff_norm, norm_neg]; exact mem_sphere_zero_iff_norm.mp hξ
-  have h2 : ‖u (-ξ)‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere (-ξ) hξ')
-  simp only [evenPart, oddPart, real_inner_smul_left, real_inner_smul_right, inner_sub_right,
-    inner_add_left]
-  rw [real_inner_comm (u (-ξ)) (u ξ), real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq,
-    h1, h2]
-  ring
-
-/-- `ξ ↦ u (-ξ)` is continuous on the sphere. -/
-theorem continuous_comp_neg_sphere (hu : IsSmoothLink 6 k u) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => u (-(ξ : 𝔼 6))) := by
-  have heq : (fun ξ : sphere (0 : 𝔼 6) 1 => u (-(ξ : 𝔼 6)))
-      = fun ξ : sphere (0 : 𝔼 6) 1 => homExt u (-(ξ : 𝔼 6)) := by
-    funext ξ
-    have hn : ‖(-(ξ : 𝔼 6))‖ = 1 := by rw [norm_neg]; exact norm_eq_of_mem_sphere ξ
-    simp only [homExt, hn, inv_one, one_smul]
-  rw [heq]
-  refine hu.contDiffOn.continuousOn.comp_continuous (continuous_subtype_val.neg) fun ξ => ?_
-  have hn : ‖(-(ξ : 𝔼 6))‖ = 1 := by rw [norm_neg]; exact norm_eq_of_mem_sphere ξ
-  simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
-  intro h; rw [h, norm_zero] at hn; exact one_ne_zero hn.symm
-
-/-- `ξ ↦ p ξ` is continuous on the sphere. -/
-theorem continuous_evenPart_sphere (hu : IsSmoothLink 6 k u) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => evenPart u (ξ : 𝔼 6)) := by
-  simp only [evenPart]
-  exact (((continuous_sphere_restrict hu.contDiffOn.continuousOn).add
-    (continuous_comp_neg_sphere hu)).const_smul (1 / 2 : ℝ))
-
-/-- `ξ ↦ z ξ` is continuous on the sphere. -/
-theorem continuous_oddPart_sphere (hu : IsSmoothLink 6 k u) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => oddPart u (ξ : 𝔼 6)) := by
-  simp only [oddPart]
-  exact (((continuous_sphere_restrict hu.contDiffOn.continuousOn).sub
-    (continuous_comp_neg_sphere hu)).const_smul (1 / 2 : ℝ))
-
 
 /-- `∫ ⟪p, e₀⟫ = ⟪ū, e₀⟫`, where `p` is the even part of `u`. -/
 theorem pm_intPf (hu : IsSmoothLink 6 k u) (e₀ : EuclideanSpace ℝ (Fin (k + 1))) :
@@ -372,11 +314,13 @@ theorem pm_bigid (hu : IsSmoothLink 6 k u)
       (fun ξ : sphere (0 : 𝔼 6) 1 => ‖L (ξ : 𝔼 6)‖ • (evenPart u (ξ : 𝔼 6) - ub)) μS :=
     integrable_sphere_of_continuous 6 _ (hcφf.smul (hcp.sub continuous_const))
   -- odd vanishings
-  have hbP0 : ∫ ξ, (⟪L (ξ : 𝔼 6), evenPart u (ξ : 𝔼 6)⟫ : ℝ) * ⟪evenPart u (ξ : 𝔼 6), e₀⟫ ∂μS = 0 := by
+  have hbP0 : ∫ ξ, (⟪L (ξ : 𝔼 6), evenPart u (ξ : 𝔼 6)⟫ : ℝ) * ⟪evenPart u (ξ : 𝔼 6), e₀⟫
+        ∂μS = 0 := by
     refine sphere_integral_eq_zero_of_odd
       (f := fun x => ⟪L x, evenPart u x⟫ * ⟪evenPart u x, e₀⟫) fun x => ?_
     simp only [map_neg, evenPart_neg, inner_neg_left]; ring
-  have hgZ0 : ∫ ξ, (⟪L (ξ : 𝔼 6), oddPart u (ξ : 𝔼 6)⟫ : ℝ) * ⟪oddPart u (ξ : 𝔼 6), e₀⟫ ∂μS = 0 := by
+  have hgZ0 : ∫ ξ, (⟪L (ξ : 𝔼 6), oddPart u (ξ : 𝔼 6)⟫ : ℝ) * ⟪oddPart u (ξ : 𝔼 6), e₀⟫
+        ∂μS = 0 := by
     refine sphere_integral_eq_zero_of_odd
       (f := fun x => ⟪L x, oddPart u x⟫ * ⟪oddPart u x, e₀⟫) fun x => ?_
     simp only [map_neg, oddPart_neg, inner_neg_left, inner_neg_right]; ring
@@ -473,7 +417,8 @@ theorem pm_bigid (hu : IsSmoothLink 6 k u)
   rw [hI]
   linarith [hcomb.trans hD]
 
-
+/-- The product-mean estimate for a linear map `L` and a real shift `a` (`main.tex` lines
+3414–3422). -/
 theorem productMean_general (hu : IsSmoothLink 6 k u)
     (L : 𝔼 6 →L[ℝ] EuclideanSpace ℝ (Fin (k + 1)))
     {e₀ : EuclideanSpace ℝ (Fin (k + 1))} (he₀ : ‖e₀‖ = 1) (a : ℝ) :
@@ -555,6 +500,5 @@ theorem productMean_general (hu : IsSmoothLink 6 k u)
   rw [pm_bigid hu L e₀ a, ← hκ']
   refine hCS.trans_eq ?_
   rw [pm_Fint hu e₀, pm_Gint hu L a hκ']
-
 
 end HarmonicMap

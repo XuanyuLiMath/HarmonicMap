@@ -28,7 +28,6 @@ namespace HarmonicMap
 /-- `ℝ^{n+1}`, the ambient space of `S^n`. -/
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-
 /-- If all second moments of `g` vanish, its degree-two component is zero. -/
 theorem harmonicComponentSq_two_eq_zero {g : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
     (h2 : ∀ v w : 𝔼 6, ∫ ξ, ⟪(ξ : 𝔼 6), v⟫ * ⟪(ξ : 𝔼 6), w⟫ * g ξ ∂(sphereMeasure (𝔼 6)) = 0) :
@@ -169,7 +168,6 @@ theorem harmonicComponentSq_one_linear_mul_le {y : (𝔼 6) → ℝ} (hy : ContD
     have h7 := mul_le_mul_of_nonneg_right h6 hY
     nlinarith [h3, h7, hmpos, hY]
 
-
 /-- The degree-gap inequality: for `h` orthogonal to degrees `0,1,2`,
 `14 ∫ g² - 14 ‖Π₀g‖² - 8 ‖Π₁g‖² + 10 (2 ∫ g h - ∫ h²) ≤ ∫ |∇g|²`. -/
 theorem gradNormSq_gap_three {g h : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ)
@@ -214,7 +212,8 @@ theorem gradNormSq_gap_three {g h : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (
     intro j
     have hgnn : (0 : ℝ) ≤ harmonicComponentSq 6 j g := harmonicComponentSq_nonneg 6 j g
     have hhnn : (0 : ℝ) ≤ harmonicComponentSq 6 j h := harmonicComponentSq_nonneg 6 j h
-    have hcs : 2 * ⟪harmonicProj 6 j (fun ξ => g (ξ : 𝔼 6)), harmonicProj 6 j (fun ξ => h (ξ : 𝔼 6))⟫
+    have hcs : 2 * ⟪harmonicProj 6 j (fun ξ => g (ξ : 𝔼 6)),
+        harmonicProj 6 j (fun ξ => h (ξ : 𝔼 6))⟫
         ≤ harmonicComponentSq 6 j g + harmonicComponentSq 6 j h := by
       rw [harmonicComponentSq_eq_normSq 6 j g, harmonicComponentSq_eq_normSq 6 j h]
       have he := norm_sub_sq_real (harmonicProj 6 j (fun ξ => g (ξ : 𝔼 6)))
@@ -245,7 +244,8 @@ theorem gradNormSq_gap_three {g h : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (
       push_cast; nlinarith [hgnn]
     · have hev : (24 : ℝ) ≤ sphericalEigenvalue 6 (n + 1 + 1 + 1) := by
         rw [sphericalEigenvalue]; push_cast; nlinarith [(by positivity : (0:ℝ) ≤ (n:ℝ))]
-      simp only [show (n + 1 + 1 + 1 = 0) = False by simp, show (n + 1 + 1 + 1 = 1) = False by simp, ite_false]
+      simp only [show (n + 1 + 1 + 1 = 0) = False by simp,
+        show (n + 1 + 1 + 1 = 1) = False by simp, ite_false]
       nlinarith [hcs, hgnn, hhnn, mul_nonneg (by linarith [hev] :
         (0 : ℝ) ≤ sphericalEigenvalue 6 (n + 1 + 1 + 1) - 24) hgnn]
   have hfinal := hasSum_le hnn hasSum_zero hE
@@ -255,7 +255,6 @@ theorem gradNormSq_gap_three {g h : (𝔼 6) → ℝ} (hg : ContDiffOn ℝ ∞ (
 section
 
 variable {y : (𝔼 6) → ℝ} {β : ℝ} {T : (𝔼 6) →L[ℝ] 𝔼 6} {h : (𝔼 6) → ℝ}
-
 
 /-- The degree-gap energy inequality for a linear factor times a height with a quadratic splitting:
 `14 ∫ (χ y)² - 14 (χ₀ β)² - (8/3) ‖a‖² ∫ y² + 10 (2 χ₀ ∫ (χ y) h - χ₀² ∫ h²) ≤ ∫ |∇(χ y)|²`. -/
@@ -338,7 +337,6 @@ theorem energy_linear_mul_ge (hs : QuadraticSplit y β T h) (hy : ContDiffOn ℝ
     exact integral_congr_ae (Filter.Eventually.of_forall fun ξ => by ring)
   rw [hcs0, hirw1, hirw2] at hC2
   linarith [hC2, hcs1]
-
 
 end
 

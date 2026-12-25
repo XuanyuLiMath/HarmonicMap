@@ -1,6 +1,8 @@
 module
 
 public import P2.LastAdmissible
+public import P2.LastTail
+public import P2.LastCollect
 public import P2.StressEven
 public import P2.Comparison
 public import P2.Stub_LastInputs
