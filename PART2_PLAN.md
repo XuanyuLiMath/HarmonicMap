@@ -240,6 +240,10 @@ PowerFormComparison}`, `SixSphere/{LengthCertificateCore, LengthCert*, LengthCer
 
 ### II.4 — `FirstReduction.reducedBounds_of_comparison` (lines 1677–1918)
 
+**Proved** (commit `c6a3e61`, statement unchanged) from `degree_coupling`, `lengthVariance_le` and the statements of `angular_inverse_estimates` and `inverseMomentConstant_table`, which are still open:
+`Defs/{DirStep, Reduction}`, `Sphere/{DirStep, ParityParts, ProjectionParity}`, `Analysis/EvenAbsorption`, `SixSphere/{AngularLength, DegreeParity, DegreeSums, CoupledScalars, Reduction*, FirstReduction}`; 3,800 lines
+(about 1,900 of them are shared with II.B.3, II.B.4 and II.3).
+
 - **Consumes** (E.1), (E.12) as a hypothesis, II.B.1, II.C (rows 1–3).
 - **Existing:** nothing specific; `Defs/FiveSphereData.lean` and `FiveSphere/Rounding.lean` show the pattern "real data in a structure, then
   scalar lemmas".

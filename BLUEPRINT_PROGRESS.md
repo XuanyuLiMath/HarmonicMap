@@ -478,7 +478,7 @@ link-d4: #1 and #2 (both independent) agree with the orchestrator's tree; 3 inde
 ## RESUME POINTER
 
 Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
-II.B.1, II.C.2, II.1, II.2, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. 10 `sorry`s remain, all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2–II.B.5,
-II.C.1, II.3, II.4, II.5, II.6, II.D. The proofs of II.3, II.5 and II.D are complete in `.blueprint/part2/wip/` up to the appendix chapters (`Comparison`, `StressCore`, `LastTests`; the last one also
-needs `oddReserve_gain`). The detailed plans are in `.blueprint/part2/`; finished modules that are not yet installed are in `.blueprint/part2/wip/` (module prefix `P2`, to be replaced by the
-final path given in the plan; delete the folder when everything is installed).
+II.B.1, II.C.2, II.1, II.2, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`; II.4 is proved from the statements of II.B.5 and II.C.1. 9 `sorry`s remain, all chapter
+lemmas in `HarmonicMap/SixSphere/`: II.B.2–II.B.5, II.C.1, II.3, II.5, II.6, II.D. The proofs of II.3, II.5 and II.D are complete in `.blueprint/part2/wip/` up to the appendix chapters (`Comparison`,
+`StressCore`, `LastTests`; the first also needs `transposeMass_le` of II.B.3, the last one `oddReserve_gain` and `third_harmonic_core` of II.B.2). The detailed plans are in `.blueprint/part2/`; finished
+modules that are not yet installed are in `.blueprint/part2/wip/` (module prefix `P2`, to be replaced by the final path given in the plan; delete the folder when everything is installed).
