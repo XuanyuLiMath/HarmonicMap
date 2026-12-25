@@ -165,6 +165,8 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.B.3 — `ExteriorProducts.exterior_product_estimates` (lines 3127–3295)
 
+**All items except (E.PE) are proved** and installed (commits `f188fc8`, `137b4a9`): (E.D) in `ExteriorIdentities`, (E.PE2), (E.CT), (E.ZD) and `D'_j ≤ (17/8) X n_j` in `ExteriorDegree`, (E.PD) in `ExteriorGap`.
+
 - **Proves** (E.D), (E.PE), (E.PE2), (E.CT), (E.ZD), the bound for `D'_j` (`j ≥ 4`) and (E.PD).
 - **Consumes** (E.L), (E.Q), (E.A4).
 - **Existing:** `sphere_green_identity`, the harmonic projections of `Defs/Harmonics.lean`, `sphere_dirichlet_parseval` (gap 18
@@ -184,6 +186,9 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 - **Size:** 700–900.
 
 ### II.B.5 — `AngularInverse.angular_inverse_estimates` (lines 3333–3445)
+
+**Proved** (commit `137b4a9`, statement unchanged, no open input): `Defs/QuadraticSplit`, `Sphere/{QuadraticPart, AxisIntegrals, AxisIntegrability, AxisInequalities}`, `SixSphere/{AxisCrossMoment, WeightedOddMoment, AngularVariance,
+InverseDefect, ProductMean, QuadraticLength, LengthPairing, WeightedMean, AngularInverse}`; 4,900 lines (1,200 of them, `QuadraticSplit` and `QuadraticPart`, are shared with II.6).
 
 - **Proves** (E.INV) for `a_*`, (E.ID), (E.PM), its version for a general linear map (needed by II.5.2 and II.D), and (E.EM2).
 - **Consumes** `Γ_i⁻² ≤ μ_i` from II.C.1.

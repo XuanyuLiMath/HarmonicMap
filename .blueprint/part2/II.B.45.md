@@ -1,3 +1,11 @@
+> **UPDATE: target 2 (II.B.5) is COMPLETE.** Block F is proved in QuadraticLength.lean, LengthPairing.lean, WeightedMean.lean (`normSq_weightedEvenMean_le`), and AngularInverse.lean compiles without any stub or sorry.
+> A prover of target 2 has NOTHING left to do: check that `sh lean.sh AngularInverse` compiles, report PROVEN, and stop.
+
+> **STATUS 2026-12-25 (read this first).** Block D is FINISHED and assembled: AxisIntegrals, AxisIntegrability, AxisInequalities, AngularVariance, AxisCrossMoment, WeightedOddMoment, InverseDefect
+> (`inverse_defect_bound`, `evenContractionMass_le_defect`), all compiled without sorry. `AngularInverse.lean` no longer uses Stub_DBlock; its ONLY open input is `energy_momentum_estimate` in Stub_LengthPairing.
+> So for target 2 only block F is left: the file LengthPairing.lean with `energy_momentum_estimate` exactly as stated in Stub_LengthPairing. Do not re-assemble the Work_D files, do not edit the files above; replace the
+> import of Stub_LengthPairing in AngularInverse.lean when LengthPairing.lean compiles.
+
 # Plan II.B.45: `angular_energy_estimates` (II.B.4) and `angular_inverse_estimates` (II.B.5)
 
 Nothing here was run in Lean. "exists" = I read the statement in the repository or in Mathlib. New names are proposals.

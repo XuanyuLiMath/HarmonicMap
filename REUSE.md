@@ -330,3 +330,15 @@ Nothing was copied or ported. Mathlib has Birkhoff's theorem for doubly stochast
 permutations; it is not needed, because explicit weights replace that step (Headline 7 of `BLUEPRINT.md`). Used from Mathlib:
 `Orthonormal.exists_orthonormalBasis_extension_of_card_eq`, `Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul`, `discrim_le_zero`, `Real.le_sqrt_of_sq_le`,
 `LinearMap.IsSymmetric.eigenvalues_antitone`.
+
+## 10. The remaining chapters of Part II, main.tex II.2–II.7 and II.B–II.D (2026-12-24)
+
+Nothing new was copied or ported; the attributed code from earlier surveys (`Sphere/Moments.lean`, `Sphere/HarmonicPoly.lean`) is used again, and `Sphere/Isometry.lean` repeats a few attributed lines of it. Checked by grep at the pin:
+
+- **Spherical harmonics, ladder identities, tridiagonal forms:** Mathlib has none. The ladder on `L²(S^d)` was already in the repository (`Sphere/Ladder.lean`, `Analysis/HarmonicLadder.lean`); `Analysis/BandOperator.lean`,
+  `Analysis/QuadraticLadder.lean` and `Sphere/TensorStep.lean` are new.
+- **Polynomial moments of the sphere:** Mathlib has only the polar decomposition (`MeasureTheory/Constructions/HaarToSphere.lean`). The moments of degree at most four, and those of `|L ξ|²` up to the degree needed in II.C.2, are proved here.
+- **Exterior products:** Mathlib has the algebraic `exteriorPower`, without an inner product that fits the paper's normalization. The components `(a_i b_j - a_j b_i) / √2` are used, as in the frozen definitions.
+- **Reverse Hölder inequality for the length (II.C.1):** no counterpart in Mathlib. The Beta integrals needed are elementary; they are evaluated with `integral_Ioi_of_hasDerivAt_of_nonneg`, without `betaIntegral` or gamma functions.
+- **Used from Mathlib:** `lintegral_liminf_le` (Fatou), `integral_Ioi_of_hasDerivAt_of_nonneg`, `ContinuousLinearMap.integral_comp_comm`, `OrthonormalBasis.sum_inner_mul_inner`, `MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`,
+  `Submodule.eq_starProjection_of_mem_orthogonal`, `norm_integral_le_of_norm_le`, `Finset.sum_mul_sq_le_sq_mul_sq`, `Summable.tsum_le_tsum`.
