@@ -373,10 +373,15 @@ is lost; (b) the codifferential of `u_j ∧ dV` is not used: the current is pair
 lower and the upper projections are computed with directional steps `Π_{j±1}(⟨ξ, a⟩ φ)` and the ladder identities; (d) (E.CT) is proved for singular values that may be zero, by an algebraic trace inequality, without a limit;
 (e) in (E.PD) the gap is applied to the components of `u ∧ v`, whose means vanish. In the same commit two auxiliary definitions (`rowDefect`, `secondBracket`) moved to `HarmonicMap/Defs/`.
 
+**II.6, `sevenTest_trace_nonneg`** (commit `2c469aa`). The statement is unchanged; axioms `propext`, `Classical.choice`, `Quot.sound` only. This chapter departs most from main.tex, and the proof is much shorter: (a) `λ = 4/3`
+instead of `1.24`; (b) the omitted height has one splitting `y = β + ⟨ξ, T ξ⟩ + h` (mean, part of degree two, rest), so the projections of degree three and of degree `≥ 4`, the parity, `∫ y_L⁴ ≤ 8 L_y⁴`, (E.22), (E.23) and the
+quartic inequality are not needed; (c) the mean is estimated by `36 β² ≤ Z₀ (3.276 G + 9.896 H)²`, `G² = ∫ ⟨ξ, T ξ⟩²`, `H² = ∫ h²`, from two integrations by parts for the residual `u - ū - A ξ`, without the pairing with `Λ` in all
+degrees; (d) `χ₀ ≥ 1 + .23 Z₀` is used where the paper uses `χ₀ ≥ 1` (it pays for the cruder estimate of the mean); (e) the retained square enters through `u · N ξ = (.36 + |N ξ|² - |.6 u - N ξ|²) / 1.2` and the fourth moments of the
+sphere; (f) the final inequality is a quadratic form in `(|β|, G, H)`, proved by two explicit sums of squares, at `Z₀ = 0` and `Z₀ = .16`. All constants were checked in exact arithmetic before the proof was written.
+
 ## RESUME POINTER
 
 Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
-II.B.1, II.B.3, II.B.4, II.B.5, II.C.2, II.1, II.2, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2 and II.C.1. 4 `sorry`s remain,
-all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.6 (only the column estimate `seventh_column_ge` is open), II.D (complete up to the statements of II.B.2).
-The detailed plans are in `.blueprint/part2/`; finished modules that are not yet installed are in `.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when
-everything is installed).
+II.B.1, II.B.3, II.B.4, II.B.5, II.C.2, II.1, II.2, II.6, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2 and II.C.1. 3 `sorry`s
+remain, all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.D (complete up to the statements of II.B.2). The detailed plans are in `.blueprint/part2/`;
+finished modules that are not yet installed are in `.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when everything is installed).

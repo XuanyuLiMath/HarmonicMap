@@ -279,6 +279,9 @@ StressRows, StressMean, StressDiagonal, AxisEnergy, LinkScalars, StressGain, Cor
 
 ### II.6 — `SevenColumns.sevenTest_trace_nonneg` (lines 2290–2551)
 
+**Proved** (commit `2c469aa`, statement unchanged, no open input): `Sphere/DegreeGap`, `Link/MeanOfHeight`, `SixSphere/{SevenScalar, SeventhExcess, SeventhProduct, SeventhPairings, SeventhMean, SeventhColumn, SevenColumns}` on top of
+`Defs/QuadraticSplit` and `Sphere/QuadraticPart`; 3,500 lines without the last two. The bullet points below describe the paper's route; the proof uses another one (see FILL.md).
+
 - **Consumes** (E.1), (E.13), (E.17), the column formula, (E.L).
 - **New:** the pairing with `Λ = ∑ ξ_i e_i / √x_i` (needs `x_7 > 0` from (E.17)) and (E.22); `∫ y_L⁴ ≤ 8 L_y⁴`.
 - **Finite checks:** `2n⁴ + 203.8n³ + 912.8n² + 177.2n - 2187 > 0` and `7n³ + 76n² - 180n - 800 > 0` for `n ≥ 4`; the quartic `r⁴ + 6r² + 8.84r + 5.86 ≤ 8(1+r²)²`;
