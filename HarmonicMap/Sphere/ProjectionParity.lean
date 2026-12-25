@@ -1,7 +1,7 @@
 module
 
-public import P2.DirStep
-public import P2.ParityParts
+public import HarmonicMap.Sphere.DirStep
+public import HarmonicMap.Sphere.ParityParts
 public import HarmonicMap.Link.DegreeMass
 public import HarmonicMap.Defs.SixSphereHarmonics
 

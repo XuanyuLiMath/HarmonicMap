@@ -1,6 +1,6 @@
 module
 
-public import P2.Isometry
+public import HarmonicMap.Sphere.Isometry
 public import HarmonicMap.Sphere.CurrentOperator
 public import HarmonicMap.Sphere.HarmonicPoly
 public import HarmonicMap.Sphere.Measure
@@ -8,8 +8,9 @@ public import HarmonicMap.Sphere.Measure
 /-!
 # Parity of the harmonic components on `S^d`
 
-For a map on the sphere, the degree-`j` harmonic component sees only the even (resp. odd) part of the
-map when `j` is even (resp. odd), and is unchanged by subtracting a constant and a linear form when
+For a map on the sphere, the degree-`j` harmonic component sees only the even (resp. odd) part of
+the map when `j` is even (resp. odd), and is unchanged by subtracting a constant and a linear
+form when
 `j ≥ 2`.  These are the spectral facts behind the even/odd splitting `u = p + z_o` and the
 normalization `p ↦ p - ū`, `z_o ↦ z_o - v`.
 -/
@@ -234,7 +235,8 @@ theorem harmonicComponentSq_oddPart {g : 𝔼 d → ℝ} (hg : ContDiffOn ℝ �
 
 /-! ### Subtracting a constant and a linear form -/
 
-/-- For `j ≥ 2`, subtracting a constant and a linear form does not change the degree-`j` component. -/
+/-- For `j ≥ 2`, subtracting a constant and a linear form does not change the degree-`j` component.
+-/
 theorem harmonicComponentSq_sub_const_sub_linear {j : ℕ} (hj : 2 ≤ j) {g : 𝔼 d → ℝ}
     (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) (c : ℝ) (a : 𝔼 d) :
     harmonicComponentSq d j (fun ξ => g ξ - c - ⟪ξ, a⟫) = harmonicComponentSq d j g := by
@@ -244,7 +246,8 @@ theorem harmonicComponentSq_sub_const_sub_linear {j : ℕ} (hj : 2 ≤ j) {g : �
     memLp_of_continuous_sphere hgc
   have hsmem : MemLp (fun ξ : sphere (0 : 𝔼 d) 1 => gs (ξ : 𝔼 d)) 2 (sphereMeasure (𝔼 d)) := by
     have hc : Continuous (fun ξ : sphere (0 : 𝔼 d) 1 => gs (ξ : 𝔼 d)) := by
-      simp only [hgs]; exact (hgc.sub continuous_const).sub (continuous_subtype_val.inner continuous_const)
+      simp only [hgs]; exact (hgc.sub continuous_const).sub
+          (continuous_subtype_val.inner continuous_const)
     exact memLp_of_continuous_sphere hc
   -- the linear form as a harmonic polynomial.
   set Qlin : MvPolynomial (Fin (d + 1)) ℝ := ∑ i, MvPolynomial.C (a i) * MvPolynomial.X i with hQ
@@ -296,7 +299,8 @@ theorem harmonicComponentSq_sub_const_sub_linear {j : ℕ} (hj : 2 ≤ j) {g : �
      simpa using hortho
    have hlin0 : ∫ ξ, MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P * ⟪(ξ : 𝔼 d), a⟫
        ∂(sphereMeasure (𝔼 d)) = 0 := by
-     have hortho := harmonicPoly_integral_orthogonal d (by omega : j ≠ 1) P Qlin hP hPlap hQhom hQlap
+     have hortho := harmonicPoly_integral_orthogonal d (by omega : j ≠ 1)
+         P Qlin hP hPlap hQhom hQlap
      rw [← hortho]
      refine integral_congr_ae (Filter.Eventually.of_forall fun ξ => ?_)
      simp only [hQeval]

@@ -1,8 +1,8 @@
 module
 
-public import P2.ProjectionParity
-public import P2.ParityParts
-public import P2.AngularLength
+public import HarmonicMap.Sphere.ProjectionParity
+public import HarmonicMap.Sphere.ParityParts
+public import HarmonicMap.SixSphere.AngularLength
 public import HarmonicMap.Link.DegreeMass
 public import HarmonicMap.Link.SingularValues
 public import HarmonicMap.Link.ArrayLinear

@@ -1,18 +1,18 @@
 module
 
-public import P2.Reduction
+public import HarmonicMap.Defs.Reduction
 
 /-!
 # The constants of the reduced test of chapter II.4
 
 `main.tex` lines 1677–1917. With the test (E.10) (`firstTest`) and the constants `reductionParams`,
-the coefficients of the comparison (E.12) take the closed forms collected here (Step 1 of the
-argument, `main.tex` lines 1685–1724). The degree coefficients `Q_j`, `A_j` of (E.12) are also given
+the coefficients of the comparison (E.12) take the closed forms collected here (`main.tex` lines
+1685–1724). The degree coefficients `Q_j`, `A_j` of (E.12) are also given
 in closed form, together with the generic lower and upper bounds `Q_ge`, `Q_le` for `Q_j`.
 
 `reduction_facts` records the elementary consequences of (E.1) used throughout the chapter;
-`reductionTest_mean_ge` is the lower bound for the mean (Step 2); `projectionCost_le` is the bound
-for the projection cost (Step 3).
+`reductionTest_mean_ge` is the lower bound for the mean; `projectionCost_le` is the bound for the
+projection cost.
 -/
 
 @[expose] public section
@@ -250,7 +250,7 @@ theorem reduction_facts (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) :
     rw [heq, ← mul_div_assoc, lt_div_iff₀ hs]
     nlinarith [hI.l_zero_lt]
 
-/-- The lower bound for the mean of the reduced test (Step 2, `main.tex` lines 1719–1724):
+/-- The lower bound for the mean of the reduced test (`main.tex` lines 1719–1724):
 `ℳ - κ t R₀ ≥ 43.17 β - 3.96 - (4/3) G d`. -/
 theorem reductionTest_mean_ge (hβ : 0 < β) (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) :
     43.17 * β - 3.96 - 4 / 3 * (0.36 + 1.06125 * β) * spread D.x
@@ -287,7 +287,7 @@ theorem reductionTest_mean_ge (hβ : 0 < β) (h : D.Coupled) (hI : D.toSixScalar
   have hp6 : (0 : ℝ) ≤ β * (D.z * D.eStar) := mul_nonneg hβ.le hze
   nlinarith [hp1, hp2, hp3, hp4, hp5, hp6, hβ.le]
 
-/-- The bound for the projection cost (Step 3, `main.tex` lines 1719–1724): if `(D_H - D₀)(1 - v)
+/-- The bound for the projection cost (`main.tex` lines 1719–1724): if `(D_H - D₀)(1 - v)
 ≤ a` and `D_F - max(D₀, D_H) ≤ p`, then `𝒟 ≤ R₀ (a/(18 s) + .006675 p z)`. -/
 theorem projectionCost_le {K : Comparison} (h : K.D.Coupled) (hz : 0 < K.D.z) (he0 : 0 ≤ K.D.eStar)
     (he : K.D.eStar ≤ 0.13) {a p : ℝ} (ha : 0 ≤ a) (hp : 0 ≤ p)

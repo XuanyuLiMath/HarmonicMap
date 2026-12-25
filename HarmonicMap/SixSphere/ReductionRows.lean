@@ -1,7 +1,7 @@
 module
 
-public import P2.EvenAbsorption
-public import P2.ReductionCoeffs
+public import HarmonicMap.Analysis.EvenAbsorption
+public import HarmonicMap.SixSphere.ReductionCoeffs
 
 /-!
 # II.4: the even-degree absorption and the two assembled rows
@@ -10,7 +10,7 @@ public import P2.ReductionCoeffs
 bounded below by absorbing each off-diagonal pairing `A_j N_j` into its two neighbouring diagonal
 terms (telescoping absorption, `EvenAbsorption`). `even_degrees_ge` is this bound for a general
 test; `rowOne_ge` and `rowTwo_ge` assemble the whole comparison sum for the two rows of constants
-(`β = 3/10` and `β = 2/5`), giving the reduced lower bound of Step 5 that the scalar certificates
+(`β = 3/10` and `β = 2/5`), giving the reduced lower bound that the scalar certificates
 then exclude.
 -/
 
@@ -24,6 +24,7 @@ open scoped Topology
 noncomputable def rowDefect (K : Comparison) : ℝ :=
   0.098 * spread K.D.x + 0.036 + (0.146 + 0.056 * (K.D.x 0 - 2)) * K.D.θ
 
+/-- `L₂ ≥ 0`. -/
 theorem rowDefect_nonneg {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.D.x) :
     0 ≤ rowDefect K := by
   have hX := h.X_nonneg
@@ -43,6 +44,8 @@ theorem eig6_mono {i j : ℕ} (hij : i ≤ j) :
   have hi : (0 : ℝ) ≤ (i : ℝ) := by positivity
   simp only [sphericalEigenvalue]; push_cast; nlinarith [hc, hi]
 
+/-- The even degrees in the reduced comparison: the mixed terms are absorbed into the neighbouring
+degrees, with the weights `κ₄, p₄, p₆, ρ₆, r` (`main.tex` lines 1782–1833). -/
 theorem even_degrees_ge {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.D.x)
     {κ₄ p₄ p₆ ρ₆ r M M' : ℝ} (hκ : 0 ≤ κ₄) (hp : 0 ≤ p₄) (hp' : 0 ≤ p₆) (hρ : 0 ≤ ρ₆)
     (hr : 0 ≤ r) (hM : 0 ≤ M) (hV : 0 ≤ K.Vc)
@@ -106,13 +109,13 @@ theorem even_degrees_ge {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.
   have hUV : ∀ i, u (i + 1) + v i ≤ K.Q (2 * i + 4) - K.Vc := by
     intro i
     match i with
-    | 0 => show p₄ + κ₄ ≤ K.Q 4 - K.Vc; linarith [q4]
-    | 1 => show (1 : ℝ) + p₆ ≤ K.Q 6 - K.Vc; linarith [q6]
+    | 0 => change p₄ + κ₄ ≤ K.Q 4 - K.Vc; linarith [q4]
+    | 1 => change (1 : ℝ) + p₆ ≤ K.Q 6 - K.Vc; linarith [q6]
     | 2 =>
-      show 0.07 * sphericalEigenvalue 6 8 + ρ₆ ≤ K.Q 8 - K.Vc
+      change 0.07 * sphericalEigenvalue 6 8 + ρ₆ ≤ K.Q 8 - K.Vc
       rw [hlam8]; linarith [q8]
     | (m + 3) =>
-      show 0.07 * sphericalEigenvalue 6 (2 * (m + 4) + 2)
+      change 0.07 * sphericalEigenvalue 6 (2 * (m + 4) + 2)
         + 0.07 * sphericalEigenvalue 6 (2 * (m + 3) + 2) ≤ K.Q (2 * (m + 3) + 4) - K.Vc
       have e1 : 2 * (m + 4) + 2 = 2 * (m + 3) + 4 := by ring
       rw [e1]
@@ -128,22 +131,22 @@ theorem even_degrees_ge {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.
     rw [hq0e, hq0e, hgdef]
     match i with
     | 0 =>
-      show -(r * L₂ * K.D.q 2 + κ₄ * K.D.q 4) ≤ K.A 2 * K.D.N 2
+      change -(r * L₂ * K.D.q 2 + κ₄ * K.D.q 4) ≤ K.A 2 * K.D.N 2
       refine pairing_ge (L := L₂) (hq 2) (hq 4) (mul_nonneg hr hL₂0) hκ ?_ ?_
       · have hn2 := h.N_two; rw [hL₂def]; simp only [rowDefect]; nlinarith [hn2]
       · nlinarith [mul_le_mul_of_nonneg_right a2 hL₂0]
     | 1 =>
-      show -(p₄ * K.D.q 4 + p₆ * K.D.q 6) ≤ K.A 4 * K.D.N 4
+      change -(p₄ * K.D.q 4 + p₆ * K.D.q 6) ≤ K.A 4 * K.D.N 4
       refine pairing_ge (L := K.D.x 0 ^ 2 / 16) (hq 4) (hq 6) hp hp' ?_ ?_
       · have := hNsq 4 (by norm_num); rwa [show (4 : ℕ) + 2 = 6 from rfl] at this
       · nlinarith [a4]
     | 2 =>
-      show -(1 * K.D.q 6 + ρ₆ * K.D.q 8) ≤ K.A 6 * K.D.N 6
+      change -(1 * K.D.q 6 + ρ₆ * K.D.q 8) ≤ K.A 6 * K.D.N 6
       refine pairing_ge (L := K.D.x 0 ^ 2 / 16) (hq 6) (hq 8) (by norm_num) hρ ?_ ?_
       · have := hNsq 6 (by norm_num); rwa [show (6 : ℕ) + 2 = 8 from rfl] at this
       · nlinarith [a6]
     | (m + 3) =>
-      show -(0.07 * sphericalEigenvalue 6 (2 * (m + 3) + 2) * K.D.q (2 * (m + 3) + 2)
+      change -(0.07 * sphericalEigenvalue 6 (2 * (m + 3) + 2) * K.D.q (2 * (m + 3) + 2)
           + 0.07 * sphericalEigenvalue 6 (2 * (m + 3) + 2) * K.D.q (2 * (m + 3) + 4))
         ≤ K.A (2 * (m + 3) + 2) * K.D.N (2 * (m + 3) + 2)
       have hj8 : 8 ≤ 2 * (m + 3) + 2 := by omega
@@ -167,17 +170,18 @@ theorem even_degrees_ge {K : Comparison} (h : K.D.Coupled) (hd : 0 ≤ spread K.
     intro i
     refine ⟨?_, by linarith [hQ (2 * i + 4) (by omega), hV]⟩
     match i with
-    | 0 => show 0 ≤ K.Q 4 - K.Vc; linarith [q4, hκ, hp]
-    | 1 => show 0 ≤ K.Q 6 - K.Vc; linarith [q6, hp']
-    | 2 => show 0 ≤ K.Q 8 - K.Vc; linarith [q8, hρ]
+    | 0 => change 0 ≤ K.Q 4 - K.Vc; linarith [q4, hκ, hp]
+    | 1 => change 0 ≤ K.Q 6 - K.Vc; linarith [q6, hp']
+    | 2 => change 0 ≤ K.Q 8 - K.Vc; linarith [q8, hρ]
     | (m + 3) =>
-      show 0 ≤ K.Q (2 * (m + 3) + 4) - K.Vc
+      change 0 ≤ K.Q (2 * (m + 3) + 4) - K.Vc
       have hnn : (0 : ℝ) ≤ 0.14 * sphericalEigenvalue 6 (2 * (m + 3) + 4) :=
         mul_nonneg (by norm_num) (eig6_nonneg _)
       linarith [q10 (2 * (m + 3) + 4) (by omega)]
   have sf : Summable f := by
     simp only [hfdef]
-    exact summable_even_mul (q := K.D.q) (c := fun j => K.Q j - K.Vc) hq h.summable (M := M') (n := 4)
+    exact summable_even_mul (q := K.D.q) (c := fun j => K.Q j - K.Vc) hq h.summable (M := M')
+      (n := 4)
       (fun i => abs_le.mpr ⟨by linarith [(hQVc i).1, (hQVc i).2], (hQVc i).2⟩)
   have sg : Summable g := by
     simp only [hgdef]

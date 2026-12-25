@@ -1,6 +1,6 @@
 module
 
-public import P2.ParityParts
+public import HarmonicMap.Sphere.ParityParts
 public import HarmonicMap.Link.ArrayLinear
 public import HarmonicMap.Link.HomExtHessian
 public import HarmonicMap.Link.Conformal
@@ -29,7 +29,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {d k : ℕ}
 
-/-! ### A0: the first harmonic of a continuous field -/
+/-! ### The first harmonic of a continuous field -/
 
 /-- `s = (d + 1) ∑ |∫ ⟨ξ, e i⟩ w|²` for an orthonormal basis `e` (`main.tex` line 343). -/
 theorem firstHarmonicMass_eq_sum {w : 𝔼 d → 𝔼 k}
@@ -132,7 +132,7 @@ theorem integral_normSq_sub_firstHarmonic {w : 𝔼 d → 𝔼 k}
     integral_sub iww (iwv.const_mul 2), integral_const_mul, hortho, hivv]
   ring
 
-/-! ### A1: derivative of the smoothed length -/
+/-! ### Derivative of the smoothed length -/
 
 /-- `d√(|Lξ|²+c)(ξ) v = ⟨LᵗLξ - |Lξ|²ξ, v⟩ / √(|Lξ|²+c)` on the sphere (`main.tex` line 3301). -/
 theorem fderiv_homExt_sqrt_normSq_add (L : (𝔼 d) →L[ℝ] 𝔼 k) {c : ℝ} {ξ : 𝔼 d}
@@ -154,7 +154,7 @@ theorem fderiv_homExt_sqrt_normSq_add (L : (𝔼 d) →L[ℝ] 𝔼 k) {c : ℝ} 
   field_simp
   ring
 
-/-! ### A2: the length gradient -/
+/-! ### The length gradient -/
 
 /-- `|d√(|Lξ|²+c)|²(ξ) = |LᵗLξ - |Lξ|²ξ|² / (|Lξ|²+c)` on the sphere. -/
 private theorem gradNormSq_homExt_sqrt_formula (L : (𝔼 d) →L[ℝ] 𝔼 k) {c : ℝ} {ξ : 𝔼 d}
@@ -229,7 +229,8 @@ theorem integrable_gradNormSq_homExt_norm_clm (L : (𝔼 d) →L[ℝ] 𝔼 k) :
       (sphereMeasure (𝔼 d)) := by
     rw [hfun]
     exact ((hcn.measurable.div hcd.measurable).sub hcd.measurable).aestronglyMeasurable
-  refine Integrable.mono' (integrable_const (‖L‖ ^ 2)) hmeas (Filter.Eventually.of_forall fun ξ => ?_)
+  refine Integrable.mono' (integrable_const (‖L‖ ^ 2)) hmeas
+      (Filter.Eventually.of_forall fun ξ => ?_)
   rw [Real.norm_eq_abs, abs_of_nonneg (gradNormSq_nonneg _ _), gradNormSq_homExt_norm_clm L ξ.2]
   have hq : ‖L.adjoint (L (ξ : 𝔼 d))‖ ^ 2 / ‖L (ξ : 𝔼 d)‖ ^ 2 ≤ ‖L‖ ^ 2 := by
     by_cases h0 : L (ξ : 𝔼 d) = 0
@@ -242,7 +243,7 @@ theorem integrable_gradNormSq_homExt_norm_clm (L : (𝔼 d) →L[ℝ] 𝔼 k) :
       nlinarith [norm_nonneg (L.adjoint (L (ξ : 𝔼 d))), norm_nonneg (L (ξ : 𝔼 d)), norm_nonneg L]
   nlinarith [sq_nonneg ‖L (ξ : 𝔼 d)‖, hq]
 
-/-! ### A3: the parity spectral gap -/
+/-! ### The parity spectral gap -/
 
 /-- The degree-0 extension of the even part is smooth off the origin. -/
 private theorem contDiffOn_homExt_evenPart {g : 𝔼 6 → ℝ}
@@ -319,9 +320,10 @@ theorem spectral_gap_parity_scalar (g : 𝔼 6 → ℝ) (hg : ContDiffOn ℝ ∞
   have hle := hasSum_le hterm hG hF
   linarith [hle]
 
-/-! ### A4: the length-weighted energy -/
+/-! ### The length-weighted energy -/
 
-/-- `|d(ψ u)|² = |dψ|² + ψ² |∇u|²` on the sphere for a unit-length map `u` (`main.tex` line 3301). -/
+/-- `|d(ψ u)|² = |dψ|² + ψ² |∇u|²` on the sphere for a unit-length map `u` (`main.tex` line 3301).
+-/
 theorem gradNormSq_homExt_smul_unit {ψ : 𝔼 d → ℝ} {u : 𝔼 d → 𝔼 k}
     (hψ : ContDiffOn ℝ ∞ (homExt ψ) {0}ᶜ) (hu : IsSmoothLink d k u) {ξ : 𝔼 d}
     (hξ : ξ ∈ sphere (0 : 𝔼 d) 1) :

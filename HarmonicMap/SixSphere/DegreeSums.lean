@@ -1,6 +1,6 @@
 module
 
-public import P2.DegreeParity
+public import HarmonicMap.SixSphere.DegreeParity
 
 /-!
 # Degree sums for a link `u : S⁶ → S^k`
@@ -22,7 +22,7 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : 𝔼 6 → 𝔼 k}
 
-/-- **B1** (II.B.45 §4.2): the Parseval sums of the degree masses `n_j = degreeMass u j`:
+/-- The Parseval sums of the degree masses `n_j = degreeMass u j`:
 `∑ n_j = 1`, `∑ λ_j n_j = E`, `n_0 = B = ‖ū‖²`, `n_1 = s`, and `n_j ≥ 0` (`main.tex` lines 894 and
 965–975). -/
 theorem degreeMass_sums (hu : IsSmoothLink 6 k u) :
@@ -47,7 +47,8 @@ theorem degreeMass_sums (hu : IsSmoothLink 6 k u) :
   have hone : (∑ α, ∫ ξ, ‖u ξ α‖ ^ 2 ∂(sphereMeasure (𝔼 6))) = 1 := by
     rw [← integral_finsetSum _ (fun α _ => hcoordInt α)]
     have hpt : ∀ ξ : sphere (0 : 𝔼 6) 1, (∑ α, ‖u (ξ : 𝔼 6) α‖ ^ 2) = 1 := fun ξ => by
-      rw [← EuclideanSpace.norm_sq_eq, mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ ξ.2), one_pow]
+      rw [← EuclideanSpace.norm_sq_eq, mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ ξ.2),
+        one_pow]
     simp only [hpt]; simp
   have c1 : HasSum (degreeMass u) 1 := by
     have h := hasSum_sum (s := Finset.univ) (fun α (_ : α ∈ Finset.univ) => hL2 α)
@@ -109,7 +110,7 @@ theorem degreeMass_sums (hu : IsSmoothLink 6 k u) :
     rw [key, hadj, hfhm]; ring
   exact ⟨c1, c2, c3, c4, degreeMass_nonneg u⟩
 
-/-- **B4** (II.B.45 §4.2): the relations behind `v_* ≤ 1`, with `t = E - 6`,
+/-- The relations behind `v_* ≤ 1`, with `t = E - 6`,
 `P = ∫ ‖p‖²` (`p = evenPart u`), `Y = ∫ ‖z_o - v‖²` (`z_o = oddPart u`, `v = firstHarmonic u`),
 `n_j = degreeMass u j`, `B = ‖ū‖²`, and `D = sixHarmonics u x`:
 `t R₀ = t + 6B`, `t U = P - B - n_2`, `t (R₀ v_*) = 8 n_2 + 30 (P - B - n_2)`,
@@ -188,7 +189,7 @@ theorem reducedScalar_relations (hu : IsSmoothLink 6 k u) (x : Fin 7 → ℝ)
       = 8 * degreeMass u 2 + 30 * (P - ‖sphereAverage u‖ ^ 2 - degreeMass u 2) := by
     have hRvS : (sixHarmonics u x).R₀ * (sixHarmonics u x).vStar
         = 8 * (sixHarmonics u x).q 2 + 30 * (sixHarmonics u x).U := by
-      show (sixHarmonics u x).R₀ * ((8 * (sixHarmonics u x).q 2 + 30 * (sixHarmonics u x).U)
+      change (sixHarmonics u x).R₀ * ((8 * (sixHarmonics u x).q 2 + 30 * (sixHarmonics u x).U)
         / (sixHarmonics u x).R₀) = _
       field_simp
     rw [hRvS, mul_add, hqeq 2 (by norm_num)]

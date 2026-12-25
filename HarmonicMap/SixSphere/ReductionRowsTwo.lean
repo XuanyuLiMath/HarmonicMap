@@ -1,9 +1,9 @@
 module
 
-public import P2.ReductionRows
+public import HarmonicMap.SixSphere.ReductionRows
 
 /-!
-# II.4: row C of the reduced comparison (`β = 2/5`, `σ = 2`)
+# II.4: the third row of the reduced comparison (`β = 2/5`, `σ = 2`)
 
 `main.tex` lines 1719-1724 and 1828-1833. The even-degree absorption, the degree-two coefficient
 bound and the assembled lower bound of the comparison sum (E.12) for the third row of constants.
@@ -18,7 +18,7 @@ open scoped Topology
 variable {D : SixHarmonics}
 
 /-- Lower bound for `H` in row C (`β = 2/5`). -/
-theorem rowTwo_H_lb {β σ C : ℝ} (hβ : β = 2/5) (hz0 : 0 ≤ D.z) (hw0 : 0 ≤ D.w) :
+theorem rowTwo_H_lb {β σ C : ℝ} (hβ : β = 2 / 5) (hz0 : 0 ≤ D.z) (hw0 : 0 ≤ D.w) :
     (2/5) * (361/16 + 849/800 * spread D.x) / 18 + spread D.x / 50
       ≤ (reductionTest β σ C D).H := by
   rw [reductionTest_H, hβ]
@@ -28,40 +28,48 @@ section RowTwo
 
 variable (C : ℝ)
 
+/-- `V_c ≥ 0`. -/
 theorem rowTwo_Vc_nonneg (hd0 : 0 ≤ spread D.x) : 0 ≤ (reductionTest (2/5) 2 C D).Vc := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hVc⟩ := reductionTest_constants (2/5) 2 C D (by norm_num)
   rw [hVc]; positivity
 
+/-- An upper bound for `V_c`. -/
 theorem rowTwo_Vc_le (hd0 : 0 ≤ spread D.x) :
     (reductionTest (2/5) 2 C D).Vc ≤ 1.3234 * spread D.x := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, hVc⟩ := reductionTest_constants (2/5) 2 C D (by norm_num)
   rw [hVc]; nlinarith [hd0]
 
+/-- The coefficient `A_2` of the mixed term `N_2`. -/
 theorem rowTwo_a2 : (reductionTest (2/5) 2 C D).A 2 ^ 2 ≤ 4 * 19.5 * 8.654 := by
   rw [reductionTest_A]; norm_num
 
+/-- The coefficient `A_4` with the factor `X / 8`. -/
 theorem rowTwo_a4 (hX2 : D.x 0 ^ 2 ≤ 5.1529) :
     ((reductionTest (2/5) 2 C D).A 4 * D.x 0 / 8) ^ 2 ≤ 1.55 * 25 := by
   have hA4 : (reductionTest (2/5) 2 C D).A 4 = -21.3 := by rw [reductionTest_A]; norm_num
   rw [hA4]; nlinarith [hX2]
 
+/-- The coefficient `A_6` with the factor `X / 8`. -/
 theorem rowTwo_a6 (hX2 : D.x 0 ^ 2 ≤ 5.1529) :
     ((reductionTest (2/5) 2 C D).A 6 * D.x 0 / 8) ^ 2 ≤ 18.56 := by
   have hA6 : (reductionTest (2/5) 2 C D).A 6 = -15.18 := by rw [reductionTest_A]; norm_num
   rw [hA6]; nlinarith [hX2]
 
+/-- The coefficients `A_j` for `j ≥ 8`. -/
 theorem rowTwo_a8 (hX2 : D.x 0 ^ 2 ≤ 6.76) : ∀ j, 8 ≤ j →
     ((reductionTest (2/5) 2 C D).A j * D.x 0 / 8) ^ 2 ≤ (0.07 * sphericalEigenvalue 6 j) ^ 2 := by
   intro j hj
   rw [reductionTest_A, sub_sub]
   exact rowA_tail (a0 := 11.16 + 45.15 * (2/5)) (by norm_num) (by norm_num) hX2 hj
 
+/-- The coefficients `A_j` grow at most like `λ_j`. -/
 theorem rowTwo_hA : ∀ j, 2 ≤ j →
     |(reductionTest (2/5) 2 C D).A j| ≤ 40 * sphericalEigenvalue 6 j := by
   intro j hj
   rw [reductionTest_A, sub_sub]
   exact rowA_abs (a0 := 11.16 + 45.15 * (2/5)) (by norm_num) (by norm_num) hj
 
+/-- The coefficients `Q_j` grow at most like `λ_j`. -/
 theorem rowTwo_hQ (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) : ∀ j, 4 ≤ j →
     (reductionTest (2/5) 2 C D).Q j
       ≤ ((reductionTest (2/5) 2 C D).H + 0.3 + 8 * (reductionTest (2/5) 2 C D).G
@@ -78,6 +86,7 @@ theorem rowTwo_hQ (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) : ∀ j, 4
   intro j hj
   exact Q_le (reductionTest (2/5) 2 C D) hG0 hJ0 hL0 hH0 hd0 h.X_nonneg (by omega)
 
+/-- The coefficient of degree four. -/
 theorem rowTwo_q4 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds)
     (hX : D.x 0 ≤ 2.27) (hd : spread D.x ≤ 0.2) :
     (8.654 : ℝ) + 1.55 ≤ (reductionTest (2/5) 2 C D).Q 4 - (reductionTest (2/5) 2 C D).Vc := by
@@ -88,6 +97,7 @@ theorem rowTwo_q4 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds)
   rw [Q_four, hG, hL₀, hJ, show (reductionTest (2/5) 2 C D).D = D from rfl]
   nlinarith [hHlb, hVub, hX, hd, h.X_nonneg, hd0]
 
+/-- The coefficient of degree six. -/
 theorem rowTwo_q6 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) (hX : D.x 0 ≤ 2.27) :
     (1 : ℝ) + 25 ≤ (reductionTest (2/5) 2 C D).Q 6 - (reductionTest (2/5) 2 C D).Vc := by
   obtain ⟨hz, -, -, -, hw0, -, hd0, -, -, -, -, -, -, -, -, -⟩ := reduction_facts D h hI
@@ -97,8 +107,10 @@ theorem rowTwo_q6 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) (hX : D.x 
   rw [Q_six, hG, hL₀, hJ, show (reductionTest (2/5) 2 C D).D = D from rfl]
   nlinarith [hHlb, hVub, hX, h.X_nonneg, hd0]
 
+/-- The coefficient of degree eight. -/
 theorem rowTwo_q8 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) (hX : D.x 0 ≤ 2.27) :
-    (0.07 : ℝ) * 104 + 18.56 ≤ (reductionTest (2/5) 2 C D).Q 8 - (reductionTest (2/5) 2 C D).Vc := by
+    (0.07 : ℝ) * 104 + 18.56
+      ≤ (reductionTest (2/5) 2 C D).Q 8 - (reductionTest (2/5) 2 C D).Vc := by
   obtain ⟨hz, -, -, -, hw0, -, hd0, -, -, -, -, -, -, -, -, -⟩ := reduction_facts D h hI
   obtain ⟨hG, hL₀, hJ, -, -, -, -, -, -, -, -⟩ := reductionTest_constants (2/5) 2 C D (by norm_num)
   have hG0 : 0 ≤ (reductionTest (2/5) 2 C D).G := by rw [hG]; norm_num
@@ -113,6 +125,7 @@ theorem rowTwo_q8 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) (hX : D.x 
   linarith [h8, hVub, hX, h.X_nonneg, hd0,
     mul_le_mul_of_nonneg_right hHc (show (0:ℝ) ≤ (104:ℝ) - 24 by norm_num)]
 
+/-- The coefficients of degree at least ten. -/
 theorem rowTwo_q10 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds)
     (hX : D.x 0 ≤ 2.27) (hd : spread D.x ≤ 0.2) : ∀ j, 10 ≤ j →
     (0.14 : ℝ) * sphericalEigenvalue 6 j
@@ -161,7 +174,8 @@ theorem rowTwo_Q2 (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) (hX : D.x 
   have hVub := rowTwo_Vc_le C hd0
   have hθ := h.θ_nonneg
   have hDeq : (reductionTest (2/5) 2 C D).D = D := rfl
-  have hθcoeff : (0:ℝ) ≤ 486/125 - 187433/198000 * (2/5) - 19.5 * (0.146 + 0.056 * (D.x 0 - 2)) := by
+  have hθcoeff : (0 : ℝ) ≤ 486/125 - 187433/198000 * (2/5)
+      - 19.5 * (0.146 + 0.056 * (D.x 0 - 2)) := by
     nlinarith [hX]
   rw [reductionTest_Q₂, reductionTest_H]
   simp only [rowDefect, hDeq]
@@ -197,7 +211,7 @@ theorem rowTwo_evenCost_nonneg (h : D.Coupled) (hI : D.toSixScalars.InitialBound
 /-- Row C assembled lower bound for the comparison sum (`β = 2/5`, `σ = 2`). -/
 theorem rowTwo_ge (h : D.Coupled) (hI : D.toSixScalars.InitialBounds) {C : ℝ}
     (hX : D.x 0 ≤ 2.27) (hz' : D.z ≤ 0.54) (hd : spread D.x ≤ 0.2)
-    (hP : (reductionTest (2/5) 2 C D).projectionCost ≤ D.R₀ * (0.0283 * D.z)) :
+    (hP : (reductionTest (2 / 5) 2 C D).projectionCost ≤ D.R₀ * (0.0283 * D.z)) :
     0.73981 * D.z ^ 2 - 0.10534 * D.z - 0.02455 - 0.0765 * spread D.x
         + 0.308 * spreadGain D.x * spread D.x - 0.04359 * (spread D.x * D.z)
         - 0.0283 * D.z ^ 2 + 11 * (D.z * D.eStar)

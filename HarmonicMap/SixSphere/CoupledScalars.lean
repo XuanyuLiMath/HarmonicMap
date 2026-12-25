@@ -1,16 +1,16 @@
 module
 
-public import P2.DefsReduction
-public import P2.Stub_DegreeSums
+public import HarmonicMap.Defs.Reduction
+public import HarmonicMap.SixSphere.DegreeSums
 public import HarmonicMap.SixSphere.DegreeCoupling
 public import HarmonicMap.SixSphere.InitialBounds
 
 /-!
 # II.4: the elementary relations of a link are a `Coupled` instance
 
-`main.tex` lines 1680–1690. The chapter lemma `degree_coupling` (II.B.1), the degree sums of II.B.45
-(`B1`, `B4`) and `energy_splitting` (II.1) together say that the scalars of a smooth link with
-`s > 0` and `t > 0` satisfy every elementary relation collected in `SixHarmonics.Coupled`.
+`main.tex` lines 1680–1690. The lemma `degree_coupling`, the degree sums `degreeMass_sums` and
+`reducedScalar_relations`, and `energy_splitting` together say that the scalars of a smooth link
+with `s > 0` and `t > 0` satisfy every elementary relation collected in `SixHarmonics.Coupled`.
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ theorem coupled_sixHarmonics {k : ℕ}
     exact Finset.sum_nonneg fun α _ => harmonicComponentSq_nonneg 6 j fun ξ => u ξ α
   -- `q_j ≥ 0`
   have hq : ∀ j, 0 ≤ (sixHarmonics u x).q j := fun j => by
-    show (0 : ℝ) ≤ if j = 1 then 0 else degreeMass u j / (linkEnergy u - 6)
+    change (0 : ℝ) ≤ if j = 1 then 0 else degreeMass u j / (linkEnergy u - 6)
     split_ifs with h
     · exact le_refl 0
     · exact div_nonneg (hdegnn j) ht'.le
@@ -45,7 +45,7 @@ theorem coupled_sixHarmonics {k : ℕ}
     rw [sphericalEigenvalue]; push_cast; nlinarith [hj, mul_nonneg hj hj]
   -- `R₀ > 0`
   have hR : 0 < (sixHarmonics u x).R₀ := by
-    show (0 : ℝ) < 1 + 6 * (sixHarmonics u x).eStar
+    change (0 : ℝ) < 1 + 6 * (sixHarmonics u x).eStar
     have he0 : (0 : ℝ) ≤ (sixHarmonics u x).eStar :=
       div_nonneg hB ht'.le
     linarith
@@ -58,16 +58,17 @@ theorem coupled_sixHarmonics {k : ℕ}
     obtain ⟨-, hsumE, -, -, -⟩ := degreeMass_sums hu
     refine Summable.of_nonneg_of_le (fun j => mul_nonneg (heig j) (hq j)) (fun j => ?_)
       (hsumE.summable.div_const (linkEnergy u - 6))
-    show sphericalEigenvalue 6 j * (if j = 1 then 0 else degreeMass u j / (linkEnergy u - 6))
+    change sphericalEigenvalue 6 j * (if j = 1 then 0 else degreeMass u j / (linkEnergy u - 6))
       ≤ sphericalEigenvalue 6 j * degreeMass u j / (linkEnergy u - 6)
     split_ifs with h
     · rw [mul_zero]; exact div_nonneg (mul_nonneg (heig j) (hdegnn j)) ht'.le
     · exact le_of_eq (mul_div_assoc _ _ _).symm
   -- `v_* ≥ 0`
   have hv_nonneg : 0 ≤ (sixHarmonics u x).vStar := by
-    show (0 : ℝ) ≤ (8 * (sixHarmonics u x).q 2 + 30 * (sixHarmonics u x).U) / (sixHarmonics u x).R₀
+    change (0 : ℝ) ≤ (8 * (sixHarmonics u x).q 2 + 30 * (sixHarmonics u x).U)
+      / (sixHarmonics u x).R₀
     exact div_nonneg (by linarith [hq 2, hU]) hR.le
-  -- `v_* ≤ 1`, from the odd-degree mass bound B4
+  -- `v_* ≤ 1`, from the bound for the odd degrees
   have hv_le : (sixHarmonics u x).vStar ≤ 1 := by
     obtain ⟨-, -, -, h4, h5, -, -⟩ := reducedScalar_relations hu x hs ht
     have hpos : 0 ≤ (linkEnergy u - 6)

@@ -1,6 +1,6 @@
 module
 
-public import P2.DefsDirStep
+public import HarmonicMap.Defs.DirStep
 public import HarmonicMap.Sphere.CurrentOperator
 public import HarmonicMap.Sphere.LadderPolar
 public import HarmonicMap.Sphere.QuadraticMoment
@@ -8,11 +8,11 @@ public import HarmonicMap.Sphere.Moments
 public import HarmonicMap.LinearAlgebra.OrthonormalTrace
 
 /-!
-# The directional step operators `dirStep` (Group B)
+# The directional step operators `dirStep`
 
 `main.tex` II.B.3. The operator `Π_m(⟨ξ, a⟩ φ)` for a direction `a`, its membership and
 continuity in `a`, the ladder split, the degree-zero and cross-degree pairings, the sums over an
-orthonormal frame, the Bessel lower bound of (I5), parity, and linearity of `harmonicProj`.
+orthonormal frame, the Bessel lower bound of, parity, and linearity of `harmonicProj`.
 -/
 
 open MeasureTheory Metric
@@ -38,8 +38,6 @@ private theorem inner_cross_combine {𝓗 : Type*} [NormedAddCommGroup 𝓗] [In
     {x y A B w : 𝓗} (h1 : ⟪x, A⟫ = 0) (h2 : ⟪x, B⟫ = ⟪y, B⟫) (hw : w = A + B) :
     ⟪y, B⟫ = ⟪x, w⟫ := by
   rw [hw, inner_add_right, h1, zero_add, h2]
-
-/-! ### B1 -/
 
 /-- `dirStep` in a basis direction is `degreeStep`. -/
 theorem dirStep_single (m : ℕ) (b : Fin (d + 1)) :
@@ -67,8 +65,6 @@ theorem dirStep_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (�
   rw [map_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hT]
 
-/-! ### B2 -/
-
 /-- `⟨Π_m ξ_a φ, ψ⟩ = ⟨φ, ξ_a ψ⟩` for `ψ` of degree `m`. -/
 theorem inner_dirStep_left (m : ℕ) (a : 𝔼 d) (φ : 𝓛 d) {ψ : 𝓛 d}
     (hψ : ψ ∈ sphericalHarmonic d m) : ⟪dirStep d m a φ, ψ⟫ = ⟪φ, sphereMul d a ψ⟫ := by
@@ -77,8 +73,6 @@ theorem inner_dirStep_left (m : ℕ) (a : 𝔼 d) (φ : 𝓛 d) {ψ : 𝓛 d}
     (sphereMul d a φ) ψ
   rw [Submodule.starProjection_eq_self_iff.mpr hψ] at h
   exact h
-
-/-! ### B3 -/
 
 /-- `ξ_a φ = Π_{l+2}(ξ_a φ) + Π_l(ξ_a φ)` for `φ` of degree `l + 1`, with the ladder identity. -/
 theorem sphereMul_eq_dirStep_add {l : ℕ} (a : 𝔼 d) {φ : 𝓛 d}
@@ -89,8 +83,6 @@ theorem sphereMul_eq_dirStep_add {l : ℕ} (a : 𝔼 d) {φ : 𝓛 d}
   have h := ladder_split (d := d) (H := sphericalHarmonic d) (m := sphereMul d)
     sphereMul_smul (fun a ha => sphere_harmonicLadder ha) l a hφ
   simpa only [dirStep, ContinuousLinearMap.comp_apply] using h
-
-/-! ### B4 -/
 
 /-- `⟨ξ_a φ, ξ_b ψ⟩` splits into degrees `l` and `l + 2` (for `φ, ψ` of degree `l + 1`). -/
 theorem inner_sphereMul_dirStep {l : ℕ} (a b : 𝔼 d) {φ ψ : 𝓛 d}
@@ -107,8 +99,6 @@ theorem inner_sphereMul_dirStep {l : ℕ} (a b : 𝔼 d) {φ ψ : 𝓛 d}
 theorem inner_sphereMul_comm (a b : 𝔼 d) (φ ψ : 𝓛 d) :
     ⟪sphereMul d a φ, sphereMul d b ψ⟫ = ⟪sphereMul d b φ, sphereMul d a ψ⟫ := by
   rw [sphereMul_symm, sphereMul_comm, ← sphereMul_symm]
-
-/-! ### B5 -/
 
 /-- Degree zero: `ξ_a φ` has only degree `1`, and the pairing is `⟨a, b⟩ ⟨φ, ψ⟩ / (d + 1)`. -/
 theorem sphereMul_zero_dirStep (a b : 𝔼 d) {φ ψ : 𝓛 d} (hφ : φ ∈ sphericalHarmonic d 0)
@@ -145,8 +135,6 @@ theorem sphereMul_zero_dirStep (a b : 𝔼 d) {φ ψ : 𝓛 d} (hφ : φ ∈ sph
     rw [this, sphere_inner_moment]
     field_simp
 
-/-! ### B6 -/
-
 /-- A degree-`l` field is orthogonal to the top part `Π_{l+3}(ξ_b ψ)` of a degree-`l+2` field. -/
 private theorem inner_sphereMul_dirStep_top_zero {l : ℕ} (a b : 𝔼 d) {φ ψ : 𝓛 d}
     (hφ : φ ∈ sphericalHarmonic d l) : ⟪sphereMul d a φ, dirStep d (l + 3) b ψ⟫ = 0 := by
@@ -175,8 +163,6 @@ theorem inner_dirStep_cross {l : ℕ} (a b : 𝔼 d) {φ ψ : 𝓛 d}
       (inner_dirStep_left (l + 1) a φ (dirStep_mem (l + 1) b ψ)).symm
   exact inner_cross_combine h1 h2 hsplit
 
-/-! ### B8 -/
-
 /-- Sums of `‖dirStep‖²` over an orthonormal basis of directions. -/
 theorem sum_normSq_dirStep {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (𝔼 d)) (l : ℕ)
     {φ : 𝓛 d} (hφ : φ ∈ sphericalHarmonic d (l + 1)) :
@@ -195,7 +181,7 @@ theorem sum_normSq_dirStep {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι �
   rw [e1, e2]
   exact sum_normSq_degreeStep l hφ
 
-/-! ### B11, B12, B13 (parity and linearity of `harmonicProj`) -/
+/-! ### Parity and linearity of `harmonicProj` -/
 
 /-- `harmonicProj` is additive in the represented function. -/
 theorem harmonicProj_linear_combo {j : ℕ} {f g : sphere (0 : 𝔼 d) 1 → ℝ} {Φ Ψ : 𝓛 d} (s t : ℝ)
@@ -244,7 +230,7 @@ private theorem eq_of_inner_eq {j : ℕ} {φ ψ : 𝓛 d} (hφ : φ ∈ spherica
   have : ⟪φ - ψ, φ - ψ⟫ = 0 := by rw [inner_sub_right]; linarith [hd]
   exact sub_eq_zero.mp (inner_self_eq_zero.mp this)
 
-/-- **B11.** The degree-`j` harmonic projection of `g(-ξ)` is `(-1)^j` times that of `g`. -/
+/-- The degree-`j` harmonic projection of `g(-ξ)` is `(-1)^j` times that of `g`. -/
 theorem harmonicProj_neg {g : (𝔼 d) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt g) {0}ᶜ) (j : ℕ) :
     harmonicProj d j (fun ξ => g (-ξ)) = (-1 : ℝ) ^ j • harmonicProj d j (fun ξ => g ξ) := by
   have hgm : MemLp (fun ξ : sphere (0 : 𝔼 d) 1 => g (-ξ)) 2 (sphereMeasure (𝔼 d)) :=
@@ -285,12 +271,14 @@ theorem harmonicProj_neg {g : (𝔼 d) → ℝ} (hg : ContDiffOn ℝ ∞ (homExt
         - MvPolynomial.eval (fun i => (-x) i) P * g x) := fun x => by
     simp only [neg_neg]; ring
   have hcP : Continuous fun ξ : sphere (0 : 𝔼 d) 1 =>
-      MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P := (MvPolynomial.continuous_eval P).comp (by fun_prop)
+      MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P :=
+          (MvPolynomial.continuous_eval P).comp (by fun_prop)
   have hcPn : Continuous fun ξ : sphere (0 : 𝔼 d) 1 =>
       MvPolynomial.eval (fun i => (-(ξ : 𝔼 d)) i) P :=
     (MvPolynomial.continuous_eval P).comp (by fun_prop)
   have h0 : (∫ ξ, (MvPolynomial.eval (fun i => (ξ : 𝔼 d) i) P * g (-(ξ : 𝔼 d))
-        - MvPolynomial.eval (fun i => (-(ξ : 𝔼 d)) i) P * g (ξ : 𝔼 d)) ∂(sphereMeasure (𝔼 d))) = 0 :=
+        - MvPolynomial.eval (fun i => (-(ξ : 𝔼 d)) i) P * g (ξ : 𝔼 d))
+          ∂(sphereMeasure (𝔼 d))) = 0 :=
     sphere_integral_eq_zero_of_odd (f := fun y : 𝔼 d =>
       MvPolynomial.eval (fun i => y i) P * g (-y)
         - MvPolynomial.eval (fun i => (-y) i) P * g y) hodd

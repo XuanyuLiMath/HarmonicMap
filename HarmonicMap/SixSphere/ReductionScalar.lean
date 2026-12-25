@@ -42,22 +42,23 @@ theorem reduced_gain_lower (x : Fin 7 → ℝ) (hd : 0 ≤ spread x) :
       linarith)]
 
 /-- Row A/B exclusion on large spread: for `0 < z`, `.4 ≤ d ≤ 1.35`, `.142142 d ≤ T` and the two
-admissible values of the even cost `E`, the reduced lower bound with projection `P = .0337 + .0278 z`
-is strictly positive (`main.tex` lines 1719–1724, row A). -/
+admissible values of the even cost `E`, the reduced lower bound with projection `P = .0337 + .0278
+z` is strictly positive (`main.tex` lines 1719–1724, row A). -/
 theorem reducedRowA_pos_spread {z d T E : ℝ} (hz : 0 < z) (hd : 0.4 ≤ d) (hd' : d ≤ 1.35)
     (hT : 0.142142 * d ≤ T)
     (hE : E = 0 ∨ E = (1.1482 * z + 2.9481 * d - 1.4673) / 8) :
     0 < 0.55486 * z ^ 2 - 0.2440 * z - 0.01841 + 0.155625 * d + T - 0.0376875 * (d * z)
       - z * (0.0337 + 0.0278 * z) - z * E := by
   rcases hE with rfl | rfl
-  · nlinarith [sq_nonneg (z - 0.35), mul_nonneg hz.le (by linarith : (0 : ℝ) ≤ 1.35 - d), hT, hz, hd]
+  · nlinarith [sq_nonneg (z - 0.35), mul_nonneg hz.le (by linarith : (0 : ℝ) ≤ 1.35 - d), hT, hz,
+      hd]
   · nlinarith [sq_nonneg (z - 0.15 - 0.53 * d),
       mul_nonneg (by linarith : (0 : ℝ) ≤ d - 0.4) (by linarith : (0 : ℝ) ≤ 1.35 - d),
       mul_nonneg hz.le (by linarith : (0 : ℝ) ≤ d), hT, hz, hd]
 
-/-- Row A exclusion on large energy: for `.72 ≤ z ≤ 1.6`, `0 ≤ d ≤ .4`, `0 ≤ T` and the two values of
-`E`, the reduced lower bound with `P = .0337 + .0278 z` is strictly positive
-(`main.tex` lines 1719–1724, row A). -/
+/-- Row A exclusion on large energy: for `.72 ≤ z ≤ 1.6`, `0 ≤ d ≤ .4`, `0 ≤ T` and the two values
+of `E`, the reduced lower bound with `P = .0337 + .0278 z` is strictly positive (`main.tex` lines
+1719–1724, row A). -/
 theorem reducedRowA_pos_energy {z d T E : ℝ} (hz : 0.72 ≤ z) (hz' : z ≤ 1.6) (hd : 0 ≤ d)
     (hd' : d ≤ 0.4) (hT : 0 ≤ T)
     (hE : E = 0 ∨ E = (1.1482 * z + 2.9481 * d - 1.4673) / 8) :
@@ -85,8 +86,8 @@ theorem reducedRowB_pos_spread {z d T E : ℝ} (hz : 0 < z) (hd : 0.2 ≤ d) (hd
       mul_nonneg hz.le (by linarith : (0 : ℝ) ≤ 0.4 - d),
       mul_nonneg (by linarith : (0 : ℝ) ≤ d - 0.2) (by linarith : (0 : ℝ) ≤ 0.4 - d), hT, hz, hd]
 
-/-- Row B exclusion on large energy: for `.54 ≤ z ≤ .72`, `0 ≤ d ≤ .2`, `0 ≤ T` and the two values of
-`E`, the reduced lower bound with `P = .0196 z` is strictly positive (`main.tex` lines 1719–1724,
+/-- Row B exclusion on large energy: for `.54 ≤ z ≤ .72`, `0 ≤ d ≤ .2`, `0 ≤ T` and the two values
+of `E`, the reduced lower bound with `P = .0196 z` is strictly positive (`main.tex` lines 1719–1724,
 row B). -/
 theorem reducedRowB_pos_energy {z d T E : ℝ} (hz : 0.54 ≤ z) (hz' : z ≤ 0.72) (hd : 0 ≤ d)
     (hd' : d ≤ 0.2) (hT : 0 ≤ T)
@@ -122,9 +123,9 @@ theorem reducedRowC_mean_lt {z d T y : ℝ} (hd : 0 ≤ d) (hz' : z ≤ 0.54)
   nlinarith [sq_nonneg (z - 0.074), sq_nonneg (d - 0.11),
     mul_nonneg hd (by linarith : (0 : ℝ) ≤ 0.54 - z), hT, hS, hz', hd]
 
-/-- The reciprocal-weight bound for `r_φ`. For `β ∈ {3/10, 2/5}`, `0 < μ ≤ 1` and `1/μ ≤ α ≤ 1.1402`,
-with `G = .36 + 1.06125 β`, `L = 58.125 β`, `W = 11.16 + 32.73 β`, the weight
-`(28 G μ + L α) / (2 W)` lies in `[.85, 1]` (`main.tex` lines 1707–1718). -/
+/-- The reciprocal-weight bound for `r_φ`. For `β ∈ {3/10, 2/5}`, `0 < μ ≤ 1` and `1/μ ≤ α ≤
+1.1402`, with `G = .36 + 1.06125 β`, `L = 58.125 β`, `W = 11.16 + 32.73 β`, the weight `(28 G μ + L
+α) / (2 W)` lies in `[.85, 1]` (`main.tex` lines 1707–1718). -/
 theorem reduced_rphi_bounds {β μ α : ℝ} (hβ : β = 3 / 10 ∨ β = 2 / 5) (hμ0 : 0 < μ) (hμ1 : μ ≤ 1)
     (hα0 : 1 / μ ≤ α) (hα1 : α ≤ 1.1402) :
     0.85 ≤ (28 * (0.36 + 1.06125 * β) * μ + 58.125 * β * α) / (2 * (11.16 + 32.73 * β))
