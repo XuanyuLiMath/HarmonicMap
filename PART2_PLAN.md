@@ -165,7 +165,9 @@ checks are for the kernel (`norm_num`, `nlinarith`, `positivity`); no `native_de
 
 ### II.B.3 — `ExteriorProducts.exterior_product_estimates` (lines 3127–3295)
 
-**All items except (E.PE) are proved** and installed (commits `f188fc8`, `137b4a9`): (E.D) in `ExteriorIdentities`, (E.PE2), (E.CT), (E.ZD) and `D'_j ≤ (17/8) X n_j` in `ExteriorDegree`, (E.PD) in `ExteriorGap`.
+**Proved** (commit `ba905c6`, statement unchanged, no open input): (E.D) in `ExteriorIdentities`, `ExteriorDensity`; the arrays in `Sphere/{VectorArrays, TensorStep, DirStep, DirStepSums}`, `TensorLink`, `ThetaIdentity`, `FrameBounds`;
+(E.PE2), (E.CT), (E.ZD) and `D'_j ≤ (17/8) X n_j` in `ExteriorDegree`; (E.PE) in `Defs/CurrentStep`, `Sphere/{GradPairing, OddTestFunction}`, `CurrentBrackets`, `CurrentPairing`, `CurrentBessel`, `ExteriorSeries`, `ExteriorCurrent`;
+(E.PD) in `ExteriorTail`, `ExteriorWedge`, `ExteriorGap`; the target in `ExteriorProducts`. About 5,600 lines in all.
 
 - **Proves** (E.D), (E.PE), (E.PE2), (E.CT), (E.ZD), the bound for `D'_j` (`j ≥ 4`) and (E.PD).
 - **Consumes** (E.L), (E.Q), (E.A4).

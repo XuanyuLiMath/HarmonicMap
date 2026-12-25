@@ -4,11 +4,12 @@ public import P2.DefsCubicCoupling
 public import HarmonicMap.Defs.SixSphereComparison
 
 /-!
-# Scalar lemmas for the third-harmonic estimate (II.B.2, group R)
+# Scalar lemmas for the third-harmonic estimate
 
-Real-number algebra behind the square completion (E.TC) and the collection step (IV) of the
-third-harmonic inequality (`main.tex` lines 2998–3125). `rowCost_pair` and `rowCost_one` evaluate
-the row cost of the trivial multiplier through the pair average; `rowCost_one_sub` and
+Real-number algebra behind the square completion (E.TC) and the collection step of the
+third-harmonic inequality (`main.tex` lines 2998–3125). `sum_sum_eq_pairAverage` rewrites a
+symmetric double sum over all axis pairs through the pair average; `rowCost_pair` and `rowCost_one`
+evaluate the row cost of the trivial multiplier through the pair average; `rowCost_one_sub` and
 `exists_row_choice` describe the perturbed completion used in chapter II.D; `third_harmonic_scalar`
 assembles the spectral identities, the degree-coupling bound and the odd-tail inequality into the
 core scalar inequality.
@@ -20,7 +21,7 @@ open scoped BigOperators
 
 namespace HarmonicMap
 
-/-- R1. The two-axis contribution to the row cost, as a function of the pair ratio. -/
+/-- The two-axis contribution to the row cost, as a function of the pair ratio. -/
 theorem rowCost_pair {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (l : ℝ) :
     a * ((a - b) * 1 - l * a) ^ 2 / (a + 2 * b) + b * ((b - a) * 1 - l * b) ^ 2 / (b + 2 * a)
       = (a - b) ^ 2 * ((1 - 2 * l + 2 / 3 * l ^ 2)
@@ -38,7 +39,7 @@ theorem rowCost_pair {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (l : ℝ) :
     ring_nf at hab
     linear_combination (3 - 4 * l + 4 / 3 * l ^ 2) * (a - b) ^ 2 * hab
 
-/-- R3. The row cost with a perturbed multiplier matrix `1 - φ`, expanded to first and second order
+/-- The row cost with a perturbed multiplier matrix `1 - φ`, expanded to first and second order
 in `φ`. No sign hypothesis. -/
 theorem rowCost_one_sub (x : Fin 7 → ℝ) (φ : Fin 7 → Fin 7 → ℝ) (l : ℝ) :
     rowCost x (fun i j => 1 - φ i j) l = rowCost x (fun _ _ => 1) l
@@ -57,7 +58,56 @@ theorem rowCost_one_sub (x : Fin 7 → ℝ) (φ : Fin 7 → Fin 7 → ℝ) (l : 
   rw [hS]; ring
 
 
-/-- R2. The row cost of the trivial multiplier `F = 1` at `l = A_*`, expressed through the spread
+/-- A symmetric double sum over all axis pairs weighted by `(x_i - x_j)²` equals twice the sum over
+unordered pairs, written through the pair average: `∑_{i,j} (x_i - x_j)² f(x_i, x_j)
+= 98 d ⟨f⟩`. For `d = 0` every `x_i = 1` and both sides vanish. -/
+theorem sum_sum_eq_pairAverage {x : Fin 7 → ℝ} (f : ℝ → ℝ → ℝ) (hf : ∀ a b, f a b = f b a) :
+    ∑ i, ∑ j, (x i - x j) ^ 2 * f (x i) (x j) = 98 * (spread x * pairAverage x f) := by
+  classical
+  set g : Fin 7 → Fin 7 → ℝ := fun i j => (x i - x j) ^ 2 * f (x i) (x j) with hgdef
+  have hgsymm : ∀ i j, g i j = g j i := fun i j => by
+    simp only [hgdef]; rw [hf (x i) (x j)]; ring
+  have hgdiag : ∀ i, g i i = 0 := fun i => by simp only [hgdef, sub_self]; ring
+  have hfull : (∑ i, ∑ j, (x i - x j) ^ 2 * f (x i) (x j)) = ∑ i, ∑ j, g i j := rfl
+  rw [hfull]
+  have hoff := Finset.sum_sum_Ioi_add_eq_sum_sum_off_diag g
+  have hLHS : ∑ i, ∑ j ∈ Finset.Ioi i, (g j i + g i j)
+      = 2 * ∑ i, ∑ j ∈ Finset.Ioi i, g i j := by
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [hgsymm j i]; ring
+  have hRHS : ∑ i, ∑ j ∈ ({·}ᶜ : Fin 7 → Finset (Fin 7)) i, g j i = ∑ i, ∑ j, g i j := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_compl_add_sum {i}, Finset.sum_singleton, hgdiag, add_zero]
+    refine Finset.sum_congr rfl fun j _ => hgsymm j i
+  rw [hLHS, hRHS] at hoff
+  rw [← hoff]
+  rcases eq_or_ne (spread x) 0 with hd | hd
+  · -- `d = 0`, so every `x_i = 1` and both sides vanish.
+    have hz : ∑ i, (x i - 1) ^ 2 = 0 := by
+      have hs : spread x * 7 = ∑ i, (x i - 1) ^ 2 := by rw [spread]; field_simp
+      rw [hd] at hs; linarith
+    have hx1 : ∀ i, x i = 1 := fun i => by
+      have h0 := (Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (x i - 1)).mp hz i
+        (Finset.mem_univ i)
+      have := sq_eq_zero_iff.mp h0; linarith
+    rw [hd, zero_mul, mul_zero,
+      show (∑ i, ∑ j ∈ Finset.Ioi i, g i j) = 0 from
+        Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => by
+          simp only [hgdef]; rw [hx1 i, hx1 j]; ring]
+    ring
+  · -- `d ≠ 0`: rescale the pair average.
+    have hpa : pairAverage x f = (∑ i, ∑ j ∈ Finset.Ioi i, g i j) / (49 * spread x) := by
+      rw [pairAverage, Finset.sum_div]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.sum_div]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      simp only [hgdef]; rw [div_mul_eq_mul_div]
+    rw [hpa]; field_simp; ring
+
+/-- The row cost of the trivial multiplier `F = 1` at `l = A_*`, expressed through the spread
 and the pair average. -/
 theorem rowCost_one {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (h7 : ∑ i, x i = 7) :
     rowCost x (fun _ _ => 1) (spreadGain x)
@@ -112,7 +162,7 @@ theorem rowCost_one {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (h7 : ∑ i, x i
   set H := pairAverage x (fun a b => a * b / ((a + 2 * b) * (b + 2 * a))) with hHdef
   -- The double sum `S`.
   set S : ℝ := ∑ i, ∑ j, x i * ((x i - x j) * (1 : ℝ) - l * x i) ^ 2 / (x i + 2 * x j) with hSdef
-  -- `2 S = ∑∑ (G_ij + G_ji)`, evaluated by R1.
+  -- `2 S = ∑∑ (G_ij + G_ji)`, evaluated by `rowCost_pair`.
   have hS2 : 2 * S = ∑ i, ∑ j, ((x i - x j) ^ 2
         * ((1 - 2 * l + 2 / 3 * l ^ 2)
           - (3 - 4 * l + 4 / 3 * l ^ 2) * (x i * x j / ((x i + 2 * x j) * (x j + 2 * x i))))
@@ -172,7 +222,7 @@ theorem rowCost_one {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (h7 : ∑ i, x i
         rw [hfdef, ← hddef]
         field_simp
       rw [← hoff, hHval, two_mul]
-    -- Collapse `∑∑ R1RHS` to the `K`-combination.
+    -- Collapse the double sum to the three spread combinations.
     have hsplit : (∑ i, ∑ j, ((x i - x j) ^ 2
           * ((1 - 2 * l + 2 / 3 * l ^ 2)
             - (3 - 4 * l + 4 / 3 * l ^ 2) * (x i * x j / ((x i + 2 * x j) * (x j + 2 * x i))))
@@ -197,7 +247,7 @@ theorem rowCost_one {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (h7 : ∑ i, x i
         ← Finset.mul_sum, hKdiff, hK2, hKsq2]
     -- Assemble.
     rw [rowCost]
-    show 2 / 3 * l ^ 2 * (∑ i, x i ^ 2) + S = _
+    change 2 / 3 * l ^ 2 * (∑ i, x i ^ 2) + S = _
     have hSval : S = (1 - 2 * l + 2 / 3 * l ^ 2) * (49 * d)
         - (3 - 4 * l + 4 / 3 * l ^ 2) * (49 * d * H) + l ^ 2 / 3 * (7 * ∑ i, x i ^ 2) := by
       have := hS2
@@ -207,7 +257,7 @@ theorem rowCost_one {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (h7 : ∑ i, x i
     linear_combination (7 / 3) * l * hld
 
 
-/-- R4. The explicit choice of row multipliers `B` and diagonal shift `δ` realising the square
+/-- The explicit choice of row multipliers `B` and diagonal shift `δ` realising the square
 completion (E.TC). -/
 theorem exists_row_choice {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) {Y : Fin 7 → Fin 7 → ℝ}
     (hY : ∀ i, ∑ j, Y i j = 0) (F : Fin 7 → Fin 7 → ℝ) (l : ℝ) :
@@ -301,7 +351,7 @@ theorem exists_row_choice {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) {Y : Fin 7
     linarith [hcomb]
 
 
-/-- R5. The scalar collection step (IV): the termwise combination of the spectral identities, the
+/-- The scalar collection step: the termwise combination of the spectral identities, the
 degree-coupling bound and the odd-tail inequality yields the core inequality. -/
 theorem third_harmonic_scalar {q M N : ℕ → ℝ} {m k X : ℝ} (hqs : Summable q)
     (hq : HasSum (fun j => (sphericalEigenvalue 6 j - 6) * q j) 1)
@@ -376,7 +426,7 @@ theorem third_harmonic_scalar {q M N : ℕ → ℝ} {m k X : ℝ} (hqs : Summabl
     ha.summable.comp_injective hinj2
   have hbe : Summable fun i => 13 * ((sphericalEigenvalue 6 (2 * i) - 24) * M (2 * i))
       + 18 * ((cDegree (2 * i) - 22) * N (2 * i)) := hb.summable.comp_injective hinj2
-  -- The even sum of the claim equals `0.3 E1 + 0.01 Eb - Ea`.
+  -- The even sum of the claim recombines the even parts of the three identities.
   have fact6 : (∑' i, (0.3 * (sphericalEigenvalue 6 (2 * i) - 6) * q (2 * i)
         + (0.13 * (sphericalEigenvalue 6 (2 * i) - 24) - 0.4 * sphericalEigenvalue 6 (2 * i) - 2.1)
           * M (2 * i)
@@ -389,7 +439,7 @@ theorem third_harmonic_scalar {q M N : ℕ → ℝ} {m k X : ℝ} (hqs : Summabl
       ← (hqe.mul_left _).tsum_add (hbe.mul_left _),
       ← Summable.tsum_sub ((hqe.mul_left _).add (hbe.mul_left _)) hae]
     exact tsum_congr fun i => by ring
-  -- Odd-tail inequality: `Oa ≤ 0.3 O1 + 0.1 ro`.
+  -- The degree-coupling bound on the far-odd part of the first identity.
   have hao5 : Summable fun i => (0.4 * sphericalEigenvalue 6 (2 * i + 5) + 2.1) * M (2 * i + 5) :=
     ha.summable.comp_injective hinj5
   have ho6 : Summable fun i => (sphericalEigenvalue 6 (2 * i + 5) - 6) * q (2 * i + 5) :=

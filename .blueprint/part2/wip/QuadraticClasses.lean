@@ -9,6 +9,15 @@ public import HarmonicMap.Sphere.RoundHarmonics
 public import HarmonicMap.Analysis.L2Parseval
 public import P2.BandOperator
 
+/-!
+# The centred quadratic spherical harmonics
+
+A family of degree-two spherical harmonics `β i j` on `S⁶`, each a.e. equal to `ξ_i ξ_j - δ_ij/7`,
+built from the raising map `sphereMul` applied to the first-degree classes. These are the test
+functions of the cubic estimate (`main.tex` lines 3066–3094); their off-diagonal squared norm is
+`1/63` and the diagonal classes have Gram matrix `(2/63) I - (2/441) J`.
+-/
+
 open MeasureTheory Metric
 open scoped RealInnerProductSpace BigOperators
 
@@ -19,7 +28,7 @@ namespace HarmonicMap
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 local notation "𝓛 " n:max => Lp ℝ 2 (sphereMeasure (EuclideanSpace ℝ (Fin (n + 1))))
 
-/-- S1. There is a family of quadratic spherical harmonics `β i j ∈ H₂` with `β i j =ᵐ ξ_i ξ_j -
+/-- There is a family of quadratic spherical harmonics `β i j ∈ H₂` with `β i j =ᵐ ξ_i ξ_j -
 δ_ij/7`, with off-diagonal norm `1/63`, and whose diagonal Gram matrix is `2/63 I - (2/441) J`. -/
 theorem exists_quadratic_classes (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) :
     ∃ β : Fin 7 → Fin 7 → 𝓛 6, (∀ i j, β i j ∈ sphericalHarmonic 6 2) ∧

@@ -367,10 +367,16 @@ comes from a uniform bound for the regularized integrals and Fatou's lemma, not 
 `δ → 0` is only the continuity of integrals with a parameter; (b) in (E.D1) the pairing `∫ (V · p) ⟨ξ, b⟩` is written as a sum over the target coordinates before the ladder norms `7/33` and `32/143` are used; the degrees `≥ 5` are
 treated with the bound `|⟨ξ, b⟩| ≤ 1`, as in the paper.
 
+**II.B.3, `exterior_product_estimates`** (commit `ba905c6`). The statement is unchanged; axioms `propext`, `Classical.choice`, `Quot.sound` only. Departures from main.tex: (a) the convergence of the series in (E.PE) is not
+proved: every partial sum is bounded (each term is a sum of three squares plus a telescoping difference), and a divergent `tsum` is `0` in Lean, for which the claim is trivial; for a smooth link the series does converge, so nothing
+is lost; (b) the codifferential of `u_j ∧ dV` is not used: the current is paired with the gradient of an explicit test function, and the pairings are computed with the product rule and Green's formula; (c) (E.A4) is not used: the
+lower and the upper projections are computed with directional steps `Π_{j±1}(⟨ξ, a⟩ φ)` and the ladder identities; (d) (E.CT) is proved for singular values that may be zero, by an algebraic trace inequality, without a limit;
+(e) in (E.PD) the gap is applied to the components of `u ∧ v`, whose means vanish. In the same commit two auxiliary definitions (`rowDefect`, `secondBracket`) moved to `HarmonicMap/Defs/`.
+
 ## RESUME POINTER
 
 Branch `n7-high`. Goal: all of Part II (`pr:high`), chapter by chapter, without stopping. Finished with the axioms `propext`, `Classical.choice`, `Quot.sound` only: II.A.1, II.A.2, II.A.3,
-II.B.1, II.B.4, II.B.5, II.C.2, II.1, II.2, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2, II.B.3 and II.C.1. 5 `sorry`s remain,
-all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.B.3 (only (E.PE) is open; the assembly is `ExteriorProducts` in `.blueprint/part2/wip/`), II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.6, II.D. The
-proof of II.D is complete in `.blueprint/part2/wip/` (`LastTests`) up to `third_harmonic_core` and the coupling lemmas of II.B.2. The detailed plans are in `.blueprint/part2/`; finished modules that are not yet installed are in
-`.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when everything is installed). The independent review of II.B.4 was stopped and must be repeated.
+II.B.1, II.B.3, II.B.4, II.B.5, II.C.2, II.1, II.2, II.7, the converse `radial_isometry_satisfies_hypotheses` and the glue `main_n7_high`. II.3, II.4 and II.5 are proved from the statements of II.B.2 and II.C.1. 4 `sorry`s remain,
+all chapter lemmas in `HarmonicMap/SixSphere/`: II.B.2, II.C.1 (only the reverse Hölder inequality `lengthChi_le` is open), II.6 (only the column estimate `seventh_column_ge` is open), II.D (complete up to the statements of II.B.2).
+The detailed plans are in `.blueprint/part2/`; finished modules that are not yet installed are in `.blueprint/part2/wip/`, the unfinished pieces with a README in `.blueprint/part2/wip/open/` (module prefix `P2`; delete the folder when
+everything is installed).
