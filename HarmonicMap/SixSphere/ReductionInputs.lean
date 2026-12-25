@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.SixSphereComparison
+public import HarmonicMap.Sphere.AxisIntegrability
 public import HarmonicMap.Sphere.Moments
 public import HarmonicMap.Sphere.Measure
 public import HarmonicMap.Link.Hessian
@@ -29,16 +30,6 @@ theorem isLinearBound_trivial {k : ℕ}
       ∂(sphereMeasure (EuclideanSpace ℝ (Fin 7))) :=
     integral_nonneg fun ξ => mul_nonneg (gradNormSq_nonneg _ _) (sq_nonneg _)
   nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ r - 2) hJ]
-
-/-- The first-length `φ(ξ) = √(∑ x_i ξ_i²)` is continuous on the sphere. -/
-theorem continuous_firstLength (x : Fin 7 → ℝ) :
-    Continuous fun ξ : sphere (0 : EuclideanSpace ℝ (Fin 7)) 1 =>
-      firstLength x (ξ : EuclideanSpace ℝ (Fin 7)) := by
-  unfold firstLength
-  exact Real.continuous_sqrt.comp (continuous_finsetSum _ fun j _ =>
-    continuous_const.mul
-      ((((EuclideanSpace.proj j : EuclideanSpace ℝ (Fin 7) →L[ℝ] ℝ).continuous).comp
-        continuous_subtype_val).pow 2))
 
 /-- For `x_i ≥ 0`, `x_i ≤ 2.6`, `∑ x_i = 7`, the length mean `μ = ∫ φ` is in `(0, 1]`
 (`main.tex` appendix II.C). -/

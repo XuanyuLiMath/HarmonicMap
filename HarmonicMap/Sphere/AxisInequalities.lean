@@ -23,36 +23,6 @@ namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-private theorem integrable_sphere6 (f : sphere (0 : 𝔼 6) 1 → ℝ) (hf : Continuous f) :
-    Integrable f (sphereMeasure (𝔼 6)) := by
-  have : IsFiniteMeasureOnCompacts (sphereMeasure (𝔼 6)) :=
-    (isFiniteMeasure_iff_isFiniteMeasureOnCompacts_of_compactSpace).mp inferInstance
-  exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
-
-private theorem continuous_coord (k : Fin 7) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) k) :=
-  (EuclideanSpace.proj k).continuous.comp continuous_subtype_val
-
-private theorem continuous_sumSq (x : Fin 7 → ℝ) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => ∑ k, x k * (ξ : 𝔼 6) k ^ 2) :=
-  continuous_finsetSum _ fun k _ => continuous_const.mul ((continuous_coord k).pow 2)
-
-private theorem continuous_firstLength (x : Fin 7 → ℝ) :
-    Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => firstLength x (ξ : 𝔼 6)) := by
-  simp only [firstLength]; exact Real.continuous_sqrt.comp (continuous_sumSq x)
-
-private theorem moment_coordSq (i : Fin 7) :
-    ∫ ξ, (ξ : 𝔼 6) i ^ 2 ∂(sphereMeasure (𝔼 6)) = 1 / 7 := by
-  have hns : ‖(EuclideanSpace.single i (1 : ℝ) : 𝔼 6)‖ = 1 := by
-    rw [PiLp.norm_single]; exact norm_one
-  have h := sphere_inner_moment 6 (EuclideanSpace.single i 1) (EuclideanSpace.single i 1)
-  have e : ∀ ξ : sphere (0 : 𝔼 6) 1,
-      (⟪(ξ : 𝔼 6), EuclideanSpace.single i (1 : ℝ)⟫ : ℝ)
-        * (⟪(ξ : 𝔼 6), EuclideanSpace.single i (1 : ℝ)⟫ : ℝ) = (ξ : 𝔼 6) i ^ 2 := fun ξ => by
-    rw [EuclideanSpace.inner_single_right]; simp; ring
-  rw [integral_congr_ae (Filter.Eventually.of_forall e)] at h
-  rw [h, real_inner_self_eq_norm_sq, hns]; norm_num
-
 variable {x : Fin 7 → ℝ}
 
 private theorem sphere_sumSq_one (ξ : sphere (0 : 𝔼 6) 1) : ∑ k, (ξ : 𝔼 6) k ^ 2 = 1 := by
@@ -196,7 +166,7 @@ theorem lengthGamma_lengthChi_pair (hx : ∀ k, 0 ≤ x k) {i j : Fin 7} (hij : 
   -- integrability for `c > 0` of the regularized integrands
   have intInv : ∀ (w : sphere (0 : 𝔼 6) 1 → ℝ), Continuous w → ∀ {c : ℝ}, 0 < c →
       Integrable (fun ξ => w ξ * ((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c)⁻¹) (sphereMeasure (𝔼 6)) :=
-    fun w hw c hc => integrable_sphere6 _ (hw.mul ((hScont.add continuous_const).inv₀
+    fun w hw c hc => integrable_sphere_of_continuous 6 _ (hw.mul ((hScont.add continuous_const).inv₀
       fun ξ => (hqfc ξ hc).ne'))
   -- **(ii)** rotation identity for `h₂ = (·)⁻¹`
   have hII : ∀ {c : ℝ}, 0 < c →
@@ -244,9 +214,9 @@ theorem lengthGamma_lengthChi_pair (hx : ∀ k, 0 ≤ x k) {i j : Fin 7} (hij : 
             * ((√((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c))⁻¹
               * ((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c)⁻¹)) := fun ξ => by ring
     rw [integral_congr_ae (Filter.Eventually.of_forall e1),
-      integral_sub (integrable_sphere6 (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2
+      integral_sub (integrable_sphere_of_continuous 6 (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2
             * (√((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c))⁻¹) (((continuous_coord i).pow 2).mul hsqcont))
-        (integrable_sphere6 (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) j ^ 2
+        (integrable_sphere_of_continuous 6 (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) j ^ 2
             * (√((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c))⁻¹) (((continuous_coord j).pow 2).mul hsqcont)),
       integral_congr_ae (Filter.Eventually.of_forall e2), integral_const_mul] at hrot
     linear_combination hrot
@@ -271,11 +241,14 @@ theorem lengthGamma_lengthChi_pair (hx : ∀ k, 0 ≤ x k) {i j : Fin 7} (hij : 
         ((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c)⁻¹) :=
       (hScont.add continuous_const).inv₀ fun ξ => (hqfc ξ hc).ne'
     refine sq_integral_le_of_sq_le
-      (integrable_sphere6 _ ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
+      (integrable_sphere_of_continuous 6 _
+        ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
         (hsqcont.mul hinvcont)))
-      (integrable_sphere6 _ ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
+      (integrable_sphere_of_continuous 6 _
+        ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
         hinvcont))
-      (integrable_sphere6 _ ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
+      (integrable_sphere_of_continuous 6 _
+        ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
         hsq2cont))
       (fun ξ => mul_nonneg (mul_nonneg (sq_nonneg _) (sq_nonneg _))
         (inv_nonneg.mpr (hqfc ξ hc).le))
@@ -439,7 +412,7 @@ theorem lengthWeight_bounds (hx : ∀ k, 0 ≤ x k) (h0 : 0 < x 0) (h1 : 0 < x 1
     · exact hp
     · exfalso
       have hz := (integral_eq_zero_iff_of_nonneg hflnn
-        (integrable_sphere6 _ (continuous_firstLength x))).mp hp.symm
+        (integrable_sphere_of_continuous 6 _ (continuous_firstLength x))).mp hp.symm
       have hfalse : ∀ᵐ ξ ∂(sphereMeasure (𝔼 6)), False := by
         filter_upwards [hz, ae_firstLength_ne_zero hx h0] with ξ h1 h2 using h2 h1
       rw [eventually_false_iff_eq_bot, ae_eq_bot] at hfalse
@@ -453,7 +426,7 @@ theorem lengthWeight_bounds (hx : ∀ k, 0 ≤ x k) (h0 : 0 < x 0) (h1 : 0 < x 1
           mul_nonneg (hx k) (sq_nonneg _))
       have hint_k : ∀ k : Fin 7, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => x k * (ξ : 𝔼 6) k ^ 2)
           (sphereMeasure (𝔼 6)) := fun k =>
-        (integrable_sphere6 _ ((continuous_coord k).pow 2)).const_mul (x k)
+        (integrable_sphere_of_continuous 6 _ ((continuous_coord k).pow 2)).const_mul (x k)
       have hterm : ∀ k : Fin 7, (∫ ξ, x k * (ξ : 𝔼 6) k ^ 2 ∂(sphereMeasure (𝔼 6)))
           = x k * (1 / 7) := fun k => by rw [integral_const_mul, moment_coordSq k]
       rw [integral_congr_ae (Filter.Eventually.of_forall e),
@@ -463,9 +436,10 @@ theorem lengthWeight_bounds (hx : ∀ k, 0 ≤ x k) (h0 : 0 < x 0) (h1 : 0 < x 1
     have hcs : (∫ ξ, firstLength x (ξ : 𝔼 6) ∂(sphereMeasure (𝔼 6))) ^ 2
         ≤ (∫ ξ, firstLength x (ξ : 𝔼 6) ^ 2 ∂(sphereMeasure (𝔼 6)))
           * ∫ _ : sphere (0 : 𝔼 6) 1, (1 : ℝ) ∂(sphereMeasure (𝔼 6)) :=
-      sq_integral_le_of_sq_le (integrable_sphere6 _ (continuous_firstLength x))
-        (integrable_sphere6 _ ((continuous_firstLength x).pow 2)) (integrable_const _)
-        (fun ξ => sq_nonneg _) (fun _ => zero_le_one) (fun ξ => by nlinarith [hflnn ξ])
+      sq_integral_le_of_sq_le (integrable_sphere_of_continuous 6 _ (continuous_firstLength x))
+        (integrable_sphere_of_continuous 6 _ ((continuous_firstLength x).pow 2))
+        (integrable_const _) (fun ξ => sq_nonneg _) (fun _ => zero_le_one)
+        (fun ξ => by nlinarith [hflnn ξ])
     rw [hint2, integral_const, probReal_univ, one_smul, one_mul] at hcs
     exact hcs
   -- `1 ≤ W μ`

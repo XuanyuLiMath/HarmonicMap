@@ -10,7 +10,7 @@ public import HarmonicMap.Sphere.Moments
 For `x_i ≥ 0`, `∑ x_i = 7`, with the three largest axes positive, the coordinate moments
 `ξ_j²/φ²` and `ξ_j²/φ` of the length `φ = (∑ x_i ξ_i²)^{1/2}` are integrable over `S⁶`, by a
 uniform regularized bound and Fatou's lemma. The axis integral `Γ_i = 7 ∫ ξ_i²/φ` is then positive
-and satisfies the tangent-line lower bound `1 ≤ Γ_i² (7 + 2 x_i)/9` (`main.tex` lines 3382–3392).
+and satisfies the tangent-line lower bound `1 ≤ Γ_i² (7 + 2 x_i)/9` (`main.tex` lines 3379–3387).
 -/
 
 open MeasureTheory Metric Filter Topology
@@ -22,25 +22,18 @@ namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-/-- A continuous real function on the (compact) unit sphere is integrable for the probability
-`sphereMeasure`. -/
-private theorem integrable_sphere6 (f : sphere (0 : 𝔼 6) 1 → ℝ) (hf : Continuous f) :
-    Integrable f (sphereMeasure (𝔼 6)) := by
-  have : IsFiniteMeasureOnCompacts (sphereMeasure (𝔼 6)) :=
-    (isFiniteMeasure_iff_isFiniteMeasureOnCompacts_of_compactSpace).mp inferInstance
-  exact hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
-
 /-- The coordinate map is continuous on the sphere. -/
-private theorem continuous_coord (k : Fin 7) :
+theorem continuous_coord (k : Fin 7) :
     Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) k) :=
   (EuclideanSpace.proj k).continuous.comp continuous_subtype_val
 
 /-- The squared length `S = ∑ xₖ ξₖ²` is continuous on the sphere. -/
-private theorem continuous_sumSq (x : Fin 7 → ℝ) :
+theorem continuous_sumSq (x : Fin 7 → ℝ) :
     Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => ∑ k, x k * (ξ : 𝔼 6) k ^ 2) :=
   continuous_finsetSum _ fun k _ => continuous_const.mul ((continuous_coord k).pow 2)
 
-private theorem continuous_firstLength (x : Fin 7 → ℝ) :
+/-- The length `φ = (∑ xₖ ξₖ²)^{1/2}` is continuous on the sphere. -/
+theorem continuous_firstLength (x : Fin 7 → ℝ) :
     Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => firstLength x (ξ : 𝔼 6)) := by
   simp only [firstLength]
   exact Real.continuous_sqrt.comp (continuous_sumSq x)
@@ -100,10 +93,11 @@ private theorem integral_regular_le (hx : ∀ k, 0 ≤ x k) (h0 : 0 < x 0) (h1 :
     (hScont.pow 2).inv₀ fun ξ => pow_ne_zero 2 (hSpos ξ).ne'
   have hPint : ∀ i, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2
       * ((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c)⁻¹) σ := fun i =>
-    integrable_sphere6 _ (((continuous_coord i).pow 2).mul hinvcont)
+    integrable_sphere_of_continuous 6 _ (((continuous_coord i).pow 2).mul hinvcont)
   have hRint : ∀ i, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2 * (ξ : 𝔼 6) j ^ 2
       * (((∑ k, x k * (ξ : 𝔼 6) k ^ 2) + c) ^ 2)⁻¹) σ := fun i =>
-    integrable_sphere6 _ ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
+    integrable_sphere_of_continuous 6 _
+      ((((continuous_coord i).pow 2).mul ((continuous_coord j).pow 2)).mul
       hinv2cont)
   -- The rearranged rotation identity for each positive axis `i`.
   have key : ∀ i : Fin 7, i ≠ j →
@@ -168,7 +162,7 @@ private theorem integral_regular_le (hx : ∀ k, 0 ≤ x k) (h0 : 0 < x 0) (h1 :
       exact integral_congr_ae (Filter.Eventually.of_forall fun ξ => by ring)
     rw [hcomb]
     refine integral_mono ?_ (hPint j) fun ξ => ?_
-    · exact integrable_sphere6 _
+    · exact integrable_sphere_of_continuous 6 _
         ((((continuous_const.mul ((continuous_coord 0).pow 2)).add
           (continuous_const.mul ((continuous_coord 1).pow 2))).add
           (continuous_const.mul ((continuous_coord 2).pow 2))).mul
@@ -252,7 +246,7 @@ theorem integrable_coordSq_div_firstLengthSq (hx : ∀ k, 0 ≤ x k)
       have : (0 : ℝ) < (∑ k, x k * (ξ : 𝔼 6) k ^ 2) + 1 / (n + 1) := by
         have := hSnn ξ; have := hcn n; linarith
       exact this.ne'
-    have hFint : ∀ n, Integrable (F n) σ := fun n => integrable_sphere6 _ (hFcont n)
+    have hFint : ∀ n, Integrable (F n) σ := fun n => integrable_sphere_of_continuous 6 _ (hFcont n)
     have hFnn : ∀ n (ξ : sphere (0 : 𝔼 6) 1), 0 ≤ F n ξ := fun n ξ =>
       div_nonneg (sq_nonneg _) (by have := hSnn ξ; have := hcn n; linarith)
     have hFle : ∀ n, ∫ ξ, F n ξ ∂σ ≤ B :=
@@ -307,7 +301,7 @@ theorem integrable_coordSq_div_firstLength (hx : ∀ k, 0 ≤ x k)
     fun ξ => by rw [firstLength]; exact Real.sqrt_nonneg _
   refine Integrable.mono'
     (g := fun ξ => (ξ : 𝔼 6) i ^ 2 + (ξ : 𝔼 6) i ^ 2 / firstLength x (ξ : 𝔼 6) ^ 2)
-    ((integrable_sphere6 _ ((continuous_coord i).pow 2)).add
+    ((integrable_sphere_of_continuous 6 _ ((continuous_coord i).pow 2)).add
       (integrable_coordSq_div_firstLengthSq hx h0 h1 h2 i))
     (((continuous_coord i).pow 2).measurable.div
       (continuous_firstLength x).measurable).aestronglyMeasurable ?_
@@ -352,7 +346,7 @@ private theorem moment_coordSq_mul_sumSq (hsum : ∑ k, x k = 7) (i : Fin 7) :
     rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
   have hint : ∀ k : Fin 7, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       x k * ((ξ : 𝔼 6) i ^ 2 * (ξ : 𝔼 6) k ^ 2)) (sphereMeasure (𝔼 6)) := fun k =>
-    (integrable_sphere6 _ (((continuous_coord i).pow 2).mul
+    (integrable_sphere_of_continuous 6 _ (((continuous_coord i).pow 2).mul
       ((continuous_coord k).pow 2))).const_mul (x k)
   have hterm : ∀ k : Fin 7,
       (∫ ξ, x k * ((ξ : 𝔼 6) i ^ 2 * (ξ : 𝔼 6) k ^ 2) ∂(sphereMeasure (𝔼 6)))
@@ -368,7 +362,7 @@ private theorem moment_coordSq_mul_sumSq (hsum : ∑ k, x k = 7) (i : Fin 7) :
   simp only [Finset.mem_univ, ite_true]
 
 /-- `∫ ξᵢ² = 1/7` on `S⁶`, the second coordinate moment. -/
-private theorem moment_coordSq (i : Fin 7) :
+theorem moment_coordSq (i : Fin 7) :
     ∫ ξ, (ξ : 𝔼 6) i ^ 2 ∂(sphereMeasure (𝔼 6)) = 1 / 7 := by
   have hns : ‖(EuclideanSpace.single i (1 : ℝ) : 𝔼 6)‖ = 1 := by
     rw [PiLp.norm_single]; exact norm_one
@@ -381,7 +375,7 @@ private theorem moment_coordSq (i : Fin 7) :
   rw [h, real_inner_self_eq_norm_sq, hns]; norm_num
 
 /-- **Positivity and tangent-line bound for `Γᵢ`**. For three positive axes and `∑ xⱼ = 7`,
-`Γᵢ = 7 ∫ ξᵢ²/φ` is positive and satisfies `1 ≤ Γᵢ² · (7 + 2 xᵢ)/9` (`main.tex` lines 3382–3392,
+`Γᵢ = 7 ∫ ξᵢ²/φ` is positive and satisfies `1 ≤ Γᵢ² · (7 + 2 xᵢ)/9` (`main.tex` lines 3379–3387,
 the tangent-line lower bound `√μᵢ Γᵢ ≥ 1` with `μᵢ = 7 ∫ ξᵢ² φ² = (7 + 2 xᵢ)/9`). -/
 theorem lengthGamma_pos_and_tangent (hx : ∀ k, 0 ≤ x k)
     (h0 : 0 < x 0) (h1 : 0 < x 1) (h2 : 0 < x 2) (hsum : ∑ k, x k = 7) (i : Fin 7) :
@@ -414,8 +408,8 @@ theorem lengthGamma_pos_and_tangent (hx : ∀ k, 0 ≤ x k)
   have hf2int : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       3 * C ^ 2 * (ξ : 𝔼 6) i ^ 2 - (ξ : 𝔼 6) i ^ 2 * firstLength x (ξ : 𝔼 6) ^ 2)
       (sphereMeasure (𝔼 6)) :=
-    ((integrable_sphere6 _ ((continuous_coord i).pow 2)).const_mul (3 * C ^ 2)).sub
-      (integrable_sphere6 _ (((continuous_coord i).pow 2).mul
+    ((integrable_sphere_of_continuous 6 _ ((continuous_coord i).pow 2)).const_mul (3 * C ^ 2)).sub
+      (integrable_sphere_of_continuous 6 _ (((continuous_coord i).pow 2).mul
         ((continuous_firstLength x).pow 2)))
   have hae : ∀ᵐ ξ : sphere (0 : 𝔼 6) 1 ∂(sphereMeasure (𝔼 6)),
       3 * C ^ 2 * (ξ : 𝔼 6) i ^ 2 - (ξ : 𝔼 6) i ^ 2 * firstLength x (ξ : 𝔼 6) ^ 2
@@ -431,10 +425,11 @@ theorem lengthGamma_pos_and_tangent (hx : ∀ k, 0 ≤ x k)
   have hmono := integral_mono_ae hf2int hf1int hae
   have hA : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => 3 * C ^ 2 * (ξ : 𝔼 6) i ^ 2)
       (sphereMeasure (𝔼 6)) :=
-    (integrable_sphere6 _ ((continuous_coord i).pow 2)).const_mul (3 * C ^ 2)
+    (integrable_sphere_of_continuous 6 _ ((continuous_coord i).pow 2)).const_mul (3 * C ^ 2)
   have hB : Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       (ξ : 𝔼 6) i ^ 2 * firstLength x (ξ : 𝔼 6) ^ 2) (sphereMeasure (𝔼 6)) :=
-    integrable_sphere6 _ (((continuous_coord i).pow 2).mul ((continuous_firstLength x).pow 2))
+    integrable_sphere_of_continuous 6 _
+      (((continuous_coord i).pow 2).mul ((continuous_firstLength x).pow 2))
   rw [show (∫ ξ, 3 * C ^ 2 * (ξ : 𝔼 6) i ^ 2 - (ξ : 𝔼 6) i ^ 2 * firstLength x (ξ : 𝔼 6) ^ 2
           ∂(sphereMeasure (𝔼 6)))
       = 3 * C ^ 2 * (1 / 7) - (7 + 2 * x i) / 63 from by
