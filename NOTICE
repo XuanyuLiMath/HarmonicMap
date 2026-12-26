@@ -1,0 +1,52 @@
+HarmonicMap
+Copyright 2026 Xuanyu Li
+
+The Lean formalization in this repository is licensed under the Apache License,
+Version 2.0; see the file LICENSE. The paper main.tex is included as the
+mathematical source of the formalization. It is not part of the work released
+under that license.
+
+This product includes software developed by the projects below. The copied
+parts were modified: names and namespaces were changed, and proofs were adapted
+to Lean v4.36.0 and Mathlib v4.36.0. The Lean files listed under "Used in"
+contain comments that mark the copied parts.
+
+------------------------------------------------------------------------------
+
+DifferentialGeometry
+Copyright 2026 The DifferentialGeometry contributors
+https://github.com/qinz1yang/differential-geometry
+Revision 260d78bde1734eea2c25ed8b015c254d680f481f
+Licensed under the Apache License, Version 2.0
+
+  Source: DifferentialGeometry/Analysis/Integration/Measure/Polar/Evaluation.lean
+          (author: Ziyang Qin)
+  Used in: HarmonicMap/Port/Polar.lean
+
+  Source: DifferentialGeometry/Analysis/InnerProductSpace/Radial.lean
+  Used in: HarmonicMap/Link/AffineEnergy.lean
+
+------------------------------------------------------------------------------
+
+Tau Ceti
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+https://github.com/TauCetiProject/TauCeti
+Revision 0cbc0c7478bfe63a61e0380dde483d6e9017c1c2
+Licensed under the Apache License, Version 2.0
+
+  Source: TauCeti/Analysis/Calculus/Hardy/Radial/Basic.lean
+          TauCeti/Analysis/Calculus/Hardy/Radial/Sharp.lean
+          TauCeti/MeasureTheory/Integral/Dilation.lean
+          (authors: The Tau Ceti contributors)
+  Used in: HarmonicMap/Port/RadialHardySharp.lean
+           HarmonicMap/Analysis/RadialHardy.lean
+
+  Source: TauCeti/MeasureTheory/Constructions/HaarToSphere.lean
+          (authors: The Tau Ceti contributors, Axel Delaval, Zhiyuan Zhang,
+          Leheng Chen, Giada Franz)
+  Used in: HarmonicMap/Sphere/Isometry.lean
+
+  Source: TauCeti/RingTheory/MvPolynomial/Harmonic.lean
+          (authors: The Tau Ceti contributors)
+  Used in: HarmonicMap/Sphere/Parseval.lean
+           HarmonicMap/Sphere/HarmonicPoly.lean

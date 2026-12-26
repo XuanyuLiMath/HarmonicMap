@@ -398,7 +398,7 @@ limit; (d) the planar vectors `b_j` of the odd tail are replaced by a recursion 
 the serious findings. No mathematical finding, no P0 or P1. The reviewer of II.B.2 and II.C.1 had not opened 13 of the 27 files; three more reviewers read these files completely, again without a mathematical finding. Corrected after the reviews: duplicate lemmas
 (two derivative lemmas of `Link/Hessian.lean` now hold for any target space; the facts on the spread are in `SixSphere/SpreadBasic.lean`; the isometry invariance of the sphere measure is only in `Sphere/Isometry.lean`), hypotheses that are not needed
 (`coupling_scalar`, `qbound`), and ten lemmas that nothing used or that repeated another one. Eight agents compared the 488 docstrings of Part II that cite `main.tex` with the paper; 99 wrong references and one wrong constant in a docstring are corrected, in addition to the 14 references found by the reviewers.
-Seventeen unused lemmas are kept on purpose (rules for bivectors and tensor steps, tables of constants of the tests, `strain_inequality_six`). Open with the user, as before: a LICENSE file (the copied code is Apache-2.0).
+Seventeen unused lemmas are kept on purpose (rules for bivectors and tensor steps, tables of constants of the tests, `strain_inequality_six`). The repository now has the files `LICENSE` (Apache-2.0) and `NOTICE` (the copied code and its authors; `main.tex` is not covered by the license).
 
 ## RESUME POINTER
 
