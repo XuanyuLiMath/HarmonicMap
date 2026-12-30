@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfEvenCollect
 public import HarmonicMap.Defs.Harmonics
+import HarmonicMap.SixSphere.SelfG12Parity
 import HarmonicMap.SixSphere.ReductionRows
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Linarith
@@ -29,7 +30,7 @@ theorem self_hr_floor {m : ℕ → ℝ} {N : ℝ} (hm : ∀ j, 0 ≤ m j)
     hs.summable.comp_injective (i := fun i => 2 * i + k) fun _ _ he => by simpa using he
   have he := tsum_even_add_odd (f := m) (h 0) (h 1)
   simp only [hz, tsum_zero, zero_add, hs.tsum_eq] at he
-  rw [self_even_one_term hs.summable 1, self_even_two_terms hs.summable 3] at he
+  rw [self_g_twelve_odd_step hs.summable 1, self_even_two_terms hs.summable 3] at he
   have h' : 84 * (∑' i, m (2 * i + 7)) ≤
       ∑' i, sphericalEigenvalue 6 (2 * i + 7) * m (2 * i + 7) := by
     rw [← tsum_mul_left]

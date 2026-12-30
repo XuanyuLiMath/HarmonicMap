@@ -4,6 +4,7 @@ public import HarmonicMap.Defs.SelfMomentTwo
 public import HarmonicMap.SixSphere.SelfMomentTwoRates
 public import HarmonicMap.SixSphere.SelfEvenCollect
 public import HarmonicMap.SixSphere.SelfEvenMonotone
+import HarmonicMap.SixSphere.SelfG12Parity
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -40,7 +41,8 @@ theorem self_moment_two_tail {m H : ℝ} {n : ℕ → ℝ}
     unfold sphericalEigenvalue
     exact mul_nonneg (Nat.cast_nonneg _) (by push_cast; linarith [Nat.cast_nonneg (α := ℝ) i])
   unfold selfMomentTail
-  rw [self_even_one_term he 4, show sphericalEigenvalue 6 4 = 36 by norm_num [sphericalEigenvalue]]
+  rw [self_g_twelve_odd_step he 4,
+    show sphericalEigenvalue 6 4 = 36 by norm_num [sphericalEigenvalue]]
   linarith only [mul_le_mul_of_nonneg_right hc (hn 4), mul_le_mul_of_nonneg_right hl hs]
 
 /-- The scaled price of the degree-four projection at the worst height. -/

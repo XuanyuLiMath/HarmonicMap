@@ -20,7 +20,7 @@ namespace HarmonicMap
 private theorem hb_two_odd_split {A : ℕ → ℝ} (hs : Summable A) (h₁ : A 1 = 0)
     (hz : ∀ i, A (2 * i) = 0) :
     (∑' j, A j) = A 3 + A 5 + ∑' i, A (2 * i + 7) := by
-  rw [self_g_twelve_parity hs h₁, self_even_one_term hs 5]
+  rw [self_g_twelve_parity hs h₁, self_g_twelve_odd_step hs 5]
   simp only [hz, tsum_zero, zero_add, add_assoc]
 
 /-- The odd weights pay for the quadratic mass and the energy above degree three. -/

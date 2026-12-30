@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfRotationEigen
+import HarmonicMap.SixSphere.SelfMomentElevenAxial
 import HarmonicMap.Analysis.LadderNorms
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -39,9 +40,9 @@ private theorem wh_fourth_step {a : 𝔼} (ha : ‖a‖ = 1) (j : ℕ) {φ : �
       ⟪dirStep 6 (j + 1) a (dirStep 6 (j + 2) a φ) - u • φ, ψ⟫ = (0 : ℝ) := by
     have h := hn (Submodule.add_mem _ hφ hψ)
     simp only [map_add, norm_add_sq_real] at h
-    have hl := self_rotation_adjoint a (dirStep_mem j a φ) hψ
+    have hl := self_moment_eleven_adjoint a (dirStep_mem j a φ) hψ
     rw [hc, real_inner_smul_left] at hl
-    rw [inner_sub_left, real_inner_smul_left, self_rotation_adjoint a (dirStep_mem _ _ _) hψ]
+    rw [inner_sub_left, real_inner_smul_left, self_moment_eleven_adjoint a (dirStep_mem _ _ _) hψ]
     apply mul_left_cancel₀ (show 2 * (j : ℝ) + 9 ≠ 0 by positivity)
     rw [mul_zero, mul_sub, ← mul_assoc _ u, hu]
     linarith only [h, hn hφ, hn hψ, congrArg ((2 * (j : ℝ) + 5) * ·) hl]

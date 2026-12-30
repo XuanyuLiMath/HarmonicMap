@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfEvenMixedCross
+import HarmonicMap.SixSphere.SelfMomentElevenAxial
 import HarmonicMap.SixSphere.SelfRotationEigen
 import HarmonicMap.Sphere.DirStep
 
@@ -63,7 +64,7 @@ theorem self_even_mixed_pair (e : OrthonormalBasis (Fin 7) ℝ 𝔼)
     rw [mul_add, h₀] at h
     unfold R P
     linarith only [h]
-  rw [self_rotation_adjoint _ hU hψ]
+  rw [self_moment_eleven_adjoint _ hU hψ]
   unfold L U t
   simp only [sum_inner, h₁, h₂, ← mul_sum, sum_add_distrib, sum_sub_distrib, ← sum_mul, and_self]
 

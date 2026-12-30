@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfG12Parity
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import HarmonicMap.SixSphere.SelfEvenCollect
@@ -40,7 +41,7 @@ theorem self_cyl_reindex_odd {C B : ℕ → ℝ} (hc : Summable C) (hb : Summabl
     ∑' j, C j ≤ C 3 + C 5 + ∑' j, B j := by
   rw [cyl_reindex_parity hc]
   simp only [hz, tsum_zero, zero_add]
-  rw [self_even_one_term hc 1, h₁, zero_add, self_even_two_terms hc 3]
+  rw [self_g_twelve_odd_step hc 1, h₁, zero_add, self_even_two_terms hc 3]
   exact add_le_add_right ((cyl_reindex_sum hc 7).tsum_le_tsum hle hb) _
 
 end HarmonicMap

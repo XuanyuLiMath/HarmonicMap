@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfRotationSpectral
 public import HarmonicMap.SixSphere.SelfRotationEigen
 public import HarmonicMap.SixSphere.SelfRotationPolynomial
+import HarmonicMap.SixSphere.SelfMomentElevenAxial
 
 /-!
 # A transverse slice of the twice-lowered array
@@ -54,7 +55,7 @@ private theorem rotation_scaled {j : ℕ} (hj : 3 ≤ j) {a : 𝔼} (ha : ‖a�
   intro K c w u
   refine rotation_restrict (sphericalHarmonic 6 (j + 2)) (dirStep 6 (j + 1) a)
     (dirStep 6 (j + 2) a) c _ _ (dirStep_mem _ _) (fun x y hy =>
-      self_rotation_adjoint a (dirStep_mem _ _ _) hy) ?_ hφ
+      self_moment_eleven_adjoint a (dirStep_mem _ _ _) hy) ?_ hφ
   intro x hx r hx' he
   obtain ⟨m, hm, hr⟩ := self_rotation_eigen (l := j + 1) ha hx hx' (r := r)
     (by unfold c at he; push_cast; ring_nf at he ⊢; exact he)

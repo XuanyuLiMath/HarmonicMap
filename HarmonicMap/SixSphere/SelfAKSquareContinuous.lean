@@ -42,7 +42,7 @@ private theorem ak_square_energy {F G P B : ℝ → 𝕋 → 𝔽}
   have iG := (self_angular_l2_mem hg ht).norm.integrable_sq.const_mul (100 : ℝ)
   have iFG : Integrable (fun η => 150 * ‖F t η‖ ^ 2 + 100 * ‖G t η‖ ^ 2) σ := iF.add iG
   have iP : Integrable (fun η => 2 * ⟪P t η, B t η⟫) σ :=
-    (self_ak_inner_integrable (self_angular_l2_mem hp ht)
+    (self_ak_shift_inner (self_angular_l2_mem hp ht)
       (self_angular_l2_mem hb ht)).const_mul (2 : ℝ)
   rw [integral_add iFG iP, integral_add iF iG, integral_const_mul (2 : ℝ)]
   rfl

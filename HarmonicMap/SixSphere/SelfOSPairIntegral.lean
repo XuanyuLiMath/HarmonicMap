@@ -7,6 +7,7 @@ public import HarmonicMap.SixSphere.SelfOSPayments
 public import HarmonicMap.SixSphere.SelfWSRotation
 public import HarmonicMap.SixSphere.SelfAKLinkFamily
 public import HarmonicMap.SixSphere.SelfECProfile
+import HarmonicMap.SixSphere.SelfAKNet
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
@@ -85,7 +86,7 @@ theorem self_os_pair_integral {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     simp only [neg_one_smul, ← sub_eq_add_neg] at cs cn
     simp only [one_smul] at ca cd
     exact self_pair_integrable a ha ((continuousOn_const.mul continuousOn_id).mul
-      ((self_os_pair_continuous cs ca).add (self_os_pair_continuous cn cd)))
+      ((self_ak_trace_continuous cs ca).add (self_ak_trace_continuous cn cd)))
   have iL : Integrable L ν := by
     have cb : ContinuousOn (B 2) (Icc (-1) 1) := (self_ec_profile hu e f (-1) 2).1
     have cx : ContinuousOn (X 2) (Icc (-1) 1) := (self_ec_profile hu e f 1 2).1

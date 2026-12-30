@@ -28,8 +28,8 @@ private theorem ak_perp_add (R : 𝕋 → 𝔽) (hr : MemLp R 2 σ)
     (Y W : 𝕄) (hy : Yᵀ = Y) (ht : Y.trace = 0) (hw : Wᵀ = W) (hz : W.trace = 0)
     (a : ℝ) :
     (∫ η, ⟪selfAKLower Y η + a • selfAKLower W η, R η⟫ ∂σ) = 0 := by
-  have hi := self_ak_inner_integrable hr (self_ak_lower_mem Y)
-  have hj := self_ak_inner_integrable hr (self_ak_lower_mem W)
+  have hi := self_ak_shift_inner hr (self_ak_lower_mem Y)
+  have hj := self_ak_shift_inner hr (self_ak_lower_mem W)
   have he (η : 𝕋) : ⟪selfAKLower Y η + a • selfAKLower W η, R η⟫ =
       ⟪R η, selfAKLower Y η⟫ + a * ⟪R η, selfAKLower W η⟫ := by
     rw [real_inner_comm (R η), inner_add_right, real_inner_smul_right]

@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfEvenPriceOff
 public import HarmonicMap.SixSphere.SelfEvenPricePay
+import HarmonicMap.SixSphere.SelfEvenNineColumn
 import HarmonicMap.SixSphere.SelfRESpread
 import HarmonicMap.SixSphere.SelfEvenWeight
 
@@ -96,7 +97,7 @@ theorem self_even_price_diagonal {x : Fin 7 → ℝ} (hs : ∑ i, x i = 7)
   change ∀ i : Fin 6, W i.castSucc = -d / 6 - q * δ i at h₁
   have hS : S = 7 * d ^ 2 / 6 + 7 * m ^ 2 * q ^ 2 := by
     rw [hm₂]
-    exact (self_even_price_diagonal_sum W).symm.trans hw
+    exact (self_even_weight_diagonal W).symm.trans hw
   have hx (i : Fin 6) : x i.castSucc = (7 - ℓ) / 6 + δ i := by unfold δ; ring
   obtain ⟨he, hr⟩ := even_price_diagonal (show x (Fin.last 6) = ℓ from rfl) hx h₀ h₁ K S
   rw [self_even_price_trace h₀ h₁ hu hu' hδ hf, Fin.sum_univ_castSucc (n := 6)]

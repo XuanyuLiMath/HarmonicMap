@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.Defs.SelfOdd
 public import HarmonicMap.SixSphere.SelfSNOne
+import HarmonicMap.SixSphere.SelfEvenNineColumn
 import HarmonicMap.SixSphere.SelfEvenPriceOff
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -45,7 +46,7 @@ theorem self_even_mean_price (e : OrthonormalBasis (Fin 7) ℝ 𝔼)
   have hb : ∀ i, B i ≤ 2 * v / 3 := (self_sn_columns hs hl hv').2
   have hd : ∑ i, δ i ^ 2 = 7 * v := (self_re_spread hs hl hv').2.1
   have hw : 2 / 63 * (∑ i, ∑ j, Matrix.diagonal cW i j ^ 2) = 72 * v := by
-    rw [self_even_price_diagonal_sum, Fin.sum_univ_castSucc]
+    rw [self_even_weight_diagonal, Fin.sum_univ_castSucc]
     simp only [cW, Fin.lastCases_castSucc, Fin.lastCases_last, mul_pow, ← mul_sum, hd]
     ring
   have h := self_sn_one e hs hl hv' (Matrix.diagonal cW) (112 / 9) U hU

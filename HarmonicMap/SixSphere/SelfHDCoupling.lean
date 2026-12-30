@@ -59,8 +59,8 @@ private theorem hd_shift (T P W : 𝕄) (a : ℝ) (B : 𝕋 → 𝔽) (hb : MemL
         a * (∫ η, ⟪selfAKLower W η, B η⟫ ∂σ)) := by
   have hp : MemLp (selfAKProduct T P) 2 σ :=
     self_ak_degree_mem (fun w => selfAKTheta T w • selfAKLinear P w) 3
-  have ip := self_ak_inner_integrable hp hb
-  have iw := self_ak_inner_integrable (self_ak_lower_mem W) hb
+  have ip := self_ak_shift_inner hp hb
+  have iw := self_ak_shift_inner (self_ak_lower_mem W) hb
   have isum : Integrable (fun η => ⟪selfAKProduct T P η, B η⟫ +
       a * ⟪selfAKLower W η, B η⟫) σ := ip.add (iw.const_mul a)
   simp only [inner_add_left, real_inner_smul_left]
@@ -74,8 +74,8 @@ private theorem hd_test (T S : 𝕄) (c : ℝ) (B : 𝕋 → 𝔽) (hb : MemLp B
     rw [sub_eq_add_neg, ← neg_smul, self_ak_lower_add, self_ec_lower_smul, neg_smul,
       sub_eq_add_neg]
   simp_rw [he, inner_sub_left, real_inner_smul_left]
-  rw [integral_sub (self_ak_inner_integrable (self_ak_lower_mem T) hb)
-    ((self_ak_inner_integrable (self_ak_lower_mem S) hb).const_mul c), integral_const_mul]
+  rw [integral_sub (self_ak_shift_inner (self_ak_lower_mem T) hb)
+    ((self_ak_shift_inner (self_ak_lower_mem S) hb).const_mul c), integral_const_mul]
 
 /-- The even-height cubic, with weights 150 and 100 and the linear lowering term. -/
 theorem self_hd_coupling_even (F : 𝔽 → 𝔽) (hF : Continuous fun η : 𝕋 => F η)

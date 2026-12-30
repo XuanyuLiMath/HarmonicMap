@@ -28,6 +28,10 @@ local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝓢" => (𝓛 × 𝓛 × 𝓑)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
+private theorem mj_bound (ρ : Measure ℝ) (P : ℝ → ℝ) (α : ℝ) (W D : ℝ → ℝ) :
+    selfLZBound ρ P α W D =
+      8.30 * α * selfMGEnergy ρ W D + selfMJMass ρ P W := rfl
+
 /-- Charge the mean and the varying quadratic estimate exactly once. -/
 theorem self_mj_charge (ρ : Measure ℝ) (p g δ c C : ℝ)
     (h : ℝ → ℝ) (S N : ℝ → 𝕄) (h' : ℝ → ℝ) (S' N' : ℝ → 𝕄) :

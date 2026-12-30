@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfRotationSlice
 public import HarmonicMap.SixSphere.SelfRotationCauchy
 public import HarmonicMap.Defs.SixSphereHarmonics
+import HarmonicMap.SixSphere.SelfMomentElevenAxial
 import HarmonicMap.Link.ArrayCurrent
 
 /-!
@@ -30,7 +31,7 @@ theorem self_rotation_lower_pair {j : ℕ} (a b : 𝔼) {φ ψ : 𝓛}
     ⟪sphereMul 6 b (sphereMul 6 a φ), ψ⟫ =
       ⟪φ, dirStep 6 j a (dirStep 6 (j + 1) b ψ)⟫ := by
   rw [sphereMul_symm, ← inner_dirStep_cross a b hφ hψ,
-    self_rotation_adjoint a hφ (dirStep_mem _ _ _)]
+    self_moment_eleven_adjoint a hφ (dirStep_mem _ _ _)]
 
 /-- Mass of one degree computed in an arbitrary orthonormal target basis. -/
 theorem self_rotation_mass {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)

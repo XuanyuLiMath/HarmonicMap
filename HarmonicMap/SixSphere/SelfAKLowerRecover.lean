@@ -31,7 +31,7 @@ private theorem ak_lower_test (F : 𝔽 → 𝔽) (Y W : 𝕄) (hy : Yᵀ = Y) (
   have iY := self_ak_lower_mem Y
   have iF := self_ak_degree_mem F 3
   simp only [inner_sub_left] at hp
-  rw [integral_sub (self_ak_inner_integrable iF iW) (self_ak_inner_integrable iY iW),
+  rw [integral_sub (self_ak_shift_inner iF iW) (self_ak_shift_inner iY iW),
     self_ak_lower_pair Y W hy ht hw hz] at hp
   exact sub_eq_zero.mp hp
 

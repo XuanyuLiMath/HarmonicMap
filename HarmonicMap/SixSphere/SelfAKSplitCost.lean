@@ -27,7 +27,7 @@ local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 theorem self_ak_perp_sq (C D : 𝕋 → 𝔽) (hc : MemLp C 2 σ) (hd : MemLp D 2 σ)
     (he : (∫ η, ⟪C η, D η⟫ ∂σ) = 0) :
     (∫ η, ‖C η + D η‖ ^ 2 ∂σ) = (∫ η, ‖C η‖ ^ 2 ∂σ) + ∫ η, ‖D η‖ ^ 2 ∂σ := by
-  have hi := self_ak_inner_integrable hc hd
+  have hi := self_ak_shift_inner hc hd
   have hj : Integrable (fun η => ‖C η‖ ^ 2 + 2 * ⟪C η, D η⟫) σ :=
     hc.norm.integrable_sq.add (hi.const_mul _)
   simp_rw [norm_add_sq_real]
