@@ -27,7 +27,7 @@ theorem self_final_collect {p g R L c d c₁ c₂ τ q f N X V Y K I J P Q η O 
     (hm : P + Q ≤ selfPMinus p g R L) (hp : P - Q + η ≤ selfPPlus p g R L)
     (hO : O ≤ selfPCost p g R L τ X V Y) :
     selfPForm p g R L c d c₁ c₂ τ q f N X V Y ≤
-      K - O + I * X ^ 2 + J * V ^ 2 - P * (X * V) + Q * Y - η * max Y 0 := by
+      (K + I * X ^ 2 + J * V ^ 2 - P * (X * V) + Q * Y - η * max Y 0) - O := by
   obtain ⟨h₁, h₂⟩ := abs_le.mp hY
   have ha : 0 ≤ X * V - Y := by linarith only [h₂]
   have hb : 0 ≤ X * V + Y := by linarith only [h₁]

@@ -62,7 +62,8 @@ theorem finalIndex_sound {X : FinalBox} {i j : ℕ} {Z T s w S A₁ A₂ B Cm Cp
         0 < finalForm x z (-1) U V e₁ e₂ e₃ (v PairPoly.varG)
             (v (PairPoly.varP * PairPoly.varG)) (v Z) (v T) (v s) (v w) (v S) (v A) (v B) (v Cm) ∧
           0 < finalForm x z 1 U V e₁ e₂ e₃ (v PairPoly.varG)
-            (v (PairPoly.varP * PairPoly.varG)) (v Z) (v T) (v s) (v w) (v S) (v A) (v B) (v Cp) := by
+            (v (PairPoly.varP * PairPoly.varG)) (v Z) (v T) (v s) (v w) (v S) (v A) (v B)
+            (v Cp) := by
   intro v
   rw [finalIndex] at h
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h

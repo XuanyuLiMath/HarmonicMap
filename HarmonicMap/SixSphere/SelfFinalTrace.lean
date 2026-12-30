@@ -58,12 +58,13 @@ theorem self_final_low {p g r X V Y Z t u J B k a T : ℝ} (hp : 0 ≤ p) (hp' :
       nlinarith only [sq_nonneg (X - 1.045 * V), sq_nonneg V, sq_nonneg X]
     have h₇ : 0 ≤ (5.5 * p + 1.1 * (k * p)) * X ^ 2 + (15.2 * p + 3.3 * (k * p)) * (X * V) +
         5 * (k * V ^ 2) := by positivity
-    linarith only [hJ, h₁, h₂, h₃, h₄, h₅, h₆, h₇, hg, hga.trans haT, hW]
+    linarith only [hJ, h₁, h₂, h₃, h₄, h₅, h₆, h₇, hg, hga.trans haT, hW, sq_nonneg X,
+      sq_nonneg V]
   · have h₁ := mul_le_mul_of_nonneg_left htT hk'
     have h₂ : 0 ≤ k * V ^ 2 := by positivity
     rw [hg] at hJ'
     refine hJ'.trans ?_
-    linarith only [h₁, h₂, htT, hu, hr]
+    linarith only [h₁, h₂, htT, hu, hr, mul_nonneg hk' hT₀]
 
 /-- (8.6): all inverse costs in (FS1) are at most the bound in the final comparison. -/
 theorem self_final_cost {p g R L τ m X V Y t u J B : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1)
@@ -96,7 +97,8 @@ theorem self_final_cost {p g R L τ m X V Y t u J B : ℝ} (hp : 0 ≤ p) (hp' :
   have h₁ := self_final_pair hZ hs₀ ht h.1.1 hB hJ
   have h₂ := self_final_tail hZ hg₀ hgt ht'
   have h₃ := self_final_price hp hg₀ hgt ht₁ ht'
-  have h₄ : (0.134 * g) ^ 2 / (4 * (18.5 + 38.72 * t)) ≤ (0.134 * g) ^ 2 / (4 * (18.5 + 38.72 * g)) :=
+  have h₄ : (0.134 * g) ^ 2 / (4 * (18.5 + 38.72 * t)) ≤
+      (0.134 * g) ^ 2 / (4 * (18.5 + 38.72 * g)) :=
     div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (by linarith only [hgt])
   unfold selfOFT selfNYTraceCost selfPCost selfPScalar
   dsimp only
