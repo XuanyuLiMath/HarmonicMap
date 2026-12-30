@@ -2,6 +2,13 @@ import HarmonicMap
 /-! Final audit: axioms of both headlines and of every declaration behind the two blueprints. -/
 #print axioms HarmonicMap.main_n4
 #print axioms HarmonicMap.main_n5
+#print axioms HarmonicMap.main_n7
+#print axioms HarmonicMap.main_n7_high
+#print axioms HarmonicMap.main_n7_self
+#print axioms HarmonicMap.link_classification_d6_high
+#print axioms HarmonicMap.link_classification_d6_self
+#print axioms HarmonicMap.radial_isometry_satisfies_hypotheses
+#print axioms HarmonicMap.th_main_smooth
 #print axioms HarmonicMap.conformalField_isLinkVariation
 #print axioms HarmonicMap.conformalField_smul
 #print axioms HarmonicMap.conformalField_stress

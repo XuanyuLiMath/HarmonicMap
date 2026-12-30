@@ -28,8 +28,8 @@ private theorem even_ten_rate {m C R : ℝ} (hm : 0 ≤ m) (hm' : m ≤ 0.243)
   have hl := mul_nonneg (mul_nonneg hr hm) (sub_nonneg.mpr hm')
   linarith only [he, hl]
 
-/-- Cost per squared nonzonal norm of the skew square, cost per squared off-diagonal norm of the pure
-commutator, and the coefficient of the mixed product of the two norms. -/
+/-- Cost per squared nonzonal norm of the skew square, cost per squared off-diagonal norm of the
+pure commutator, and the coefficient of the mixed product of the two norms. -/
 theorem self_even_ten_rates {m q : ℝ} (hm : 0 ≤ m) (hm' : m ≤ 0.243)
     (hq : 0 ≤ q) (hq' : q ≤ 49.48) :
     let K := 27.636 + 20.5 * m

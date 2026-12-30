@@ -10,7 +10,8 @@ import Mathlib.Tactic.Ring
 # The coefficients of the quadratic part
 
 III.8.4 of `main.tex`: comparison of the coefficients behind (FS1), before rounding, with `I`, `J`,
-`D_-` and `D_+` in (8.10). Here `C = 28 g + 1 + 3.60 p² + 2.4 (R + L)`, and `A` stands for `a` in (8.3).
+`D_-` and `D_+` in (8.10). Here `C = 28 g + 1 + 3.60 p² + 2.4 (R + L)`, and `A` stands for `a` in
+(8.3).
 -/
 
 public section
