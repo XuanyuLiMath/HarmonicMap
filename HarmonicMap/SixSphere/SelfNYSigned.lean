@@ -38,6 +38,24 @@ local notation "𝓡" => (ℝ × ℝ × ℝ)
 local notation "𝓒" => (ℝ × ℝ × ℝ × ℝ)
 local notation "𝓟" => (Fin 6 → Fin 6 → 𝕄)
 
+/-- The upper bound on the fifth coefficient with the sign of the inner product. -/
+private theorem ny_five_signed {p X V Y y t u h : ℝ} (hy : |Y| ≤ X * V)
+    (h₅ : selfNNEstimate p X V Y y (-7.3) (-2.3) (-15.3) (-9.7) 1.1 3.3 2.8 1.9)
+    (ht : 0 ≤ t) (hu : 0 ≤ u) (hu' : u ≤ 5 * t) (hh : 0 ≤ h) (hh' : h ≤ 0.0203) (hp' : p ≤ 1) :
+    selfNYHFive y t h u ≤
+      (-2.3 + 1.1 * p) * X ^ 2 - 12.5 * Y + (2.8 + 3.3 * p) * X * V + 5 * V ^ 2 + 1.120 * t := by
+  obtain ⟨a, b, E, ha, hb, he, hE⟩ := h₅
+  have hs := (self_ny_five (y := 0) (g := 0) (by norm_num) ht hu hu' hh hh').2
+  have hc : selfNYHFive y t h u = y + selfNYHFive 0 t h u := by unfold selfNYHFive; ring
+  have hY := abs_le.mp hy
+  have hbY : (b + 12.5) * Y ≤ 2.8 * (X * V) := by
+    have h₁ : |b + 12.5| ≤ 2.8 := abs_le.mpr ⟨by linarith only [hb.1], by linarith only [hb.2]⟩
+    calc (b + 12.5) * Y ≤ |b + 12.5| * |Y| := (le_abs_self _).trans_eq (abs_mul _ _)
+      _ ≤ 2.8 * (X * V) := mul_le_mul h₁ hy (abs_nonneg _) (by norm_num)
+  rw [hc, he]
+  linarith only [hs, hbY, (abs_le.mp hE).2, mul_le_mul_of_nonneg_right ha.2 (sq_nonneg X),
+    mul_nonneg (sub_nonneg.mpr hp') (sq_nonneg V), sq_nonneg V]
+
 /-- The trace cost and the signed bounds on both low coefficients in (FI21). -/
 theorem self_ny_signed (a : 𝔼) (ha : ‖a‖ = 1) {F : ℝ → ℝ}
     (hf : ContinuousOn F (Icc (-1) 1)) {Z t h u : ℝ} (hz : 0 < Z) (hz' : Z ≤ 28)
@@ -58,12 +76,13 @@ theorem self_ny_signed (a : 𝔼) (ha : ‖a‖ = 1) {F : ℝ → ℝ}
     let U := A * g + t * (0.102 - 1.59 * m + 1.117 * k) + 0.0051 * u
     selfNOTrace ν H p X V Y →
     B ∈ Icc 0 (1.120 * t + 0.11 * g) ∧
+    B ≤ (-2.3 + 1.1 * p) * X ^ 2 - 12.5 * Y + (2.8 + 3.3 * p) * X * V + 5 * V ^ 2 + 1.120 * t ∧
     J ∈ Icc (-0.27 * g) (U - (280 * A - 26) * V ^ 2 - d * Y + e * X * V) ∧
     -selfMPResult ν 0.87 Z t (1 - h) c F ≤ selfNYTraceCost Z t g J B := by
   intro ν g H B k J A d e U hF
   have ht₀ : 0 ≤ t := by linarith only [ht]
   obtain ⟨hb, he⟩ := self_ny_trace a ha hf hz ht₀ hu.1 hu.2 hh.1 hh.2 hg c hF
-  refine ⟨hb, ?_, he⟩
+  refine ⟨hb, ny_five_signed hy hF.2.1 ht₀ hu.1 hu.2 hh.1 hh.2 hp', ?_, he⟩
   have hk : 0.33 ≤ k ∧ k ≤ 0.71 :=
     (self_ny_interval (η := 0.87) le_rfl hz hz' ht ht').2
   have hl := self_ny_low hp hp' hx hv hy hk.1 hk.2 hF.1 hF.2.1

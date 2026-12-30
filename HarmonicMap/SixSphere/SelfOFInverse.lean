@@ -70,12 +70,12 @@ theorem self_of_inverse (a : 𝔼) (ha : ‖a‖ = 1) (b v m : 𝔽) (hm : v = m
   obtain ⟨hf, hG, -⟩ := self_mr_continuous (self_ms_form ν p g δ c h u b v m S)
   have hH := self_np_trace a ha b v m hm S hs hz hh.1 hh.2 u hg hg' hc hc' hp
   have hM := self_nw_matrix a ha b v m hm S hs hz hh.1 hh.2 u hg hg' hc hc' hp
-  obtain ⟨hb, hj, hcost⟩ := self_ny_signed a ha hf.continuousOn hZ hZ' ht ht' hu hh hp₀ hp
+  obtain ⟨hb, hb₁, hj, hcost⟩ := self_ny_signed a ha hf.continuousOn hZ hZ' ht ht' hu hh hp₀ hp
     (norm_nonneg b) (norm_nonneg v) (abs_real_inner_le_norm b v) hgt
     (Real.sqrt_nonneg _) hs' hr hr' htr htr' hH
   have hmat := self_of_matrix a ha (self_le_mat_entry hG.continuousOn) S hs hz hd b v d
     ht ht' hu hgt hp he hk hM
-  refine ⟨_, _, ⟨hb, hj⟩, le_trans (le_of_eq ?_) ((add_le_add hcost hmat).trans_eq ?_)⟩
+  refine ⟨_, _, ⟨hb, hb₁, hj⟩, le_trans (le_of_eq ?_) ((add_le_add hcost hmat).trans_eq ?_)⟩
   · dsimp only [selfMUInverse, selfMPFull, p, δ, g, C, ν]
     ring
   · dsimp only [selfOFT, p, g, C, R, ν]
