@@ -40,7 +40,7 @@ A full build needs a lot of memory; use `LEAN_NUM_THREADS=2` if it runs out.
 - `FILL.md`: chapter-by-chapter log, including places where the formal proof departs from the paper
 - `BLUEPRINT.md`, `PART*_PLAN.md`: proof dependency trees
 
-## Credits and AI use
+## Credits
 
 Some files are adapted from
 [differential-geometry](https://github.com/qinz1yang/differential-geometry) and TauCeti
