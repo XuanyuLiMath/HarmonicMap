@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Basic.Real.Basic
+public import HarmonicMap.Defs.SelfFE
 
 /-!
 # The final quadratic form
@@ -93,5 +93,26 @@ noncomputable def selfPForm (p g R L c d c₁ c₂ τ q f N X V Y : ℝ) : ℝ :
 noncomputable def selfPB (p R L X V Y : ℝ) : ℝ :=
   -0.03394 + 0.545 * ((0.28064 - 0.0365 * p) * p) ^ 2 + 0.0024 * L +
     (0.0241 + 0.0104 * L) * R + (0.35175 + 0.04068 * L) * X ^ 2 + 6.45 * V ^ 2 - 2.58 * Y
+
+/-- The ranges of the parameters that hold for every link, together with `B₁ ≤ 0` in (8.2). -/
+def selfPRange (p g R L X V Y : ℝ) : Prop :=
+  0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ X ∧ 0 ≤ V ∧ |Y| ≤ X * V ∧ g = 20 * X ^ 2 + 280 * V ^ 2 ∧ g ≤ 5 / 3 ∧
+    0 ≤ R ∧ 0 ≤ L ∧ L ≤ 1 ∧ R ≤ 0.954 - 0.228 * p ^ 2 - 0.241 * L - 0.114 * g ∧
+    selfPB p R L X V Y ≤ 0
+
+/-- The admissible values of the piecewise functions `c(p)`, `C_L`, `c₁`, `c₂` in (8.10). -/
+def selfPChoice (p g c d c₁ c₂ : ℝ) : Prop :=
+  ((p ≤ 0.315 ∧ c = 0.1311) ∨ (0.315 ≤ p ∧ p ≤ 0.90 ∧ c = 0.172 - 0.130 * p) ∨
+      (0.90 ≤ p ∧ c = 0.109 - 0.060 * p)) ∧
+    ((p ≤ 0.75 ∧ d = 0.0039 + 0.0127 * p) ∨ (0.75 ≤ p ∧ d = 0.013)) ∧
+    ((g ≤ 0.50 ∧ c₁ = 0.046 ∧ c₂ = 0.090) ∨ (g ≤ 1 ∧ c₁ = 0.048 ∧ c₂ = 0.066) ∨
+      (g ≤ 5 / 3 ∧ c₁ = 0.044 ∧ c₂ = 0.052))
+
+/-- The necessary inequality (8.11) for all admissible values of the piecewise functions. -/
+def selfPNecessary (p g R L X V Y : ℝ) : Prop :=
+  ∀ c d c₁ c₂ : ℝ, selfPChoice p g c d c₁ c₂ →
+    selfPForm p g R L c d c₁ c₂ (1 + 0.43 * min p 0.75) (min g 0.70)
+      (selfFEValue (0.012 + 0.22 * g + 0.04 * p ^ 2 + 0.012 * (R + L)))
+      (max (0.144 - 0.12 * p) (0.050 + 0.455 * p - 0.305 * p * min g 1)) X V Y ≤ 0
 
 end HarmonicMap
