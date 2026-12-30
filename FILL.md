@@ -415,8 +415,17 @@ lines with decimal coefficients, and the check compares them with all nine affin
 rules, so no table of results is trusted. One intermediate definition changed: `selfOFTrace` keeps the bound on the fifth trace coordinate with the sign of `Y`, which (8.8) needs. `link_classification_d6_self`, `main_n7_self` and `main_n7` depend only
 on `propext`, `Classical.choice`, `Quot.sound`; their statements are unchanged.
 
+**Review of all of Part III** (2026-12-30, corrections in commit `b6d984e`; 26 independent agents). One reviewer for the headline statements and their definitions, one for III.7D.4 and III.8, and 24 for the other 3,798 files, ordered by the part of
+main.tex that they formalize. The section reviewers read all docstrings, definitions and statements in full and shortened proof bodies (the kernel checks the proofs); the tool logs show that every page was opened by its reviewer. No mathematical finding, no P0
+or P1. Corrected after the reviews: 200 declarations that nothing used and 66 files that became empty are removed; 68 copies of lemmas are merged into 55 shared ones (nine of them had repeated private lemmas of Part II, which are now public);
+55 references to main.tex, and the docstrings that were wrong or described removed lemmas. All 1,890 line references of Part III were tested against the section and equation tags that they name, and read by the reviewers. Kept on purpose: ranges that
+are a few lines too generous; special cases of more general lemmas that are not exact copies; the long lists of conclusions in the chain `isometry_or_*_self`, which could become one definition.
+
+**Proposal: `th_main_smooth`** (`HarmonicMap/MainTheorem.lean`, NOT frozen, waiting for the author's review). One equivalence for all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`: `U` is a nonconstant smooth stable homogeneous harmonic map if and only if
+`U x = O (x / |x|)` for `x ≠ 0` with `Oᵀ O = 1`. It uses only the statements of `Statement.lean` and one new lemma, `IsStableTangentMap.congr`: the hypotheses do not depend on the value at the origin.
+
 ## RESUME POINTER
 
-Parts I, II and III are proved: `HarmonicMap/` has no `sorry`, and `main_n4`, `main_n5`, `main_n6`, `main_n7_high`, `main_n7_self`, `main_n7` and both converse statements depend only on `propext`, `Classical.choice`, `Quot.sound`. Branch `n7-self`.
-Left to do for Part III: the independent review of all files, the removal of duplicate and unused lemmas, the check of the line references to `main.tex` in the docstrings, the proposal of the combined theorem `th_main_smooth` (not frozen), and the
-local merge of `n7-self` into `main`. Fast signature sweep: `python .blueprint/sig_sweep.py 877c543` (it also compares the bodies of definitions).
+Parts I, II and III are proved. After the review of Part III (commit `b6d984e`) the library must be rebuilt once in full (`LEAN_NUM_THREADS=2 lake build HarmonicMap`, several hours, because the removals change the interface of files deep in the import tree).
+If that build has no error and no warning, what is left is: `lake env lean .blueprint/axiomsAll.lean` (only `propext`, `Classical.choice`, `Quot.sound`), `python .blueprint/sig_sweep.py 877c543` (nothing in `Statement.lean` or `Defs/SixSphere*`), and
+the local merge of `n7-self` into `main` (do not push). A change of a docstring recompiles only its own file.
