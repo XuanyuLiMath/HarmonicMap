@@ -166,7 +166,7 @@ private theorem momentSq9 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) {t : �
   rw [eq_div_iff (by norm_num : (7:ℝ) ≠ 0)]; linarith [h]
 
 /-- (`main.tex` lines 3493–3507): `χ_i = (7/2) ∫₀^∞ J(t)/(1 + x_i t) dt`. -/
-theorem bridgeChi (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
+theorem bridgeChi (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) (i : Fin 7) :
     lengthChi x i = (7/2) * ∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) := by
   set σ := sphereMeasure (𝔼 6) with hσ
   have hWc : Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2) :=
@@ -199,7 +199,7 @@ theorem bridgeChi (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x
   linarith [hbr]
 
 /-- (`main.tex` lines 3493–3507): `Γ_i = (35/32) ∫₀^∞ t^{-1/2} J(t)/(1 + x_i t) dt`. -/
-theorem bridgeGamma (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
+theorem bridgeGamma (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) (i : Fin 7) :
     lengthGamma x i = (35/32) * ∫ t in Ioi (0:ℝ), t ^ (-(1:ℝ)/2) * (jKer x t / (1 + x i * t)) := by
   set σ := sphereMeasure (𝔼 6) with hσ
   have hWc : Continuous (fun ξ : sphere (0 : 𝔼 6) 1 => (ξ : 𝔼 6) i ^ 2) :=
@@ -255,7 +255,7 @@ private theorem momentSq11_diag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) 
   rw [eq_div_iff (by norm_num : (21:ℝ) ≠ 0)]; linarith [h]
 
 /-- (`main.tex` lines 3511–3513) Off the diagonal: `ν_{ij} = (9/2) ∫₀^∞ J/((1+x_i t)(1+x_j t))`. -/
-theorem bridgeNu (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem bridgeNu (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     {i j : Fin 7} (hij : i ≠ j) :
     lengthNu x i j = (9/2) * ∫ t in Ioi (0:ℝ), jKer x t / ((1 + x i * t) * (1 + x j * t)) := by
   set σ := sphereMeasure (𝔼 6) with hσ
@@ -292,7 +292,7 @@ theorem bridgeNu (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x 
   linarith [hbr]
 
 /-- (`main.tex` lines 3511–3513) On the diagonal: `21 ∫_S ξ_i⁴/φ² = (9/2) ∫₀^∞ J/(1+x_i t)²`. -/
-theorem bridgeNuDiag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) (i : Fin 7) :
+theorem bridgeNuDiag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) (i : Fin 7) :
     21 * (∫ ξ, (ξ : 𝔼 6) i ^ 4 / firstLength x (ξ : 𝔼 6) ^ 2 ∂(sphereMeasure (𝔼 6)))
       = (9/2) * ∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) ^ 2 := by
   set σ := sphereMeasure (𝔼 6) with hσ

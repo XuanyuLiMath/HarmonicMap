@@ -32,22 +32,29 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (EuclideanSpace ℝ (Fin 7))}
   {x : Fin 7 → ℝ}
 
-/-- A pointwise estimate for the odd part of the exterior square. -/
-theorem exterior_sum_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    {g : Fin 7 → F} {x : Fin 7 → ℝ} (hx : ∀ i, 0 < x i)
+/-- The pointwise exterior square estimate, allowing zero axes. -/
+theorem exterior_sum_le_nonneg {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {g : Fin 7 → F} {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
     (hg : ∀ i j, ⟪g i, g j⟫ = if i = j then x i else 0) (c : Fin 7 → ℝ) (z : F)
     (ψ : Fin 7 → Fin 7 → ℝ) :
     ∑ i, ∑ j, ((c i * x i * ⟪z, g j⟫ - c j * x j * ⟪z, g i⟫) * ψ i j - x i * x j * ψ i j ^ 2 / 2)
       ≤ ‖∑ i, c i • g i‖ ^ 2 * ‖z‖ ^ 2 - ⟪∑ i, c i • g i, z⟫ ^ 2 := by
   set ζ : Fin 7 → ℝ := fun i => ⟪z, g i⟫ with hζ
+  have hzeta (i : Fin 7) (hi : x i = 0) : ζ i = 0 := by
+    have h := hg i i
+    rw [ite_eq_left rfl, hi, real_inner_self_eq_norm_sq] at h
+    have hgi : g i = 0 := norm_eq_zero.mp (sq_eq_zero_iff.mp h)
+    simp [hζ, hgi]
   -- The termwise bound.
   have hterm : ∀ i j,
       (c i * x i * ζ j - c j * x j * ζ i) * ψ i j - x i * x j * ψ i j ^ 2 / 2
         ≤ c i ^ 2 * x i * ζ j ^ 2 / (2 * x j) - c i * c j * ζ i * ζ j
           + c j ^ 2 * x j * ζ i ^ 2 / (2 * x i) := by
     intro i j
-    have hxip := hx i
-    have hxjp := hx j
+    rcases (hx i).eq_or_lt with hi | hxip
+    · simp [← hi, hzeta i hi.symm]
+    rcases (hx j).eq_or_lt with hj | hxjp
+    · simp [← hj, hzeta j hj.symm]
     have hxi := hxip.ne'
     have hxj := hxjp.ne'
     rw [← sub_nonneg]
@@ -94,7 +101,8 @@ theorem exterior_sum_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace �
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [inner_sum, Finset.sum_eq_single i]
       · rw [real_inner_smul_left, real_inner_smul_right, hg i i, ite_eq_left rfl]
-        have hxi := (hx i).ne'
+        rcases eq_or_ne (x i) 0 with hxi | hxi
+        · simp [hxi]
         field_simp
       · intro j _ hj
         rw [real_inner_smul_left, real_inner_smul_right, hg i j, ite_eq_right (Ne.symm hj)]
@@ -123,10 +131,19 @@ theorem exterior_sum_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace �
     _ = (∑ i, c i ^ 2 * x i) * (∑ j, ζ j ^ 2 / x j) - (∑ i, c i * ζ i) ^ 2 := hmid
     _ ≤ (∑ i, c i ^ 2 * x i) * ‖z‖ ^ 2 - (∑ i, c i * ζ i) ^ 2 := by
         have hnn : 0 ≤ ∑ i, c i ^ 2 * x i :=
-          Finset.sum_nonneg fun i _ => mul_nonneg (sq_nonneg _) (hx i).le
+          Finset.sum_nonneg fun i _ => mul_nonneg (sq_nonneg _) (hx i)
         nlinarith [hbessel, hnn]
     _ = ‖∑ i, c i • g i‖ ^ 2 * ‖z‖ ^ 2 - ⟪∑ i, c i • g i, z⟫ ^ 2 := by
         rw [hnormeq, hinnereq]
+
+/-- A pointwise estimate for the odd part of the exterior square. -/
+theorem exterior_sum_le {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    {g : Fin 7 → F} {x : Fin 7 → ℝ} (hx : ∀ i, 0 < x i)
+    (hg : ∀ i j, ⟪g i, g j⟫ = if i = j then x i else 0) (c : Fin 7 → ℝ) (z : F)
+    (ψ : Fin 7 → Fin 7 → ℝ) :
+    ∑ i, ∑ j, ((c i * x i * ⟪z, g j⟫ - c j * x j * ⟪z, g i⟫) * ψ i j - x i * x j * ψ i j ^ 2 / 2)
+      ≤ ‖∑ i, c i • g i‖ ^ 2 * ‖z‖ ^ 2 - ⟪∑ i, c i • g i, z⟫ ^ 2 :=
+  exterior_sum_le_nonneg (fun i => (hx i).le) hg c z ψ
 
 /-- The cubic moment of the odd part equals that of `u` (the even part drops by parity). -/
 theorem integral_cubic_oddPart (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
@@ -190,9 +207,9 @@ theorem sqrt_smul_inner_normalized (hs : 0 < firstHarmonicMass u) (z : 𝔼 k) (
   rw [normalizedHarmonic, smul_apply, real_inner_smul_right, ← mul_assoc,
     mul_inv_cancel₀ (Real.sqrt_ne_zero'.2 hs), one_mul]
 
-/-- The lower bound for the odd reserve from an antisymmetric weight `γ`. -/
-theorem oddReserve_ge (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hx : ∀ i, 0 < x i) (T : TestCoeffs)
+/-- The odd reserve bound for antisymmetric weights, allowing zero axes. -/
+theorem oddReserve_ge_nonneg (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
+    (hs : 0 < firstHarmonicMass u) (hx : ∀ i, 0 ≤ x i) (T : TestCoeffs)
     {γ : Fin 7 → Fin 7 → ℝ} (hγ : ∀ i j, γ j i = -γ i j) :
     firstHarmonicMass u / 63 * ∑ i, ∑ j, x i * x j * (γ i j * (T.p i - T.p j) - γ i j ^ 2 / 2)
         - 2 * ∑ i, ∑ j, γ i j * (T.a + T.p j) * x j * cubicEntry u e i j
@@ -219,7 +236,7 @@ theorem oddReserve_ge (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
       ≤ ‖rotMap u e T (ξ : 𝔼 6)‖ ^ 2 * ‖oddPart u ξ‖ ^ 2
         - ⟪rotMap u e T (ξ : 𝔼 6), oddPart u ξ⟫ ^ 2 := by
     intro ξ
-    have h := exterior_sum_le (F := 𝔼 k) (g := fun i => normalizedHarmonic u (e i)) (x := x)
+    have h := exterior_sum_le_nonneg (F := 𝔼 k) (g := fun i => normalizedHarmonic u (e i)) (x := x)
       hx hVV (fun i => (T.a + T.p i) * ⟪(ξ : 𝔼 6), e i⟫) (oddPart u ξ)
       (fun i j => sq * γ i j * (⟪(ξ : 𝔼 6), e i⟫ * ⟪(ξ : 𝔼 6), e j⟫))
     rw [← rotMap_apply_sum (u := u) (e := e) T (ξ : 𝔼 6)] at h
@@ -394,6 +411,15 @@ theorem oddReserve_ge (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
     ring
   rw [hcompute] at hmono
   exact hmono
+
+/-- The lower bound for the odd reserve from an antisymmetric weight `γ`. -/
+theorem oddReserve_ge (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
+    (hs : 0 < firstHarmonicMass u) (hx : ∀ i, 0 < x i) (T : TestCoeffs)
+    {γ : Fin 7 → Fin 7 → ℝ} (hγ : ∀ i j, γ j i = -γ i j) :
+    firstHarmonicMass u / 63 * ∑ i, ∑ j, x i * x j * (γ i j * (T.p i - T.p j) - γ i j ^ 2 / 2)
+        - 2 * ∑ i, ∑ j, γ i j * (T.a + T.p j) * x j * cubicEntry u e i j
+      ≤ oddReserve u e T :=
+  oddReserve_ge_nonneg hu hF hs (fun i => (hx i).le) T hγ
 
 /-- If the spread is zero then all eigenvalues equal one. -/
 theorem all_eq_one_of_spread_zero {x : Fin 7 → ℝ} (hd : spread x = 0)

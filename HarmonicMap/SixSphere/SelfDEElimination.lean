@@ -1,0 +1,28 @@
+module
+
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+
+/-!
+# Scalar bounds for the even-degree elimination in (DE)
+
+III.3A.1, `main.tex` lines 11891–11898. After clearing
+the positive denominator the comparison is affine in the concentration
+and concave quadratic in the height.
+-/
+
+public section
+
+namespace HarmonicMap
+
+/-- The degree-two coefficient retained for the seventh column after elimination. -/
+theorem self_de_elimination {H θ : ℝ} (hl : 0.9045 ≤ H) (hh : H ≤ 0.995)
+    (hθ : 0.147 ≤ θ) :
+    0.82 < 10.927 - 10 * H + 6.47 * θ - 275 * (0.0582 + 0.135 * θ) / (12 * H + 7.5) := by
+  have hp : 0 < 12 * H + 7.5 := by linarith only [hl]
+  rw [lt_sub_comm, div_lt_iff₀ hp]
+  linarith only [hh, hθ, mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hh),
+    mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hθ)]
+
+end HarmonicMap

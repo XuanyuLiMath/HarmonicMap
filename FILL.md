@@ -400,8 +400,36 @@ the serious findings. No mathematical finding, no P0 or P1. The reviewer of II.B
 (`coupling_scalar`, `qbound`), and ten lemmas that nothing used or that repeated another one. Eight agents compared the 488 docstrings of Part II that cite `main.tex` with the paper; 99 wrong references and one wrong constant in a docstring are corrected, in addition to the 14 references found by the reviewers.
 Seventeen unused lemmas are kept on purpose (rules for bivectors and tensor steps, tables of constants of the tests, `strain_inequality_six`). The repository now has the files `LICENSE` (Apache-2.0) and `NOTICE` (the copied code and its authors; `main.tex` is not covered by the license).
 
+# Part III (`pr:self`, `d = k = 6`)
+
+**III.1 to III.7D.4** (commits `08fc3e7`, `fba1925`; proved in an earlier campaign with another assistant, from 2026-12-26 to 2026-12-30). The chapter notes, the list of declarations and the changes to main.tex are in `PART3_PROGRESS.md`. The
+work was not committed until 2026-12-30; before the commit the whole library was rebuilt from disk (14,748 jobs, only the three open statements used `sorry`). The end of this part is `isometry_or_og_self`: a nonconstant stable smooth link is an
+isometry or satisfies one signed inequality on the singular frame, (FS1) before its scalar form.
+
+**III.7D.4 and III.8** (`SixSphere/SelfFinal*.lean`, `SixSphere/SelfClassification.lean`, `Defs/SelfFinal*.lean`). The necessary inequality (8.11) and the contradiction with it. Numerics first: the exact checks at the end of main.tex passed, and the
+Lean expression in `isometry_or_og_self` was compared with the right side of (8.11) on 3.6 million random and extreme parameter values (least difference 1.47e-5, at `p = L = g = 0`, `R = .33`). Departures from main.tex: (a) (FS1) is not
+written down as a separate statement; its terms are collected directly in the four nonnegative products `X²`, `V²`, `(XV ∓ Y)/2`; (b) the inverse costs are written with dual variables, `b²/(4d) = max (b e - d e²)`, and in the same way for the
+matrix `M`; at fixed dual variables the form is affine in `Y`, `R` and in the monomials `pʳ gˢ`, and concave in `L`, so (8.5), (8.6) and the Bernstein step need no convexity of quotients; (c) the chords of the function in (FE2) are replaced by
+lines with decimal coefficients, and the check compares them with all nine affine pieces at every index; (d) in the last line of (8.9) the bound for `B` is one polynomial inequality of degree `(10, 3)` with positive Bernstein coefficients; (e) the test
+(8.17) is used in a weaker form: `B_* > 0` in place of `B_* > .38`, a non-strict discriminant, and `T, t_-, g ≥ 0` in place of `T ≥ t_- ≥ g ≥ 0`. The check runs in the kernel on all 1,800 indices and both signs (`decide +kernel` on `ℚ`, ten files, about 2.5 minutes with two threads); the polynomials are lists of rationals with proved evaluation
+rules, so no table of results is trusted. One intermediate definition changed: `selfOFTrace` keeps the bound on the fifth trace coordinate with the sign of `Y`, which (8.8) needs. `link_classification_d6_self`, `main_n7_self` and `main_n7` depend only
+on `propext`, `Classical.choice`, `Quot.sound`; their statements are unchanged.
+
+**Review of all of Part III** (2026-12-30, corrections in commit `b6d984e`; 26 independent agents). One reviewer for the headline statements and their definitions, one for III.7D.4 and III.8, and 24 for the other 3,798 files, ordered by the part of
+main.tex that they formalize. The section reviewers read all docstrings, definitions and statements in full and shortened proof bodies (the kernel checks the proofs); the tool logs show that every page was opened by its reviewer. No mathematical finding, no P0
+or P1. Corrected after the reviews: 200 declarations that nothing used and 66 files that became empty are removed; 68 copies of lemmas are merged into 55 shared ones (nine of them had repeated private lemmas of Part II, which are now public);
+55 references to main.tex, and the docstrings that were wrong or described removed lemmas. All 1,890 line references of Part III were tested against the section and equation tags that they name, and read by the reviewers. Kept on purpose: ranges that
+are a few lines too generous; special cases of more general lemmas that are not exact copies; the long lists of conclusions in the chain `isometry_or_*_self`, which could become one definition.
+
+**Proposal: `th_main_smooth`** (`HarmonicMap/MainTheorem.lean`, NOT frozen, waiting for the author's review). One equivalence for all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`: `U` is a nonconstant smooth stable homogeneous harmonic map if and only if
+`U x = O (x / |x|)` for `x ≠ 0` with `Oᵀ O = 1`. It uses only the statements of `Statement.lean` and one new lemma, `IsStableTangentMap.congr`: the hypotheses do not depend on the value at the origin.
+
+**Final check after the review** (2026-12-30). The first build after commit `b6d984e` failed in six modules: five merged lemmas were still used under their old names in 16 files, and two hint lemmas had been removed although a tactic used them.
+Repaired in `18d12f9`; a docstring line that was too long is shortened in `c20c2d3`. The full build then passed: 14,678 jobs, no error, no warning. `.blueprint/axiomsAll.lean` prints `propext`, `Classical.choice`, `Quot.sound` for all headline theorems and
+for `th_main_smooth`. `git diff 877c543 -- 'HarmonicMap/Defs/SixSphere*.lean'` is empty, and `python .blueprint/sig_sweep.py 877c543` reports nothing in `Statement.lean` or `Defs/`. Outside the frozen names it lists 14 lemmas and definitions of Part II
+that are removed or merged into private copies, and one that is now public.
+
 ## RESUME POINTER
 
-Part II (`pr:high`) is finished: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
-`Quot.sound`; `HarmonicMap/` has no `sorry`; the full build has no error and no warning; the independent review is done. Branch `n7-high` is merged into `main` (local, nothing is pushed). Next in the order of `CLAUDE.md`:
-`d = 6`, `k = 6` (`pr:self`, Part III), which uses the results of II.A and II.B for the same dimension.
+Parts I, II and III are proved, reviewed and merged into `main` locally (not pushed). Nothing is open in the proofs. Open with the author: the review of `th_main_smooth` (`HarmonicMap/MainTheorem.lean`), and whether to freeze it together with
+`link_classification_d6_self`, `main_n7_self` and `main_n7`. A change in a file deep in the import tree rebuilds Part III for several hours (`LEAN_NUM_THREADS=2 lake build HarmonicMap`); a change of a docstring recompiles only its own file.

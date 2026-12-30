@@ -29,7 +29,7 @@ variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (
   {x : Fin 7 → ℝ}
 
 /-- Pairings of the operator `ζ` with an element without component in the reached degrees. -/
-private theorem band_zero (hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)))
+theorem self_band_zero (hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)))
     (c : Fin 7 → ℝ) (i j : ℕ) (h0 : i ≠ j) (h1 : i ≠ j + 2) (h2 : j ≠ i + 2)
     (φ : Lp ℝ 2 (sphereMeasure (𝔼 6))) (hφ : φ ∈ sphericalHarmonic 6 i)
     (ψ : Lp ℝ 2 (sphereMeasure (𝔼 6))) (hψ : ψ ∈ sphericalHarmonic 6 j) :
@@ -60,7 +60,7 @@ theorem hasSum_lengthDefect_mul (hF : IsSingularFrame u e x) (hs : 0 < firstHarm
   have h := hasSum_inner_band (H := sphericalHarmonic 6) hasSum_inner_starProjection
     (T := quadraticOp (fun i => sphereMul 6 (e i)) fun i => 1 - x i)
     (fun φ ψ => quadraticOp_symm hm _ φ ψ)
-    (fun i j h0 h1 h2 φ hφ ψ hψ => band_zero hm _ i j h0 h1 h2 φ hφ ψ hψ)
+    (fun i j h0 h1 h2 φ hφ ψ hψ => self_band_zero hm _ i j h0 h1 h2 φ hφ ψ hψ)
     (hF'.toLp _) (hG'.toLp _)
   have h1 : ⟪quadraticOp (fun i => sphereMul 6 (e i)) (fun i => 1 - x i) (hF'.toLp _), hG'.toLp _⟫
       = ∫ ξ, lengthDefect u ξ * (f ξ * g ξ) ∂(sphereMeasure (𝔼 6)) := by

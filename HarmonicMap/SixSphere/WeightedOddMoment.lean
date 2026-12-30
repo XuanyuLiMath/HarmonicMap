@@ -91,7 +91,7 @@ theorem integral_coord_firstHarmonic (i : Fin 7) (α : Fin (k + 1)) :
 
 /-- `∫ c_i φ⁻¹ w_α = A e_i α / 7`. -/
 theorem integral_coord_div_weightedOdd (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35) (i : Fin 7) (α : Fin (k + 1)) :
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51) (i : Fin 7) (α : Fin (k + 1)) :
     ∫ ξ, ⟪e i, (ξ : 𝔼 6)⟫ * ‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹ * (weightedOdd u (ξ : 𝔼 6)) α
       ∂(sphereMeasure (𝔼 6)) = (firstHarmonic u (e i)) α / 7 := by
   obtain ⟨hxnn, hsum7, -, -, -⟩ := frame_facts hF hs
@@ -111,7 +111,7 @@ theorem integral_coord_div_weightedOdd (hu : IsSmoothLink 6 k u) (hF : IsSingula
 
 /-- `∫ c_i φ⁻¹ (G ξ)_α = Γ_i · G e_i α / 7`. -/
 theorem integral_coord_div_firstHarmonic (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35) (i : Fin 7) (α : Fin (k + 1)) :
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51) (i : Fin 7) (α : Fin (k + 1)) :
     ∫ ξ, ⟪e i, (ξ : 𝔼 6)⟫ * ‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹
         * (firstHarmonic (weightedOdd u) (ξ : 𝔼 6)) α ∂(sphereMeasure (𝔼 6))
       = lengthGamma x i * (firstHarmonic (weightedOdd u) (e i)) α / 7 := by
@@ -147,7 +147,7 @@ theorem integrable_coord_firstHarmonic (i : Fin 7) (α : Fin (k + 1)) :
 
 /-- Integrability of `c_i φ⁻¹ w_α`. -/
 theorem integrable_coord_div_weightedOdd (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35) (i : Fin 7) (α : Fin (k + 1)) :
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51) (i : Fin 7) (α : Fin (k + 1)) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => ⟪e i, (ξ : 𝔼 6)⟫
       * ‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹ * (weightedOdd u (ξ : 𝔼 6)) α)
       (sphereMeasure (𝔼 6)) := by
@@ -169,7 +169,7 @@ theorem integrable_coord_div_weightedOdd (hu : IsSmoothLink 6 k u) (hF : IsSingu
 
 /-- Integrability of `c_i φ⁻¹ (G ξ)_α`. -/
 theorem integrable_coord_div_firstHarmonic (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35) (i : Fin 7) (α : Fin (k + 1)) :
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51) (i : Fin 7) (α : Fin (k + 1)) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 => ⟪e i, (ξ : 𝔼 6)⟫ * ‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹
       * (firstHarmonic (weightedOdd u) (ξ : 𝔼 6)) α) (sphereMeasure (𝔼 6)) := by
   obtain ⟨hxnn, hsum7, -, -, -⟩ := frame_facts hF hs
@@ -187,7 +187,7 @@ theorem integrable_coord_div_firstHarmonic (hF : IsSingularFrame u e x)
 
 /-- `G e_i α = Γ_i⁻¹ A e_i α - 7 ∫ h_i (w - G ξ)_α`. -/
 theorem firstHarmonic_weightedOdd_identity (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35) (i : Fin 7) (α : Fin (k + 1)) :
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51) (i : Fin 7) (α : Fin (k + 1)) :
     (firstHarmonic (weightedOdd u) (e i)) α
       = (lengthGamma x i)⁻¹ * (firstHarmonic u (e i)) α
         - 7 * ∫ ξ, (⟪e i, (ξ : 𝔼 6)⟫

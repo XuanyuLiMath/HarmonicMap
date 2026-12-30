@@ -309,3 +309,4 @@ import HarmonicMap.SixSphere.SevenColumns
 import HarmonicMap.SixSphere.LastTests
 import HarmonicMap.SixSphere.Exclusion
 import HarmonicMap.Statement
+import HarmonicMap.MainTheorem

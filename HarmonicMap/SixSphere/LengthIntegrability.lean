@@ -6,7 +6,7 @@ public import HarmonicMap.SixSphere.LengthTIntegral
 /-!
 # Integrability of the Laplace-kernel moments
 
-`main.tex` lines 3510–3516.  Since at least three of the `x_i` are positive when `d ≤ 1.35`, the
+`main.tex` lines 3510–3516.  Since at least three of the `x_i` are positive when `d ≤ 1.51`, the
 kernel `J(t) = (∏_k(1+x_k t))^{-1/2}` decays like `(1+t)^{-3/2}`, so `Z_i = J/(1+x_i t)`,
 `t^{-1/2} Z_i`, `J/(1+x_i t)²` and `J/((1+x_i t)(1+x_j t))` are integrable on `(0,∞)`; the integrals
 of `(1+μ t)^{-9/2}` against rational functions that the Chebyshev step uses are also here.
@@ -88,7 +88,7 @@ theorem jKer_nonneg (x : Fin 7 → ℝ) (t : ℝ) : 0 ≤ jKer x t := by
   rw [jKer]; positivity
 
 /-- `J(t)/(1 + x_i t)` is integrable on `(0,∞)`. -/
-theorem integrable_jKerDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem integrable_jKerDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) : IntegrableOn (fun t => jKer x t / (1 + x i * t)) (Ioi 0) := by
   obtain ⟨δ, hδpos, hbound⟩ := exists_jKer_decay hx hsum hd
   have hden : ContinuousOn (fun t : ℝ => 1 + x i * t) (Ioi 0) :=
@@ -105,7 +105,7 @@ theorem integrable_jKerDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd 
     exact le_trans (div_le_self (jKer_nonneg x t) hd1) (hbound t ht0.le)
 
 /-- `t^{-1/2} J(t)/(1 + x_i t)` is integrable on `(0,∞)`. -/
-theorem integrable_jKerSqrtDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem integrable_jKerSqrtDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) :
     IntegrableOn (fun t => t ^ (-(1:ℝ)/2) * (jKer x t / (1 + x i * t))) (Ioi 0) := by
   obtain ⟨δ, hδpos, hbound⟩ := exists_jKer_decay hx hsum hd
@@ -127,7 +127,7 @@ theorem integrable_jKerSqrtDiv1 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) 
     exact le_trans (div_le_self (jKer_nonneg x t) hd1) (hbound t ht0.le)
 
 /-- `J(t)/((1 + x_i t)(1 + x_j t))` is integrable on `(0,∞)`. -/
-theorem integrable_jKerDiv2 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem integrable_jKerDiv2 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i j : Fin 7) :
     IntegrableOn (fun t => jKer x t / ((1 + x i * t) * (1 + x j * t))) (Ioi 0) := by
   obtain ⟨δ, hδpos, hbound⟩ := exists_jKer_decay hx hsum hd
@@ -149,7 +149,7 @@ theorem integrable_jKerDiv2 (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd 
     exact le_trans (div_le_self (jKer_nonneg x t) hprod) (hbound t ht0.le)
 
 /-- `J(t)/(1 + x_i t)²` is integrable on `(0,∞)`. -/
-theorem integrable_jKerDiag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem integrable_jKerDiag (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) : IntegrableOn (fun t => jKer x t / (1 + x i * t) ^ 2) (Ioi 0) := by
   obtain ⟨δ, hδpos, hbound⟩ := exists_jKer_decay hx hsum hd
   refine (integrable_decay32 hδpos).mono' ?_ ?_

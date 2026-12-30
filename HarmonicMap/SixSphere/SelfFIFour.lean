@@ -1,0 +1,71 @@
+module
+
+public import HarmonicMap.SixSphere.SelfFIThree
+public import HarmonicMap.SixSphere.SelfFIFourSum
+import HarmonicMap.SixSphere.AngularFrame
+
+/-!
+# The combined constant in the link frame
+
+III.3D.2, `main.tex` lines 12995–13028. Use the coefficient and
+constant of the projected spherical comparison without changing
+the source and target frame data.
+-/
+
+open Finset
+
+public section
+
+namespace HarmonicMap
+
+local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
+
+/-- (FI4) applied to the same cubic forcing as (RE11). -/
+theorem self_fi_four {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
+    {e : OrthonormalBasis (Fin 7) ℝ 𝔼} {x α : Fin 7 → ℝ}
+    (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
+    (hα : ∀ i, 0 ≤ α i) (hα₂ : ∀ i, α i ^ 2 = firstHarmonicMass u * x i)
+    (h₆ : 0.563 ≤ x 5) (hl : x (Fin.last 6) ≤ 0.10)
+    (hv : 0 ≤ spread x - (1 - x (Fin.last 6)) ^ 2 / 6)
+    (hv' : spread x - (1 - x (Fin.last 6)) ^ 2 / 6 < 0.059)
+    (hw : (sixHarmonics u x).w + 0.29 * (spread x - (1 - x (Fin.last 6)) ^ 2 / 6)
+      + 0.060 * x (Fin.last 6) ≤ 0.044)
+    (r p : ℝ) (hp : p = 52 * r / 6.85) (hp₀ : 0 ≤ p) (hp' : p ≤ 1)
+    (hr : let m := (∑ j : Fin 6, α j.castSucc) / 6
+          r ^ 2 = 6 / (7 * (75 * Real.pi / 256) ^ 2) *
+            ((∑ j : Fin 6, (α j.castSucc - m) ^ 2) / 7)) :
+    let s := firstHarmonicMass u
+    let ℓ := x (Fin.last 6)
+    let v := spread x - (1 - ℓ) ^ 2 / 6
+    let a := fun i : Fin 6 => Real.sqrt (x i.castSucc)
+    let δ := fun i : Fin 6 => x i.castSucc - (7 - ℓ) / 6
+    let S := ∑ i, a i
+    let T := ∑ i, a i * δ i
+    let b := fun i => (11.5 + 4.5 * δ i) * a i + 2 * (S * δ i - T)
+    let Di := fun i => 15.36 - 12.9 * v + 38 / 13 * δ i - 3.44 * δ i ^ 2
+    let C := fun i => 2 * Real.sqrt (16 * s / 6237) * (99 / 128 * Di i * a i - b i)
+    let η := (∑ i, δ i ^ 3) / (7 * v)
+    let R := ∑ i, ∑ j ∈ Ioi i, a i * a j * (δ i - δ j) ^ 2
+    let ρ := R / (42 * v)
+    let ε := (7 - ℓ) / 6 + η / 2 - ρ
+    let Λ := 36 * ((7 - ℓ) / 6) - S ^ 2 - 6 * T ^ 2 / (7 * v)
+    let l := s * ℓ
+    let D := 16.70 - 20.1 * Real.sqrt v - 37.7 * v
+    let k : ℝ := 99 / 128
+    let d := 15.36 - 12.9 * v
+    let Cₛ := (2 / 693 * (s * v) * (245 - 35 * ℓ - 966 * η + 30240 * ε + 224 * Λ)) / D +
+      Real.sqrt (16 * s / 6237) ^ 2 * (2 * k * (11.5 * (7 - ℓ) + 31.5 * v) -
+        k ^ 2 * (d * (7 - ℓ) + 7 * (38 / 13) * v - 3.44 * (7 * v) * ((7 - ℓ) / 6 + η)))
+    let K := Cₛ - 0.02577 * s - 3.112 * s * v + (0.0606 + 1.034 * v) * l
+    let X := ∑ i, (C i - (∑ j, C j) / 6) ^ 2
+    ∀ w : ℝ, 0 ≤ w →
+    K + w * X ≤ 0.1288 * s + (0.0386 + 1.01 * v) * l +
+      s * v * (-2.836 + 18.8 * w + (0.708 + 6.72 * p ^ 2) / D +
+        (0.037 + 8.4 * w - 2.788 / D) * η + 0.0002) := by
+  intro s ℓ v a δ S T b Di C η R ρ ε Λ l D k d Cₛ K X w hw₀
+  obtain ⟨-, -, hn, hη, -, hx, -⟩ :=
+    self_fi_three hu hF hs hα hα₂ h₆ hl hv hv' hw r p hp hp₀ hp' hr
+  exact self_fi_four_sum hs.le ((frame_facts hF hs).1 _) hv hη
+    (self_fi_denominator hv hv').1.le hw₀ hn hx
+
+end HarmonicMap
