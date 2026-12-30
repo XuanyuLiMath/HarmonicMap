@@ -22,12 +22,6 @@ namespace FinalBox
 
 variable (X : FinalBox) (p g : ℝ)
 
-/-- Rewriting rules for the value of a polynomial formula. -/
-macro "final_eval" : tactic => `(tactic| simp only [genZ, genT, genS, genW, genSS, genAA, genBB,
-  genCMinus, genCPlus, genF, genN₁, genN₂, genP, genI, genJ, genK, genMinus, genPlus, genA, genD,
-  genR, PairPoly.eval_add, PairPoly.eval_sub, PairPoly.eval_mul, PairPoly.eval_const,
-  PairPoly.eval_varP, PairPoly.eval_varG])
-
 /-- The real numbers in (8.15) are the values of the polynomials. -/
 theorem eval_data :
     let κ : ℚ → ℝ := fun c => (c : ℝ)
@@ -43,7 +37,11 @@ theorem eval_data :
       (X.genCMinus c P G).eval p g = X.genCMinus κ p g ∧
       (X.genCPlus c P G).eval p g = X.genCPlus κ p g := by
   intro κ c P G
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> final_eval
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [κ, c, P, G, genZ, genT, genS, genW, genSS, genAA, genBB, genCMinus, genCPlus, genF,
+      genN₁, genN₂, genP, genI, genJ, genK, genMinus, genPlus, genA, genD, genR, PairPoly.eval_add,
+      PairPoly.eval_sub, PairPoly.eval_mul, PairPoly.eval_const, PairPoly.eval_varP,
+      PairPoly.eval_varG]
 
 end FinalBox
 
@@ -172,12 +170,12 @@ theorem finalEdge_sound {X : FinalBox} (h : finalEdge X = true) {u r : ℝ} (hu 
         linarith only [(hs i hi j hj).2.2.2.2.2.2.2.2]).trans_eq (by ring)
   · intro x z hx hz hxz U V e₁ e₂ e₃ n hn
     rcases hn with rfl | rfl
-    · rw [eg, eh, eZ, eT, es, ew, eS, eA, eB, em, ep, finalForm_bern, finalForm_bern]
+    · rw [eZ, eT, es, ew, eS, eA, eB, em, ep, eh, eg, finalForm_bern, finalForm_bern]
       exact ⟨bernSum_pos hu hu₁ hr hr₁ (by ring) (by ring) fun i hi j hj =>
           ((finalIndex_sound (hI i hi j hj)).2 x z hx hz hxz U V e₁ e₂ e₃ _ (Or.inl rfl)).1,
         bernSum_pos hu hu₁ hr hr₁ (by ring) (by ring) fun i hi j hj =>
           ((finalIndex_sound (hI i hi j hj)).2 x z hx hz hxz U V e₁ e₂ e₃ _ (Or.inl rfl)).2⟩
-    · rw [eg, eh, eZ, eT, es, ew, eS, eA', eB, em, ep, finalForm_bern, finalForm_bern]
+    · rw [eZ, eT, es, ew, eS, eA', eB, em, ep, eh, eg, finalForm_bern, finalForm_bern]
       exact ⟨bernSum_pos hu hu₁ hr hr₁ (by ring) (by ring) fun i hi j hj =>
           ((finalIndex_sound (hI i hi j hj)).2 x z hx hz hxz U V e₁ e₂ e₃ _ (Or.inr rfl)).1,
         bernSum_pos hu hu₁ hr hr₁ (by ring) (by ring) fun i hi j hj =>
@@ -217,7 +215,8 @@ theorem selfPLinear_eq_finalForm (X : FinalBox) (p g n x z U V e₁ e₂ e₃ : 
     unfold FinalBox.genD R κ
     push_cast
     ring
-  have hI : X.genI κ p g - n = selfPI p g R X.L (X.q₀ + X.q₁ * g) (X.f₀ + X.f₁ * X.genF κ p g) n := by
+  have hI : X.genI κ p g - n = selfPI p g R X.L (X.q₀ + X.q₁ * g)
+      (X.f₀ + X.f₁ * X.genF κ p g) n := by
     unfold FinalBox.genI selfPI
     dsimp only
     rw [hA]
@@ -251,7 +250,6 @@ theorem selfPLinear_eq_finalForm (X : FinalBox) (p g n x z U V e₁ e₂ e₃ : 
   have hCp : X.genCPlus κ p g = g * (selfPPlus p g R X.L + 2.58 * X.k) := by
     unfold FinalBox.genCPlus; rw [hP]; unfold κ; push_cast; ring
   unfold F G
-  dsimp only
   rw [hCm, hCp, hAA, hBB, hU, hW, hZ, hS, hT]
   unfold selfPLinear finalForm P
   dsimp only
