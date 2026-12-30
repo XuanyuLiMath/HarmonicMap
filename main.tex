@@ -13561,94 +13561,47 @@ Finally include \(5.9mX\) from \Eq{M.2}. Substituting
 \(T\le.6X+8V,\ L_2\le8.25X+80V\), and using the
 normalization proves the stated \(F_2\).
 
-\Heading{3E.7}{Three values of the spread}{Three values of the spread}
+\Heading{3E.7}{A uniform estimate in the spread}{A uniform estimate in the spread}
 
-Completing squares in \Eq{M.10}, first in \(Q,N\), bounds
-its negative contribution by
+By \Eq{M.3} and \Eq{M.6}, \(h(m)<.286\). Substitution in
+\Eq{M.11} gives \(F_2\le f=.069+5.47m\) and
+\(F_4\le j=.268+3.2m\). Put \(a_2=11.54,\ a_4=16.1\), so
+\(K_2\ge a_2,\ K_4\ge a_4\). Complete squares in \Eq{M.10}
+in the order \(Q,N,W_0\). The loss is at most
+\begin{equation*}
+ \frac{f^2}{4a_2}+\frac{j^2}{4a_4}
+ +\frac{(.367+6.62f/(2a_2)+8.21j/(2a_4))^2}
+        {4(10-6.62^2/(4a_2)-8.21^2/(4a_4))}
+ \le R(m):=.008+.112m+m^2 .
+ \tag{M.12}\label{eq:M.12}
+\end{equation*}
+The last pivot exceeds 8 and the three coefficients on the
+left, in ascending order, are below \(.0077,.111,.985\).
+
+Combine \Eq{M.5}, \Eq{M.8}, \Eq{M.12} and the weak cost
+\(.023l\le .023\ell\), using \(m^4\le .232^2m^2\). We obtain
+\(0\ge H-R(m)+A X^2+B V^2-CXV\), where
 \begin{equation*}
 \begin{aligned}
- R(m)={}&\frac{F_2^2}{4K_2}+\frac{F_4^2}{4K_4}\\
- &+\frac{(F_3+6.62F_2/(2K_2)+8.21F_4/(2K_4))^2}
-          {4(10-6.62^2/(4K_2)-8.21^2/(4K_4))}.
+ H&=-.1291-.0781\ell+(2.33-11.43(.232)^2-1.01\ell)m^2,\\
+ A&=1.896-.894m+1.025m^2+2.7188\ell,\\
+ B&=29.82-20.8m+32.5m^2+6.72\ell,\\
+ C&=.27+2.70m+19.27m^2+2.688\ell .
 \end{aligned}
-  \tag{M.12}\label{eq:M.12}
+ \tag{M.13}\label{eq:M.13}
 \end{equation*}
-All denominators are positive by \(K_2>11.54,\ K_4\ge16.1\).
-The function \(R\) is convex. Indeed \(h(m)\) in \Eq{M.6}
-is nonnegative, increasing and convex. Its numerator is
-the square root of a positive quadratic with negative
-discriminant, and the reciprocal denominator is increasing
-and convex. This proves the same properties for \(F_2,F_4\)
-by the triangle inequality and monotonicity of the norm
-on nonnegative coordinates. In \Eq{M.12}, \(R\) is the
-supremum of the negative of \Eq{M.10} over nonnegative
-\(Q,W_0,N\). Absolute values only improve that supremum,
-and at fixed \(Q,W_0,N\) the function of \(m\) is convex
-since \(K_2,K_4\) are affine.
-
-Write \(x=\sqrt{12}X,\ y=\sqrt{168}V\), so \(x^2+y^2=1\).
-Combining \Eq{M.5}, \Eq{M.8}, the weak cost \(.023l\le.023\ell\)
-and \Eq{M.12} yields
+By affinity in \(\ell\) it suffices to prove positivity at
+\(\ell=0,.10\). Take \(q=5,3.4\), respectively. Using
+\(2XV\le X^2/q+qV^2\) and \(12X^2+168V^2=1\), we get a lower
+bound which is the weighted average, with weights \(12X^2,168V^2\), of
 \[
-0\ge J(m,\ell):=H+A x^2+B_1 y^2-Cxy-R(m),
+ H-R(m)+\frac{A-C/(2q)}{12},\qquad
+ H-R(m)+\frac{B-qC/2}{168}.
 \]
-where
-\begin{equation*}
-\begin{aligned}
- H&=-.1291-.0781\ell+(2.33-11.43m^2-1.01\ell)m^2,\\
- 12A&=1.896-.894m+1.025m^2+2.7188\ell,\\
- 168B_1&=29.82-20.8m+32.5m^2+6.72\ell,\\
- \sqrt{2016}\,C&=.27+2.70m+19.27m^2+2.688\ell .
-\end{aligned}
-  \tag{M.13}\label{eq:M.13}
-\end{equation*}
-For fixed \(x,y\ge0\), \(J\) is affine in \(\ell\),
-and \(J-2.75m^2\) is concave in \(m\). For the latter,
-the nonconstant quadratic coefficient before subtracting
-\(R\) is at most \(2.33+\max(1.025/12,32.5/168)<2.75\)
-and the fourth-degree coefficient is negative.
-
-Here are the endpoint calculations. The first table gives
-upper bounds from \Eq{M.6}, \Eq{M.11}, \Eq{M.12}.
-\[
-\begin{array}{c|rrrr}
- m & h & F_2 & F_4 & R\\\hline
- 0    &.051&.069&.268&.0071\\
- .15  &.158&.785&.648&.0304\\
- .232 &.286&1.337&1.011&.0838
-\end{array}
-\]
-In the next table \(q_0\) is a lower bound on
-\(Ax^2+B_1 y^2-Cxy\). It follows in each row by
-\(A,B_1>q_0\) and \(4(A-q_0)(B_1-q_0)>C^2\) in \Eq{M.13}.
-The final column is a strict lower bound on \(J\).
-\[
-\begin{array}{c|c|rrr}
- m&\ell&q_0&H\ \text{at least}&J\ \text{above}\\\hline
- 0&0    &.157&-.1291 &.019\\
- 0&.10  &.174&-.13691&.019\\
- .15&0  &.141&-.0825 &.023\\
- .15&.10&.153&-.0926 &.023\\
- .232&0 &.129&-.0369 &.005\\
- .232&.10&.140&-.0502&.005
-\end{array}
-\]
-For instance at the last entry one has \(A>.1679\),
-\(B_1>.1631,\ C<.0491\), and
-\(4(.0279)(.0231)>.0491^2\).
-All decimal comparisons in these tables can be checked
-by substitution and squaring positive numbers.
-
-By affinity the same margins apply for all \(\ell\).
-On either interval \([a,b]\) between consecutive rows
-of the first table the chord error is at most
-\(2.75(b-a)^2/4\) by the stated concavity. Thus we have
-\[
-.019-2.75(.15)^2/4>0,\qquad
- .005-2.75(.082)^2/4>0 .
-\]
-This contradicts \(0\ge J\) on the whole range in \Eq{M.3}
-and proves the lemma. 
+Both quadratics have positive leading coefficient. Substitution
+in the minimum formula \(c_0-c_1^2/(4c_2)\) gives lower bounds
+\(.0015,.0057\) at the first endpoint and \(.0031,.0028\)
+at the second. This contradiction proves the lemma.
 
 % ------------------------------------------------------------------
 % 4A. The weak average and the fourth projection
@@ -13713,8 +13666,8 @@ For \(0\le\tau\le1\) we claim
 \begin{equation*}
 \begin{aligned}
  \mathcal D_0\ \ge{}&
-    -83.68\mu_y^2+(84.9/14)\mu_y b_y+1.1625 b_y^2
-      +10\|\eta\|^2+55\|\eta-Z_y b_y\|^2\\
+    -83.68\mu_y^2+(84.9/14)\mu_y b_y+.7015 b_y^2
+      +28.9\|\eta\|^2\\
  &+3.07l+\int(37-10\tau+28\tau s)e_0^2+
                  2\alpha\int z(W+54)e_0 ,\\
  W={}&8B_c s+10m_0 s^2+6\sigma_0-89.74+42.45x-rU_0 ,
@@ -13722,8 +13675,8 @@ For \(0\le\tau\le1\) we claim
 \end{aligned}
   \tag{WR}\label{eq:WR}
 \end{equation*}
-Here \(Z_y\perp1,x\) is an even radial function
-independent of the map, with \(\|Z_y\|^2<.016\).
+The even estimate reserves \(28.9\|\eta\|^2\) directly
+for the two mixed terms and the potential in \Sec{4B.1}.
 
 We give details of the two tridiagonal forms proving
 this assertion. Let \(P_j\) be the normalized zonal
@@ -13787,42 +13740,42 @@ for the resulting entries are
  10&101/207&(11/45)(64/261)&541&64600
  \end{array}
 \]
-Complete squares downwards in a finite truncation,
-with pivots \(d_j=D_j-b_j^2/d_{j+2}\). For \(j\ge12\)
-use \(D_j\ge3.9557\lambda_j-62.631,\ b_j<1.5884j(j+7)\).
-Then \(b_j^2/(2.6\lambda_{j+2})<.971\lambda_j\),
-so \(d_j\ge2.6\lambda_j\) by induction. From the
-table, \(d_{10},d_8,d_6,d_4,d_2\) exceed respectively
+Reserve a further \(18.9\|\eta\|^2\) from the table.
+For even \(j\ge2\) take
 \[
-419,\quad284.8,\quad165.7,\quad69.04,\quad6.20 .
+ (p_2,p_4,p_6,p_8,p_{10})=(3.75,47,143,261,395),
+ \qquad p_j=2.5\lambda_j\quad(j\ge12).
 \]
-In particular \(6.20\xi_2^2=1.1625b_y^2\).
+We claim
+\[
+ p_j+b_j^2/p_{j+2}+18.9\,1_{j\ge4}\le D_j .
+\]
+For \(j\ge12\) use \(D_j\ge3.9557\lambda_j-62.631\),
+\(0<b_j<1.5884j(j+7)\) and
+\(j^2(j+7)^2\le\lambda_j\lambda_{j+2}\).
+Indeed,
+\[
+ (3.9557-2.5-1.5884^2/2.5)\,204>62.631+18.9 .
+\]
+For the five remaining rows the left sides are at most
+\[
+\begin{gathered}
+3.75+358/47,\quad 65.9+3053/143,\quad 161.9+11800/261,\\
+279.9+30650/395,\qquad 413.9+64600/510 .
+\end{gathered}
+\]
 
-For fixed \(\xi_2\), the minimizing higher coefficients
-satisfy \(\xi_j^*=b_{j-2}\xi_{j-2}^*/d_j\). Their
-squared sum is less than \(.016 b_y^2\) for \(b_y\ne0\).
-Indeed starting at the squared coefficient \(3b_y^2/16\)
-the successive ratios of squares are at most
+Now sum the elementary inequalities
 \[
-358/69.04^2,\quad 3053/165.7^2,\quad
-  11800/284.8^2,\quad30650/419^2,\quad64600/530.4^2,
-                 \qquad (1.5884/2.6)^2\ \text{thereafter}.
+ 2b_j\xi_j\xi_{j+2}\le
+    (b_j^2/p_{j+2})\xi_j^2+p_{j+2}\xi_{j+2}^2 .
 \]
-Sum the products of these ratios. On perturbations from these coefficients
-the form is at least 55 times the squared norm. To see
-this subtract 55 on degrees four and higher and
-repeat the elimination. The pivots from twelve up
-are at least \(2.2\lambda_j\), since
-\[
-3.9557-1.5884^2/2.2-2.2>.608,\qquad
-            .608(204)>62.631+55 .
-\]
-The next pivots exceed \(342,213,96,32.47-3053/96>0\).
-Take a weak limit of the minimizing sequences for
-\(b_y=1\) and use lower semicontinuity, or use their
-geometric tail bound. This gives \(Z_y\) and proves
-the even assertion on passing to smooth input by
-harmonic approximation.
+For finite expansions this leaves
+\(p_2\xi_2^2=3.75(3/16)b_y^2\ge .7015 b_y^2\)
+in addition to \((10+18.9)\|\eta\|^2\).
+The same bound holds for smooth input by harmonic
+approximation in the round derivative norm and in \(L^2\).
+This proves the even part of \Eq{WR}.
 
 \Heading{4A.3}{Odd average}{Odd average}
 
@@ -13872,16 +13825,16 @@ B_c(16/21)+m_0(160/231)+6\sigma_0/7-89.74/7+
 \]
 For the mixed term integrate the derivative of
 \(z\) by parts, giving \(W\) in \Eq{WR}. The shift by
-54 uses \(e_0\perp z\). To check the norm, take
+54 uses \(e_0\perp z\). Write \((W+54)^2=\sum_{j=0}^8 c_jr^j\)
+and \(I_j=\int r^j\). Integration by parts gives
 \[
-P=(114-291r+84r^2+16r^3+114r^4)/10 .
+ \int xr^j=I_j/(7+j),\qquad I_{j+2}=(6+j)I_j/(7+j).
 \]
-The cubic \(W+54-P\) is increasing with absolute value
-below .027. By \(\int xr^j=(\int r^j)/(7+j)\),
+Using \(I_0=1,\ I_1=M_*>.92038\), the two parities give
 \[
-100\int xP^2=44977378/3003-16241.5875M_*<35.3 .
+ \int x(W+54)^2=\sum_{j=0}^8\frac{c_j I_j}{7+j}
+ \le149.274832-161.870528 M_*<.293<.37 .
 \]
-Now \((\sqrt{.353}+.027/\sqrt7)^2<.37\), proving \Eq{WR}.
 
 \Heading{4A.4}{Projection of \(zu\)}{Projection of zu}
 
@@ -14004,8 +13957,8 @@ We claim that
 \begin{aligned}
  \mathcal D_0+\mathcal D_1+\mathcal T_h+6(t-\sigma)\|e_0\|^2
  \ \ge{}&
-      -83.68\mu_y^2+(84.9/14)\mu_y b_y+1.1625b_y^2\\
- &+10\|\eta\|^2+55\|\eta-Z_yb_y\|^2-2.625\|y'\|^2\\
+      -83.68\mu_y^2+(84.9/14)\mu_y b_y+.7015b_y^2\\
+ &+28.9\|\eta\|^2-2.625\|y'\|^2\\
  &+\left(15+15.375-\frac{10}{1+5.5R_s}\right)\|e_0\|^2\\
  &-40\epsilon^2/M_*+\int C_h |h'|^2\\
  &+l[1.47-9.15l+4.39\epsilon-17|v_s|^2-29v_y^2]\\
@@ -14180,8 +14133,8 @@ Take the even average terms of \Eq{GP2} and the part of
 \Eq{AE} involving only \(f\) and the even trace. We prove
 \begin{equation*}
 \begin{aligned}
- &-83.68\mu^2+(84.9/14)\mu b+1.1625 b^2+
-             10\|\eta\|^2+55\|\eta-Z_y b\|^2\\
+ &-83.68\mu^2+(84.9/14)\mu b+.7015 b^2+
+             28.9\|\eta\|^2\\
  &\quad-75d\mu h_y+(37d/14)bK_y-6.25h_y^2-(27/49)K_y^2\\
  &\quad+2\int rA(1-H_e)f-\int Df^2\\
  &\ge .405b^2+39.8v^2+(18.57-2.17R)\|\eta\|^2
@@ -14193,7 +14146,7 @@ For the low quadratic take the first two lines on the
 left without the norms, and add \(2(1-h_0)\int rAF\).
 At \(h_0=0\) its coefficients on \(b^2,bv,v^2\) are in
 \[
-(2.255,2.266),\quad(-5.83,-5.73),\quad(107.9,108.1).
+(1.794,1.805),\quad(-5.83,-5.73),\quad(107.9,108.1).
 \]
 In fact these are obtained by using
 \(\int rx^i/M_*=1,1/8,3/80,1/64\) for \(0\le i\le3\).
@@ -14253,13 +14206,13 @@ at most
 5\|\eta\|^2+.30\|\Pi(rA)\|^2+.60\|\Pi K_D\|^2
      \le 5\|\eta\|^2+.156b^2+.141Y^2 .
 \]
-Use \(55\|\eta-Z_y b\|^2\ge18.9\|\eta\|^2-.461 b^2\)
-by \(.016(55)(18.9)/(55-18.9)<.461\). This leaves
-\(10+18.9-5-5.33-2.17R=18.57-2.17R\) on \(\|\eta\|^2\).
+Subtract the two costs from the reserve in \Eq{WR}.
+The coefficient left on \(\|\eta\|^2\) is
+\(28.9-5-5.33-2.17R=18.57-2.17R\).
 After reserving \(.405b^2+39.8v^2\), the lower bound
-on the low quadratic less \(.461 b^2\) is
+on the low quadratic is
 \[
-(2.255-.405-.461)b^2-.578bY-.005|bY|+
+(1.794-.405)b^2-.578bY-.005|bY|+
              .01(107.9-3-39.8)Y^2
        \ge 1.385 b^2-.578 bY+.645Y^2 .
 \]
@@ -14299,103 +14252,59 @@ Each is bounded by \(7.5(.41,-.26,.065)/.03857\)
 as a form, by determinants. Thus
 \(L_D\le7.5R+(65/14)(1-R)\le5.33+2.17R\).
 
-For the low quartic let \(b\ne0,\ u=Y/b,\)
-\(\mathcal R=R/b^2=(.41-.26u+.065u^2)/.03857\).
-Temporarily evaluate \(A,D,F\) on \((b,Y)=(1,u)\)
-and put \(C=\int W A F\). Since \(R\le1\), it suffices
-for the last part of \Eq{WR6} to prove
+For the low quartic and the projected norm we can work
+throughout with homogeneous polynomials in \(b,Y\).
+In particular we need no division by \(b\). Set
 \[
-\int (D+WA^2/14)F^2-.08 C^2
-                 \le\mathcal R(1.229-.578u+.504u^2).
+ C=\int WAF,\qquad
+ P=R(1.229 b^2-.578 bY+.504Y^2)
+     -\int(D+WA^2/14)F^2+.08 C^2 .
 \]
-Indeed the \(D\) part before increasing \(R\) has the
-additional factor \(R\) and \(.08=1/(14\int W)\).
-Use \(m_k=\int x^k,\ m_0=1,\ m_{k+1}=(2k+1)m_k/(2k+7)\).
-For example \(C\) has coefficients within .002 of
-\((-5.549,4.696,-.846)\). The coefficients of the
-left side are within \((.025,.025,.025,.010,.002)\)
-of \((11.515,-8.107,2.283,-.359,.039)\).
-For \(u\le0\) the coefficient differences give the
-claim term by term. For \(u\ge0\) the right side
-minus the left is bounded below by
-\[
-1.51-6.37u+9u^2-4.04u^3+.80u^4 .
-\]
-At .45 its value exceeds .130 and its absolute slope
-is below .434. The remaining coefficients about that
-point are \(4.518,-2.60,.8\), so two square completions
-give positivity.
+Since \(\int W=25/28\), we have \(.08=1/(14\int W)\).
+Multiplying the last bound in \Eq{WR6} by \(R\)
+and using \(RD\le D\) reduces it to \(P\ge0\).
 
 \Heading{4B.3}{The projected norm in \Eq{WR6}}{The projected norm in \Eq{WR6}}
 
-In the same convention \((b,Y)=(1,u)\) use the
-polynomials \(p_j=P_{2j}\) in \(x\) of \Sec{4A.1}.
-Let \(\sigma_j=\int p_j x^j=a_0\cdots a_{2j-1}\)
-in that recurrence. For \(0\le t'\le1\) put
+Put
 \[
-B_{t'}=(t'D+WA^2/14)F-.08WAC,\qquad
-           D_{jt'}=\int p_j B_{t'}/\sigma_j .
+ B_t=(tD+WA^2/14)F-.08 WAC,\qquad
+ Q_t=R^2(.07 b^2+.215Y^2)-\|\Pi B_t\|^2 .
 \]
-Then the original \(K_D=(b/\mathcal R)B_R\).
-Convexity of the squared norm allows us to check
-only \(t'=0,1\). To compute the cubics \(D_{jt'}\)
-use
+Then \(B_R=RK_D\). Since \(0\le R\le1\) and the
+squared norm is convex, it suffices to check \(Q_0,Q_1\ge0\).
+The case \(R=0\) has \(b=Y=0\) and was already excluded.
+Use \(\int (x-1/7)^2=4/147\) to compute the projection by
 \[
-\frac{\int p_j x^k}{\sigma_j}
-   =\binom{k}{j}\prod_{i=0}^{k-j-1}
-                   \frac{2j+1+2i}{4j+7+2i}\qquad(k\ge j)
+ \|\Pi B_t\|^2=\int B_t^2-\left(\int B_t\right)^2
+             -\frac{147}4\left(\int(x-1/7)B_t\right)^2 .
 \]
-and zero for \(k<j\). This follows by integrating
-the Rodrigues polynomial for weight \(x^{-1/2}(1-x)^2\)
-by parts \(j\) times, dividing by the result for \(k=j\).
-Here are intervals for the coefficients in increasing
-powers of \(u\).
+All three forms now use only the ordinary moments
+\(m_j=\int x^j=15/[(2j+1)(2j+3)(2j+5)]\), \(0\le j\le12\).
+
+Here is one check for all three. Substitute \(Y=1.8 b+z'\)
+and write \(c_i\) for the coefficient of \(b^{2n-i}(z')^i\)
+in each form of degree \(2n\). Expanding by the moment
+formula gives the following lower bounds for \(c_{2j}\)
+and upper bounds for \(|c_{2j+1}|\), in alternating columns:
 \[
-\begin{array}{c|rrrr}
-  &0&1&2&3\\\hline
- D_{2,1}&[29,30]&[60.6,61.4]&[-23.7,-22.8]&[.16,.18]\\
- D_{2,0}&[-32.5,-31.6]&[62.1,63.1]&[-16.5,-15.5]&[.13,.16]\\
- D_{3,t'}&[-89.1,-82.3]&[17.3,22.2]&[6.2,7.6]&[-.04,-.02]
- \end{array}
+\begin{array}{c|rrrrrrr}
+ &c_0&|c_1|&c_2&|c_3|&c_4&|c_5|&c_6\\ \hline
+ P   &4.570&6.131&3.127&1.823&.810&&\\
+ Q_0 &10.772&7.739&10.830&7.989&3.079&1.716&.610\\
+ Q_1 &6.548&11.701&12.830&6.487&2.743&1.720&.610
+\end{array}
 \]
-For \(j=4,5,6\) absolute upper bounds are \(24,10,1,.002\).
-There are no higher terms. With \(z'=|u|\), these yield
-\[
-|D_{2,t'}|\le\mathcal R(4.2+9.6z'),\qquad
- |D_{3,t'}|\le\mathcal R(12.5+3.2z'),\qquad
- |D_{j,t'}|\le\mathcal R(14+.01z')\quad(j\ge4).
-\]
-For the last bound use \(1/\mathcal R<1/3.88\),
-\(z'/\mathcal R<.581,\ (z')^2/\mathcal R<1.63\).
-For the others negative \(u\) follows from absolute
-coefficient bounds. At \(u\ge0\) the two upper bounds
-for \(j=2\) reduce to positivity of
-\[
-14.6+12.3u-34.9u^2+15.99u^3,\qquad
- 76.2+10.6u-42.2u^2+16u^3 .
-\]
-Use expansion about 1.2 and 1.6, respectively, with
-the cubic remainders retained. For the opposite
-inequality \(12+134u-81.4u^2+16.3u^3>0\) suffices.
-At three the two lower polynomials can be taken to be
-\[
-43.7-33u+5.68u^2+5.35u^3,\qquad
- 215-72.5u-8.12u^2+5.4u^3 ,
-\]
-using expansion about 1.2 and 2.7 respectively.
-For example in these four expansions about \(u_0\)
-the quadratic remainder after the tangent is
-\((u-u_0)^2[c_2+c_3(u+2u_0)]\), so its lower bound
-with \(u=0\) inside the bracket suffices.
-Finally \(\sigma_2^2<.00130,\ \sigma_3^2<.000071\)
-and \(\sum_{j\ge4}\sigma_j^2<.0000044\) from the
-products above and successive squared ratios below
-\(1/16\). By the quadratic discriminant,
-\[
-.00130(4.2+9.6z')^2+.000071(12.5+3.2z')^2
-           +.0000044(14+.01z')^2\le.07+.215(z')^2 .
-\]
-This proves \Eq{WR6}, with \(b=0\) following by continuity.
+Indeed one may use \(\mu=Y/10-.2b\),
+\(F=\mu+(21/8)(x-1/7)b\) and the formulas for \(A,D\)
+at the beginning of \Chap{4B}, replacing each \(x^j\)
+under the integral by \(m_j\).
+With \(a_i\) the displayed entries, complete squares on
+the successive monomials \(|b|^{n-j}|z'|^j\).
+The pivots \(d_0=a_0,\ d_j=a_{2j}-a_{2j-1}^2/(4d_{j-1})\)
+after the first are respectively greater than
+\((1.07,.034),\ (9.44,1.388,.079),\ (7.60,1.359,.065)\).
+This proves the two remaining bounds in \Eq{WR6}.
 
 \Heading{4B.4}{Terms involving the odd average}{Terms involving the odd average}
 
@@ -14451,7 +14360,7 @@ For the proof first use
 B_w fO=CfO-m_w H+m_w H_e H+m_w\Delta_X .
 \]
 Since \(\int rh'=0\), one has
-\(|\int h'|^2\le(1-7M_*^2/6)\|h'\|^2<.012\|h'\|^2\).
+\(|\int h'|^2\le(1-7M_*^2/6)\|h'\|^2\le.012\|h'\|^2\).
 Hence \(\|H_e\|^2\le1.04\|h'\|^2+1.30h_0^2\).
 By Cauchy, \(m_w^2\le54R\) and
 \(54l(1-1.63l)\le1.6(1+27l)\). Therefore
@@ -14515,19 +14424,19 @@ For \(R>0\) complete first on \(h,\eta\), with determinant
 d_x+\frac{8sT+13.5lxP+29.062lsx(.7P+1.429T)}
                     {108-845lsx}\le\frac{10}{1-1.63l},
 \]
-using \(2|AC|\le(.7P+1.429T)R\). The left side
-is convex in \(l\), so compare its chord to the tangent
-of the right side at \(l=.10\). At zero use
-\(sT\le65,\ 4.2+8(65)/108<9.1\), below the tangent.
-At .10 take 11.94 as the lower bound on the right.
-After clearing the denominator the difference has
-the lower polynomial
+using \(2|AC|\le(.7P+1.429T)R\). Both denominators
+are positive since \(l\le.10\) and \(sx\le1/4\).
+Clear them and put \(y=10l\). The difference to check is
 \[
-477-840x-58x^2-15x^3+681x^4 .
+ (10-\rho d_x)(108-845lsx)
+ -\rho[8sT+13.5lxP+29.062lsx(.7P+1.429T)] .
 \]
-At .7 the value exceeds 18, the absolute slope is
-below 10 and the tangent remainder is at least
-\(920(x-.7)^2\). This proves \Eq{W4b}. For \(R=0\)
+Use Bernstein coefficients of degree \((4,2)\) in \(x,y\).
+For \(0\le y\le1\) their minima on \(0\le x\le.7\)
+and \(.7\le x\le1\) lie respectively in
+\((17.69,17.70)\) and \((17.27,17.28)\), by the formula
+in \Sec{4B.2} applied in each variable after rescaling.
+This proves \Eq{W4b}. For \(R=0\)
 the entries coupling \(e\) vanish.
 
 \Heading{4B.6}{The low projections in \Eq{4B.2}}{The low projections in \Eq{4B.2}}
@@ -14719,50 +14628,50 @@ degree \(n\) with norm at most
 \[
 \rho_n=\sqrt{\frac{(n+1)(n+4)}{(2n+4)(2n+6)}}.
 \]
-Use the transpose bound for lowering, with \(\rho_{-1}=0\).
-The squared norm is therefore bounded by the matrix
-with diagonal \(a_n^2(\rho_{n-1}^2+\rho_n^2)\) and
-two-step entries \(a_n a_{n+2}\rho_n\rho_{n+1}\).
-Apply it to the positive vector
-\((.85,1,1,1,.68,.68,\ldots)\).
-The ratios of the first six image entries to their
-respective inputs are less than
-\(1.492,1.358,1.499,1.328,1.462,1.39\).
-For later entries \(a_{n-2}^2\le1.343,\ \rho_n\le1/2\).
-Weighted \(2ab\le a^2+b^2\) proves \Eq{XY2}.
+Write \(P_n\) for the norm of the degree \(n\) part of \(\Psi/(3k)\).
+By transposition for lowering, output degree zero costs at most \(\rho_0^2P_1^2\).
+In degree \(n+1\) bound the squared norm by
+\[
+(\rho_nP_n+\rho_{n+1}P_{n+2})^2\le
+(1+t_n)\rho_n^2P_n^2+(1+1/t_n)\rho_{n+1}^2P_{n+2}^2 ,
+\]
+where \(t_0=4/5,\ t_2=3/5\) and all other \(t_n=1\).
+After summation the coefficients of \(P_n^2\) times \(a_n^2\) for \(0\le n\le4\) are
+\(3/2,35/24,5967/4000,11/8,16262/11025\).
+For \(n\ge5\) they are at most \(5/4\) since \(\rho_j\le1/2\) and \(a_n^2\le5/4\). This proves \Eq{XY2}.
 
-If \(|j|=1\), the contribution of \(F\) to
-\(-k\mathbf b\cdot j+\omega_j\sum_i(D-3ik)G_i\)
-has angular squared norm
+The terms \(L_0\omega_j\) and \(D\omega_j(\omega\cdot F)\)
+are orthogonal by angular parity. Use the moments of \Sec{2A.1}
+on the first term and \(|\omega_j|\le|j|\),
+\(\int_\omega(\omega\cdot F)^2=|F|^2/6\) on the second.
+Since \(\|F\|^2\le\|\mathbf b\|^2\le\|X\|^2<.074\), this gives
 \[
-(k^2-kD/3)(F\cdot j)^2+D^2(|F|^2+2(F\cdot j)^2)/48
-                                      \le1.28^2|F|^2
+\|L_0\omega_j+D\omega_j(\omega\cdot F)\|^2
+             \le[1.91^2+6.8^2(.074)/6]|j|^2.
 \]
-by checking \(D=0,6.8,\ k=1,1.1\). The remainder
-of the first term has norm at most
-\(1.1\|\mathbf b-F\|_\omega\). Thus by Cauchy, \Eq{XY2}
-and \Eq{4C.1},
+The term \(-k\mathbf b\cdot j\) costs at most \(1.1\sqrt{.074}|j|\)
+in norm. For the remaining two terms apply \Eq{XY2} and
+\(\|(G')_T\|^2\le G\), then use Cauchy and \Eq{4C.1}. Thus
 \[
-\|L-L_0\omega_j\|\le |j|
-    [\sqrt{(1.28^2+1.1^2)(.074)}+3.3\sqrt{(1.5+1/.6)(.48)}]
-                          <4.53|j|
+\begin{aligned}
+\|L\|&\le |j|\left[\sqrt{1.91^2+6.8^2(.074)/6}
+       +1.1\sqrt{.074}+3.3\sqrt{(1.5+1/.6)(.48)}\right]\\
+     &\le6.43|j| .
+\end{aligned}
 \]
-for nonzero \(j\), with zero contribution for \(j=0\).
-By the moments of \Sec{2A.1}, \(\|L_0\omega_j\|\le1.91|j|\),
-so \(\|L\|\le6.44|j|\).
 
-For the angular average one has the exact expression
+For the angular average, only degrees zero and two of
+\(\mathbf b\) contribute to the undifferentiated terms. Hence
 \[
-\int_\omega L=\frac j6\cdot[(D-6k)F+\sqrt5(D-18k)Y+
-                              3zc(F_T+\sqrt5Y_T)] ,
+\int_\omega L=\frac j6\cdot[(D-6k)F+\sqrt5(D-18k)Y]
+                       +3zc\int_\omega\omega_j(G')_T ,
 \]
-where \(Y\) is the lowering part of \(B_2\). The matched
-axes give \(\|F\|^2\le n<.04215\) by \(n/s_1\le.044\)
-and \(F\perp z\). Also \(12\|Y\|^2+.6G<.48\).
-Consequently \(\|\int_\omega L\|\le2.14|j|\), since
+where \(Y\) is the lowering part of \(B_2\). Use
+\(\int_\omega\omega_j^2=|j|^2/6\) on the last term and
+\(12\|Y\|^2+.6G<.48\) from \Eq{4C.1}.
+Consequently \(\|\int_\omega L\|\le2.21|j|\), since
 \[
-[6.6\sqrt{.04215}+
-           \sqrt{.48(5(19.8)^2/12+6(3.3)^2/.6)}]/6<2.14 .
+[6.6\sqrt{.074}+\sqrt{.48(5(19.8)^2/12+6(3.3)^2/.6)}]/6<2.21 .
 \]
 Finally \(\|y^2\|^2\le\|y\|^2\) and the projection of
 \(y^2\) off angular constants has norm at most \(2\|y'\|\),
@@ -14770,7 +14679,7 @@ by subtracting \(y_0^2\). Using weights 1 and 2.3 on
 the two parts of \(y^2\) and reciprocal weights on \(L\)
 bounds the square of the left side of \Eq{XY1} by
 \[
-.04\left[(2.14)^2+\frac{(6.44)^2-(2.14)^2}{2.3}\right]
+.04\left[(2.21)^2+\frac{(6.43)^2-(2.21)^2}{2.3}\right]
                      |j|^2(\|y_0\|^2+6.2\|y'\|^2).
 \]
 Completing the square proves \Eq{XY1}.
@@ -15237,11 +15146,11 @@ This gives the cost at one by
 74.82+125.13r^2+16.35/r^2-122r>82
 \]
 by the tangent at .77 with quadratic remainder
-\(125(r-.77)^2\). At two use the same initial
-potential, including \(\sigma_0/s\) on the angular
-derivative. The extra 36 on \(y_{2,O}\) uses \Eq{2D.1}
-and the ordinary radial gap 6 on the odd function
-of \(z\), giving \(5B_c+6\sigma_0>36\).
+\(125(r-.77)^2\). At two retain \(\sigma_0/s\) on the angular
+derivative. By \Sec{4A.3}, \(B+\sigma_0/s\ge7.0376+.6763/s>7.2\).
+Each angular coefficient of \(y_{2,O}\) is odd in \(z\), so
+the radial gap five of \Chap{2D} gives the extra
+\(5\cdot7.2=36\) on this component.
 
 Next write \(P=R_s\) for the strong moment ratio
 and use \Eq{2B.2}. Define
@@ -15278,40 +15187,40 @@ We will need the bounds
  \end{gathered}
   \tag{WJ2}\label{eq:WJ2}
 \end{equation*}
-For a verification, \(0\le d'<39\) by concavity
-in \(r\) and tangency at .80, and \(B',V'\) increase
-in \(x\). Use \(J_v\le233\) by concavity in \(r\)
-and tangency at .70, since \(V'=102.4-51.6925s-
-6.477s^2-.2805s^3\). For \(B'\le150\) one has
-\(|J_b|\le203\). For \(B'\ge150\) the first
-coefficient of \Eq{WJ} is bounded by its value at
-\(d'=0\), since
+We check all these bounds in the single variable \(r\).
+Substitute \(s=r^2,\ x=1-r^2\) in \Eq{WJ} and set
 \[
--\tfrac{1.48}{12}(150)+\tfrac{8.5}{160}(103)
-       +39\left(\tfrac{.74^2}{12}+\tfrac{4.25^2}{160}\right)<0 .
+  H(r)=r^2(11.26+.0085\mathfrak A).
 \]
-Use \(B'<290,\ V'\le102.4\). In the first four
-rows of \Eq{WJ2} use
-\(|J_b|\le203,185,134,98\) respectively, taking
-\(d'>35\) in the fourth. In the first three use
-\(|J_b+.2J_v|\le165.2,147,95\) by \(B'+.2V'+.11d'\).
-On the fifth \(B'<239,\ d'>25\).
-
-For \(x\ge.5\), \(d'\ge52r\) and
+The degrees of \(\mathfrak A,\mathfrak B,H\) are at most
+\(12,12,14\), respectively. On each interval \([a,b]\)
+in the table, write \(P(a+(b-a)t)=\sum_{k=0}^{14}c_k t^k\).
+The degree-14 Bernstein coefficients are
 \[
-0\le J_b\le290-38r-203r^2-260r^4 .
+  d_i(P)=\sum_{k=0}^i
+       \frac{\binom{i}{k}}{\binom{14}{k}}c_k
+       \qquad(0\le i\le14).
 \]
-Thus it suffices for the second bound of \Eq{WJ2} to
-prove \(Q_*(r)\le12\), where
+Direct substitution gives the following upper bounds for all fifteen coefficients.
 \[
-F=290r-38r^2-203r^3-260r^5,\qquad Q_*=14.15r^2+.000709F^2 .
+\begin{array}{c|rrr}
+ {[a,b]}&\mathfrak A&\mathfrak B&H\\ \hline
+ {[0,1]}&7061&&\\
+ {[0,.708]}&&&11.953\\
+ {[.987,1]}&3528&6914&\\
+ {[.948,.988]}&3005&5549&\\
+ {[.774,.949]}&1694&2511&\\
+ {[.707,.775]}&1100&&\\
+ {[.447,.708]}&4242&&
+\end{array}
 \]
-Both terms increase up to .5. On \([.65,.708]\)
-use \(F\ge67,\ F'\le-248\) to see that \(Q_*\)
-decreases. On \([.50,.65]\), \(F>86,\ |F'|<250,\)
-\(F''\le-1335\), giving \(Q_*''<-45\). At .58
-the value is below 11.70 and the absolute slope
-below 2. This proves \Eq{WJ2}.
+Each value of \(P\) is a convex combination of its
+coefficients. The first row gives the uniform bound since
+\(7061<84.2^2\). The second gives \(H<12\) for
+\(x\ge.5\), which yields the second inequality in
+\Eq{WJ2} for \(s>0\). The last five intervals contain
+the images of the corresponding rows of \Eq{WJ2} under
+\(x\mapsto\sqrt{1-x}\), as one sees by squaring the endpoints.
 
 \Heading{4E.2}{Degrees from three up}{Degrees from three up}
 
@@ -15476,73 +15385,73 @@ We have, slightly weakening \Eq{FR4},
 \[
 R+P+1.63l\le\min(1-.414p^2,1.825-1.568p^2).
 \]
-For \(r\ge.10\),
-\[
-.414(A_i+q_RP)\le m_i r\le1.568(A_i+q_RP).
-\]
-To check these bounds one may divide by \(r\).
-For \(x\le.70\) use \(r\ge\sqrt{.30}\) in the
-upper estimate of \((A_i+q_RP)/r\). For \(x>.70\)
-use \(6.25/r\le62.5,\ q_R=0\). In the lower
-estimate the cubic in \(A_E\) is at least 22.5 and
-that in \(A_O\) at least 46, by differentiation.
-Thus the piecewise affine upper bound on the costs
-as a function of \(p^2\) is maximal at the intersection
-of the two lines, which has \(p^2<.716\) and common
-value below .705. Consequently
-\[
-\begin{aligned}
- D_i&\ge d_i+[A_i-.705q_R-.1(q_l-1.63q_R)_+]P
-                       +q_RP^2-8\mathbf1_{x>.70},\\
- d_i&=C_i-.705 A_i-.716m_i r-.1(L_i-1.63A_i)_+ .
- \end{aligned}
-\]
-For \(r<.10\) the original bound already gives
-\(D_i>800\) by \(9.34/s>934\).
-
-The following table records lower bounds before
-the addition of \(2.35+\sigma G_i\).
+We claim the following lower bounds before the
+addition of \(2.35+\sigma G_i\). The last column encloses
+\(1000r\) for the part of each row where \(r\ge.10\).
 \begin{equation*}
-\begin{array}{c|cc}
- x&D_E\ge&D_O\ge\\\hline
- {[0,.025]}&11.26+28P+11P^2&9+66P\\
- {[.025,.10]}&11.26+26P+11P^2&9+60P\\
- {[.10,.40]}&4.8+13.6P+14.68P^2&9+34P\\
- {[.40,.50]}&4.8&9\\
- {[.50,.70]}&4.8&22.8\\
- {[.70,.80]}&3.26&26\\
- {[.80,1]}&3.26&32.6
+\begin{array}{c|cc|c}
+ x&D_E\ge&D_O\ge&1000r\\\hline
+ {[0,.025]}&11.26+28P+11P^2&9+66P&[987,1000]\\
+ {[.025,.10]}&11.26+26P+11P^2&9+60P&[948,988]\\
+ {[.10,.40]}&4.8+13.6P+14.68P^2&9+34P&[774,949]\\
+ {[.40,.50]}&4.8&9&[707,775]\\
+ {[.50,.70]}&4.8&22.8&[547,708]\\
+ {[.70,.80]}&3.26&26&[447,548]\\
+ {[.80,1]}&3.26&32.6&[100,448]
  \end{array}
   \tag{WJ3}\label{eq:WJ3}
 \end{equation*}
-At a common endpoint we can use the corresponding
-choice of bound on \(Q\). For a certificate on \(d_i\)
-take the smaller of the two expressions below.
+At a common endpoint use the estimate for \(Q\)
+corresponding to the row under consideration. In the
+first two rows take \((q_R,q_l)=(11.02,162x)\), in the
+next three take \((14.68,108x)\), and in the last two take zero.
+
+Fix a row and a parity. Write its lower bound as
+\(d+kP+hP^2\), and abbreviate \(A_i,L_i,C_i,m_i\)
+by \(A,L,C,m\). Put \(q=q_R,\ t=q_l\), and let \(e=8\)
+in the last two rows and zero otherwise. Thus \(h\le q\)
+and \(Q^2/8\le P(qR+tl)+e\).
+
+For \(r\ge.10\) the polynomial tests below give
+\[
+ .414(A+q)\le mr\le1.568 A .
+\]
+Since \(0\le P\le1\), the function
+\[
+ (A+qP)\min(1-.414y,1.825-1.568y)+mry
+\]
+is nondecreasing up to the intersection of the two lines
+and nonincreasing thereafter. The intersection occurs at
+\(y=825/1154<.716\), with common value below .705.
+Taking \(y=p^2\) and using the bound on \(R+P+1.63l\)
+gives
+\[
+\begin{aligned}
+ D_i\ge{}&C-.705A-.716mr-e-l(L-1.63A)\\
+         &+[A-.705q-l(t-1.63q)]P+qP^2 .
+\end{aligned}
+\]
+The constant and linear coefficients are affine in \(l\),
+so it suffices to check \(l=0,.10\).
+
+Use the Bernstein formula of \Sec{4E.1} with degree nine,
+substituting \(s=r^2,\ x=1-r^2\) and expanding \(sC\)
+before evaluation. On each indicated radius interval
+check the six polynomials
 \[
 \begin{gathered}
- E_0=11.26+1.30x-2.61x^2+17.2x^3,\\
- O_0=9.026+39.456x-15.1x^2+19.12x^3,\\
- E_1=17.3335-45.083x+27.95x^2+17.5x^3+9x^4/(1-x),\\
- O_1=21.4555-16.71x+25.55x^2+17.75x^3+9x^4/(1-x).
- \end{gathered}
+ mr-.414(A+q),\qquad 1.568A-mr,\\
+ s[C-.705A-.716mr-e-d-u(L-1.63A)],\\
+ A-.705q-k-u(t-1.63q),\qquad u=0,.10 .
+\end{gathered}
 \]
-These follow by substituting \(r\le1-x/2-x^2/8\)
-on the first line and subtracting also \(x^3/16\)
-in that upper bound on the second line, then using
-\(1/s=1+x+x^2+x^3+x^4/(1-x)\).
-On \(x\le.10\) use only the first line, since
-\(L_i\le1.63 A_i\). One has \(E_0\ge11.26,\ O_0\ge9+36x\).
-Also \(E_1\ge4.8\) by tangency at .5 with quadratic
-remainder at least \(45.45(x-.5)^2\), and
-\(O_1>9\) by completing the quadratic square.
-Both functions on the second line increase from .5
-onwards. Use their values at \(.5,.70,.80\),
-and \(O_0(.80)>40.6,\ O_1(.80)>51\).
-For the linear coefficients on \(P\) take the right
-endpoint in each of the first three ranges, using
-monotonicity of the two cubics multiplying \(r\) in
-\(A_i\). The lower coefficient remains positive up to
-.70 by the same substitution there. This gives \Eq{WJ3}.
+Here \(u\) takes both values in the last two expressions.
+Direct substitution gives minimum Bernstein coefficient
+\(7/4000\) over all seven rows and both parities.
+Finally on \([0,.10]\) the coefficients of
+\(s(C-A-.10L-mr-8-800)\) exceed one for both parities.
+Since \(A,L\ge0,\ R,p^2\le1\) and \(Q^2/8\le8\),
+this gives \(D_i>800\) for \(0<r\le.10\) and proves \Eq{WJ3}.
 
 \Heading{4E.4}{The two \(J\) interactions at degree two}{The two J interactions at degree two}
 
@@ -15564,16 +15473,16 @@ upper bound for \(\mathfrak A\) of \Eq{WJ}.
  \end{array}
   \tag{WH12}\label{eq:WH12}
 \end{equation*}
-For \(x\ge.5\), \(J_b\) is positive and increasing.
-Substitution gives the bounds
+For the last four rows use \Eq{WJ2} and the Bernstein test of \Sec{4E.1}.
+These bounds for \(\mathfrak A\) also give the finer subdivision in \Eq{WH14}.
 \[
 \begin{array}{c|rrrrrrr}
- x&.60&.65&.70&.75&.80&.85&.90\\\hline
- J_b\le&141&161.8&181.6&200.4&218.2&235.2&251.6.
- \end{array}
+ x_{\mathrm{end}}&.60&.65&.70&.75&.80&.85&.90\\\hline
+ 1000a&632&591&547&500&447&387&316\\
+ 1000b&708&633&592&548&501&448&388\\
+ A_*&2000&2525&3090&3690&4310&4950&5620
+\end{array}
 \]
-Together with \(J_v\le233\)
-and \Eq{WJ2} these give the \(A_*\) column.
 
 The squared angular factor for degrees one to two
 is \(5/24\). Thus by \Eq{WH2} we need just
@@ -15584,51 +15493,52 @@ D_i+2.35\ge
                   (c_E,c_O)=(7.5,29.5).
   \tag{4E.1}\label{eq:4E.1}
 \end{equation*}
-For the first three rows of \Eq{WJ3}, replace \(\sigma\)
-on the right by \(|J|^2/A_*\), using 3500 on the
-second row, and lower \(G_E,G_O\) to .74 and 6.
-The resulting bounds increase in \(|J|^2\), so use
-the column \(\mathfrak B\) of \Eq{WJ2} times \(P\).
-This gives the following upper bounds, even using
-10 instead of 12.35 for the first two rows.
+For the first three rows of \Eq{WJ3}, take \(A,B\)
+from the two columns of \Eq{WJ2} for that row.
+Put \(t=|J|^2/B\), so \(0\le t\le P\le1\) and
+\(\sigma\ge Bt/A\). Write the entry in \Eq{WJ3}
+as \(d+kP+wP^2\) and use \(g=.74,6\) as lower bounds
+for \(G_E,G_O\), respectively. Replacing \(P\) by
+\(t\) on the left and \(\sigma\) by \(Bt/A\) on the
+right makes \Eq{4E.1} stronger. Clearing the first
+denominator leaves the cubic
 \[
-\begin{array}{c|cc}
- &E&O\\\hline
- 1&30.69P+41.603P/(1+1.443P)&7.34+65.6P\\
- 2&25.2P+34.32P/(1+1.30P)&6.68+53.1P\\
- 3&28.45P&3.53+39.25P
- \end{array}
+ (12.35+c_i Bt/A)
+ \left[d+2.35+\left(k+gB/A-\frac{5B}{96h_i}\right)t+wt^2\right]
+ -.05625Bt .
 \]
-For the first even bound the difference with \Eq{WJ3}
-at .625 exceeds .19, its absolute slope is below .6
-and the quadratic remainder is at least \(11(P-.625)^2\).
-For the second use \(34.32P/(1+1.30P)\le4.1+12.65P\)
-by tangency at .5. The third uses
-\(7.15+13.6P+14.68P^2>28.45P\). The odd bounds
-follow immediately by \(P\le1\).
+All four Bernstein coefficients on \([0,1]\) exceed 32
+in each of the six cases, by the formula of \Sec{4E.1}
+with degree three.
 
-For the remaining rows write \(h_O=c+d\sigma\)
-and take \(G_E\ge e\mathfrak A,\ G_O\ge f\mathfrak A\).
-The two right sides of \Eq{4E.1} are bounded by
+On the remaining intervals of \Eq{WH12}, put \(A=A_*\),
+\(u=|J|^2/A\le\sigma\) and \(h_O=p_0+d_0\sigma\).
+Use \(G_E\sigma\ge e|J|^2,\ G_O\sigma\ge f|J|^2\), where
 \[
-\begin{aligned}
- &\frac{A_*}{7.5}\left(\sqrt{.05625}
-                 -\sqrt{12.35(e-5/(96h_E))}\right)_+^2,\\
- &A_*\left[\frac{.05625}{29.5}
-              +\frac{(\sqrt{5/96}-\sqrt{cf})_+^2}{d}\right],
- \end{aligned}
+ (e,f)=
+ \begin{cases}
+ (8.74/A,11.33/A)& .40\le x\le .50,\\
+ (.0085,.005666+5.506/A)&x\ge .50 .
+ \end{cases}
 \]
-using \(\sup_{u\ge0}(a u/(b+cu)-e u)
-=(\sqrt a-\sqrt{be})_+^2/c\) for positive parameters.
-For \(x\in[.40,.50]\) use \(e=8.74/1150,\ f=11.33/1150\),
-giving upper bounds \(1.3,6.5\). From .50 on use
-\(e=.0085,\ f=.005666+5.506/A_*\) by \Eq{WJ2} and
-\(G_O=(2/3)G_E+5.5066\ldots\).
-The first cost is below 4.2 throughout and the last
-four odd costs are below \(22.7,25.9,26.5,33.9\)
-in order. Comparison with \Eq{WJ3} after adding 2.35
-gives \Eq{4E.1}. This completes the elimination of
-the weak angular degrees from two upwards.
+These follow from \Eq{WJ2} and \(G_O=(2/3)G_E+5.5066\ldots\).
+Write \(D,F\) for the even and odd lower bounds in
+\Eq{WJ3} on the interval in question.
+In the odd case bound the first fraction in \Eq{4E.1}
+by \(.05625A/29.5\). Both cases now reduce to
+\(a u/(b+cu)-g u\le m\) with
+\[
+\begin{array}{c|ccccc}
+ &a&b&c&g&m\\\hline
+ E&.05625A&12.35&7.5&A(e-5/(96h_E))&D+2.35\\
+ O&5A/96&p_0&d_0&Af&F+2.35-.05625A/29.5 .
+\end{array}
+\]
+Indeed \(g,m>0\) and \(4bcgm-(a-bg-cm)^2>480\)
+by substitution in all ten cases. Thus the quadratic
+\(cg u^2+(bg+cm-a)u+bm\) is positive. This proves
+\Eq{4E.1} and completes the elimination of the weak
+angular degrees from two upwards.
 
 % ------------------------------------------------------------------
 % 4F. The weak angular harmonic of degree one
@@ -15774,44 +15684,39 @@ We claim
 \|\Pi_2 S_E^y\|\le\sqrt l(1.7X+56.5V),\qquad
  \|\Pi_{\ge4} S_E^y\|\le\sqrt l(43X+11.5V).
 \]
-Here is the moment verification. Use \(M_i=\int x^i\),
-\(N_i=\int r x^i\) with initial values \(1,M_*\)
-and successive ratios \((2i+1)/(2i+7),(2i+1)/(2i+8)\)
-respectively. Use \(.92038847<M_*<.92038848\)
-from \Sec{1.24}. Put \(S_E^y=\alpha z(E_b b+E_v v)\) and
+Write \(S_E^y=\alpha z(E_b b+E_v v)\). By \Eq{WJ} and \Eq{WH6},
 \[
-\begin{gathered}
- U_b=J_b+.74(63.75)rk,\quad U_v=J_v-4.25(63.75)rk,\quad
- H=63.75k+7+14\Lambda ,\\
- E_b=U_b+46.25+r[-.74H-12W_0 t_q],\qquad
- E_v=U_v-265.625+r[4.25H-12W_0].
-\end{gathered}
+\begin{aligned}
+ E_b&=J_b-12rW_0t_q+.74[62.5-(7+14\Lambda)r],\\
+ E_v&=J_v-12rW_0-4.25[62.5-(7+14\Lambda)r].
+\end{aligned}
 \]
-By \Eq{WJ}, \(U_b,U_v\) are polynomials in \(x\).
-Substitution gives \(|\int rx E_b|<.52,\ |\int rx E_v|<17.43\).
-Divide by \(\sqrt{2/21}\), the norm of \(rz\), for
-the first estimate. In \(E_b=A+rC\) we have
+We compute the squared norms and the low projections directly
+in both parities. With \(x=1-r^2\), put \(I_j=\int r^j\).
+By \Sec{1.24} and the radius moment recurrence,
 \[
-\begin{gathered}
- A=-105.7421+688.3455x-246.219175x^2-.406725x^3,\\
- \int x A^2<1598-6931+11384-3949+421+1=2524,\\
- \int rx A>8.04,\qquad \int rx^2 A>4.47,\qquad
- \int sx C^2<770 .
-\end{gathered}
+ I_0=1,\quad .92038847<I_1<.92038848,\qquad
+ I_{j+2}=\frac{j+6}{j+7}I_j .
 \]
-The affine coefficients of \(C\) are at most
-\(-89.20,-2.36\) respectively. Thus \(\int x E_b^2<43^2\).
-For the other coefficient remove \(182r\), which does
-not affect the higher projection. The coefficients of
-\(D_v=E_v-182r\) in powers of \(r\) are
+For any polynomial \(A=\sum a_j r^j\) in the calculations below,
+use \(\int A=\sum a_j I_j\). Each such sum is affine in \(I_1\),
+so it suffices to evaluate it at the two displayed endpoints.
+The highest power needed is \(r^{16}\).
+
+For \(f=zE_b,zE_v\) the degree-two profile is \(rz\), of
+squared norm \(2/21\). Put \(H=\int f^2,\ p=\int rz f\).
+Applying the rule to \(xE_i^2,rxE_i\) gives
 \[
-(-163.225,\ 4.25H(1)-12W_0-182,\ -100.71625,\quad
-                 -27.09375,\ -83.72075,\ 0,\ -.2805).
+\begin{array}{c|rr}
+ f&\text{upper bound on }H&1000|p|\\ \hline
+ zE_b&1832&(508,\ 509)\\
+ zE_v&3172&(17340,\ 17341)
+\end{array}
 \]
-By concavity and the tangent at .75, \(D_v\le20\).
-Also \(D_v+20+145(1-r)^2\ge1.775+65.35r-66.82r^2>0\).
-Use \(\int x(1-r)^2<.008,\ \int x(1-r)^4<.00123\)
-to get \(\int xD_v^2<11.5^2\).
+The squared projected and remaining norms are \(21p^2/2\)
+and \(H-21p^2/2\). The table bounds the first by
+\(1.7^2,56.5^2\) and the second by \(43^2,11.5^2\),
+respectively. The triangle inequality gives the claim.
 
 By completing the two squares the cost of this
 source, including the factor \(1/\sqrt6\), is at most
@@ -15847,43 +15752,28 @@ are entrywise bounds.
  \qquad
  \|\Pi_{\ge5} O_{ij}\|\le\begin{pmatrix}51&31\\33&60\end{pmatrix}_{ij}.
 \]
-For the verification write \(O_{ij}=A(x)+rD(x)\),
-with degrees at most four and two. Using their monomial
-coefficients, the projection on \(r(x-1/9)/d\),
-\(d=\sqrt{32/2079}\), is
+Indeed the first two odd profiles are \(r\) and
+\(r(x-1/9)\). They are orthogonal with squared norms
+\(6/7\) and \(32/2079\). For each \(f=O_{ij}\) put
+\(H=\int f^2,\ p=\int r f,\ c=\int r(x-1/9)f\).
+The same moment rule applied to these three polynomials gives
+an upper bound on \(H\) and open intervals for the scaled moments.
 \[
-\frac{M_*}{d}\left(\frac{A_0}{72}+\frac{17A_1}{720}
-     +\frac{11A_2}{960}+\frac{7A_3}{1152}
-     +\left(\frac9{2048}-\frac1{1152}\right)A_4\right)
-      +d(D_1+6D_2/13).
-\]
-For the tail take the monic orthogonal polynomials
-in \(x\) with moments \(M_i\),
-\[
-1,\ q,\ x^2-6x/11+1/33,\ x^3-x^2+3x/13-1/143,\quad
- x^4-28x^3/19+210x^2/323-28x/323+\mathrm{const}.
-\]
-The absolute coefficients of \(A\) in this basis are
-bounded as follows, with \(|D_2|\) in the last column.
-\[
-\begin{array}{c|rrrrr|r}
- bb&21&45&1303&649&2&19\\
- bv&97&486&247&1&0&19\\
- vb&210&92&535&223&1&72\\
- vv&979&623&85&1&0&0
+\begin{array}{c|rrr}
+ ij&\text{upper bound on }H&1000|p|
+     &1000|c|\\ \hline
+ bb&8400&(67594,\ 67595)&(3480,\ 3481)\\
+ bv&16201&(108276,\ 108277)&(6087,\ 6088)\\
+ vb&28312&(80952,\ 80953)&(17435,\ 17436)\\
+ vv&62071&(222794,\ 222795)&(7811,\ 7812)
 \end{array}
 \]
-The last three monic norms are below \(.03595,.00862,.002064\).
-The first two norms after removing the projections
-on \(r,rx\) are below .035, since their squares are
+The squared norms in the two matrices are
 \[
-1-M_*^2(7/6+1/(72d)^2),\qquad
-  4/147-M_*^2[7/(6\cdot56^2)+(109/(5040d))^2] .
+ \frac{2079}{32}c^2,\qquad H-\frac76 p^2-\frac{2079}{32}c^2.
 \]
-For \(rx^2\) the corresponding norm is below .0245.
-Combine the last three monic terms by orthogonality
-before projecting away \(r,rx\), and use the triangle
-inequality for the rest. This gives the claimed bounds.
+Use the upper endpoint for the cubic projection and the lower
+endpoints of both absolute moments for the remainder.
 
 Use
 \[
@@ -15943,83 +15833,75 @@ To prove this, put
 u=\frac{s}{6(10s+2)},\quad v'=\frac{s}{6(6s+1)},\quad
              w'=\frac{5s}{72},\quad t'=\frac{s}{18}.
 \]
-Write \(c_i,c\) for the coefficient vectors of \(C_i,C\)
-as forms on \(b_y,\mu_y\), after multiplying the entries by the respective factors \(\sqrt{.03857/.15}\) and \(\sqrt{.03857/6.5}\).
-The squared dual norms of \(w,K_y\) are bounded by
-\(\rho=.086-.11x+.159x^2,\ .1585\) respectively.
-Thus \(D_w\le(31.25\rho+3.17xs)R\) and we have also
-the bound \(4.25R\) from \Sec{4B.5}.
+Write \(d_u=6(10s+2),\ d_v=6(6s+1)\) and
+\(a_i=\alpha z A_i\) as in \Eq{4C.4}. We use the coordinates
+\((b_y,\mu_y)\), so \(R=(.15b_y^2+6.5\mu_y^2)/.03857\).
+For example, the square in \(f_s\) costs
+\(u|C_0 y_{1,O}-a_0 y_{1,E}|^2\), by radial parity.
+The other three squares interchange the parities for \(F_O\),
+replace the index \(0\) by \(6\) for \(U\), and do both for
+\(Y_O\), with weights \(v',w',t'\), respectively. The mixed
+coefficient left after subtracting the squares is therefore
+\(\alpha z L\), where
+\[
+ L=C+(u+v')A_0C_0+(w'+t')A_6C_6 .
+\]
 
-Completing the squares in \Eq{WH9}, using the radial
-parities of the four terms, gives the required
-comparisons
+For a quadratic form \(Q\) in these coordinates write
+\(a(Q),\delta(Q)\) for the first diagonal entry and determinant
+of its symmetric matrix. For a linear form \(L=L_b b_y+L_\mu\mu_y\)
+put \(|L|_*^2=.03857(L_b^2/.15+L_\mu^2/6.5)\).
+It suffices to prove positivity of the four forms
 \[
-\begin{gathered}
- \lambda_E^*\ge\lambda_{\max}(v'c_0c_0^t+t'c_6c_6^t),\qquad
- g_E\ge x(uA_0^2+w'A_6^2),\\
- \lambda_O^*\ge\lambda_{\max}(uc_0c_0^t+w'c_6c_6^t),\qquad
- g_O\ge x(v'A_0^2+t'A_6^2),\\
- 46-16x\ge|c+(u+v')A_0c_0+(w'+t')A_6c_6| .
-\end{gathered}
+\begin{aligned}
+ Q_1&=4.25R-D_w,& Q_2&=(2.70+1.6x^2)R-D_w,\\
+ Q_E&=d_v(\lambda_E^*R-v'C_0^2-t'C_6^2),&
+ Q_O&=d_u(\lambda_O^*R-uC_0^2-w'C_6^2)
+\end{aligned}
 \]
-The two bounds for \(g_i\) follow by decreasing
-monotonicity of \(uA_0^2,v'A_0^2\) and the chord for
-\(A_6^2\), since \(A_0=27.06341\ldots+1.625x\),
-\(A_6=27.51121\ldots+1.625x\).
+and the three scalar polynomials
+\[
+\begin{aligned}
+ P_E&=d_u[10.2+(52.6+6.5x)s-uA_0^2-w'A_6^2],\\
+ P_O&=d_v[17.45+(42.1+5.2x)s-v'A_0^2-t'A_6^2],\\
+ P_*&=(d_ud_v)^2[(46-16x)^2-|L|_*^2].
+\end{aligned}
+\]
+Indeed \(P_E,P_O\) control the two terms in \(lx\), and
+\(|\alpha zL|\le\sqrt{lxR}\,|L|_*\).
 
-For the spectral bounds use
+Here is the calculation on \(0\le x\le1\). Substitute
+\(v_y=\mu_y+.2b_y,\ s=1-x\) and use \Eq{4C.4}.
+For each polynomial \(\sum_j p_j x^j\) of degree \(n\) the
+table gives a strict lower bound on
+\(\min_i B_i\), where \(B_i=\sum_{j=0}^i p_j\binom ij/\binom nj\)
+for \(0\le i\le n\).
 \[
-\begin{gathered}
- |c_0|^2\le150-142x+72x^2,\qquad |c_6|^2\le71+59x+90x^2,\\
-               0<c_0\cdot c_6\le42-53x+80x^2 .
-\end{gathered}
+\begin{array}{c|rr|rr}
+ &\deg a&\min B_i(a)>&\deg\delta&\min B_i(\delta)>\\ \hline
+ Q_1&2&4&2&341\\
+ Q_2&2&4&4&55\\
+ Q_E&6&81&8&289030\\
+ Q_O&6&184&8&614479
+\end{array}
+\qquad
+\begin{array}{c|rr}
+ & n & \text{lower bound}\\ \hline
+ P_E&4&4\\
+ P_O&4&2\\
+ P_*&12&2415471
+\end{array}
 \]
-These follow by expanding the coefficients of \Eq{4C.4}.
-The two Gram matrices have respective off-diagonal
-entries at most \(.0364(1-x/2),.0311(1-x/2)\) times
-\(c_0\cdot c_6\). Compare their action on \((1,1)\)
-and \((1,2.4)\) with multiplication by the proposed
-upper bounds. In the first rows use \(v'\le1/42,\ u\le1/72\).
-The resulting cubics in the first rows after subtraction
-of the upper bounds are convex up to .99 and increasing
-thereafter, so the two endpoints suffice. In the
-second rows use \(.0311/2.4<.013\). The cubics after
-subtraction are bounded above respectively by
-\[
--.026-1.36x+5.6x^2-6.45x^3,\qquad
-  -.172-.094x+3.54x^2-6.77x^3 .
-\]
-The first is negative by the discriminant of the
-quadratic multiplying \(x\), and
-\(\max_{x\ge0}x^2(3.54-6.77x)<.144\).
+All Bernstein coefficients are positive. The four forms are
+positive definite, and the three scalar bounds follow.
+This proves \Eq{WH10}.
 
-For the last comparison the three vectors have
-positive pairwise inner products. In particular
-\(c\cdot c_0\ge56-134x+141x^2\). Increase
-\((u+v')A_0\) to \(1.03-.09x\) by concavity and
-the tangent at zero. Keep \((w'+t')A_6=sA_6/8\).
-The unscaled entries of \(c\) are
-\(8.67857\ldots+31.875x,-107.142857\ldots+63.75x\),
-those of \(c_0\) are
+For \Sec{4G.1} we also record \(w^2\le\rho R\), where
+\(\rho=.086-.11x+.159x^2\). Indeed
 \[
--12.83571\ldots+16.32142\ldots x+.09375x^2,\quad
-  -134.42142\ldots+21.76785\ldots x+.1875x^2 ,
+ \rho-|w|_*^2=\frac{159769}{262500000}
+      +\frac{651}{500000}x+\frac{5259}{5200000}x^2>0 .
 \]
-and \(c_6-c_0\) has entries \(18N_w,36N_w\) before
-scaling. Thus the absolute unscaled entries of the
-sum are at most
-\[
-A'=27.1+82.6x-61.4x^2,\qquad D'=556.6-477.8x+70.9x^2 .
-\]
-Finally
-\[
-(46-16x)^2-.2572(A')^2-.00594(D')^2
- \ge86+534x-2470x^2+3010x^3-1001x^4>0 .
-\]
-On \([0,.45]\) the derivative of this lower polynomial
-is convex and negative at .45, giving the minimum
-at an endpoint. From .45 up take the tangent at .6
-with second derivative at least 740. This proves \Eq{WH10}.
 
 \Heading{4F.4}{The contributions still available at degree one}{The contributions still available at degree one}
 
@@ -16172,43 +16054,25 @@ three are in thousandths and bound \(\rho\) and
 \end{array}
   \tag{WH14}\label{eq:WH14}
 \end{equation*}
-For \(A_*\) use \Eq{WJ2} and the values of \(J_b\)
-given after \Eq{WH12}. For \(K_*^2\) use the endpoints
+For \(A_*\) use \Eq{WJ2} and the refined bounds
+after \Eq{WH12}. For \(K_*^2\) use the endpoints
 and the maximum at \(46/48\). For \(\rho,c_*\) use
 the endpoints and the vertex of \(\rho\).
 
 In rows one and two put \(u=|J|^2/A_*\) and
 \(\kappa=2.85,3.15\), respectively. Then
 \(\sigma\ge u,\ 5.5P\ge\kappa u\) by \Eq{WJ2}.
-Elsewhere put \(u=\sigma,\ \kappa=1.07\). Thus
-\[
-\mathcal J_E\le
-  \frac{(A_*/24)u}{15.375+10u-10/(1+\kappa u)}-a'u .
-\]
-The following are upper bounds \(G\) on this expression
-and parameters \(t'\) for checking them.
+Elsewhere take \(u=\sigma,\ \kappa=1.07\), using
+\(\sigma\le5.13P\). In every row \(|J|^2\le A_*u\).
+Clearing \(1+\kappa u\) in the lower bound on \(W\) gives
 \begin{equation*}
-\begin{array}{c|rrrrrrrrrrrrr}
- \text{row}&1&2&3&4&5&6&7&8&9&10&11&12&13\\\hline
- G&3.5&3.1&1.2&1.2&.70&1.95&2.85&4&5.2&6.4&7.9&9.45&13.5\\
- t'&.8&.7&.21&.21&.2&.45&.65&.87&1.05&1.2&1.38&1.56&1.95
-\end{array}
-  \tag{WH15}\label{eq:WH15}
+\begin{gathered}
+ N=(15.375+10u)(1+\kappa u)-10,\qquad
+ K=(A_*/24)u(1+\kappa u),\\
+ \mathcal J_E\le K/N-a'u .
+\end{gathered}
+ \tag{WH15}\label{eq:WH15}
 \end{equation*}
-Multiply the inequality by the denominator times
-\(1+\kappa u\) and use \(u^3\ge2t'u^2-(t')^2u\).
-Writing \(H=10+15.375\kappa,\ C=A_*/24\), this gives
-the quadratic lower coefficients in increasing order
-\[
-5.375G,\quad 5.375a'+HG-C-10\kappa a'(t')^2,\quad
-        Ha'+10\kappa G-\kappa C+20\kappa a't' .
-\]
-In each column the last is positive and four times
-the product of the first and last exceeds the square
-of the negative part of the middle one. The same
-test in the first two columns with \(a'\) raised to
-8 and 9 gives \(G=2,1.70\) with \(t'=.20,.14\),
-respectively.
 
 Next put \(D_i^*=2.70+1.6x^2+\lambda_i^*\) with
 \(\lambda_i^*\) from \Eq{WH10}. Use the parameters of
@@ -16279,56 +16143,43 @@ This is bounded by \(b'=3.4\) on rows 1--11 and
 by \Eq{WH14}, \Eq{WH16}. In each row
 \(H_O+A_*/864+b'\le C_O^*\).
 
-For even input use \(P\ge P_j\) to bound the cost
-beyond \(H_E\) by \(\mathcal J_E\) plus
-\begin{equation*}
-\max\left(2-L_EP,\,
-     \frac{(X_E-L_E(1+\sigma))_+^2}{4Y_E(1+\sigma)}\right).
-  \tag{WH17}\label{eq:WH17}
-\end{equation*}
-On rows 1 and 2 the first alternative adds at most
-\(2+2,\ 2+1.70\) including \(\mathcal J_E\), by the
-alternate bounds after \Eq{WH15}, since
-\(a'+L_EA_*/7396>8,\ a'+L_E A_*/6100>9\) respectively.
-The second alternative is at most \(.56,.35\) before
-adding \Eq{WH15}. For rows 3--6 the respective maxima
-are at most \(2,2,2,2.33\), and on row 13 at most
-11.6, by taking \(\sigma=0\). Adding \Eq{WH15} suffices.
-
-For the other six rows \(P\ge\sigma/5.13\).
-The table gives upper bounds with that substitution
-for the five intervals
+For the even comparison write \(L=L_E,\ L'=.999L\),
+\(X=X_E,\ Y=Y_E,\ C=22.875+\Delta_*-c-H_E\), using the
+tabulated upper bound for \(H_E\). Use zero for the lower
+bound on \(\Delta_*\) through row 7 and
+\(.71,1.66,3.90,7.50,14.60,30\) thereafter by \Eq{WH4}.
+After subtracting \(H_E\), the two alternatives in \Eq{WH13}
+cost at most \(\mathcal J_E\) plus, respectively,
 \[
-[0,.08],\quad[.08,.20],\quad[.20,.40],\quad
- [.40,.60],\quad[.60,\infty).
+ 2-L\kappa u/5.5,\qquad
+ \frac{XP_j-YP_j^2}{1+u}-L'P_j
+ \le \frac{(X-L'(1+u))^2}{4Y(1+u)} .
 \]
+Here \(P\ge P_j\), and the numerator before replacing
+\(\sigma\) by \(u\) is nonnegative since \(lx+\rho R\ge0\).
+
+By \Eq{WH15} it suffices to check nonnegativity of
+\begin{equation*}
+\begin{aligned}
+ P_3&=[C-2+(a'+L\kappa/5.5)u]N-K,\\
+ P_4&=(1+u)[(C+a'u)N-K]-N(X-L'(1+u))^2/(4Y).
+\end{aligned}
+ \tag{WH17}\label{eq:WH17}
+\end{equation*}
+Substitution from \Eq{WH12}, \Eq{WH14} and \Eq{WH16}
+gives the following coefficientwise lower bounds in ascending powers of \(u\).
 \[
-\begin{array}{c|l|l}
- &\text{maximum in (WH17)}&\mathcal J_E\\\hline
- 7&(2.79,2.79,1.61,1.61,1.61)&(1.71,1.81,2.85,2.85,2.85)\\
- 8&(3.37,3.37,1.98,1.15,1.15)&(2.12,2.32,3.18,4,4)\\
- 9&(3.97,3.26,2.43,1.44,.80)&(2.56,2.86,3.96,4.52,5.2)\\
- 10&(4.86,4.06,3.09,1.94,1.17)&(3.02,3.41,4.76,5.47,6.4)\\
- 11&(6.05,5.12,3.99,2.61,1.67)&(3.50,4.0,5.63,6.52,7.9)\\
- 12&(7.36,7.36,5,5,5)&(4.0,4.61,9.45,9.45,9.45)
+\begin{array}{c|c|rrrrr}
+ &\text{rows}&0&1&2&3&4\\\hline
+ P_3&1\text{--}13&7&-9&-2&49&0\\
+ P_4&1,2&18&80&5&-70&57\\
+ P_4&3\text{--}13&11&-6&100&6&0
 \end{array}
 \]
-In the middle column use the left endpoint since
-both quantities decrease. In the last column use
-\Eq{WH15} or evaluate the rational upper bound before
-\Eq{WH15} at the right endpoint. That bound is increasing
-up to .60 on these six rows. Indeed the quotient
-\(u/(15.375+10u-10/(1+\kappa u))\) is a positive
-combination of \(u/(u+c_1),u/(u+c_2)\), since the
-two positive \(c_i\) obtained by factoring the
-denominator straddle \(1/\kappa\). Its derivative
-at .60 for \(\kappa=1.07\) exceeds .029, which
-suffices for the stated monotonicity. For example,
-on row 9 take \(X_E=172.8(.153),\ Y_E=172.8(.086)\).
-The first two bounds in \Eq{WH17} at zero are \(2,3.97\).
-Adding the columns and \(H_E\) gives at most \(C_E^*\)
-throughout, using the lower bounds for \(\Delta_*\)
-in \Eq{WH4}. This completes \Eq{WH13}.
+In the first row use \(u^3\ge u^2/2-u/16\), and in the
+second use \(3u^3\le2u^4+u\). The remaining quadratics
+in the first and last rows have negative discriminant.
+This proves \Eq{WH13}.
 
 \Heading{4G.3}{Reducing the contribution required on \(B_1\)}{Reducing the contribution required on B1}
 
@@ -16582,36 +16433,36 @@ We have
 \mathcal L_\nu+Brx\nu'+V\ge10.2r+\phi,\qquad
  V_N-V=2\lambda+.25\mathcal V\ge5.61+5.16375s\ge10.76r .
 \]
-For the first inequality take \(w=1-r,\ d=.8875\).
-The polynomial \(P=\mathcal L_d+V-10.2r\) has
-\(P(1)>.2374,\ P'(1)<3.033\), and the coefficient
-of \(w^2\) after subtracting the tangent at 1 is
-bounded below by
+For the first bound put \(w=1-r\) and \(F=\mathcal L_\nu+Brx\nu'+V-10.2r-\phi\).
+Substitution of \(B_c\) from \Sec{2A.3} gives
 \[
-14.7937-13.4397r-1.8818r^2-.210375r^3-.1051875r^4 .
+ 2816000000 F=\sum_{j=0}^8 c_j r^j w^{8-j},
 \]
-To this coefficient add
+where, in increasing order of \(j\),
 \[
-.30[B_c(-4.225+2r+9.225r^2)+1.14s(-6.225+2r+11.225r^2)]
-                         -.09Bx w^2
+\begin{aligned}
+(c_0,c_1,c_2)&=(293609763,1184074488,3133255345),\\
+(c_3,c_4,c_5)&=(3925950358,2030017781,81587340),\\
+(c_6,c_7,c_8)&=(26847911,3455494,258480).
+\end{aligned}
 \]
-for the change to \(\nu\). Bounding the last term
-by \(-.675w^2\) from below gives \(\phi\).
+All terms are nonnegative. For the skew part,
+the two successive differences are
+\[
+ sx(.7426875+.0350625s),\qquad
+ .01375+.4325w+5.16375w^2.
+\]
 
-We will also use \(\phi\ge0\). Call the last factor
-of \(\phi\) in \Eq{AK1} \(R(r)\) and put
-\(D'=3.033/w-.2374/w^2\) for \(r<1\).
-At .75, \(R-D'>.15\) and the absolute derivative of
-the difference is below .04. The coefficient of
-\((r-.75)^2\) after subtracting the tangent of \(D'\) is
+We will also use \(\phi\ge0\). Center at \(r=3/4\)
+and put \(t=4r-3\). Completing squares gives
 \[
-18.1408/w-3.7984/w^2\le21.67 ,
+\begin{aligned}
+40960000(\phi-.01rw)
+  & =80414+61915(2-3t)^2+408855t^2\\
+  &\quad+1796660(t+t^2)^2+379870t^4\\
+  &\quad+32685(6t^2+t^3)^2+4645t^6 .
+\end{aligned}
 \]
-at most 18.2 on \(r\le.3\). For \(R\) the analogous
-coefficient is
-\(12.897+.473(r+1.5)+3.733(r^2+1.5r+1.6875)\),
-at least 22 on \(r\ge.3\) and 19.9 throughout.
-This proves the claim including \(r=1\) by continuity.
 
 The pure multiplier square in the cubic cost, after
 removing \(r\), is at most \(.441p^2|P_1|^2\).
@@ -16768,19 +16619,19 @@ moment bound of \Sec{5A.1} applies. Use
 \|V+.0965\mathcal V+31r\|^2<5.6,\qquad
                     \|\mathcal V-26.775r\|\le2.70 .
 \]
-For the first, write the expression as \(P+rQ\)
-with \(P=-6\lambda+.8465\mathcal V,\ Q=9.8865x-8.6812\).
-The moments give \(\int P^2<64.96,\ \int sQ^2<50.82,\quad
-\int rPQ<-55.11\). For the second use
-\(t_v\ge26.775r(1+.126x)\), \(1-r\le x(1+x)/2\), hence
-\(0\le26.775r-\mathcal V\le26.775rx(.374+.626x)\).
-The moments of \(sx^2,sx^3,sx^4\) are \(2/77,10/1001,2/429\).
+Both squares are polynomials in \(r\) of degree at most twelve.
+Integrate their monomials using \(I_0=1,\ I_1=M_*\) and
+\(I_{j+2}=(j+6)I_j/(j+7)\) for \(I_j=\int r^j\).
+The even powers contribute at most \(115.702\) and \(1173.822\),
+respectively. The odd powers contribute at most
+\(-119.837M_*\) and \(-1270.900M_*\).
+Since \(M_*>.92038\), the squared norms are below \(5.41\) and \(4.12\).
 Thus the norm of the mixed coefficient is bounded by
 \[
 |v|\left[\sqrt{5.6}+2.7(.005+.002(6.364)+.0025(54)(.021))\right]
-                                                 <2.423|v| .
+                                                 \le2.423|v| .
 \]
-Spend 6.70 on \(\|R_1\|^2\) at cost less than
+Spend 6.70 on \(\|R_1\|^2\) at a cost of at most
 \(.88|v|^2\), giving \Eq{AK2} since
 \(10.378-4.89p-.630p^2-.88\ge3.95+4.88(1-p)+.62(1-p^2)\).
 
@@ -16924,36 +16775,36 @@ Use the latter when \(x\ge.8\).
 The skew product in the last term gives the bound
 \(|zD_d||B^+||(B^+)_T|\). Use 4 on the derivative
 at cost \(2\sigma\) on the function, since
-\(|D_d|^2\le31.7\sigma\). For the trace pairing,
-\(|d_1|\le2.82\sqrt\sigma\). Relative to the angular
-derivative, the squared dual weights for scalar
-angular output \(i+1\) sum to
+\(|D_d|^2\le31.7\sigma\). In the trace pairing the test
+\(d_1\cdot B^+\) has only angular degrees at least four,
+since \(d_1\) is constant on each latitude. We may
+therefore project the trace to those degrees. By
+\Sec{2C.1}, for scalar output \(i+1\) with \(i\ge4\),
+the squared dual weights relative to the angular
+derivative sum to
 \[
 \frac{i(i+1)}{(2i+6)(i+4)}
    +\frac{(i+6)(i+5)}{(2i+6)(i+2)}
-                       =1+\frac{12}{(i+2)(i+4)}
+                       =1+\frac{12}{(i+2)(i+4)}\le1.25 .
 \]
-for \(i\ge4\), by the raising and lowering entries
-of \Sec{2C.1} and their rotation eigenvalues. At \(i=2,3\)
-use the second term alone. Hence the squared bounds
-on even and odd angular inputs are \(1.4,1.2\).
-At a fixed latitude with \(B^+\ne0\) put
-\(n=\|d_\omega B^+\|_\omega/\|B^+\|_\omega\ge\sqrt{32}\).
-If \(n^2\le34\), the odd angular fraction of squared
-mass is at most \(2/13\). As the trace pairs with
-the opposite angular parity, Cauchy gives the squared
-bound \(1.2+.2(2/13)<4/3\) relative to
-\(\|B^+\|_\omega\|d_\omega B^+\|_\omega\).
-If \(n^2\ge34\), use 1.4.
-
-Thus \(.76\sigma n^2/s\) of the spherical derivative
-pays for the interactions just bounded, including
-\(2\sigma\), at additional cost at most
+At \(i=3\) only the second term occurs, equal to \(1.2\).
+Each raising or lowering input enters just one output.
+Summing by orthogonality gives
 \[
-\frac{(43.5+c n)^2}{4(.76n^2-2)}s<72.4s ,
+ \|\Pi_{\ge4}^\omega\operatorname{tr}d_\omega B^+\|_\omega^2
+ \le1.25\|d_\omega B^+\|_\omega^2 .
 \]
-by monotonicity, taking \(c=6.514,6.674\) in the
-two cases respectively. In the first potential of
+When \(B^+\ne0\) put
+\(n=\|d_\omega B^+\|_\omega/\|B^+\|_\omega\ge\sqrt{32}\).
+Since \(|d_1|\le2.82\sqrt\sigma\), Cauchy bounds the trace
+term by \(6.306n\sqrt\sigma\|B^+\|_\omega^2\).
+Thus \(.76\sigma n^2/s\) of the spherical derivative
+pays for the interactions, including \(2\sigma\),
+at additional cost at most
+\[
+\frac{(43.5+6.306n)^2}{4(.76n^2-2)}s<72.4s ,
+\]
+by monotonicity. In the first potential of
 this section put \(i=4\) and subtract \(72.4s\).
 The result is at least \(K_4\). Since \(.24(32)=7.68\)
 this proves \Eq{HT}.
@@ -16992,132 +16843,73 @@ Here \(1/1.6=1-.375\).
 
 \SmallHeading{Matrix bound}
 
-For \(J+M,M,H\) take the pairs of coefficients on
-\(b_s,v_s\) divided by \(\sqrt{12},\sqrt{160}\)
-respectively, naming the resulting pairs \(U,m,h\).
-We use the same letters for the scalar entries of a
-single pair of directions when estimating each
-direction separately. In \Eq{TM} with transverse
-degree \(p'\), put \(s'=p'(p'+3)\). The six squares
-of the factors \(a_0,b_0,c_0,d_0,e_0,f_0\) are
-\[
-2/9-s'/180,\quad s'/1680,\quad(28-s')/112,\quad
- (28-s')/25200,\quad s'/1680,\quad7(18-s')/600 .
-\]
-For \(0\le p'\le3\) the squared Frobenius norm before
-scaling the last column, including the middle entry
-even at zero, is
-\[
-\begin{aligned}
-  &\tfrac{68}{105}U^2-\tfrac{38}{105}Um+
-   \tfrac{17}{14}m^2+\tfrac{11}{15}mh+\tfrac{17}{30}h^2
-   +\tfrac1{28}(U-m)^2\\
-  &\qquad-\frac{s'}{18}(.45U^2-.30Um+.15m^2-.30h^2).
-\end{aligned}
-\]
-Remove \((U-m)^2/4\) at zero, and add
-\(.007(18-s')(U+h)^2\) for scaling on all four
-indices. At \(p'=4\) only
-\((U-h)^2/15+(U-5m+4h)^2/60\) is needed.
-
-At \(p'=1\) we can subtract \((U-m)^2/28\) from
-the squared Frobenius bound for the squared operator
-norm. When \(w=U-m\ne0\), divide the matrix by \(w\)
-and put \(u=(U-h)/w,\ v'=(U+h)/w,\ a=5-4u,\ e=6-7v'\).
-Its six entries, after scaling, are
-\[
-\begin{gathered}
-A=\sqrt{.2}\,u,\quad B=-a/\sqrt{420},\quad C=\sqrt{3/14},
- \\
- D=(.5-2.5a-3e)/\sqrt{1050},\quad
- E=-e/\sqrt{420},\quad F=\sqrt{98/375}\,v' .
-\end{gathered}
-\]
-We show the second singular value squared is at least
-\(t'=1/28\). For \(u\ge.5\) use the leading two
-by two block and \(5(A^2-t')\ge B^2,\ C^2=6t'\).
-For \(v'\ge.5\) use the last two by two block and
-\(5(F^2-t')\ge E^2\). These are the determinants
-after subtracting \(t'I\) from the Gram matrices.
-Otherwise \(a>3,\ e>2.5,\ DC<0<BE\), and
-\(5D^2\ge B^2+C^2+E^2\) since
-\(2(2.5a+3e-.5)^2\ge a^2+e^2+90\) at the lower
-corner and the difference increases. Hence on the
-lower left block
-\((BE-DC)^2\ge t'(B^2+C^2+D^2+E^2)\), also sufficient.
-Restriction and projection cannot increase the
-second singular value. This proves the subtraction,
-which is zero when \(w=0\).
-
-Inserting \(s'=0,4,10,18\) and the separate \(p'=4\)
-bound gives in each case the following upper bound,
-by comparing coefficients with the signs indicated.
-\begin{equation*}
-.646U^2+1.182m^2+.867h^2+.734|mh|
-             +.067(Um)_++ .296(-Um)_++ .252(Uh)_+.
-  \tag{HT5}\label{eq:HT5}
-\end{equation*}
-On the tangential complement use
-\((7/30)(U-m)^2\le(7/15)(U^2+m^2)\).
-Sum \Eq{HT5} over the two directions as justified after
-\Eq{TM}.
-
-\SmallHeading{Scalar bounds}
-
-Before division by \(\sqrt{12},\sqrt{160}\) the
-coefficients of \(U\) were given in \Sec{5B.2}. Those
-for the other pairs are
+Keep the signs in the six entries of \Eq{TM} until after
+squaring. Write \(U=J+M\), and denote by \(u,m,h\) the
+coefficients of \(U,M,H\) in one direction. The two
+columns of coefficients before normalization are
 \[
 \begin{array}{c|rr}
- &b_s&v_s\\\hline
- M&47.175rk&-270.9375rk\\
- H_O&-9.5+164.5s-54s^2&-8+112s\\
- H_E&28.5+152.5s-54s^2&24+112s .
- \end{array}
+ & b_s & v_s\\\hline
+ U & U_b & U_v\\
+ M & 47.175rk & -270.9375rk\\
+ H_O & -9.5+164.5s-54s^2 & -8+112s\\
+ H_E & 28.5+152.5s-54s^2 & 24+112s .
+\end{array}
 \]
-For \(0\le r\le.5\) the normalized pairs satisfy
+Here \(U_b,U_v\) are the polynomials of \Sec{5B.2}.
+For transverse degree \(p'=0,1,2,3\), put \(y=p'(p'+3)\).
+The squared Frobenius norm after scaling the last column is
 \[
-|U|^2\le7064-9500s-6000s^2,\quad |m|\le28r,\qquad
-   |h_O|^2\le8+2337s^2,\quad |h_E|\le8.46+45s .
+\begin{aligned}
+ F_y(u,m,h)={}&
+ \left(\frac29-\frac y{180}\right)(u-h)^2
+ +\frac y{1680}(u-5m+4h)^2
+ +\mathbf1_{y>0}\frac{28-y}{112}(u-m)^2\\
+ &+\frac{28-y}{25200}(u+30m+11h)^2
+ +\frac y{1680}(u+6m+7h)^2
+ +\frac{7(18-y)}{375}(u+h)^2 .
+\end{aligned}
 \]
-For the first estimate expand the squares. The
-coefficients through degree two in \(s\) are below
-\(7061,-9500,-8800\), and bounding the higher positive
-terms by substituting .25 for powers above two
-costs less than \(2400s^2\). For \(Um\) use the
-upper bounds \(83.65,8.10\) on the two positive
-entries of \(U\), with opposite signs for those of
-\(m\). For \(h_O\) use \(\sum(Uh_O)_+\le84.1(48.4)s\).
-The sum in \Eq{HT5} for \(O\) is at most
+Indeed the three arguments of \Eq{TM} are \(u-m,m-h,m+h\),
+and the middle column is absent at zero.
+At \(p'=4\) only the raising input remains. For this
+block and the tangential complement use respectively
 \[
-4572+201r-4170r^2+1000r^3-1840r^4<60K_4 .
+ F_{28}=\frac{(u-h)^2}{15}+\frac{(u-5m+4h)^2}{60},
+ \qquad F_\perp=\frac7{30}(u-m)^2 .
 \]
-The difference from \(60K_4\) is bounded below by
-\(2286-10491r+12614r^2>0\) using
-\(1000r-1840r^2<136\). Inserting the bound for \(h_E\)
-in place of the bounds for \(h_O\) adds less than
-900, covered by \(16K_4\).
 
-For the other intervals use the following upper
-bounds, from monotonicity of the individual entries
-and their endpoint values.
+The two directions need not attain their largest norms
+on the same block. For \(i,j\) chosen independently in
+\(\{0,4,10,18,28,\perp\}\), evaluate \(F_i\) on the first
+column and \(F_j\) on the second, using the same parity.
+We claim
+\begin{equation*}
+ \frac{F_i(U_b,M_b,H_b)}{12}+
+ \frac{F_j(U_v,M_v,H_v)}{160}\le cK_4,\qquad
+ c=\begin{cases}60&\text{on }O,\\76&\text{on }E.\end{cases}
+ \tag{HT5}\label{eq:HT5}
+\end{equation*}
+To check this, substitute \(s=r^2,\ k=1+.10(1-s)\)
+and use the Bernstein coefficients \(d_l\) of degree
+twelve on \([0,1]\) as in \Sec{4E.1}. Subtract from
+\(d_l(cK_4)\) the largest of the six \(d_l(F_i/12)\)
+and the largest of the six \(d_l(F_j/160)\).
+Rounding the differences down gives
 \[
-\begin{array}{c|rrrr}
- r&|U|&|m|&|h_O|&|h_E|\\\hline
- {[.50,.60]}&65.6&16.3&12.7&22.7\\
- {[.60,.75]}&54.6&20&19.7&29\\
- {[.75,.90]}&30&23.4&26.6&35.1\\
- {[.90,1]}&44.5&25.5&30.4&38.4
- \end{array}
+\begin{array}{c|rrrrrrr}
+ l & 0&1&2&3&4&5&6\\\hline
+ O &2087&1264&645&227&19&38&307\\
+ E &3686&2627&1799&1199&836&729&908\\[2pt]
+ l &7&8&9&10&11&12\\\hline
+ O &848&1653&2524&3224&3376&2283\\
+ E &1396&2181&3101&3848&4100&3292
+\end{array}
 \]
-In the first two rows the mixed \(Um\) terms together
-are at most \(.067|U||m|+.229(6.1)(17)\), and
-in the last row \(Uh\) is negative in both entries.
-Use Cauchy on the other mixed terms. The sums on
-\(O\) are below \(3694,3395,2710,3756\), respectively,
-and on \(E\) below \(4286,4052,3376,4385\).
-Here \(K_4>62\) throughout and \(K_4>75\) on the
-last interval. This proves \Eq{HT4}.
+Thus \Eq{HT5} follows by positivity of the Bernstein basis
+on the open interval and continuity at the endpoints.
+The two-direction estimate following \Eq{TM} now gives
+the squared norm bound \(cK_4\sigma\), proving \Eq{HT4}.
 
 \Heading{5B.4}{The unshifted cubic}{The unshifted cubic}
 
@@ -17225,13 +17017,12 @@ For \(d\ge.01\) we claim
 \end{equation*}
 The function \(L_{\mathrm{FE}}\) is linear between the
 knots of the last row of the following table and
-constant after 1. The other two rows are intermediate
-bounds in the proof.
+constant after 1. The row \(G\) gives intermediate
+lower bounds used in the proof.
 \[
 \begin{array}{c|rrrrrrrrr}
 d&.01&.02&.04&.075&.125&.20&.35&.60&1\\ \hline
 G&-3.8&-1.8&0&5.1&10&15.5&23&31&38\\
-P>&8.30&10.35&12.94&17.95&23.14&29.3&39&52.2&70.3\\
 L_{\mathrm{FE}}&-1.54&-.89&-.37&.20&.54&.79&1.03&1.21&1.35
 \end{array}
 \]
@@ -17297,72 +17088,73 @@ The coefficient on \(|\mu|^2\) is
 
 \Heading{5C.2}{The pivots}{The pivots}
 
-Eliminating degrees \(i\ge8\) downwards in \Eq{5C.2}
-leaves \(G=G_8\) on \(|f_6|^2\), with the recurrence
+The sum in \Eq{5C.2} from degree eight up is at
+least \(G|f_6|^2\). Write
+\(p_i=d\lambda_i-4.4+G_{i+2}\). To pass down one step
+it suffices to check
 \[
-G_i=A_i d_i\,\frac{d\lambda_i-4.4+G_{i+2}}
-                         {A_i a_i+d\lambda_i-4.4+G_{i+2}} .
+ A_i a_i+p_i>0,\qquad
+ G_i(A_i a_i+p_i)\le A_i d_i p_i .
 \]
-At .01 start with \(G_{20}=0\), as the omitted
-terms are nonnegative. Upper bounds on \(-G_i\) from
-18 through 10 are \(.193,.878,1.79,2.70,3.41\).
-At .02 start with \(G_{14}=0\), obtaining
-\(-G_{12}<.206,\ -G_{10}<.96\). At the remaining
-knots start with \(G_{14}=0\) and use the respective
-lower bounds \(193,124,70\) on \(A_i d_i\) for
-\(i=12,10,8\) and upper bounds \(304,213,134\) on
-\(A_i a_i\). The numerators are then nonnegative.
-For clarity the intermediate lower bounds are
+Indeed completing the square in \(f_i\) then gives
 \[
-\begin{array}{c|rrrrrrr}
- d&.04&.075&.125&.20&.35&.60&1\\\hline
- G_{12}&2.35&6.67&12.5&20.6&34.8&53.9&76.4\\
- G_{10}&2.25&7.39&13.87&22.1&34.7&49&63.2 .
+ A_i|\sqrt{a_i}f_i-\sqrt{d_i}f_{i-2}|^2+p_i|f_i|^2
+       \ge G_i |f_{i-2}|^2 .
+\]
+For \(d=.01\) the terms from degree
+twenty up are nonnegative. Start with \(G_{20}=0\)
+and take, in order from eighteen to ten,
+\[
+ -.193,\quad -.878,\quad -1.79,\quad -2.70,\quad -3.41 .
+\]
+For all other knots the terms from degree fourteen
+up are nonnegative. Start with \(G_{14}=0\) and use
+\[
+\begin{array}{c|rrrrrrrr}
+ d&.02&.04&.075&.125&.20&.35&.60&1\\\hline
+ G_{12}&-.206&2.35&6.67&12.5&20.6&34.8&53.9&76.4\\
+ G_{10}&-.96&2.25&7.39&13.87&22.1&34.7&49&63.2 .
 \end{array}
 \]
-The denominators are positive also in the first
-two columns of the main table. Substitution gives
-its row of lower bounds for \(G\).
+With \(G_8=G\) the displayed inequalities follow by
+substitution, including for the negative entries.
 
-Put \(D_*=65.24+66d+G\) using those lower bounds.
-The coefficients on \(|f_6|^2,|f_4|^2\) in the two
-remaining degrees exceed \(D_*,49.74+36d\) respectively.
-The mixed entry between them is negative with magnitude
+For the remaining two degrees put
 \[
-A_6\sqrt{a_6d_6}+1.14h_4h_6=218.33\sqrt{12/221}
-                                  \in(50.8,\sqrt{2594}).
+ \beta=(\sqrt3/4)c_2c_3,\qquad \gamma=c_4c_5,\qquad
+ \beta^2=14/1573,\quad\gamma^2=12/221 .
 \]
-Indeed \(A_6=187.93,\ a_6=6/17,\ d_6=2/13\).
-Lower the \(f_6\) diagonal to \(D_*\) before completing
-its square. The new diagonal \(P\) on \(f_4\) and
-magnitude of the \(b,f_4\) entry satisfy
+Here \(a_4=56/143,\ a_6=6/17,\ d_6=2/13\), so
+\(\sqrt{a_6d_6}=\gamma\). The coefficients simplify to
 \[
-P\ge49.74+36d-2594/D_*,\qquad
-         0<u_{\mathrm{new}}\le5.70-27.9/D_* ,
+ h_2=3\beta,\quad h_6=(22/3)\gamma,\qquad
+ u=(1313357/27500)\beta .
 \]
-by \(1.14h_2h_6>.55,\ u+1.14h_2h_4<5.70\).
-The low \(X^2\) entry increases by
-\(1.14h_2^2-(1.14h_2h_6)^2/D_*>.085\).
-With \(\mu=v-.2b\) the coefficient before the
-last completion therefore exceeds
+Substitute \(\mu=v-.2b\) and subtract the right side of \Eq{FE2}. The \(v\)-terms
+cancel. In the three variables \(\beta b,f_4,\gamma f_6\)
+the matrix of the form on each coordinate is
 \[
-2.40-36/44+.085+.026-.2(45.53/7-7.1)>1.811 .
+ \begin{pmatrix}
+   C&-60.1948&25.08\\
+   -60.1948&D&-218.33\\
+   25.08&-218.33&E
+ \end{pmatrix},
 \]
-The \(D_*\) values in the table are
+where, writing \(L=L_{\mathrm{FE}}(d)\),
 \[
-62.10,\ 64.76,\ 67.88,\ 75.29,\ 83.49,\quad
-                93.94,\ 111.34,\ 135.84,\ 169.24 .
+\begin{aligned}
+ C&=(16622/9625-.011-L)/\beta^2+1.14(3)^2,\\
+ D&=1.25+A_4(56/143)+36d-4.4+A_6(2/13)+1.14(40/11)^2,\\
+ E&=(A_6(6/17)+66d-4.4+G)/\gamma^2+1.14(22/3)^2 .
+\end{aligned}
 \]
-They give the indicated \(P\) bounds and successive
-upper bounds on \(u_{\mathrm{new}}\) of
-\[
-5.251,\ 5.270,\ 5.290,\ 5.330,\ 5.366,\quad
-                5.404,\ 5.450,\ 5.495,\ 5.536 .
-\]
-Their squares are below \(P_{\mathrm{table}}(1.8-L_{\mathrm{FE}})\).
-Completing the last square proves \Eq{FE2} at the knots.
-Interpolate by the affine dependence of the form on
-\(d\) and use \(D_f\ge0\) past 1.
+Here \(16622/9625=2.40-36/44+.026-.2(45.53/7-7.1)\).
+At all nine knots direct substitution gives
+\(E>1100,\ DE-218.33^2>9600\) and determinant greater
+than \(10^5\). Thus the matrix is positive definite.
+This proves \Eq{FE2} at the knots. Interpolate by
+affine dependence of the form on \(d\) and use
+\(D_f\ge0\) past 1.
 
 \Heading{5C.3}{The strong current and the lowering quadratic}{The strong current and the lowering quadratic}
 
@@ -17400,114 +17192,85 @@ deduction \((.60+.152R^2)|j|^2\). Its sum with the
 last deduction here is at most
 \((.704+.114R^2)|j|^2\), since \(R\le1\).
 
-\SmallHeading{Terms with the high part of the weighted projection}
+\SmallHeading{Completing the squares}
 
-To prove the result, explicitly write
+Using \(\int xF=\mu/7+b/14\), write the linear part of \Sec{2B.3} as
 \[
 \begin{aligned}
- \mathcal S_{\mathrm{lin}}={}&
-  j\cdot[-75(1.69)\mu-2(8.67+1.02/7)\mu-2.04b/14]\\
- &+\int (63.75rk j+P_d)\cdot F+
-                           \tfrac16 E_b\cdot(F+\sqrt5Y)
+ \mathcal S_{\mathrm{lin}}&=j\cdot C_j+
+                \int\big(H_F\cdot F+(\sqrt5/6)E_b\cdot Y\big),\\
+ C_j&=-75(1.69)\mu-2(8.67+1.02/7)\mu-2.04b/14,\\
+ H_F&=63.75rk j+P_d+E_b/6 .
 \end{aligned}
 \]
-with \(P_d,E_b\) from \Sec{2B.3}. In \(P_d+E_b/6\)
-the coefficients of \(x^2 b\) cancel except for
-\(\mathcal V P_b/3\), since \(54-45(7.2)/6=0\).
-Use \(F=P_b+\eta_s,\ \eta_s\perp1,x\).
-Of \(36\Delta_F\) from \Eq{FE2}, use \(6\Delta_F\)
-for \Eq{XO} and \(24\Delta_F\) with \(5.28\int s|Y|^2\)
-for \(-(\sqrt5/3)\int\mathcal V\eta_s\cdot Y\), since
-\(5(30.154)^2/9<4(24)(5.28)\).
+Of the \(36\Delta_F\) recovered in \Eq{FE2}, use
+\(6\Delta_F\) for \Eq{XO}. The \(2\mathcal V P_b\)
+part of \(E_b\) leaves the mixed term
+\(-(\sqrt5/3)\int\mathcal V(F-P_b)\cdot Y\) from \Eq{AK0}.
+Absorb it by \(24\Delta_F+5.28\int s|Y|^2\), since
+\(0\le\mathcal V\le30.154s\) and \(5(30.154)^2/9<4(24)(5.28)\).
 
-The other linear entry on \(\eta_s\) has coefficient
-\(63.75rk j+\mathcal V P_b/3\) modulo \(1,x\).
-Its norm dual to \(\sqrt{\Delta_F}\) is bounded by
+Put \(w=z(1-.8x)\). The negative divergence of \(w\)
+for the derivative \(s\partial_z\) in the height law is
+\(-1+9.4x-7.2x^2\). Integrate by parts in the last
+entry of \(E_b\). The two entries left after removing
+\(2\mathcal V P_b\) now give
+the cross terms of
 \[
-2|j|+.112X+.077V .
+ 26\|Y+P_q/\sqrt5\|^2+
+  5.5\|Y_T+(45\sqrt5/66)wb\|^2 .
 \]
-Indeed \(r\eta_s\perp r,r^{-1}\). The Gram matrix
-of \(1,x\) after projection off the latter two is
-\[
-\begin{pmatrix}1&1/7\\1/7&1/21\end{pmatrix}
-  -M_*^2\begin{pmatrix}1.18&.1675\\.1675&.0534375\end{pmatrix}.
-\]
-Evaluate on \(63.75(1,.1)\) for the first bound.
-For the other part the non-affine terms come from
-\[
-\tfrac13(3.519x-.14025x^2)[(-.45+1.45x)b+(1-x)v].
-\]
-Use the dual bounds \(\sqrt{16/4851},\sqrt{1/52}\)
-on \(x^2,x^3\), respectively, by integrating
-\((x^2-2x/3+1/21)^2/s\) and \(x^6/s\) as in \Sec{2D.2}.
-Thus the remaining \(6\Delta_F\) costs at most
-\[
-(2|j|+.112X+.077V)^2/24
-                   \le .21|j|^2+.005X^2+.003V^2 ,
-\]
-by \(4/.21+.112^2/.005+.077^2/.003<24\).
+The cost is
+\(K=5.2\|P_q\|^2+(45^2\cdot5/792)\int w^2 X^2\).
+Subtracting the 12 of \Eq{WH9} leaves the second
+line of \Eq{SC3}.
 
-\SmallHeading{Two positive squares and the low coefficients}
+\SmallHeading{An affine test for the average}
 
-After these operations the entry on \(Y\) from
-\(2\mathcal V P_b\) in \(E_b\) cancels the rest of
-the cross term of \Eq{AK0}. The other two entries
-of \(E_b\) give the following two squares before
-subtracting the 12 of \Eq{WH9},
+The remaining \(6\Delta_F\) equals
+\(6\int s|F|^2-6Q_F\). To estimate the linear term
+choose an affine function of \(s\) so that its pairing
+with \(F\) uses just the two known moments. Take
 \[
-26\|Y+P_q/\sqrt5\|^2+
-              5.5\|Y_T+(45\sqrt5/66)z(1-.8x)b\|^2 .
+ W_F=(214-178s)b+(15-251s)v .
 \]
-For the derivative square the negative divergence
-in \(d\mu\) of \(z(1-.8x)\) is \(-1+9.4x-7.2x^2\).
-The three integrals against \(P_b\) needed here are
+For \(s>0\), completing the square gives
+\[
+ 6s|F|^2+H_F\cdot F
+ \ge W_F\cdot F-\frac{|H_F-W_F|^2}{24s}.
+\]
+Here \(\int F=\mu\) and \(\int sF=6\mu/7-b/14\).
+After collecting the first two lines of \Eq{SC3}
+and the term \(L_{\mathrm{FE}}(d_*)X^2\), the remaining
+lower bound is
 \[
 \begin{aligned}
- \int P_d\cdot P_b
-     &=(16/5-3/140)X^2+(24+9/14+16/5)b\cdot v+24V^2,\\
- \int P_q\cdot P_b&=\|P_q\|^2=.2275X^2-.4b\cdot v+V^2,\\
- \int(-1+9.4x-7.2x^2)P_b&=(.5-.8(3/14))b .
+ &L_s+.011X^2+.65V^2+(-.26+45.53/7-7.1)b\cdot v\\
+ &\quad+j\cdot C_j-9.14|j|^2-6Q_F-K
+       +\int\left(W_F\cdot F-\frac{|H_F-W_F|^2}{24s}\right).
 \end{aligned}
 \]
-Use \(\int x^i(s^{-1}-1.45)=-.2,3/70,4/105\)
-for \(i=0,1,2\). The net coefficients from the
-last two entries after the square costs are
-\(5.2\|P_q\|^2\) and at least \(1.43X^2\), since
+Subtract \(4.138X^2+140.147V^2-.722b\cdot v-.065|j|^2\).
+The difference \(A X^2+B b\cdot v+C V^2\) satisfies
 \[
-7.5(.5-.8(3/14))-
-        \frac{45^2(5)}{144(5.5)}
-             \left(\tfrac17-\tfrac{1.6}{21}+.64\tfrac5{231}\right)>1.43 .
+ A>.125,\qquad |B|<.77,\qquad C>2 .
 \]
-The \(2\mathcal V P_b\) entry paired with \(P_b\)
-gives at least \(8.925Q_F\), which we lower to
-\(8.855Q_F\) for the following computation.
-
-By \(\int rkP_b=M_*(1.0125\mu-.045625b)\) the
-coefficient on \(j\) is within .001 per entry of
-\(14.172b-84.973v\). Combine \(-9.14|j|^2\) and
-\(-.21|j|^2\) as \(-9.285|j|^2-.065|j|^2\).
-Apart from \Eq{FE2}, the last \(-.065|j|^2\), and the
-errors \(-.005X^2-.003V^2\), the low bound is therefore
+For the arithmetic use \(\mu=v-.2b,\ j=.74b-4.25v\),
+\(Q_F=6|\mu|^2/7-\mu\cdot b/7+5X^2/56\). The coefficients
+of \(b,v\) in \(H_F-W_F\), in increasing powers of \(r\),
+are respectively
 \[
 \begin{aligned}
- &L_s+(14.172 b-84.973v)\cdot j-.001(X+V)|j|
-              -9.285|j|^2\\
- &\hspace{17mm}+8.855Q_F+\int P_d\cdot P_b+
-                            5.2\|P_q\|^2+1.43X^2 .
+ &(-31.12875,51.8925,-12.9538125,-4.7175,1.518525,0,.0677875),\\
+ &(115.4,-298.03125,149.05125,27.09375,-1.0795,0,-.04675).
 \end{aligned}
 \]
-Insert \(Q_F=(213/1400)X^2-(17/35)b\cdot v+(6/7)V^2\)
-and \(|j|\le.74X+4.25V\). Both diagonal coefficients
-exceed \(4.132,139.50\) respectively. The signed
-coefficient on \(b\cdot v\) is
-\[
-36.28+7.1-14.172(4.25)-84.973(.74)+9.285(6.29)
-                  -4.301+24+9/14+16/5-2.08
-\]
-between .13348 and .13350, with error at most
-\(.00499XV\). Adding \Eq{FE2} and allowing for the
-two small diagonal errors gives exactly the lower
-bound \Eq{SC3}.
+Use \(I_i=\int r^i\) from \(i=-2\) to \(10\), with
+\(I_{-2}=5/4,\ I_{-1}=6M_*/5,\ I_{i+2}=(i+6)I_i/(i+7)\).
+Thus \(A,B,C\) are affine in \(M_*\), and substitution
+at \(.92038,.9204\) gives the stated bounds.
+Since \(.77^2<4(.125)(2)\), this proves \Eq{SC3}
+even without the loss \(.006XV\).
 
 % ------------------------------------------------------------------
 % 5D. The strong quadratic and the radially odd average
@@ -17641,70 +17404,48 @@ Its two coefficients in \(b_s,v_s\) are
 \[
 -104.5+305.5s-90s^2,\qquad -88+208s .
 \]
-The following table gives upper bounds on absolute
-values of the six coefficients in \Eq{5D.2}, before
-division by \(\sqrt{12},\sqrt{160}\). The last column
-bounds the squared operator norm after that division.
-\[
-\begin{array}{c|r|rrrrrr|r}
- r& &A&B'&C&D&E&F&\\\hline
- {[0,.5]}&b&395&80&290&652&339&196&3070\\
-        &v&191&557&250&3220&980&38&290\\
- {[.5,1]}&b&264&158&202&1792&752&200&2560\\
-        &v&203&1370&292&4480&960&52&565
-\end{array}
-\]
+Take the two input directions separately, before normalization.
 Use \(U_b,U_v\) of \Sec{5B.2} and
 \[
-M_b=51.8925r-4.7175r^3,\qquad M_v=-298.03125r+27.09375r^3.
+ M_b=51.8925r-4.7175r^3,\qquad M_v=-298.03125r+27.09375r^3 .
 \]
-For \(A,C,D\) take endpoints by monotonicity, except
-for \(C_v\) where on the second interval one splits
-at .77 and uses the endpoints on \(U_v,M_v\) separately.
-For \(B'_b\) use the exact expression
-\[
--23.7725+721.813025s-517.43935s^2+.406725s^3
-                              -207.57r+18.87r^3 .
-\]
-On the first interval it lies between
-\(-24.4+592s-208r\) and \(-23.2+722s-202r\).
-On the second, \(721.813025s-517.43935s^2\) is between
-146 and 252, and one may use the endpoints on the
-last two terms. The coefficients \(B'_v,E_b\)
-increase. For \(E_v\) use the lower and upper bounds
-\(-426+1062s-1491r,\ -425+1148s-1354r\).
-For the last column of factors use quadratic extrema
-in \(s\) after bounding the cubic outwards. For
-example the upper quadratics have coefficients
-\((185.2275,110.813025,-337.032625)\) and
-\((14.4,107.28375,-83.72075)\), in increasing order.
-
-For the normalized operator bound, denote the entries
-after multiplication by the absolute square roots
-by \(A',B'',C',D',E',F'\). Use the largest of
+Write \(A,B,C,D,E,F\) for the \emph{squared} entries of
+\Eq{TM}, obtained by multiplying \Eq{5D.1} by the squares of
+\Eq{5D.2} in order. Set \(C=0\) at \(p'=0\), and
+\(D=E=F=0\) at \(p'=3\). Use the Frobenius bound
+\(A+B+C+D+E+F\) for the squared operator norm, with two
+exceptions in the \(b\) direction. There use
 \begin{equation*}
-\begin{aligned}
-  &(A')^2+(B'')^2+(D')^2+B''C'+D'E'+D'F',\\
-  &(C')^2+(E')^2+B''C'+D'E'+E'F',\\
-  &(F')^2+D'F'+E'F' ,
-\end{aligned}
-  \tag{5D.3}\label{eq:5D.3}
+\begin{array}{c|l}
+ p'&\text{upper bound}\\\hline
+ 0&\max(A+3D/2,\ 3F)\\
+ 1&\max(A+11B+2D,\ 1.1C+6E,\ 3F).
+\end{array}
+ \tag{5D.3}\label{eq:5D.3}
 \end{equation*}
-the absolute Gram row sums. The upper bounds before
-normalizing in the order of the four rows are
+Indeed on the last row of \Eq{TM} apply Cauchy with weights
+\((2/3,1/3)\) on the two present entries at zero and
+\((1/2,1/6,1/3)\) at one. On the middle row at one use
+\((1/11,10/11)\). Collecting the coefficients of the
+three squared inputs gives \Eq{5D.3}. For the tangential
+complement use \(.225(U-M)^2\) by \Sec{2C.3}.
+
+For each polynomial \(P\) in these bounds, taking each
+entry of a maximum separately, \(P\le K\) with
+\(K_b=34300,\ K_v=66000\). Here are strict lower bounds
+on the degree-thirteen Bernstein coefficients of \(K-P\)
+in \(r\), common to both directions.
 \[
-\begin{array}{c|rrrr}
- p'&0&1&2&3\\\hline
- 1&36700&32500&23600&12000\\
- 2&36400&45600&39000&10600\\
- 3&30600&30000&20100&6000\\
- 4&64000&88000&87000&50500
+\begin{array}{c|rrrrr}
+ p'&0&1&2&3&\text{complement}\\\hline
+ &74&395&1920&16592&15413
 \end{array}
 \]
-and the tangential complement uses at most \(.225C^2\).
-After division and Cauchy this gives squared norm
-at most \(W\sigma\), with \(W=3360,3125\) on the
-two intervals.
+For example, writing \(P=\sum c_i r^i\), subtract
+\(\sum_{i\le j}c_i\binom ji/\binom{13}i\) from \(K\)
+for \(0\le j\le13\) by \Eq{Bern}. Cauchy now gives
+squared norm at most \(W\sigma\) with \(W=3280\), since
+\(34300/12+66000/160<3280\).
 
 The derivative factor in \Eq{HT2} has norm at most
 \(2\sqrt{31.7\sigma x}\), by the skew product.
@@ -17718,7 +17459,7 @@ additional cost per squared norm is at most
    \le\frac{19}{41}
        \left(\sqrt{W/76}-\sqrt{22.5(1-.696sx)}\right)_+^2<2.40 ,
 \]
-using \(sx\le3/16,1/4\) respectively. At zero
+using \(sx\le1/4\). At zero
 moments the interaction vanishes. This proves \Eq{OC1}.
 
 \Heading{5D.3}{Pair between the odd average and the quadratic}{Pair between the odd average and the quadratic}
@@ -17974,55 +17715,15 @@ provided
 \end{aligned}
 \]
 Here \(8.85=4(.885)/.4,\ 16^2/280<.915\).
-We check the comparison using a common convex bound for
-the four choices of \(j\). With Bernstein coefficients of
-degree \(n\) on \(r=a'+(b'-a')t,\ 0\le t\le1\), write
+Use Bernstein coefficients of degree \(20\) on \(0\le r\le1\).
+For \(P=\sum_{k=0}^{20} c_k r^k\) write
 \begin{equation*}
-\beta_i(P)=\sum_{k=0}^i
-    \frac{\binom ik}{\binom nk}
-           (b'-a')^k\frac{P^{(k)}(a')}{k!}.
-  \tag{5E.1}\label{eq:5E.1}
+ \beta_i(P)=\sum_{k=0}^i \frac{\binom ik}{\binom{20}k}c_k,
+ \qquad P(r)=\sum_{i=0}^{20}\beta_i(P)\binom{20}i r^i(1-r)^{20-i}.
+ \tag{5E.1}\label{eq:5E.1}
 \end{equation*}
-Use \(n=10\) on the two halves oriented by \(r=t/2\)
-and \(r=1-t/2\), denoting them by \(L,R\) respectively.
-Let \(s_i=\beta_i(r^2)\), equal to \(\binom i2/180\)
-on \(L\) and \(1-i/10+\binom i2/180\) on \(R\).
-Replace the three weights \(R_A,R_N,R_h\) in \(T_j\)
-by the upper bounds
-\[
-\frac{1.21}{.91+.35s},\qquad
- \frac{.9025}{.83+.32s},\qquad
- \frac{1.5625}{1.50-.60s}.
-\]
-These follow from \(a\le b^2/(2b-a)\) with
-\(b=1.10,.95,1.25\), respectively.
-
-In \(T_j\) use the six inputs
-\(r(A,B',C,D,E,F)\), incorporating the factor \(s\).
-With the increased weights this is convex jointly in
-the six inputs and \(s\), by convexity of \(v^2/d\)
-for \(d>0\). The maximum over \(j\) is still convex.
-At each \(t\) the inputs, \(s\) and \(P_*\) are the
-same convex combination of their coefficient lists
-with weights \(\binom{10}i t^i(1-t)^{10-i}\).
-Thus it suffices to compare at the coefficient vectors.
-
-Here are upper bounds on the absolute values of the
-six input coefficients in each direction, in order.
-The labels refer to groups of Bernstein indices.
-\[
-\begin{array}{c|rrrrrr|rrrrrr}
- &A_b&B'_b&C_b&D_b&E_b&F_b&A_v&B'_v&C_v&D_v&E_v&F_v\\\hline
- L:0\text{--}8&121&50&96&90&55&88&52&234&110&916&312&26\\
- L:9,10;\ R:10&124&56&101&199&116&104&52&234&110&916&312&26\\
- R:0&248&105&200&1081&513&58&188&940&190&2607&648&23\\
- R:1,2&157&44&119&1005&500&51&134&853&197&2437&628&37\\
- R:3\text{--}5&60&60&60&815&431&115&54&687&194&2087&578&40\\
- R:6,7&105&66&92&510&284&121&30&463&166&1558&475&38\\
- R:8&117&65&99&335&191&117&39&337&138&1223&395&32\\
- R:9&122&61&102&262&151&112&45&283&124&1065&353&29
-\end{array}
-\]
+The polynomials \(sT_{j,b},sT_{j,v}\) have degree at most \(16\)
+in \(r\). Keep the original affine weights \(R_A,R_N,R_h\).
 For reproduction the polynomials in the inputs are
 \[
 \begin{aligned}
@@ -18038,36 +17739,35 @@ coefficients
 \[
 (152,-165.18,145.31975,-39.548,268.73025,0,-116.82,0,15.93).
 \]
-On \(L\), for \(i=9\), the entries
-\(\beta_i(rU_b)\), \(\beta_i(rM_b)\), \(\beta_i(rH'_b)\)
-differ from \(109.48\), \(10.20\), \(-13.85\), respectively, by less
-than .01. Also \(\beta_i(P_*)>318.2\).
-
-In the same row order the first three columns below
-bound the increased weights at \(s_i\) from above.
-The next two columns bound the two maxima, including
-their divisors, at the indicated coefficient vectors.
+Set
 \[
-\begin{array}{ccc|rr|r}
- &&& b\ \text{upper}&v\ \text{upper}&\beta_i(P_*)\ \text{lower}\\\hline
- 1.33&1.09&1.12&248&32&282\\
- 1.24&1.02&1.16&282&32&318\\
- .97&.79&1.74&1150&210&1390\\
- 1.02&.84&1.63&705&180&985\\
- 1.11&.90&1.47&410&135&600\\
- 1.17&.94&1.30&350&80&455\\
- 1.20&.97&1.22&315&55&410\\
- 1.23&.99&1.19&305&42&370
+ b_i=\left\lceil\max_j\beta_i(sT_{j,b}/20)\right\rceil,\qquad
+ v_i=\left\lceil\max_j\beta_i(sT_{j,v}/280)\right\rceil,\qquad
+ p_i=\left\lfloor\beta_i(P_*)\right\rfloor .
+\]
+Substitution in \Eq{5E.1}, including \(j=*\) in both maxima, gives
+\[
+\begin{array}{c|rrrrrrr}
+ i&0&1&2&3&4&5&6\\\hline
+ b_i&0&0&11&31&61&98&141\\
+ v_i&0&0&1&1&2&3&5\\
+ p_i&334&316&302&291&285&281&280\\\hline
+ i&7&8&9&10&11&12&13\\\hline
+ b_i&185&228&266&295&312&316&304\\
+ v_i&8&13&18&26&34&45&57\\
+ p_i&284&292&304&324&352&390&440\\\hline
+ i&14&15&16&17&18&19&20\\\hline
+ b_i&277&241&207&197&313&594&1109\\
+ v_i&71&87&104&124&145&169&197\\
+ p_i&507&592&698&829&987&1175&1393
 \end{array}
 \]
-For instance on the second row the \(j=0\) entry
-in the \(b\) direction is at most
-\[
-\frac{3(1.24)124^2}{320}+\frac{199^2}{2880}
-                         +\frac{1.16(104)^2}{144}<282 .
-\]
-In every row the sum of the two upper bounds is smaller
-than the last entry. This proves \Eq{OC3}.
+In every column \(p_i-b_i-v_i\ge3\). Thus for any two
+orders \(j,k\), every Bernstein coefficient of
+\(P_*-sT_{j,b}/20-sT_{k,v}/280\) is at least \(3\).
+The basis functions in \Eq{5E.1} are nonnegative and sum
+to one, so the inequality holds also for the independently
+maximizing orders at each \(r\). This proves \Eq{OC3}.
 
 The angular-one input here has even round degrees
 from two up. Hence the terms of \Eq{RE11} on it are
@@ -18189,15 +17889,18 @@ q_H\mathcal N_H,\qquad
   \tag{OH1}\label{eq:OH1}
 \end{equation*}
 
-Take \(c_0=(18.16,-11.50)\) in the divided coordinates
-of \Eq{OC5}. We have
+In the divided coordinates of \Eq{OC5} use
+\[
+ c_0=\left(\frac{487}{6\sqrt{20}},-\frac{1155}{6\sqrt{280}}\right).
+\]
+Then
 \([W]>9.29,\ [|c-c_0|^2]<78,\ |d|^2<52.7\).
 For the first two bounds use
 \[
 [1]=1,\quad [r]=7M_*/8,\qquad
                      [r^{i+2}]/[r^i]=(i+6)/(i+9).
 \]
-For example the two numerator polynomials \(B',V'\)
+The two numerator polynomials \(B',V'\)
 of \(c\) with denominators \(6\sqrt{20},6\sqrt{280}\)
 have ascending coefficients
 \[
@@ -18206,14 +17909,12 @@ have ascending coefficients
  &(782.4,-1788.1875,-820.71625,162.5625,-83.72075,0,-.2805).
 \end{aligned}
 \]
-These give \([|c|^2]<539.3,\ [c_b]>18.15,\ [c_v]<-11.49\).
-Thus
+Applying the recurrence at \(M_*=.92038,.9204\) gives
 \[
-[|c-c_0|^2]<
- 539.3-2(18.16\cdot18.15+11.5\cdot11.49)+18.16^2+11.5^2
-               =77.8576 .
+ [W]>9.30,\qquad
+ \left[\frac{(B'-487)^2}{720}+\frac{(V'+1155)^2}{10080}\right]<77.
 \]
-For the pointwise bound use
+Both averages are affine in \(M_*\). For the pointwise bound use
 \((25/9)(361/20+256/280)<52.7\).
 
 Write \(q=q_H\). Subtract \(q\) times \Eq{OC6} and use
@@ -18230,10 +17931,10 @@ is at least
 By affinity we need only the two endpoints \(g=0,3\),
 since above 3 the coefficients of both squares
 increase. Take \(\mu'=5.3,3.5\), respectively.
-Write \(R=W-qI-\mu'\), \(h=J'-R\), using subscripts \(0,3\)
+Write \(R=W-qI-\mu'\), using subscripts \(0,3\)
 to indicate the value of \(g\). We will show
 \[
-h+R>0,\qquad \frac{R^2}{h+R}\le L,\qquad
+J'>0,\qquad \frac{R^2}{J'}\le L,\qquad
  \begin{cases}
  L_0=.5+(160-100s)(s-.65)^2,\\
  L_3=2.9+(240-140s)(s-.68)^2.
@@ -18249,116 +17950,28 @@ The polynomials for checking the bound are
 \begin{aligned}
  A={}&(B')^2/720+(V')^2/10080+
                  \mathcal D[-(19-6s)B'/72-V'/63],\\
- A-I={}&\frac{18.16}{6\sqrt{20}}(B'-1140+2190s-660s^2)
-             -\frac{11.50}{6\sqrt{280}}(V'-960+1440s).
+ A-I={}&\frac{487}{720}(B'-1140+2190s-660s^2)
+             -\frac{1155}{10080}(V'-960+1440s).
 \end{aligned}
 \]
-The roots \(\sqrt{20},\sqrt{280}\) lie between
-\(4.47213595,16.73320053\), respectively, and these
-numbers increased by \(10^{-8}\). For reproducibility
-the coefficients in increasing powers of \(r\) of
-\(h_0,h_3\) are within .004 of
+For \(g=0,3\) form \(P_g=L_g J'_g-R_g^2\), of degree at most
+\(24\) in \(r\). On each half interval write \(r=(a+t)/2\)
+with \(a=0,1\) and \(0\le t\le1\). The degree-\(24\) version
+of \Eq{5E.1} bounds all the Bernstein coefficients from
+below by the entries in the table
 \[
-\begin{aligned}
- &(23.186,-7.480,12.242,.680,6.862,0,-.0055),\\
- &(45.719,-23.686,13.373,2.153,21.729,0,-.0175).
-\end{aligned}
+\begin{array}{c|rr}
+ & a=0 & a=1\\\hline
+ P_0 & 57 & 11\\
+ P_3 &443 & 68
+\end{array} .
 \]
-Here the fifth powers vanish. In particular
-\[
-h_0\ge\max(22,20.5+9s,12+23s),\qquad
- h_3\ge\max(38.5,11+48s).
-\]
-Indeed lower bounds are
-\(23.18-7.49r+12.23s+.67r^3+6.84s^2\) and
-\(45.70-23.70r+13.36s+2.14r^3+21.70s^2\).
-For the last affine function of each maximum use tangents
-in \(s\) at 1. For the other bounds drop the cubic
-in \(r\) and use the quadratic minimum in \(r\),
-first dropping \(s^2\) for 22 or using its tangent
-at \(s=.25\) for the other two.
-
-The coefficients of \(R_0,R_3\) through degree eight
-are within .005 of
-\[
-\begin{aligned}
- &(-5.6335,-27.6234,14.231,-8.7235,70.1025,3.9057,
-                              -26.9811,-.4371,1.6646),\\
- &(-1.0893,-22.9189,-68.512,-6.2038,197.2914,
-                   12.368,-85.4403,-1.3841,5.2711).
-\end{aligned}
-\]
-The remaining coefficients are \(-q\) times the
-coefficients of \(A\) in degrees nine to twelve. These
-coefficients of \(A\) are within .001 of
-\((-.041,-.478,0,.00024)\). At the indicated \(s\)
-the value of \(R\) lies between zero and the listed number.
-\[
-\begin{array}{c|rrrrrrrrr}
- s&.2&.3&.4&.5&.6&.7&.8&.9&1\\\hline
- R_0&-13.4&-12.3&-9.8&-6.4&-2&3.2&8.8&14.6&20.6\\
- R_3&-18.5&-19.3&-17.3&-12.9&-6.6&2&10.6&20&29.6
-\end{array}
-\]
-
-Both \(R\)'s are convex on \(0<s\le.2\) with
-\(R_0'(.2)<5,\ R_3'(.2)<0\), differentiating in \(s\).
-Use the tangent at .2 for a lower bound and the chord
-for an upper bound. Thus on \([0,.2]\)
-\(-14.4<R_0<0,\ -18.5<R_3<0\).
-These imply the desired bounds using \(L_i(s)\ge L_i(.2)\).
-On \([.2,1]\) use
-\[
--40\le R_0''\le200,\qquad -120\le R_3''\le400 .
-\]
-For example, in the second derivatives the two negative
-powers of \(s\) together contribute a positive quantity
-bounded above on this interval by \(63,54\), respectively.
-The remaining terms lie between
-\[
-\begin{array}{c|cc}
-  &\text{lower}&\text{upper}\\\hline
- 0&140-162s-4&141+15\sqrt{s}-141s+1\\
- 3&394-513s+63s^2-13&395+47\sqrt{s}-448s+1 .
-\end{array}
-\]
-The lower bounds still apply on \((0,.2]\).
-
-To finish, use convexity of \(R^2/(h+R)\) on
-\(h+R>0\). On each interval \([a,a+.1]\) in the
-table use the quadratic Bernstein weights
-\((1-t)^2,2t(1-t),t^2\), with \(t=10(s-a)\).
-For \(h\) use the affine lower bounds \(20.5+9s,38.5\)
-respectively through .6, and \(12+23s,11+48s\)
-thereafter. For \(R\) take its endpoint values and a
-middle coefficient between
-\[
-(R(a)+R(a+.1))/2-M/400,\qquad
- (R(a)+R(a+.1))/2-m/400 ,
-\]
-where \(m\le R''\le M\). This represents \(R\)
-pointwise, since its error from the chord lies between
-\(-Mt(1-t)/200\) and \(-mt(1-t)/200\).
-For \(L\) take its endpoints and middle coefficient
-\(L(a)+.05L'(a)\). The resulting quadratic is a lower
-bound, since the cubic coefficient is negative.
-
-At the endpoints the comparison follows by substituting
-the table. At the middle coefficient the following
-are upper bounds on the quotient, each below
-\(L(a)+.05L'(a)\).
-\[
-\begin{array}{c|rrrrrrrr}
- a&.2&.3&.4&.5&.6&.7&.8&.9\\\hline
- 0&19&11.1&4.65&1.08&.12&1.07&3.23&6.10\\
- 3&22&20&11.6&4.3&.65&1&4&8
-\end{array}
-\]
-For instance at \(a=.4\) in the second row the
-lower bound on \(R\) at the middle coefficient is
-\(-16.1\), giving \(16.1^2/(38.5-16.1)<11.6<11.6248\).
-All denominators are positive even with the lower
-bounds on \(R\). This proves the comparison and \Eq{OH1}.
+To check the entries, write \(P_g=\sum_{j=0}^{24} p_j r^j\), set
+\(c_k=2^{-k}\sum_{j=k}^{24}\binom jk(a/2)^{j-k}p_j\),
+and take the floor of
+\(\min_{0\le i\le24}\sum_{k=0}^i\binom ik c_k/\binom{24}k\).
+Thus \(L_gJ'_g>R_g^2\). Since \(L_g>0\), this proves both
+claims and completes the proof of \Eq{OH1}.
 
 % ------------------------------------------------------------------
 % 5F. Completion of the odd radial estimates
@@ -18458,23 +18071,18 @@ d=(2(19-6s),32/\sqrt{14})/\sqrt{240}\) with
 \end{aligned}
 \]
 In \Eq{5F.2} use \(9s-6+2\eta x=-3.2+5.4s+.8s^2\),
-\(\nu-\eta=-.8125+.6r+.1s\). Combining powers
-8 and 9 and dropping the positive powers 10 and 12
-gives the lower bound on the left of \Eq{ON}
+\(\nu-\eta=-.8125+.6r+.1s\). Apply the degree-\(12\)
+version of \Eq{5E.1} to the left side of \Eq{ON} in \(r\).
+The thirteen coefficients are bounded below, in order, by
 \[
-6.05-3.32r-21.21r^2+21.70r^3+10.65r^4
-       +3.81r^5-8.38r^6+.94r^7-9.24r^8 .
+ 6.06,\ 5.79,\ 5.19,\ 4.38,\ 3.46,\ 2.58,\ 1.92,\
+ 1.66,\ 1.93,\ 2.78,\ 3.90,\ 4.24,\ 1.39 .
 \]
-Its Bernstein coefficients of degree 8 on \([0,1]\)
-are at least \(6,5.6,4.4,2.9,1.54,1.10,2.3,5.5,1\),
-respectively.
-
-The potential of \Eq{AK1} has in addition \(r+\phi>.57\)
-beyond the \(12r\) used in \Eq{ON}. To check this,
-for \(F=r+\phi\) use \(F(.5)>.581,\ 0<F'(.5)<.301\).
-On the left half \(F''\ge6.8\) by expansion about
-.5, and on the right \(F''\ge6.80-62.3y+146.4y^2>0\)
-for \(y=r-.5\). Thus we can use 1.55 on \(N=N_E\)
+For the additional \(r+\phi\) in \Eq{AK1}, use degree
+\(6\) after substituting \(r=.46t\) and \(r=.46+.54t\)
+on \(0\le t\le1\). All seven coefficients exceed
+\(.575\) and \(.573\), respectively. Thus \(r+\phi>.57\).
+We can therefore use 1.55 on \(N=N_E\)
 for the term \(2\alpha m_w\int zN_E:N_O\). This
 requires \(b_0 x/1.55\le2.92x\) on \(N_O\), as in
 \Eq{FI25}. No weak interaction remains on \(N_E\).
@@ -18541,69 +18149,37 @@ Then the coefficient at \(r^i\) from
 \(-(4+i)U_i+(5+i)U_{i-2}\), using zero for absent
 indices. The terms to add to this polynomial are
 \[
-\phi+.60rx+xB(\nu-1)^2-.3125x(m')^2+.60
+\phi+.60rx+xB(\nu-1)^2-.3125x(m')^2
                   -[14(C'_b)^2+(C'_v)^2]/144000 .
 \]
-The coefficients of \(V_*+.60\) through degree
-10 are within .00005 of
-\[
-\begin{gathered}
- 3.58935,\ -38.98083,\ 79.79189,\ -8.19628,\ -73.56240,\\
- 2.28820,\ 50.51559,\ .41040,\ -21.43771,\ 0,\ 6.06640 .
-\end{gathered}
-\]
-The only further coefficient, of degree 12, has
-magnitude below .00002. The sum of absolute differences
-between the displayed list and the coefficients of
-\(P_0\) below is .02199. Consequently \(V_*+.60\)
-differs by less than .023 throughout from the
-polynomial \(P_0\) defined by
-\[
-100P_0=359-3898r+7979r^2-820r^3-7356r^4+
-       229r^5+5052r^6+41r^7-2144r^8+607r^{10}.
-\]
-On \([0,.5]\) take the first five terms only, as
-the sum of the others is nonnegative. The resulting
-quartic after division by 100 has decreasing second
-derivative, positive at .38, and its tangent at .32
-is above \(-1.81\) throughout the interval. From
-.38 to .5 its derivative starts positive, so any
-minimum there is at an endpoint. On the right half
-set \(y=2r-1\). Expansion gives
-\[
-P_0\ge-.80+3.43y-.19y^2-6.8y^3+3.08y^4+1.38y^5
-       \ge-.80-.48y .
-\]
-For the first inequality, combine the coefficients
-of \(y^5,y^6\) using \(y^6\le y^5\) on this interval.
-Their sum exceeds 1.38 and all higher coefficients
-are positive. For the second use decrease of
-\(-6.8y^2+3.08y^3\) on \([0,1]\).
-This proves the pointwise bound.
+Use these formulas to form the degree-\(12\) polynomial \(V_*\).
+The degree-\(12\) version of \Eq{5E.1}, with
+\(r=t/3\) and \(r=(1+2t)/3\) on \(0\le t\le1\),
+gives Bernstein coefficients greater than \(-2.33\) and
+\(-2.28\), respectively. The minima occur at indices
+\(11\) and \(0\), starting at zero. This proves the pointwise bound.
 
-For the moments use
+For the moments put
 \[
-M_i=\int r^i\,d\rho,\qquad M_0=1,\quad M_1=15\pi/64,\quad
-                           M_{i+2}/M_i=(i+4)/(i+7).
+ M_i=\int r^i\,d\rho,\qquad M_0=1,\quad M_1=15\pi/64,\qquad
+ M_{i+2}/M_i=(i+4)/(i+7).
 \]
-For reproducibility, write \(100P_0=A_0(s)+rD_0'(s)\).
-For the four polynomials
-\(A_0,D_0',A_0^2+s(D_0')^2,A_0D_0'\), respectively,
-the sums of coefficients times \(M_{2i+e}/M_e\),
-where \(i\) indexes the powers of \(s\) and
-\(e=0,1,0,1\) respectively, lie in
+For each polynomial \(P=\sum p_i r^i\) in the table, compute
+\(a_e=\sum_{i\equiv e\bmod 2}p_i M_i/M_e\), \(e=0,1\).
+Starting at the highest power of each parity, multiply the
+running sum by \((i+4)/(i+7)\) before adding \(p_i\).
+This gives the rational bounds
 \[
-\begin{gathered}
- (3162.3,3162.5),\quad (-4296.9,-4296.8),\\
- (21383853,21383866),\qquad(-14519255,-14519242).
- \end{gathered}
+\begin{array}{c|rr}
+P & a_0 & a_1\\\hline
+V_* & >31.02208 & >-42.96777\\
+(V_*+.60)^2 & <2138.20211 & <-2903.60056
+\end{array}
 \]
-These rational comparisons follow by starting at
-the last coefficient and multiplying by
-\((2i+4+e)/(2i+7+e)\) before adding coefficient \(i\)
-in descending order. Thus
-\(\int P_0\,d\rho>-.025,\ \int P_0^2\,d\rho<.254\),
-giving \Eq{5F.4} by \(.023+\sqrt{.254}<.53\).
+through degrees \(12\) and \(24\), respectively.
+Use \(3.14159<\pi<3.14160\) in \(a_0+a_1M_1\).
+The first average exceeds \(-.616\) and the second is
+less than \(.252<.53^2\), proving \Eq{5F.4}.
 
 \Heading{5F.3}{A projection supplied by the global bound}{A projection supplied by the global bound}
 
@@ -18784,42 +18360,15 @@ Use \(U=J+M\) and \(M\) as in \Sec{5B.2} and 5D.2.
 Take one of the coefficients on \(b,v\) at a time.
 In \Eq{5D.1}--\Eq{5D.2} multiply the last row by \(\sqrt{2/3}\)
 for \(\mathcal M\) and the last column by \(\sqrt2\)
-to use the weight \(1/2\) on \(Y\). At transverse
-order \(j\), with \(n=j(j+3)\), the squared Frobenius
-norm is
-\[
-\begin{aligned}
- &(.21-.0075n)(U-H)^2+(n/720)(U-4M+3H)^2
-       +((18-n)/72)(U-M)^2\\
- &+\tfrac23\left[\tfrac{18-n}{7200}(U+20M+9H)^2+
-       \tfrac n{720}(U+5M+6H)^2+
-                        \tfrac{3(10-n)}{80}(U+H)^2\right].
-\end{aligned}
-\]
-Omit the middle diagonal at zero and the last row
-at three. An upper bound for the square of the
-operator norm in all blocks is
-\[
-\begin{aligned}
- G(U,H,M)={}&.536U^2+.655H^2+.895M^2+.112|UH|\\
-            &+.067|UM|+.278(-UM)_++ .600|HM| .
-\end{aligned}
-\]
-Indeed at \(n=0,4,10\) expand the squares. For
-example at 4 the coefficients of \(U^2,H^2,M^2\)
-are \(.535,\ .61833\ldots,\ .89444\ldots\) and
-those of \(UH,UM,HM\) are
-\(.04111\ldots,-.34444\ldots,.55555\ldots\).
-At \(n=18\) the expression is
-\(.1U^2+.30H^2+.4M^2-.2UM-.6HM\), bounded by
-\(.2U^2+.6H^2+.8M^2\). For the tangential
-complement the bound \(.225(U-M)^2\) of \Sec{2C.3}
-is dominated by \(G\), by the binary determinant.
-
-For the derivative term we need only the coefficient
-of \(H^2\), since \(U=M=0,\ H=2zD_d\) there. Thus
-the squared operator norm on the derivative is at
-most
+to use the weight \(1/2\) on \(Y\).
+For each of the squared entries in \Sec{5D.2} this multiplies
+\(D,E\) by \(2/3\) and \(F\) by \(4/3\), leaving \(A,B,C\)
+unchanged. In the derivative term \(U=M=0,\ H=2zD_d\).
+The coefficients of \(H^2\) in the squared Frobenius norm
+at transverse orders \(0,1,2,3\) are respectively
+\(.595,371/600,49/75,.30\) by \Eq{5D.1}--\Eq{5D.2}.
+The tangential complement has no such term. Thus the
+squared operator norm on the derivative is at most
 \[
 .655(4x)(19^2/12+16^2/160)\sigma .
 \]
@@ -18835,82 +18384,26 @@ we need only an upper bound
 on the squared operator norm of the undifferentiated
 part with the indicated row and column scalings.
 
-\SmallHeading{Through \(r=.96\)}
-
-For \(U,H,M\) now use the coefficient pairs divided by
-\(\sqrt{12},\sqrt{160}\), respectively on the two entries.
-Then the sum \(G_\Sigma\) of the two scalar \(G\)'s
-times \(\sigma\) bounds this squared norm by Cauchy.
-Through .80 the \(b\) coefficients of \(U,M\) are
-nonnegative and the absolute normalized \(v\) entry
-of \(U\) is below 8.1. Thus
+For the undifferentiated part repeat the polynomial test
+of \Sec{5D.2} with the present \(H\) and the scaled entries.
+Use the Frobenius bound except at order one in the \(b\)
+direction, where we use the second line of \Eq{5D.3}.
+Use the same tangential bound. For each resulting polynomial
+\(P\) form
 \[
-\begin{aligned}
- G_\Sigma\le {}&.536|U|^2+.655|H|^2+.895|M|^2+
-                  .112|U||H|+.600|H||M|\\
-   &+\begin{cases}
-     (.067|U|+.278(8.1))|M| & r\le.80,\\
-     .345|U||M| & r>.80 .
-     \end{cases}
-\end{aligned}
+ K(1-.42rx)-rP,\qquad K_b=20000,\quad K_v=60000 .
 \]
-Here are upper bounds by substitution. The rows
-refer to successive intervals starting at zero,
-listed by their right endpoints.
+The degree-thirteen Bernstein coefficients in \(r\) have
+the following strict lower bounds for both directions.
 \[
-\begin{array}{c|rrr|r}
- r&|U|&|H|&|M|&G_\Sigma\\\hline
- .38&84.1&8.5&10.6&4200\\
- .50&74.5&3.2&13.7&3350\\
- .60&65.5&7.4&16.3&2840\\
- .70&54.6&12.1&18.8&2380\\
- .80&39.3&16.9&21.1&2000\\
- .87&18.6&20.1&22.7&1410\\
- .92&15.7&22.4&23.8&1490\\
- .96&29.4&24.1&24.7&2080
+\begin{array}{c|rrrrr}
+ p'&0&1&2&3&\text{complement}\\\hline
+ &2300&1864&2847&14112&11026
 \end{array}
 \]
-Take endpoints on the two monotone entries of
-each pair before forming its norm. Each last entry
-is less than \(400(3.1/.60)(1/r-.42x)\) at the
-right endpoint. This last function decreases, so
-the bounds suffice for \Eq{5G.1}.
-
-\SmallHeading{From \(r=.96\) to 1}
-
-Use \Eq{5D.3} directly with the same row and column
-scalings as above. The absolute bounds in order
-for the six factors of \Eq{5D.2}, before normalization,
-are
-\[
-\begin{array}{c|rrrrrr}
- b&238&87&200&1558&613&68\\
- v&171&1267&202&4711&911&18 .
-\end{array}
-\]
-These follow by taking endpoints, with derivative
-signs \((-,-,-,+,-,-)\) and \((-,+,-,-,-,-)\)
-respectively. For instance in \(s\) the fourth
-\(b\) entry has derivative above
-\(-689+20(18.8)+9(59.5)>0\), the fifth below
-\(-649+5(20.6)+6(68)<0\). Substitution in \Eq{5D.3}
-gives upper bounds
-\[
-\begin{array}{c|rrrr}
- j&0&1&2&3\\\hline
- b&18120&17600&12800&4500\\
- v&45000&62000&64200&42500 .
- \end{array}
-\]
-For example at \(j=0\) for \(b\) the first row
-sum is bounded by
-\(.21(238)^2+1558^2/600+1558(68)/\sqrt{2400}\).
-Together with the tangential bound this gives
-\(18300,65000\), respectively. Hence by Cauchy
-the squared norm is bounded by
-\((18300/20+65000/280)g\), less than or equal to
-\Eq{5G.1} by \(1/r-.42x\ge1\). This proves \Eq{5G.2}
-and hence \Eq{EC2}.
+Since \(20000/20+60000/280<400(3.1)\), Cauchy with
+\(g=20|b|^2+280|v|^2\) gives \Eq{5G.1}. This proves
+\Eq{5G.2} and hence \Eq{EC2}.
 
 For use in Chapter 6 take \(\eta=.60+.80s/g\)
 when \(g>0\). Then \(.684p^2 r/\eta\le.494p^2\sqrt g\)
@@ -19653,21 +19146,28 @@ w_N=5w_R/(5w_R-3)\). Then for \(C>0\)
 \end{aligned}
   \tag{EV1}\label{eq:EV1}
 \end{equation*}
-To prove this project off \(1,x\) before completing the
-square, using \(f\perp1,x\). For each column the operator
-norm squared of the indicated matrix sum is at most the
-sum of \(w_i\) times the individual squared norms of
-the unscaled entries. Indeed, on any unit vector the
-longitudinal output of a symmetric trace-free matrix
-comes from its axial part with norm \(\sqrt{5/6}\).
-The transverse output comes from the orthogonal mixed
-part with norm \(1/\sqrt2\). The skew output is transverse
-with norm at most \(1/\sqrt2\). Apply Cauchy separately
-with \(1/w+1/w_R=1,\ 3/(5w_R)+1/w_N=1\).
-This applies also after the radial projection. Cauchy
-on the two input vectors gives the factor \(g\).
-Finally \(\|K_i\|_*^2\) equals the integral in brackets
-by \Eq{6A.2}.
+Project off \(1,x\) before completing the square, using
+\(f\perp1,x\). For a unit vector \(a\) and any vector \(y\) put
+\[
+ P=(ya^t+ay^t)/2-(a\cdot y)I/6,\qquad J=(ya^t-ay^t)/2 .
+\]
+Then \(|P|^2=|y|^2/2+(a\cdot y)^2/3\) and
+\(|J|^2=(|y|^2-(a\cdot y)^2)/2\). Thus
+\[
+ (a\cdot y)^2/w+6|P|^2/(5w_R)+2|J|^2/w_N=|y|^2 .
+\]
+Pair \(ha+\sqrt{6/5}\,Sa-\sqrt2\,Na\) with \(y\), where
+\(S\) is symmetric trace-free and \(N\) is skew. Since
+\(y\cdot Sa=S:P,\ y\cdot Na=N:J\), Cauchy gives
+\[
+ |ha+\sqrt{6/5}\,Sa-\sqrt2\,Na|^2
+       \le wh^2+w_R|S|^2+w_N|N|^2 .
+\]
+The same calculation gives \(|Sa|^2\le5|S|^2/6\) and
+\(|Na|^2\le |N|^2/2\). Apply the displayed bound to each
+projected column and use Cauchy on the two input vectors
+to get \(g\). Finally \Eq{6A.2} gives the integral in
+brackets as \(\|K_i\|_*^2\).
 
 The integral in \Eq{EV1} is at most
 \begin{equation*}
@@ -19955,23 +19455,22 @@ weights \(q\) as follows.
 \end{equation*}
 For each output separate the directions \(b,v\)
 by Cauchy, giving \(g\) and the starred column norm.
-On \(Y\) use the same longitudinal and transverse
-splitting as in \Eq{EV1}. The longitudinal squared norm
-from \(S d/\sqrt{120}\) has factor \(1/144\), the
-transverse one \(3/5\) times that factor. The skew term
-is transverse with factor \(1/60\). This gives the
-weights on these entries since
-\(1/w+1/u_1=3/(5u_1)+1/v_1=1\).
-On \(Z_A\) use \Eq{EC4} and \(|S a|^2\le(5/6)|S|^2|a|^2\).
-On \(Z_N\) the only common block of the symmetric
-and skew inputs has transverse degree one, by \Eq{TM}.
-The symmetric weight there is \(1/24-1/40=1/60\),
-the skew one at most .15 by \Eq{EC4}. Double both in
-this block. This is covered by \(1/24,.30\) on all
-blocks. We can also use \(v_1\ge1\) on \(NN\).
-All these comparisons hold equally after projection
-onto the radial constants because the angular maps
-are constant bilinear operations on each input direction.
+On \(Y\) use the matrix inequality in the proof of \Eq{EV1}
+with \(h,S,N\) scaled by \(\sqrt5/6,1/12,1/\sqrt{60}\)
+respectively. On \(Z_A\) use \Eq{EC4} and
+\(|Sa|^2\le5|S|^2/6\) for unit \(a\). On \(Z_N\),
+\Eq{EC4} and \Eq{EV8} give
+\[
+\begin{aligned}
+ |\mathcal B(S,a)+\mathcal C(N,a)|^2
+ &=|S|^2/24+|N|^2/8+|Na|^2/4-|Sa-2Na|^2/20\\
+ &\le |S|^2/24+|N|^2/4 .
+\end{aligned}
+\]
+This suffices since \(v_1\ge1\). In each column the scalar
+radial coefficients are included in the matrix inputs.
+The bounds apply after projection onto the radial constants
+as well, by linearity for each fixed input direction.
 
 For each of the four rows the required bounds on the
 pairs are
@@ -20039,30 +19538,30 @@ of even radial parity with \(W_j=\int e_j W\),
  \end{cases}
   \tag{ET2}\label{eq:ET2}
 \end{equation*}
-To see this use \Eq{AX6} to drop the nonnegative part
-\(1.14\int s|W_T|^2-13.5\int s|W|^2\).
-The form \(6.3536\int|W_T|^2-50.2\|W\|^2\)
-is positive on this subspace by \(6.3536(8)(.988)>50.2\).
-Use the identity
+Write \(\mathcal B(W)=6.3536\int|W_T|^2-50.2\|W\|^2\).
+By \Eq{AX6}, \(\mathcal E(W)\ge \mathcal B(W)\ge0\)
+on this subspace, since \(1.14(11.856)>13.5\)
+and \(6.3536(8)(.988)>50.2\).
+Set \(P=r(x-1/9)\), \(Q=r(x^2-6x/13+3/143)\).
+The moments of \(s x^k\) for \(0\le k\le4\) are
+\(6/7,2/21,2/77,10/1001,2/429\). Thus \(r,P,Q\)
+are mutually orthogonal, with
+\(\|P\|^2=32/2079\) and \(\|Q\|^2=256/429429\).
+In particular \(e_3=P/\|P\|\) and \(e_5=Q/\|Q\|\).
+
+Since \(P_T=zr(19/9-3x)\), \Eq{6A.2} gives
 \[
-\int |W_T|^2=\int|\nabla(rW)|^2+(5-6s)|W|^2
+ \int W_T P_T
+ =\int W r(-19/9+233x/9-30x^2)
+ =\int W\left(\frac{1409}{117}P-30Q\right),
 \]
-by parts, with the ordinary spherical gradient of a
-zonal function on the right. By the change of radial
-weight, the coefficient at even degree \(j-1\) of
-\(rW\) is \(\sqrt{\widehat a_{j-1}}W_j-
- \sqrt{\widehat d_{j-1}}W_{j-2}\), where
-\[
-\widehat a_i=\frac{(i+5)(i+6)}{(2i+5)(2i+7)},\qquad
-   \widehat d_i=\frac{i(i-1)}{(2i+3)(2i+5)} .
-\]
-This is the triangular formula used in \hyperref[sec:2D.3]{(FE1)} with the
-dimension increased by two. Since the multiplier of
-that squared coefficient is \(6.3536(j-2)(j+5)\),
-the first diagonal is \(D_3\) and the only off-diagonal
-in that row is \(-C_3\). Minimize in \(W_3\), keeping
-the rest fixed. The minimum is nonnegative, which gives
-\Eq{ET2} without truncating the series.
+where \(-128r/891\) drops out since \(W\perp r\).
+The boundary term vanishes by the factor \(r^6 P_T=O(r^7)\)
+(use a cutoff in \(T\) for finite energy). By polarization,
+\(\mathcal B(W,e_3)=D_3W_3-C_3W_5\), using
+\(\|Q\|^2/\|P\|^2=72/1859\). Thus \(\mathcal B(e_3)=D_3>0\).
+Apply \(\mathcal B(W-\lambda e_3)\ge0\) with
+\(\lambda=W_3-(C_3/D_3)W_5\) to obtain \Eq{ET2} entrywise.
 
 For the last completion suppose \(\eta_i\ge0\), and
 choose \(Z_i\le m_i+11.68t\) positive. For \(i=h,R,N\)
@@ -20130,9 +19629,17 @@ V_n+(6+n)Q_n-(5+n)Q_{n-2}.
 \end{equation*}
 Indices outside a polynomial's range give zero.
 
-In applying the Bernstein formula \Eq{Bern} on two half intervals,
-their coefficient lists are the two edges of the triangle obtained
-by successively averaging neighbors, by the binomial formula.
+For all seven comparisons below form the polynomial
+\(F=P-\alpha L_0-W\), where \(W\) is the weighted expression
+\Eq{6C.1} divided by the indicated \(m_0\). Use \(x=1-r^2\)
+in \(P\). If \(F=\sum f_k r^k\), compute
+\[
+ d_j=\sum_{k=0}^j\binom{24-k}{j-k} f_k,\qquad 0\le j\le24 .
+\]
+Indeed \(F=\sum d_j r^j(1-r)^{24-j}\) by expanding
+\(r^k(r+(1-r))^{24-k}\) in each term. Thus
+\(d_j>\varepsilon\binom{24}{j}\) for all \(j\) implies
+\(F>\varepsilon\) throughout the unit interval.
 
 \Heading{6C.1}{The three comparisons in \Eq{EV2}}{The three comparisons in \Eq{EV2}}
 
@@ -20152,94 +19659,65 @@ factor \(1/20\) in the column norm.
 \]
 For instance \(Q_n=[C_n,D_0]+[C_{n-2},D_2]\). On the first row the first four are within .01 of
 \(-217414.94,\allowbreak -38721.02,\allowbreak 289450.22,\allowbreak 22201.39\).
-Subtracting from \(P_i-\alpha_iL_0\) gives the
-following coefficientwise lower bounds, starting
-at \(r^0\).
+With \(P,\alpha\) from \Eq{EV2}, substitution gives
 \[
-\begin{array}{c|rrrrrrrrrrr}
- h&221.6&-295&-399.1&102.2&719&216.7&-419.7&-24.4&22.3&0&.4\\
- R&41.91&0&-271.7&0&727.8&0&-180.6&0&-306.4&0&1\\
- N&42.6&230&-406.5&-143&396&-182&334&18&-284&-.05&.8 .
- \end{array}
+\begin{array}{c|ccc}
+ &h&R&N\\\hline
+ \deg F&12&12&12\\
+ \arg\min_j d_j/\binom{24}{j}&16&12&24\\
+ \varepsilon&.21&9.56&12.94
+\end{array}
 \]
-In every case the coefficient at 11 is zero and
-the one at 12 exceeds \(-.002\).
-
-For \(h\) use \(-24.4r+22.3r^2\ge-6.7\).
-It is enough to check
-\[
-f=221.5-295r-399.5r^2+102r^3+718r^4+216r^5-427r^6 .
-\]
-Its derivative has at most two positive roots by
-the sign rule. The signs at \(.63,.66,1\) are
-\(-,+,+\), and the leading coefficient is negative,
-so the minimum on the unit interval is between .63
-and .66. There \(f\) is convex, with
-\(f(.65)>9.9,\ |f'(.65)|<4\).
-
-For \(R\) a lower bound is
-\[
-41.9-271.7s+727.8s^2-180.6s^3-306.4s^4 .
-\]
-Up to .5 replace the last two terms by \(-166.9s^2\)
-and use the discriminant. Above .5 use concavity and
-the two endpoints.
-
-For \(N\) a lower bound is
-\[
-42.5+230r-406.5r^2-143r^3+396r^4-182r^5
-                     +334r^6+18r^7-284r^8 .
-\]
-Its degree-eight Bernstein coefficients are bounded
-below by \((42,71,85,82,65,40,23,64,5)\), respectively.
+Here and in \Sec{6C.3} the last row gives strict lower
+bounds on the normalized coefficients. This proves \Eq{EV2}.
 
 \Heading{6C.2}{The projection integrals of \Eq{6B.5}}{The projection integrals of \Eq{6B.5}}
 
-Write each column of \(\widetilde C\) in \Eq{6A.3}
-as \(f(x)+r j(x)\). We use
+For each entry of \Eq{6A.3} write \(C,D\) as
+polynomials in \(r\), using the formulas of
+\Sec{6C.3}. By \Eq{6A.2} the coefficient after
+moving the derivative is
 \[
-m_i=\int x^i,\quad n_i=\int r x^i,\quad t_i=\int s x^i,\quad
-            (m_0,n_0,t_0)=(1,75\pi/256,6/7).
+ \widetilde C(r)=C+(6-7r^2)D+(1-r^2)rD'(r).
 \]
-The ratios from index \(i\) to \(i+1\) are \(2i+1\)
-divided by \(2i+7,2i+8,2i+9\), respectively, by the
-beta integral. In terms of the coefficient vectors of
-\(f,j\) the squared norm after projecting off \(r\) is
+For either input column and any real \(a\),
 \[
-f^t\mathsf A f+2f^t\mathsf B j+j^t\mathsf C j,
-   \qquad
-   \begin{cases}
-    \mathsf A_{ik}=m_{i+k}-n_i n_k/t_0,\\
-    \mathsf B_{ik}=n_{i+k}-n_i t_k/t_0,\\
-    \mathsf C_{ik}=t_{i+k}-t_i t_k/t_0 .
-   \end{cases}
+ \int\left|\widetilde C-r\frac{\int r\widetilde C}{6/7}\right|^2
+   \le \int(\widetilde C-ar)^2.
 \]
-The zeroth coefficient of \(j\) is immaterial. For
-example in the \(b\) column of the second row, \(f\)
-has coefficients \((149.0079,1272.8455,131.780825,-.406725)\)
-and
+The choice \(a=(\int r\widetilde C)/(6/7)\) minimizes the
+right side over \(a\). We can therefore use integer
+values of \(a\) and evaluate just one polynomial
+integral per column.
+
+Let \(I_j=\int r^j\). The beta integral gives
 \[
-j=(.401625+.052785x-.00210375x^2)
-                 (U_b+85-59.5x-54x^2)+12M_b/r .
+ I_0=1,\qquad I_1=75\pi/256,\qquad
+ I_{j+2}=\frac{6+j}{7+j}I_j .
 \]
-In the third row put \(\nu M=s(\nu/r)(M/r)\)
-in \(f\). Substitution with
-\(3.1415926<\pi<3.1415927\) gives the following
-upper bounds before either weight.
+Write \(\widetilde C-ar=\sum_{k=0}^{11}c_k r^k\), taking
+missing coefficients to be zero. The right side equals
 \[
-\begin{array}{c|rr}
- & b&v\\\hline
- 1&11950&3250\\
- 2&84000&30000\\
- 3,\ A&3750&250\\
- 3,\ N&17600&8300\\
- 4,\ Y&44500&20500\\
- 4,\ N&7200&1400 .
+ \sum_{i,k=0}^{11}c_i c_k I_{i+k}.
+\]
+This expression is affine in \(\pi\). Evaluation at
+both endpoints of \(3.14159<\pi<3.14160\) gives the following
+upper bounds before the weights are applied.
+\[
+\begin{array}{c|rr|rr}
+ &a_b&a_v& b&v\\\hline
+ 1&-21&2&11950&3250\\
+ 2&906&-2929&84000&30000\\
+ 3,\ A&-127&-155&3750&250\\
+ 3,\ N&-132&922&17600&8300\\
+ 4,\ Y&408&-862&44500&20500\\
+ 4,\ N&-128&218&7200&1400
 \end{array}
 \]
-Multiply the columns by \(q/20,q/280\) using \Eq{6B.4}.
-The resulting sums are less than \(85,30,74,149\)
-respectively. This gives the first comparison in \Eq{6B.5}.
+Multiply the last two columns by \(q/20,q/280\)
+using \Eq{6B.4}. The resulting sums are less than
+\(85,30,74,149\) respectively. This gives the first
+comparison in \Eq{6B.5}.
 
 \Heading{6C.3}{The four potentials in \Eq{6B.5}}{The four potentials in \Eq{6B.5}}
 
@@ -20267,59 +19745,19 @@ Take \(C\) directly from \Eq{6A.3}, with \(D\), weights
   &NN&1200&18&0 .
 \end{array}
 \]
-For the longer rows one can keep even and odd powers
-separate. In \(C=C_e(s)+r C_o(s)\) set
-\(m_M=M/r,\ F_A=A/r,\ R=R_\nu\). Then
+For each row sum \Eq{6C.1} with the indicated weights
+before dividing by \(m_0\). Using \(P,\alpha\) from
+\Eq{EV7} gives the remaining four checks.
 \[
-\begin{array}{c|ll}
- & C_e&C_o\\\hline
- RY&U+7H&RU+12m_M+F_A\\
- RA&U-H+4sRm_M/9&RU/45+F_A/5\\
- RN&U+2H-5sRm_M/9&-3m_M-RU/9-2F_A/3 .
+\begin{array}{c|rrrr}
+ \text{row}&1&2&3&4\\\hline
+ \deg F&12&22&22&12\\
+ \arg\min_j d_j/\binom{24}{j}&24&16&24&15\\
+ \varepsilon&18.36&30.74&32.03&22.46
 \end{array}
 \]
-In particular the even part of \([C,C]\) is
-\([C_e,C_e]+s[C_o,C_o]\), and the odd part is
-\(2r[C_e,C_o]\).
-Subtract \Eq{6C.1} divided by \(m_0\) from the coefficients
-of \(P-\alpha L_0\) in each row. For example the first
-four \(Q_n\) on row 3 are within 10 of
-\(-88458,-44127,170889,57741\).
-The following lower polynomials result, given by their
-coefficients in ascending order. The first is in \(s\)
-and the remaining three are in \(r\).
-\[
-\begin{array}{c|rrrrrrrrrr}
-1&62&-125&-63&445&-307\\
-2&266&-431&-310&507&453&-120&-384&17&60\\
-3&66&353&-860&-568&1454&333&94&-200&-703&41\\
-4&210&201&-1528&-152&2570&-264&-229&26&-813 .
-\end{array}
-\]
-The higher terms are absorbed into the last coefficient
-using \(0\le r\le1\). On row 1 the \(s^5,s^6\) terms
-together are nonnegative. On row 2 the coefficients at
-8, 9, 10 exceed \(81.1,-18.4,-2.5\) and those at 11,
-12, 13 are nonnegative, with the rest bounded in
-absolute value by \(.05r^{14}\). On row 3 the coefficient
-at 10 exceeds 7 and the absolute sum thereafter is below
-3. On row 4 lower bounds on coefficients 8 through 12
-are \((-811,-.1,2.9,0,-.004)\).
-
-Take Bernstein coefficients at the displayed degrees.
-On rows 1 and 3 the only negative coefficients are at
-indices 2 and 6 respectively. Each has positive sum
-with either neighbor. Row 2 already has all coefficients
-positive. On row 4 the degree-eight Bernstein coefficients
-are bounded below by
-\((210,235,205,118,8,-59,2,276,21)\).
-Successive averaging of neighbors gives positive entries
-on the two edges through degree zero. In fact adding
-neighbors without dividing by two yields on the fourth
-line \((2860,1736,491,80,909)\), and the earlier three
-lines have positive endpoints. Thus at most one
-subdivision is needed. This proves the last comparison
-in \Eq{6B.5} and completes the estimates of Chapter 6.
+This proves the last comparison in \Eq{6B.5} and completes
+the estimates of Chapter 6.
 
 % ------------------------------------------------------------------
 % 7A. Choices in the finite inequality
@@ -20643,62 +20081,28 @@ in the notation of \hyperref[sec:2D.3]{(FE1)}. For \(\sigma_n^*\) use the
 same product for the sphere of dimension 8, multiplied
 by \(\sqrt{6/7}\).
 
-We give explicit bounds for summing the squared remainders.
-Put \(u_{nk}=E_n(k)/E_n(0),\quad
-w_{nk}=Z_n(k+1/2)/Z_n(1/2)\). For \(k\ge1\) the ratios
-to the preceding column are
+For all the numerical tables below it suffices to integrate
+polynomials in \(r\). Write \(\mathcal I(F)=\int F(r)\).
+The beta integral gives
 \[
-\frac{u_{nk}}{u_{n,k-1}}
- =\frac{k-.5}{k-.5-n}\frac{k+2.5}{n+k+3},
- \qquad
- \frac{w_{nk}}{w_{n,k-1}}
- =\frac{k+.5}{k+.5-n}\frac{k+2.5}{n+k+3}.
+  I_0=1,\qquad I_1=M_*,\qquad
+  I_{j+2}=\frac{j+6}{j+7}I_j,\qquad I_j=\mathcal I(r^j).
 \]
-For the opposite parity each moment is zero when \(k<n\).
-For \(k\ge n\),
+Given orthogonal polynomials \(P_i\) in \(r\), set
+\(m_i=\mathcal I(FP_i)\) and \(d_i=\mathcal I(P_i^2)\).
+The signed coefficients and squared remainder are
 \[
-\begin{aligned}
- E_n(k+.5)&=(-1)^n\sigma_n^*\binom{k}{n}
-       \prod_{a=0}^{k-n-1}\frac{2n+8+2a}{4n+9+2a},\\
- Z_n(k)&=(-1)^n\sigma_n\binom{k}{n}
-       \prod_{a=0}^{k-n-1}\frac{2n+6+2a}{4n+7+2a}.
- \end{aligned}
+  \frac{m_i}{\sqrt{d_i}},\qquad
+  \mathcal I(F^2)-\sum_i\frac{m_i^2}{d_i}.
 \]
-Writing \(a=2n\), the ratios of successive \(E_n(0)^2\)
-and \(Z_n(.5)^2\) are
-\[
-\frac{(a+1)^3(a+7)(2a+11)}{(a+2)(a+8)^3(2a+7)},\qquad
- \frac{(a+1)(a+5)(a-1)^2(2a+9)}{(a+2)(a+6)(a+8)^2(2a+5)}.
-\]
-For \(n\ge1\) the second is at most the first and
-the first at most \(n/(n+7)\). For the latter the
-difference of cross products is
-\(70a^4+952a^3+3752a^2+3507a-1078>0\).
-Thus for either squared moment \(A_n\),
-\(\sum_{k\ge n}A_k\le(n+6)A_n/6\) by telescoping.
-Use \(E_0(0)=M_*/\sqrt{6/7},\ Z_0(.5)=M_*\).
-For \(n\ge1\), \(E_n(0)>0,\ Z_n(.5)<0\).
-The following upper bounds suffice.
-\[
-\begin{array}{c|rrrr}
- n&3&4&5&6\\\hline
- E_n(0)&.01218&.00606&.00340&.00209\\
- -Z_n(.5)&.00241&.00086&.000375&.00019
- \end{array}
-\]
-Thus the two norms from \(n=6\) on are below
-.00296 and .000269. For \(n\ge6\), putting \(n=6\)
-in the recursions gives uniform absolute bounds
-\[
-\begin{array}{c|rrrrrrr}
- k&0&1&2&3&4&5&6\\\hline
- u_{nk}&1&.03182&.00434&.00143&.001&.00161&.0101\\
- w_{nk}&1&.116667&.03410&.02188&.03282&.194&
- \end{array}
-\]
-on the listed entries. In all the following remainder
-tables one can use the individual ratios at \(n=3,4,5\)
-and these bounds starting at 6.
+The second identity is Pythagoras. In particular, if the
+basis is written in monic form, all \(d_i\) below are rational.
+For reproducibility one can evaluate each integral as
+\(a+b\pi\) over the rationals and use
+\(3.14159265358979323846<\pi<3.14159265358979323847\).
+For an upper bound on the remainder subtract lower bounds
+on each \(m_i^2/d_i\), retaining the full precision of the
+moments before rounding the displayed coefficients.
 
 Here are the input polynomials in ascending powers of
 \(s\) for \Eq{EV7} and \Eq{EV9}. The subscripts \(b,v\)
@@ -20740,12 +20144,7 @@ bounds the norm of the remainder.
  \end{array}
   \tag{7B.1}\label{eq:7B.1}
 \end{equation*}
-For instance the \(p_3\) projections are within .01 of
-\((-1.762,-1.125,4.129,-.287,-.693,.634)\) and the \(p_4\)
-projections within .01 of
-\((-.502,-.392,1.206,-.110,-.210,.223)\).
-Here are further details for verifying the remainder
-column. Set \(R_\nu=\nu/r,\ m_M=M/r,\ F_A=A/r\)
+To verify the table, set \(R_\nu=\nu/r,\ m_M=M/r,\ F_A=A/r\)
 as above and write \(B_d=6d_1+P_d\). For the three
 inputs in the table split the coefficients as
 \(C_e(s)+rC_o(s)\). Then
@@ -20760,14 +20159,15 @@ inputs in the table split the coefficients as
        12m_M+R_\nu U+F_A+648P_q .
 \end{array}
 \]
-In the order of \Eq{7B.1} the \(p_5\) entries are within
-.003 of \((-.197,-.170,.480,-.048,-.086,.096)\).
-On \(p_{\ge6}\) only the \(C_o\) terms contribute.
-Multiplying their absolute coefficients by the bounds
-on \(w_{nk}\) and by .000269 gives upper norm bounds
-\((.135,.123,.331,.055,.060,.073)\) respectively,
-including the division by \(\sqrt{120}\) on the last
-two rows. Add the squares for \(p_3,p_4,p_5,p_{\ge6}\).
+Use \(1,\sigma_1 Q,\sigma_2 p_2\) for the three
+polynomials \(P_i\), substituting \(x=1-r^2\). The
+input polynomials have degree at most eleven in \(r\).
+Thus moments through \(I_{22}\) suffice. Dividing by
+\(\sqrt{120}\) in the last two rows, the six remainder
+norms in order are less than
+\[
+  1.847,\quad 1.209,\quad 4.337,\quad .313,\quad .731,\quad .682 .
+\]
 
 For the part \(y\) of \(\ell_Y\) independent of \(S_0\)
 the two triples are in
@@ -21043,48 +20443,19 @@ columns bound the respective norms on \(e_{\ge9}\).
 \end{array}
   \tag{7B.4}\label{eq:7B.4}
 \end{equation*}
-For this check \(E_3(0)=M_*\sqrt{1463/8388608}\). The ratios \(u_{3k}\) through \(k=5\) are
+For the last three columns use the squared remainder
+formula of \Sec{7B.2} with the four polynomials
+\(P_i=\sigma_i^* e_{2i+1}\), \(0\le i\le3\), including
+\(P_0=r\). In each column apply it to
 \[
-(1,-.1,.05625,-.171875,-.78203125,-1.599609375),
+ F=\tilde c\,p_j-2xs d\,\frac{dp_j}{dx}
 \]
-and \(E_3(k+.5)/(-\sigma_3^*)\) through \(k=6\) are
-\((0,0,0,1,8/3,320/69,768/115)\).
-Combine the terms in each unscaled row before taking
-absolute values. At \(n\ge6\) the part \(r\) times a
-polynomial can contribute only at \(n=6,7\), with
-norm less than .01 in each column from the formula for
-\(E_n(k+.5)\). Use the \(u\) table of \Sec{7B.2} on the rest.
-For example the \(RA,b\) triples at \(n=4,5\) are within
-.02 of \((.621,3.018,1.69),(.358,1.847,4.43)\).
-
-More explicitly, these are bounds on \(|T_k/E_n(0)|\)
-for the parts polynomial in \(s\), for \(n\ge6\).
-The row \(H\) includes \(2kx d_H\). In the last row
-combine \(U-H+4\nu M/9\) as polynomials at each \(k\)
-before using the absolute bounds on \(u_{nj}\).
-\[
-\begin{array}{c|rrr|rrr}
- &&b&&&v&\\
- k&0&1&2&0&1&2\\\hline
- U&297.1&10.5&1.80&106.1&3.83&.68\\
- H&186.9&9.55&2.11&155.6&7.65&1.56\\
- \nu M&.77&.11&.04&4.43&.64&.23\\
- RA&110.9&2.02&.85&51.6&3.81&.98
-\end{array}
-\]
-For instance at \(k=1\) in \(RA,b\) the coefficients
-of the polynomial multiplying \(s\) are bounded in
-absolute value by \(33.23,107.25,327.52,.461,.0045\).
-Convert the three bounds on each row to the three
-normalized projections by the formula above, with
-absolute values, and multiply by .00296. For the
-omitted \(r\)-polynomial part, after factoring out
-\(r s^k\) the coefficients at \(s^4,s^5\) in every
-row have magnitude below \(1,.001\), respectively.
-These are the only powers that can enter for \(n\ge6\).
-Use \(\sigma_6^*<.00008,\ \sigma_7^*<.00002\) in
-\hyperref[eq:EV11-12]{(EV11--12)} to obtain the .01 bound used above.
-Finally add the squares on \(n=4,5,\ge6\).
+where \(p_j\) is viewed as a polynomial in \(x\).
+Indeed \(z(p_j)_T=2xs\,dp_j/dx\). One can replace \(p_j\)
+by its monic multiple in this calculation and divide the
+resulting squared norm by \(\sigma_j^2\), with \(\sigma_0=1\).
+Since \(F\) has degree at most fifteen in \(r\), this uses only
+\(I_0,\ldots,I_{30}\).
 
 We need also the projections of the source \(\mathcal U_i\)
 from the low radial average \(P_q\) in \Eq{EC6}.
@@ -21276,23 +20647,23 @@ For the tails of the two matrix sources the bounds are
   \tag{FI17}\label{eq:FI17}
 \end{equation*}
 
-To check this apply the same product formulas using
-\Eq{7B.4} and \Eq{7B.5}. For the symmetric trace-free and skew
-projections of an elementary tensor use factors .913
-and \(1/\sqrt2\), respectively, since their squared
-norms on \(a\otimes b\) are
+Apply the product formulas to \Eq{7B.4} and \Eq{7B.5}.
+For a symmetric trace-free or skew test matrix \(T\) use
 \[
-\tfrac12|a|^2|b|^2+\tfrac13(a\cdot b)^2,\qquad
-    \tfrac12|a|^2|b|^2-\tfrac12(a\cdot b)^2 .
+ |a\cdot Tb|\le c\|T\||a||b|,\qquad
+ c=.913\ \text{or}\ .708,
 \]
-For pure terms of the type \(z\otimes Sz\) the skew
-norm is at most \(\|S\||z|^2/2\), since in the frame
-of \(z\) each off-diagonal square occurs twice in
-\(\|S\|^2\). The three products involving \(A,B,D\)
-can be estimated with factors \(.0248,.0055,.013\)
-respectively, by \Eq{EV8}. These bound
+respectively. Indeed the squared norms of the corresponding
+projections of \(a\otimes b\) are
+\[
+ \tfrac12|a|^2|b|^2+\tfrac13(a\cdot b)^2,\qquad
+ \tfrac12|a|^2|b|^2-\tfrac12(a\cdot b)^2 .
+\]
+Use these bounds also for \(a=z,\ b=Sz\).
+For the \(A,B,D\) products use \Eq{EV8} with factors
+\(.0248,.0055,.013\), respectively. These bound
 \((3/16)\|S\|,\ \|S\|/24\) and
-\((1/8+1/40)\|S\|_{\mathrm{op}}/\sqrt2\).
+\(.708(1/8+1/40)\|S\|_{\mathrm{op}}\).
 
 Using \Eq{7B.6} on the \(Y\) input,
 the following are bounds for the triples \(X^2,XV,V^2\)
@@ -21398,13 +20769,13 @@ For this let \(P,Q,S\) denote the three subtracted
 polynomials in \Eq{EV2}, \Eq{EV7} in that order. The initial
 part \(17.67+37.27s+2.72sx-(29.795+q)r_x-9.887r_x^3\)
 is at least \(15.258-q+(-5.7+.5q)x\).
-Indeed the slope from \(x=0\) in the part independent
-of \(q\) is
+Indeed the excess equals \(.02x+\tfrac12q(1-r_x)^2\) plus
 \[
--37.27+2.72r_x^2+39.682/(1+r_x)+9.887r_x ,
+(1-r_x)\big[2.72r_x(r_x-.7)^2+
+ 16.415r_x^2-23.0358r_x+8.092\big].
 \]
-bounded below by \(-5.68\) by the tangent to the
-reciprocal at .7 and a square completion.
+The quadratic in the bracket is positive, since
+its leading coefficient is positive and its discriminant is negative.
 On \(0\le x\le.58\) the sum \(3\nu P+2\xi Q+\zeta S\)
 is convex, since \(P''>1694,\ 2Q''=-2160,\ S''>2431\)
 and \(\zeta\ge\xi\). At the two endpoints the triples
@@ -21440,11 +20811,11 @@ trace function includes
 \[
 x\big(42.7562/(1+r_x)-28.20+9.8865r_x\big).
 \]
-Substitute \(1/(1+r_x)=(1-r_x)/x\). The first five
-coefficients exceed \(3.064,.401,1.436,1.052,.782\),
-and all further coefficients are positive by the ratios
-\((2j-3)/(2j)\) in the series for \(1-\sqrt{1-x}\).
-This gives the term \(F(x)\).
+Put \(w=1-r_x\). Using \(x/(1+r_x)=w\), the excess over \(F(x)\) is \(w/10000\) times
+\[\begin{aligned}
+ &397+295r_x+w^2(65+400r_x)+600w^4\\
+ &\quad+w^5(77600+139800r_x+114300r_x^2+46800r_x^3+7800r_x^4).
+\end{aligned}\]
 
 We record some common bounds from \Eq{FI2}.
 \[
@@ -21454,17 +20825,17 @@ We record some common bounds from \Eq{FI2}.
  17\mu'_y+24\mu'_z<.62 .
  \end{aligned}
 \]
-The first difference decreases. For the second, clear denominators
-and complete a square. To verify the last bound let
-\(f(g)\) be the sum of the two rational upper bounds
-with weights 17 and 24. The ratios of the second to
-first denominators in the two differences are at most
-\(2.37,2.18\). Thus \(f''<0\), since
+Clear denominators in the two separate bounds. The first
+numerator has positive coefficients and the second is a
+quadratic with negative discriminant. For the joint bound
+subtract the weighted sum of the two rational upper bounds
+from \(.62\) and multiply by all four denominators. Dropping
+the positive fourth-degree term and rounding down gives
 \[
-17(5.9^2(2.37)^3-18^2)+24(3.36^2(2.18)^3-18^2)<0
+72466-90535g+27215g^2+31687g^3
+ \ge72466-122222g+90589g^2>0 .
 \]
-and the negative term has the smaller denominator.
-Use \(f(.8)<.614,\ |f'(.8)|<.002\).
+Here \(g(g-1)^2\ge0\) and the last discriminant is negative.
 
 \Heading{7C.2}{Elimination of the fifth coefficient}{Elimination of the fifth coefficient}
 
@@ -21523,42 +20894,31 @@ F+GR-\frac{Ag}{112g+4+T}-2P\xi
               \ge -5.65+1.80R+.098T-5.30g .
   \tag{FI29}\label{eq:FI29}
 \end{equation*}
-Use linear interpolation on the intervals in this table.
-The first two rows are lower bounds and the last two
-upper bounds.
+Put \(d=1-.75x\). We have \(2\xi\le .00550g+.00110\)
+by \Sec{7C.1}, since \(.33g^2-.592g+.2684>0\).
+On \([0,.55]\) and \([.55,1]\) use \Eq{Bern} with degree
+six for the five polynomials
 \[
-\begin{array}{c|rrrrrrrrrrr}
- 10x&0&1&2&3&4&5&6&7&8&9&10\\\hline
- F&-.003&.304&.629&.984&1.389&1.866&2.444&3.160&4.060&5.195&6.643\\
- \min(0,G-1.80)&-1.820&-1.442&-.997&-.466&0&0&0&0&0&0&0\\
- A&470&648&794&910&994&1047&1069&1059&1019&947&844\\
- P_+&40&40&40&43&133&252&390&542&690&829&949
- \end{array}
+ (d,\ dF,\ 3.5x-1.80d,\ dP,\ dA).
 \]
-For \(F\) take the chord less the right endpoint value
-of \(F''/800\). For \(G\) use the chord less .020 up
-to .4, with the cap applied after taking the lower bound.
-For \(A\) add 3.9 to its chord. Use convexity of \(P\)
-up to .70, and its chord plus 3.55 thereafter.
-
-Denote the four interpolants by \(f,h_1,a_1,b_1\),
-respectively. Use \(2\xi\le c_1g+d_1\) with
-\((c_1,d_1)=(.00651,.00040)\) up to \(x=.60\)
-and \((.00550,.00110)\) thereafter. These are upper
-roundings of tangents to \(2g/(244+60g)\) at
-\(g=.5,.9\). It suffices to have
+At each common index write their coefficients as
+\((D,F_0,H,P_0,A_0)\) and put
 \[
-f+h_1+5.65-.098T-d_1b_1\ge
-   \frac{(\sqrt{a_1}-\sqrt{(5.30-c_1b_1)(4+T)})^2}{112},
+ U=5.30D-.00550(P_0)_+,\qquad
+ W=F_0+\min(H,0)+(5.65-.098T)D-.00110(P_0)_+ .
 \]
-by maximizing in \(g\). Check at \(T=0,25.2\) by
-convexity of the right side, and then at the listed
-endpoints in \(x\) for the same reason. With the first
-pair of constants the differences in the first seven
-columns exceed \(.45,.38,.20,.20,.20,.11,.15\), and
-with the second pair in the last five columns exceed
-\(.06,.39,.65,1,1\), respectively. These are rational
-checks on moving the square root and squaring.
+Multiply the difference in \Eq{FI29} by \(d(4+T+112g)\).
+Since \(0\le R\le1\) and \(\xi\ge0\), the coefficient at
+this index is bounded below by
+\[
+ (Ug+W)(4+T+112g)-A_0 g .
+\]
+This is concave in \(T\) since \(D>0\). At \(T=0,25.2\)
+write the expression as \(ag^2+bg+c\), with
+\(a=112U,\ b=(4+T)U+112W-A_0,\ c=(4+T)W\).
+Substitution in the \(2\cdot7\cdot2\) cases gives
+\(a\ge2.87\) and \(4a(c-.623)>\min(0,b)^2\).
+Completing the square proves \Eq{FI29}.
 
 In \Eq{FI7} insert \Eq{FI29}, \(d_l\le(37-10p)l\),
 \(\mu'_y\le.018\), and
@@ -21660,39 +21020,39 @@ We use the following bound on the weak moment term.
  \le1.83+.38y+(.04-.58y)g-.022g^2-3.10(y-.725)_+ .
   \tag{FR5}\label{eq:FR5}
 \end{equation*}
-Put \(k=21.6/(4.52-2.23y)\). The left side is at
-most \((kL-W)R-WL\). For \(kL\le W\) the result follows
-by positivity on the right, checked at the endpoints
-in \(g,y\). Otherwise replace \(R\) by \(r_0-.163L\)
-using \Eq{FR4}, where
+Put \(B=B_*=4.52-2.23y\), and let \(F\) be the right
+side of \Eq{FR5}. Since \(4b_0\le21.6LR\), it suffices to show
 \[
-r_0=1-.429y-.114g-(1.568-.429)(y-.725)_+ .
+ (21.6L-BW)R\le B(F+WL).
 \]
-Write \(K(y,L)=(kL-W)(r_0-.163L)-WL\).
-On \(y\le.725\) its derivative in \(L\) at 1 is
-\(k(.674-.429y-.114g)-.837W>.56\), by the minimum
-at \(y=.725,\ g=5/3\). Thus take \(L=1\).
-The expression \(K(y,1)=(k-W)(.837-.429y-.114g)-W\)
-is concave in \(y\). Its tangent at .55 has intercept
-and slope bounded above by
+Here \(F>0\) by concavity in \(g\) and piecewise affinity
+in \(y\), checking \(g=0,5/3\) and \(y=0,.725,1\).
+Thus we need only consider \(21.6L>BW\). By \Eq{FR4},
 \[
-1.82+.036g-.0228g^2,\qquad .372-.590g ,
+ R\le R_0=1-.429y-.114g-1.139(y-.725)_+-.163L .
 \]
-respectively.
-
-On \(y\ge.725\), \(K(y,L)\) is concave in \(y\)
-for fixed \(L\). At .725 its right derivative is at
-most \(1.882-7.70L\). Put \(w=1-L,\ d=y-.725\).
-Since \(.163k>1.21\) at the join,
+The polynomial
 \[
-K(y,L)\le K(.725,1)-.56w-1.21w^2
-                      +d(1.882-7.70L)
-          \le K(.725,1)-3.70d.
+ J=B(F+WL)-(21.6L-BW)R_0-.0008Bg^2
 \]
-For the last inequality check
-\(.56w+1.21w^2+d(2.118-7.70w)\ge0\)
-at \(d=0,.275\), using the discriminant at .275.
-This proves \Eq{FR5}, since \(.38-.58g-3.10\ge-3.70\).
+is affine in \(g\). We show \(J\ge0\) at both endpoints.
+Write \(w=1-L\). For \(y\le.725\) the coefficient of
+\(w^2\) is \(3.5208\), and that of \(w\) is at least
+\(7-7.65y>0\). At \(w=0\) the endpoint polynomials
+are bounded below, respectively, by
+\[
+ .15-.34y+.30y^2,\qquad .76-2.34y+2.13y^2 .
+\]
+Both have negative discriminant. For \(y\ge.725\) put
+\(d=y-.725\). At \(g=0,5/3\), respectively, expansion
+and coefficientwise rounding down give
+\[\begin{aligned}
+ J&\ge 3(w-d)^2+11d+4.5w-26dw,\\
+ J&\ge 3.5(w-1.75d)^2+.19+13.49d+1.63w-20.01dw.
+\end{aligned}\]
+In these bounds the terms outside the squares are nonnegative at all
+corners of \([0,.275]\times[0,1]\), hence throughout by
+separate affinity. This proves \Eq{FR5}.
 
 By \(\lambda_*\le1\) and
 \(3.10(y-.725)_+\ge5.27(p-.852)_+\), a lower bound
@@ -21839,8 +21199,8 @@ For \(N\) the costs are at most
 .012p^2gX^2+2.7gV^2+\dfrac{(.134g)^2}{4(18.5+38.72t)} .
   \tag{FI22}\label{eq:FI22}
 \end{equation*}
-Indeed the skew projection of \(z\otimes S_0 z\) has
-norm at most \(\|S_0\||z|^2/2\), as in \Sec{7B.8}.
+For skew \(T\), apply the two projection formulas of \Sec{7B.8} to \(z\perp Tz\). Thus
+\(|S_0 z\cdot Tz|\le\|S_0\||z||Tz|/\sqrt2\le\|S_0\|\|T\||z|^2/2\).
 From \hyperref[eq:FI15-16]{(FI15--16)}, using \(\lambda_N\le.51\),
 the coefficient triples for upper bounds of the form
 \(a p X^2+b XV+c p V^2\) are
@@ -21885,10 +21245,10 @@ The other terms have norm bounded by
                            &\le(1.094+.102p)g .
 \end{aligned}
 \]
-Use the projection factor of \Sec{7B.8} and check the
-determinants at \(p=0,1\). Use \Eq{FI17} for
-the tail together with \(100.8\sqrt{.000206}\|S\|<.191p\)
-for \(p>0\). For the denominators use \Eq{FR3}
+Use \Sec{7B.8} and \(70XV\le X^2+1225V^2\).
+The coefficients of \(X^2,V^2\) are then at most \(21.877+1.980p,269\).
+For the tail use \Eq{FI17} and \(100.8\sqrt{.000206}\|S\|\le.191p\).
+For the denominators use \Eq{FR3}
 and the bounds in \Sec{7C.2}. In particular
 \(.885(37.50)^2/26.32>47.25\).
 
@@ -21972,16 +21332,16 @@ In fact \(d_i=ks_e+(E_R)_i\) in \Eq{FI3}, and
 \[
 -.402p^2\le (E_R)_i\le.095p^2 .
 \]
-The first estimate follows from trace-freeness. For the
-second, in the final formula for \(E_R\) in \Sec{3D.1} the
-sum of the uncentered entries in brackets is at most
+For the lower bound use trace-freeness and \(\sqrt{5/6}(.44)<.402\).
+For the upper bound let \(B_i=L_a t_i^2+m_2 t_i\delta_i+m_3 a_i\delta_i^2\)
+as in \Sec{3D.1}. Since \(m_2^2<6\),
+\(|m_2t_i\delta_i|\le3t_i^2+\delta_i^2/2\).
+Thus \(B_i\ge0\) and
 \[
-[15.4(.1255)+2.242(3.85)(.325)^2+
-              2.661(1.325)7(.325)^2]p^2<5.46p^2 .
+ \sum_i B_i\le[18.4(.1255)+(.5+2.661(1.325))7(.325)^2]p^2<5.29p^2
 \]
-Use \(t_i\delta_i\ge-n_a^2/[144(a_i+A_{\mathrm{av}})]\),
-where \(A_{\mathrm{av}}\) is the average of the six \(a_i\),
-and multiply \(5.46/6+.00014\) by \(8/\sqrt{6237}\).
+for \(p>0\). Hence \((E_R)_i=c_0\sqrt s\,(\sum_j B_j/6-B_i)\le.095p^2\).
+For \(p=0\) all entries vanish.
 
 On each axis form the numbers
 \[
@@ -22223,7 +21583,7 @@ and a matrix \(M\) by
  b_1&=(-2.3+1.1p)X^2-12.5Y+(2.8+3.3p)XV
                                        +5V^2+1.120T,\\
  M&=\begin{pmatrix}
-        Z+22.87&-32.66\\-32.66&Z+46.4+7.12T
+        Z+22.87&-32.66\\-32.66&Z+46.4+7.12t_-
       \end{pmatrix}.
  \end{aligned}
 \]
@@ -22244,52 +21604,39 @@ and its credit. This yields the final linear term. The
 tail square of \Eq{FI21} is increasing in \(t\), since
 \(1.448t>.187g\).
 
-For the first two projections start with \(T=t\). Here the \(T\)
-in \Sec{7D.4} denotes the combined cost being bounded, whereas
-in this chapter \(T\) denotes the upper bound in \Eq{8.3}.
-The shift in the third is covered because \Eq{8.1} gives
-\(1.59m^2/(1-m)\ge.116p^2\), and \(.0051u\le.008\)
-since \Sec{7C.1} gives \(u\le1.092+(.494\sqrt{5/3}-.35)p^2<1.38\).
-By \Sec{7D.1} we have \(0\le G_{h5}\le b_1\) and
-\(-.27g\le J_h\le b_0+\lambda_h b_1\).
-The latter upper endpoint is at least
-\(.27g\). Indeed the shift exceeds \(.35t\) and
-\[
-29.4X^2-72XV+26V^2\ge-.066g .
-\]
-This bounds the two squares after completing in the fifth
-coordinate. For the upper column the maximizer in the
-variational formula for the inverse quadratic form has
-both entries nonnegative. Thus rounding the two diagonals
-down and the absolute off-diagonal up as in \(M\) can
-only increase the bound. Positivity of \(M\) follows from
-\[
-\det M\ge69Z+7.12T(Z+22.87)-6>0 .
-\]
+For the two lowest projections use \(T\) in the upper bounds
+on the sources and \(t_-\) in the lower bound on the matrix.
+Put
+\begin{equation*}
+ D=Z+46.4+7.12t_-,\quad
+ \lambda=32.66/D,\qquad Q=Z+22.87-32.66\lambda .
+ \tag{8.7}\label{eq:8.7}
+\end{equation*}
+By \Sec{7C.2} with \(\eta_h=.87\),
+\(D\le D_h,\ \lambda\ge\lambda_h,\ Q\le Q_h\).
+Also \(DQ=\det M\ge69Z+7.12t_-(Z+22.87)-6>0\).
 
-As \(T\) is increased from \(t\) to the value in \Eq{8.3},
-write \(U=M^{-1}b'\) with indices 0 and 1. The same
-argument gives \(U_1\ge.33U_0\ge0\). Indeed
-\(a\le T\le2.71,\ h\le1\),
+We claim that \(0\le G_{h5}\le b_1\) and
+\(|J_h|\le b_0+\lambda_h b_1\). Indeed for the fifth
+projection use \Eq{FI14} and the expression in \Sec{7D.1},
+where \(u\le5t\) and \(37.6\psi_5<1.120\).
+For the upper bound on \(J_h\) use the same section with
+\(1.59m^2/(1-m)\ge.116p^2\) by \Eq{8.1} and
+\(.0051u\le.008\) since \Sec{7C.1} gives
+\(u\le1.092+(.494\sqrt{5/3}-.35)p^2<1.38\).
+For the other sign, \(J_h\ge-.27g\) and
 \[
-b_1\ge1.120T-2.3X^2-9.7XV>0,\qquad
- .33<32.66/(Z+46.4+7.12T)<.71 .
+ b_0+\lambda_h b_1\ge
+ 29.4X^2-72XV+26V^2+.35T\ge-.066g+.35T\ge.27g ,
 \]
-Use the same lower bound on the combination as
-above, since \((.102+.33(1.120))T-.116ha>.35T\).
-Also \(U_1<.31\).
-Indeed two determinants give
-\(b_1\le1.120T+.11g\), \(b_0\le2.12g+.16T+.008\).
-Use these in
-\[
-U_1=[32.66 b_0+(Z+22.87)b_1]/\det M
-\]
-with the preceding lower bound on the determinant
-and \(Z\ge.20+5.57g\).
-The derivative of the first term of \Eq{8.6} in \(T\) is
-\[
-(.102U_0+1.120U_1-3.56U_1^2)/2\ge0.
-\]
+using \(.33\le\lambda_h\le.71\) and \(T\ge a\ge g\).
+It follows that
+\begin{equation*}
+ \frac{J_h^2}{4Q_h}+\frac{G_{h5}^2}{4D_h}
+ \le\frac{(b_0+\lambda b_1)^2}{4Q}+\frac{b_1^2}{4D}
+ =\tfrac14(b')^t M^{-1}b' .
+ \tag{8.8}\label{eq:8.8}
+\end{equation*}
 This proves \Eq{8.6}.
 
 Here are the convexity facts used later. Keep
@@ -22299,38 +21646,6 @@ in \((R,L,g)\) since its arguments in the quadratic
 perspectives are affine. Indeed a positive inverse
 quadratic form \(b^tM^{-1}b\) is the supremum over
 \(U\) of \(2b\cdot U-U^tMU\).
-
-We also need a bound linear in the three products
-\(V^2,XV,Y\). At any point of \Eq{8.5} let
-\begin{equation*}
-\begin{gathered}
- D=Z+46.4+7.12T,\qquad \lambda=32.66/D,\qquad
- Q=Z+22.87-32.66\lambda,\\
- A_0=(31.1-2.3\lambda+(5.5+1.1\lambda)p)/20,\\
- b=A_0g+(.102+1.120\lambda)T-.116ha+.008,\qquad H=b/(2Q),\\
- d=62.5+12.5\lambda,\qquad
- e=4.4+2.8\lambda+(15.2+3.3\lambda)p .
- \end{gathered}
-  \tag{8.7}\label{eq:8.7}
-\end{equation*}
-The symbol \(b\) in \Eq{8.7} denotes a scalar.
-Let \(T_0\) be \Eq{8.6} with the first term replaced by
-\(b^2/(4Q)+(1.120T+.11g)^2/(4D)\). Then
-\begin{equation*}
-\mathcal T\le T_0+H(-dY+eXV-90V^2).
-  \tag{8.8}\label{eq:8.8}
-\end{equation*}
-In fact \(b_0+\lambda b_1\le b-dY+eXV-r'V^2\), where
-\(r'=280A_0-30\ge382\), since \(26+5\lambda<30\).
-The right side is nonnegative. In squaring it the quadratic
-remainder is at most
-\((r'V+96X)^2V^2\le(2r'-180)bV^2\), by \(b\ge(A_0+.30)g\)
-and
-\[
-(r')^2/280+96^2/20\le(2r'-180)[(r'+30)/280+.30].
-\]
-The fifth square uses the upper bound for \(b_1\) above.
-This proves \Eq{8.8}.
 
 \Heading{8.4}{A necessary inequality with scalar coefficients}{A necessary inequality with scalar coefficients}
 
@@ -22507,7 +21822,7 @@ Use the consecutive intervals with endpoints
 \[
 \begin{aligned}
  p&\colon\quad 0,\ .315,\ .50,\ .75,\ .90,\ 1,\\
- g&\colon\quad 0,\ .30,\ .50,\ .70,\ 1,\ 5/3.
+ g&\colon\quad 0,\ .12,\ .30,\ .50,\ .70,\ 1,\ 5/3.
 \end{aligned}
 \]
 On each rectangle and each edge \Eq{8.13}, replace \(L_{\mathrm{FE}}\)
@@ -22518,116 +21833,89 @@ concavity. Those arguments are the values of
 and upper right corners. Indeed \(d_*\) increases in both
 variables on each piece of \Eq{8.5}. They lie in the table \Eq{FE2}.
 
-Let \(I_1,I_2\) be the two resulting polynomials obtained by
-subtracting each of the two entries in the maximum in \Eq{8.10},
-so the reduced coefficient is \(\min(I_1,I_2)\). With
-\(T_0,H,d,e\) as in \Eq{8.7}--\Eq{8.8}, put
+Write \(X=\sqrt g\,x,\ V=\sqrt g\,z,\ Y=\sigma g xz\)
+with \(x,z\ge0,\ 20x^2+280z^2=1,\ \sigma=\pm1\).
+At \(g=0\) take \(x=1/\sqrt{20},\ z=0\).
+Let \(I_1,I_2\) be the two polynomials obtained by using the
+chord and subtracting either entry of the maximum in \Eq{8.10}.
+We prove positivity for both choices. Set
 \begin{equation*}
 \begin{aligned}
- P&=K-T_0+k\big[-.03394+.545n^2+.0024L+(.0241+.0104L)R\big],\\
- A_i&=20P+g[I_i+k(.35175+.04068L)]\quad(i=1,2),\\
- B&=280P+g[J+90H+6.45k],\\
- C_-&=g[D_-+(d+e)H-2.58k],\\
- C_+&=g[D_++(e-d)H+2.58k].
+ P={}&K+k[-.03394+.545n^2+.0024L+(.0241+.0104L)R]\\
+    &\quad+.0253t_--(.000893+.000868p)g,\\
+ A_i={}&20P+g[I_i+k(.35175+.04068L)],\\
+ B={}&280P+g[J+6.45k],\qquad C_\sigma=g[D_\sigma+2.58\sigma k],\\
+ S={}&(1.094+.117p)g+.148pT .
 \end{aligned}
-  \tag{8.14}\label{eq:8.14}
+ \tag{8.14}\label{eq:8.14}
 \end{equation*}
-By \Eq{8.8}, for the two signs \(Y=\pm XV\),
-\[
-gF\ge\min(A_1,A_2)X^2+BV^2-C_\pm XV .
-\]
-This step used \(g=20X^2+280V^2\) to absorb the constant \(P\).
-If \(g=0\) we use \(F\ge P\) directly.
+Thus from \(A_i x^2+Bz^2-C_\sigma xz\) we must subtract the
+four inverse costs in \Eq{8.6}. We take Bernstein coefficients
+\emph{before} evaluating these costs.
 
-\textbf{Clearing denominators.} In \Eq{8.7} write
-\[
-\begin{aligned}
- M_0&=(Z+22.87)D-32.66^2,\qquad N_0=Db,\\
- U_1&=Z+38.72T,\quad U_2=18.5+38.72g,\quad U_3=47.25+11.68g,\\
- W_0&=4M_0 D U_1U_2U_3>0 .
-\end{aligned}
-\]
-Then \(H=N_0/(2M_0)\), and \(W_0\) clears all the denominators in
-\Eq{8.14}. For example,
-\[
-\begin{aligned}
- W_0\big[T_0+.0253t_--(.000893+.000868p)g\big]
-   ={}&[N_0^2+M_0(1.120T+.11g)^2]U_1U_2U_3\\
-      &+M_0D\big[(1.448T+.187g)^2U_2U_3
-                    +(.134g)^2U_1U_3\\
-      &\hspace{17mm}+((1.094+.117p)g+.148pT)^2U_1U_2\big].
-\end{aligned}
-\]
-The six polynomials
+Apply \Eq{Bern} in both variables with degrees \(4,2\) to
 \begin{equation*}
-W_0(1,A_1,A_2,B,C_-,C_+)
-  \tag{8.15}\label{eq:8.15}
+ (p,g,Z,T,t_-,p^2a,S,A_1,A_2,B,C_-,C_+).
+ \tag{8.15}\label{eq:8.15}
 \end{equation*}
-have degrees at most \(20,8\) in \(p,g\), respectively.
-For each common Bernstein index of degrees \(20,8\) denote
-their coefficients by \(w,a_1,a_2,b_*,c_-,c_+\) and put
+These degrees suffice by \Eq{8.3}--\Eq{8.5} and \Eq{8.10}.
+At one common index use the same letters for the coefficients,
+writing \(s\) for the coefficient of \(p^2a\).
+In \(b'\) use \(s\) for \(ha\), and \(gx^2,gz^2,gxz,\sigma gxz\)
+for \(X^2,V^2,XV,Y\). This gives the exact coefficient of \(b'\)
+since the coefficient of \(pg\) is the product of those of \(p,g\)
+on a rectangle. The entries of \(M\) and the three scalar
+numerators before squaring and their denominators are affine
+in \Eq{8.15}. By convexity from \Sec{8.3}, the Bernstein average
+of the costs evaluated at the indices bounds the original
+costs from above, provided the matrices and denominators are
+positive there.
+
+At the index write \(b'=\alpha x^2+\beta xz+\gamma z^2\),
+multiplying the constant column by \(20x^2+280z^2\).
+Set \(\mathcal Q(u,v)=u^tM^{-1}v/4\) and
 \[
-a_*=\min(a_1,a_2),\qquad c_*=\max(0,c_-,c_+).
+ E=\frac{(1.448T+.187g)^2}{4(Z+38.72T)}
+   +\frac{(.134g)^2}{4(18.5+38.72g)}
+   +\frac{S^2}{4(47.25+11.68g)} .
 \]
-The checks are \(w>0,\ b_*>.38w\) and
+For \(u=\alpha x+\beta z,\ v=\gamma z\) the identity
+\[
+ \frac{\mathcal Q(u,u)}{20}+\frac{\mathcal Q(v,v)}{280}
+ -\mathcal Q(b',b')=\frac{\mathcal Q(14zu-xv,14zu-xv)}{14}
+\]
+bounds the matrix cost by a quadratic form. Thus the net
+contribution is at least \(A_*x^2+B_*z^2-C_*xz\), where
 \begin{equation*}
-4b_*(a_*-\varepsilon w)>c_*^2 .
-  \tag{8.16}\label{eq:8.16}
-\end{equation*}
-Here are valid values of \(1000\varepsilon\). Rows and columns
-are indexed by the left endpoints of the intervals. Each entry
-works on all four edges.
-\begin{equation*}
-\begin{array}{c|rrrrr}
- p\ \backslash\ g&0&.30&.50&.70&1\\\hline
- 0    &27&52&86&304&598\\
- .315 &40&52&86&250&380\\
- .50  &176&98&86&137&132\\
- .75  &117&22&50&50&111\\
- .90  &182&176&186&215&294
-\end{array}
-  \tag{8.17}\label{eq:8.17}
+\begin{aligned}
+ A_*&=\min(A_1,A_2)-20E-\mathcal Q(\alpha,\alpha)/20,\\
+ B_*&=B-280E-\mathcal Q(\beta,\beta)/20-\mathcal Q(\gamma,\gamma)/280,\\
+ C_*&=C_\sigma+\mathcal Q(\alpha,\beta)/10 .
+\end{aligned}
+ \tag{8.16}\label{eq:8.16}
 \end{equation*}
 
-\textbf{Checking the table.} The following finite sum is
-one way to verify the table using only integers and fractions.
-For a rectangle \([p_0,p_1]\times[g_0,g_1]\), substitute
-\(p=p_0+(p_1-p_0)x,\ g=g_0+(g_1-g_0)y'\) in \Eq{8.15}.
-Write \(v_{rs}\) for the vector of coefficients of \(x^r(y')^s\).
-All six entries can be computed together. Use
+For completeness, on each rectangle substitute
+\(p=p_0+(p_1-p_0)u,\ g=g_0+(g_1-g_0)v\) in \Eq{8.15}.
+If \(f_{rs}\) is the vector multiplying \(u^rv^s\), use
 \[
-(w,a_1,a_2,b_*,c_-,c_+)_{ij}=
  \sum_{r=0}^i\sum_{s=0}^j
- \frac{\binom ir\binom js}{\binom{20}r\binom8s}\,v_{rs}.
+ \frac{\binom ir\binom js}{\binom4r\binom2s} f_{rs}
+ \qquad (0\le i\le4,\ 0\le j\le2).
 \]
-The following pseudocode specifies the loops.
-In polynomial arithmetic use convolution for products and
-zero for absent coefficients. The chord is the affine function
-\(f(z)=f_0+(f_1-f_0)(z-z_0)/(z_1-z_0)\).
-\begin{quote}\small
-\begin{tabbing}
-\quad\=\quad\=\quad\=\quad\=\kill
-For each of the \(5\cdot5\) rectangles take \(q_0\) from \Eq{8.17}.\\
-\>For \(L=0,1\) and \(j_R=0,1\), set \(R=j_R\bar R\) by \Eq{8.5}.\\
-\>\>Use \Eq{8.12} and the choices immediately below it on this rectangle.\\
-\>\>For \(i=0,1\), set \(z_i=d_*(p_i,g_i)\), \(f_i=L_{\mathrm{FE}}(z_i)\) by \Eq{FE2}.\\
-\>\>Form \Eq{8.15} with \(f(d_*)\) in both \(I_i\) and extract \(v_{rs}\).\\
-\>\>For \(i=0,\ldots,20\) and \(j=0,\ldots,8\), use the displayed sum.\\
-\>\>\>Check \(w>0,\ 100b_*>38w,\ 4b_*(1000a_*-q_0w)>1000c_*^2\).
-\end{tabbing}
-\end{quote}
-For instance at \(p=g=L=R=0\), the index \((0,0)\) on the first
-rectangle just evaluates the six polynomials there. One has
-\(a_*/w=20P>.044,\ b_*/w=280P>.616,\ c_*=0\).
-The check has \(25\cdot4\cdot21\cdot9=18\,900\) indices in all.
-
-\textbf{Conclusion.} By \Eq{8.16} each coefficient form
-\(a_i X^2+b_*V^2-c_\pm XV\) is strictly positive for nonnegative
-\(X,V\) not both zero. The Bernstein weights are nonnegative
-and sum to one, so the same holds for the forms with coefficients
-\Eq{8.15}. Dividing by \(W_0>0\) proves \(F>0\) when \(g>0\).
-At \(g=0\), the same coefficient inequalities give
-\(20P=A_i>0\), so again \(F>0\).
+Substitution in \Eq{8.7} and \Eq{8.16}, using \Eq{8.8}
+for the inverse, gives at all \(5\cdot6\cdot4\cdot5\cdot3=1800\)
+indices and for both signs
+\begin{equation*}
+ Z>0,\quad T\ge t_-\ge g\ge0,\quad Q>0,\quad
+ B_*>.38,\qquad 4B_*(A_*-.002)>(C_*)_+^2 .
+ \tag{8.17}\label{eq:8.17}
+\end{equation*}
+These rational checks are reproduced in the code at the end
+of the source. They ensure all the required positivity conditions
+and make each coefficient form strictly positive on the normalized
+quadrant. The Bernstein weights are nonnegative and sum to one.
+Taking their average proves \(F>0\), including at \(g=0\).
 
 This contradicts \Eq{8.11}, and hence the assumed nonnegativity
 of the shifted Jacobi form on all tangent sections. The
@@ -22791,7 +22079,7 @@ for i,low in enumerate(row('.0088 .00088 .00088')):
     assert min(bern(F,10,4)) > low
 
 # Section 8.6
-ps, gs = row('0 .315 .50 .75 .90 1'), row('0 .30 .50 .70 1 5/3')
+ps, gs = row('0 .315 .50 .75 .90 1'), row('0 .12 .30 .50 .70 1 5/3')
 ds = row('.01 .02 .04 .075 .125 .20 .35 .60 1')
 fs = row('-1.54 -.89 -.37 .20 .54 .79 1.03 1.21 1.35')
 def FE(z):
@@ -22800,13 +22088,12 @@ def FE(z):
             return fs[j]+(fs[j+1]-fs[j])*(z-ds[j])/(ds[j+1]-ds[j])
     raise ValueError(z)
 
-targets = [[27,52,86,304,598],[40,52,86,250,380],[176,98,86,137,132],
-           [117,22,50,50,111],[182,176,186,215,294]]
 count = 0
-for i,j,L,rbit in product(range(5),range(5),range(2),range(2)):
+for i,j,L,rbit in product(range(5),range(6),range(2),range(2)):
     p = ps[i]+(ps[i+1]-ps[i])*x
     g = gs[j]+(gs[j+1]-gs[j])*y
     v = p*p
+    col = max(j-1,0)  # The first two intervals use the same choices.
     n = (Q('.28064')-Q('.0365')*p)*p
     R = rbit*(Q('.954')-(Q('.28')*(p-Q('.315')) if i else 0)
               -Q('.22')*L-Q('.114')*g)
@@ -22814,30 +22101,17 @@ for i,j,L,rbit in product(range(5),range(5),range(2),range(2)):
     z0,z1 = z[0,0],sum(z.values())
     f = FE(z0)+(z-z0)*((FE(z1)-FE(z0))/(z1-z0))
     k = [[L,L,Q(1+L,2)],[L,Q(1+L,2),1+Q(L,2)],
-         [1,Q('1.65'),Q('1.65')],[3,3,3]][max(0,i-1)][min(j,2)]
+         [1,Q('1.65'),Q('1.65')],[3,3,3]][max(0,i-1)][min(col,2)]
     c = [Q('.1311'),Q('.172')-Q('.13')*p,Q('.109')-Q('.06')*p][0 if i==0 else (2 if i==4 else 1)]
     cL = Q('.0039')+Q('.0127')*p if i<3 else Q('.013')
-    c1,c2 = [row('.046 .090'),row('.048 .066'),row('.044 .052')][j//2]
-    q,q1 = (g if j<3 else Q('.70')), (g if j<4 else 1)
+    c1,c2 = [row('.046 .090'),row('.048 .066'),row('.044 .052')][col//2]
+    q,q1 = (g if j<4 else Q('.70')), (g if j<5 else 1)
     delta = Q('.05')+Q('.19')*v
     a = g+delta+Q('.08')*(R+L)
     T = (1+Q('.43')*(p if i<3 else Q('.75')))*a
     tm = (1+Q('.28')*p+Q('.04')*v)*a
     Z = (Q('13.24')-Q('3.78')*v+(Q('5.57')+Q('3.27')*p)*g
          -(Q('10.33')-Q('.26')*p)*R-(Q('4.72')-Q('1.26')*p)*L)
-    D = Z+Q('46.4')+Q('7.12')*T
-    M = (Z+Q('22.87'))*D-Q('32.66')**2
-    N = (D*((Q('1.555')+Q('.275')*p)*g+Q('.102')*T-Q('.116')*v*a+Q('.008'))
-         +Q('32.66')*((-Q('.115')+Q('.055')*p)*g+Q('1.12')*T))
-    U = Z+Q('38.72')*T
-    V = Q('18.5')+Q('38.72')*g
-    W = Q('47.25')+Q('11.68')*g
-    h = 2*N*U*V*W
-    den = 4*M*D*U*V*W
-    cost = ((N*N+M*(Q('1.12')*T+Q('.11')*g)**2)*U*V*W
-            +M*D*((Q('1.448')*T+Q('.187')*g)**2*V*W+(Q('.134')*g)**2*U*W
-            +((Q('1.094')+Q('.117')*p)*g+Q('.148')*p*T)**2*U*V))
-    t0 = cost + den*((Q('.000893')+Q('.000868')*p)*g-Q('.0253')*tm)
     W1 = (c1*g*R+c2*(R*(delta+Q('.08')*L+Q('.202')*p*(g+delta+Q('.08')*L))
           +Q('.08')*(1+Q('.202')*p)*(Q('.66')*R-Q('.1089')))
           +Q('.0039')*R*L*(g+delta+Q('.08')*L))
@@ -22853,22 +22127,38 @@ for i,j,L,rbit in product(range(5),range(5),range(2),range(2)):
           +Q('.179')*L+Q('.272')*R*L-Q('1.848')*g)
     Dp = (Q('1.295')+Q('.91')*p-Q('2.19')*v-Q('2.87')*R
           +Q('1.56')*L+Q('.272')*R*L+Q('3.41')*g)
-    P0 = den*(K+k*(-Q('.03394')+Q('.545')*n*n+Q('.0024')*L
-                  +(Q('.0241')+Q('.0104')*L)*R))-t0
-    A = 20*P0+g*den*(I+k*(Q('.35175')+Q('.04068')*L))
-    A1 = A-g*den*(Q('.144')-Q('.12')*p)
-    A2 = A-g*den*(Q('.050')+Q('.455')*p-Q('.305')*p*q1)
-    B = 280*P0+g*(den*(J+Q('6.45')*k)+90*h*D)
-    Cm = g*(den*(Dm-Q('2.58')*k)+h*((Q('66.9')+Q('15.2')*p)*D
-            +Q('32.66')*(Q('15.3')+Q('3.3')*p)))
-    Cp = g*(den*(Dp+Q('2.58')*k)+h*((-Q('58.1')+Q('15.2')*p)*D
-            +Q('32.66')*(-Q('9.7')+Q('3.3')*p)))
-    for w,a1,a2,b,cm,cp in zip(*(bern(t,20,8) for t in (den,A1,A2,B,Cm,Cp))):
-        assert w>0 and 100*b>38*w
-        assert 4*b*(1000*min(a1,a2)-targets[i][j]*w)>1000*max(0,cm,cp)**2
-        count += 1
-assert count == 18900
-print('All spread bounds and all',count,'final coefficient tests passed.')
+    P0 = K+k*(-Q('.03394')+Q('.545')*n*n+Q('.0024')*L
+              +(Q('.0241')+Q('.0104')*L)*R)+Q('.0253')*tm-(Q('.000893')+Q('.000868')*p)*g
+    A = 20*P0+g*(I+k*(Q('.35175')+Q('.04068')*L))
+    A1 = A-g*(Q('.144')-Q('.12')*p)
+    A2 = A-g*(Q('.050')+Q('.455')*p-Q('.305')*p*q1)
+    B = 280*P0+g*(J+Q('6.45')*k)
+    Cm = g*(Dm-Q('2.58')*k)
+    Cp = g*(Dp+Q('2.58')*k)
+    data = (p,g,Z,T,tm,v*a,(Q('1.094')+Q('.117')*p)*g+Q('.148')*p*T,A1,A2,B,Cm,Cp)
+    for t,G,z0,t0,tm0,s,U,a1,a2,b0,c0,c1 in zip(*(bern(t,4,2) for t in data)):
+        D = z0+Q('46.4')+Q('7.12')*tm0
+        lam = Q('32.66')/D
+        M = z0+Q('22.87')-Q('32.66')*lam
+        assert 0<=t<=1 and G>=0 and z0>0 and t0>=tm0>=G and M>0
+        cost = ((Q('1.448')*t0+Q('.187')*G)**2/(z0+Q('38.72')*t0)
+                +(Q('.134')*G)**2/(Q('18.5')+Q('38.72')*G)+U*U/(Q('47.25')+Q('11.68')*G))/4
+        aa = min(a1,a2)-20*cost
+        bb = b0-280*cost
+        for sign,C in [(-1,c0),(1,c1)]:
+            h = Q('.102')*t0-Q('.116')*s+Q('.008')
+            k1 = Q('1.12')*t0
+            f0 = (20*h+G*(Q('31.1')+Q('5.5')*t), G*(Q('4.4')+Q('15.2')*t-Q('62.5')*sign),280*h+26*G)
+            f1 = (20*k1+G*(-Q('2.3')+Q('1.1')*t), G*(Q('2.8')+Q('3.3')*t-Q('12.5')*sign),280*k1+5*G)
+            aa1,bb1,cc1=aa,bb,C
+            for (u,v1,w),div in [(f1,4*D),([r+lam*w for r,w in zip(f0,f1)],4*M)]:
+                aa1 -= u*u/(20*div)
+                cc1 += 2*u*v1/(20*div)
+                bb1 -= (v1*v1/20+w*w/280)/div
+            assert bb1>Q('.38') and 4*bb1*(aa1-Q('.002'))>max(0,cc1)**2
+        count+=1
+assert count==1800
+print('All spread bounds and both signs at all',count,'final indices passed.')
 % END PYTHON
 \fi
 \end{document}
