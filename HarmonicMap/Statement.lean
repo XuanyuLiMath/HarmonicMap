@@ -23,6 +23,7 @@ public import HarmonicMap.SixSphere.Exclusion
 public import HarmonicMap.SixSphere.FirstReduction
 public import HarmonicMap.SixSphere.InitialBounds
 public import HarmonicMap.SixSphere.LastTests
+public import HarmonicMap.SixSphere.SelfClassification
 public import HarmonicMap.SixSphere.SevenColumns
 public import HarmonicMap.SixSphere.StressTest
 public import HarmonicMap.Sphere.Defect
@@ -41,14 +42,13 @@ Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), c
 * `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435);
 * `link_classification_d5`: `pr:five`, `d = k = 5` (`main.tex` lines 438–831);
 * `link_classification_d6_high`: `pr:high`, `d = 6`, `k ≥ 7` (`main.tex` lines 833–2619);
-* `link_classification_d6_self`: `pr:self`, `d = k = 6` (`main.tex` lines 4179–22637).
+* `link_classification_d6_self`: `pr:self`, `d = k = 6` (`main.tex` lines 4181–21925).
 
 `radial_projection_satisfies_hypotheses` and, for `n = 7`, `k ≥ 7`,
 `radial_isometry_satisfies_hypotheses` say that the maps `x ↦ A (x / |x|)` satisfy the hypotheses of
 the headlines, so these are not vacuous.
 
-The statements `link_classification_d6_self`, `main_n7_self` and `main_n7` are not proved yet. All
-other proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
+All proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
 reports only `propext`, `Classical.choice` and `Quot.sound`. The proof of
 `link_classification_d6_high`, from which `main_n7_high` follows, uses one lemma for each chapter of
 Part II of `main.tex`; they are in `HarmonicMap/SixSphere/`. Definitions are in `HarmonicMap/Defs/`.
@@ -379,7 +379,7 @@ theorem link_classification_d6_self (u : EuclideanSpace ℝ (Fin 7) → Euclidea
       ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ ≠ u η) :
     ∃ A : Matrix (Fin 7) (Fin 7) ℝ, Aᵀ * A = 1 ∧
       ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ = toEuclideanLin A ξ := by
-  sorry
+  exact isometry_of_stable_self hu hnc
 
 /-- **Smooth `th:main` (1), `n = 7`, `k = 6`.** A nonconstant smooth stable harmonic map
 `U : ℝ⁷ \ {0} → S⁶`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. By
@@ -389,7 +389,24 @@ theorem main_n7_self (U : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin
     (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
     ∃ A : Matrix (Fin 7) (Fin 7) ℝ, Aᵀ * A = 1 ∧
       ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
-  sorry
+  have hlink := link_of_homogeneous 6 6 U hU
+  have hmem : ∀ z : EuclideanSpace ℝ (Fin 7), z ≠ 0 →
+      ‖z‖⁻¹ • z ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1 := by
+    intro z hz
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm,
+      inv_mul_cancel₀ (norm_ne_zero_iff.mpr hz)]
+  have hhom : ∀ z : EuclideanSpace ℝ (Fin 7), z ≠ 0 → U (‖z‖⁻¹ • z) = U z := by
+    intro z hz
+    exact hU.homogeneous ‖z‖⁻¹ (inv_pos.mpr (norm_pos_iff.mpr hz)) z
+  obtain ⟨x, y, hx, hy, hxy⟩ := hnc
+  have hnc' : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, U ξ ≠ U η :=
+    ⟨‖x‖⁻¹ • x, hmem x hx, ‖y‖⁻¹ • y, hmem y hy, by rw [hhom x hx, hhom y hy]; exact hxy⟩
+  obtain ⟨A, hA, hAeq⟩ := link_classification_d6_self U hlink hnc'
+  refine ⟨A, hA, ?_⟩
+  intro z hz
+  rw [← hhom z hz]
+  exact hAeq _ (hmem z hz)
 
 /-- **Smooth `th:main`, `n = 7`, every `k ≥ 6`.** A nonconstant smooth stable harmonic map
 `U : ℝ⁷ \ {0} → S^k`, homogeneous of degree zero, is `x ↦ O (x / |x|)` for an isometric embedding
@@ -401,6 +418,8 @@ theorem main_n7 (k : ℕ) (hk : 6 ≤ k)
     (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
     ∃ O : Matrix (Fin (k + 1)) (Fin 7) ℝ, Oᵀ * O = 1 ∧
       ∀ x, x ≠ 0 → U x = toEuclideanLin O (‖x‖⁻¹ • x) := by
-  sorry
+  rcases hk.eq_or_lt with rfl | hk
+  · exact main_n7_self U hU hnc
+  · exact main_n7_high k hk U hU hnc
 
 end HarmonicMap

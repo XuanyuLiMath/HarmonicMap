@@ -400,8 +400,23 @@ the serious findings. No mathematical finding, no P0 or P1. The reviewer of II.B
 (`coupling_scalar`, `qbound`), and ten lemmas that nothing used or that repeated another one. Eight agents compared the 488 docstrings of Part II that cite `main.tex` with the paper; 99 wrong references and one wrong constant in a docstring are corrected, in addition to the 14 references found by the reviewers.
 Seventeen unused lemmas are kept on purpose (rules for bivectors and tensor steps, tables of constants of the tests, `strain_inequality_six`). Open with the user, as before: a LICENSE file (the copied code is Apache-2.0).
 
+# Part III (`pr:self`, `d = k = 6`)
+
+**III.1 to III.7D.4** (commits `08fc3e7`, `fba1925`; proved in an earlier campaign with another assistant, from 2026-12-26 to 2026-12-30). The chapter notes, the list of declarations and the changes to main.tex are in `PART3_PROGRESS.md`. The
+work was not committed until 2026-12-30; before the commit the whole library was rebuilt from disk (14,748 jobs, only the three open statements used `sorry`). The end of this part is `isometry_or_og_self`: a nonconstant stable smooth link is an
+isometry or satisfies one signed inequality on the singular frame, (FS1) before its scalar form.
+
+**III.7D.4 and III.8** (`SixSphere/SelfFinal*.lean`, `SixSphere/SelfClassification.lean`, `Defs/SelfFinal*.lean`). The necessary inequality (8.11) and the contradiction with it. Numerics first: the exact checks at the end of main.tex passed, and the
+Lean expression in `isometry_or_og_self` was compared with the right side of (8.11) on 3.6 million random and extreme parameter values (least difference 1.47e-5, at `p = L = g = 0`, `R = .33`). Departures from main.tex: (a) (FS1) is not
+written down as a separate statement; its terms are collected directly in the four nonnegative products `X²`, `V²`, `(XV ∓ Y)/2`; (b) the inverse costs are written with dual variables, `b²/(4d) = max (b e - d e²)`, and in the same way for the
+matrix `M`; at fixed dual variables the form is affine in `Y`, `R` and in the monomials `pʳ gˢ`, and concave in `L`, so (8.5), (8.6) and the Bernstein step need no convexity of quotients; (c) the chords of the function in (FE2) have decimal
+coefficients, rounded down, and the check compares them with all nine affine pieces at every index; (d) in the last line of (8.9) the bound for `B` is one polynomial inequality of degree `(10, 3)` with positive Bernstein coefficients; (e) the test
+(8.17) uses `B_* > 0` in place of `B_* > .38`. The check runs in the kernel on all 1,800 indices and both signs (`decide +kernel` on `ℚ`, ten files, about 2.5 minutes with two threads); the polynomials are lists of rationals with proved evaluation
+rules, so no table of results is trusted. One intermediate definition changed: `selfOFTrace` keeps the bound on the fifth trace coordinate with the sign of `Y`, which (8.8) needs. `link_classification_d6_self`, `main_n7_self` and `main_n7` depend only
+on `propext`, `Classical.choice`, `Quot.sound`; their statements are unchanged.
+
 ## RESUME POINTER
 
-Part II (`pr:high`) is finished: every chapter lemma, `link_classification_d6_high`, `main_n7_high` and `radial_isometry_satisfies_hypotheses` depend only on the axioms `propext`, `Classical.choice`,
-`Quot.sound`; `HarmonicMap/` has no `sorry`; the full build has no error and no warning; the independent review is done. Branch `n7-high` is merged into `main` (local, nothing is pushed). Next in the order of `CLAUDE.md`:
-`d = 6`, `k = 6` (`pr:self`, Part III), which uses the results of II.A and II.B for the same dimension.
+Parts I, II and III are proved: `HarmonicMap/` has no `sorry`, and `main_n4`, `main_n5`, `main_n6`, `main_n7_high`, `main_n7_self`, `main_n7` and both converse statements depend only on `propext`, `Classical.choice`, `Quot.sound`. Branch `n7-self`.
+Left to do for Part III: the independent review of all files, the removal of duplicate and unused lemmas, the check of the line references to `main.tex` in the docstrings, the proposal of the combined theorem `th_main_smooth` (not frozen), and the
+local merge of `n7-self` into `main`. Fast signature sweep: `python .blueprint/sig_sweep.py 877c543` (it also compares the bodies of definitions).

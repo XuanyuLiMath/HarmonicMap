@@ -1,6 +1,6 @@
 # Part III · Codex plan for the six-sphere self-map case
 
-**Campaign active.** The updated goal requires author approval of exact declarations before a new freeze. Continue independent, reusable proofs for the complete smooth-link classification. The [pilot packet](PART3_PILOT.md) records the earlier rehearsal. See [progress](PART3_PROGRESS.md) for current local evidence, audit gaps and outstanding mathematics. The pilot's proposed file migration has not been applied.
+**Status, 2026-12-30: proved.** `link_classification_d6_self`, `main_n7_self` and `main_n7` have complete proofs with the axioms `propext`, `Classical.choice`, `Quot.sound` only, and the full build has no error, warning or `sorry`. The approval steps, the pilot and the team rules below belong to the earlier campaign and are kept as a record; the statements in `HarmonicMap/Statement.lean` were not changed. What is left is listed in the resume pointer of [FILL.md](FILL.md): review, cleanup, line references, `th_main_smooth`, merge. The [pilot packet](PART3_PILOT.md) and the [progress log](PART3_PROGRESS.md) record the earlier work.
 
 ## Brief for a new Codex session
 
