@@ -17,6 +17,11 @@ Also FROZEN (approved as stated 2026-12-22, commit `877c543`): `link_classificat
 `HarmonicMap/Defs/SixSphere*.lean`. All three are proved (2026-12-25): `#print axioms` reports only `propext`, `Classical.choice`,
 `Quot.sound`. The chapter lemmas in `HarmonicMap/SixSphere/` are intermediate and are not frozen. See `PART2_PLAN.md`.
 
+Also FROZEN (approved as stated 2026-12-30, commit `12d0489`): `link_classification_d6_self` (`pr:self`), `main_n7_self` (`th:main` case 1, `n = 7`,
+`k = 6`), `main_n7` (`n = 7`, `k ≥ 6`), and `th_main_smooth` in `HarmonicMap/MainTheorem.lean` (all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`, both
+directions). All four are proved: `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`. The definitions they use were already
+frozen. The definitions in `HarmonicMap/Defs/Self*.lean` and the lemma `IsStableTangentMap.congr` are intermediate and are not frozen.
+
 Inventory for d = 5 (2026-12-17; main.tex I.3–I.5, lines 437–831):
 
 * Covered at d = k = 5 (checked in Lean): `7(c − s) ≤ E − 5c`, `0 ≤ 20c − 3E`, eq:conformal, eq:stress, Cauchy–Schwarz for H

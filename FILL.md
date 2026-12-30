@@ -421,7 +421,7 @@ or P1. Corrected after the reviews: 200 declarations that nothing used and 66 fi
 55 references to main.tex, and the docstrings that were wrong or described removed lemmas. All 1,890 line references of Part III were tested against the section and equation tags that they name, and read by the reviewers. Kept on purpose: ranges that
 are a few lines too generous; special cases of more general lemmas that are not exact copies; the long lists of conclusions in the chain `isometry_or_*_self`, which could become one definition.
 
-**Proposal: `th_main_smooth`** (`HarmonicMap/MainTheorem.lean`, NOT frozen, waiting for the author's review). One equivalence for all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`: `U` is a nonconstant smooth stable homogeneous harmonic map if and only if
+**The combined theorem: `th_main_smooth`** (`HarmonicMap/MainTheorem.lean`; approved and frozen by the author on 2026-12-30, commit `12d0489`). One equivalence for all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`: `U` is a nonconstant smooth stable homogeneous harmonic map if and only if
 `U x = O (x / |x|)` for `x ≠ 0` with `Oᵀ O = 1`. It uses only the statements of `Statement.lean` and one new lemma, `IsStableTangentMap.congr`: the hypotheses do not depend on the value at the origin.
 
 **Final check after the review** (2026-12-30). The first build after commit `b6d984e` failed in six modules: five merged lemmas were still used under their old names in 16 files, and two hint lemmas had been removed although a tactic used them.
@@ -431,5 +431,5 @@ that are removed or merged into private copies, and one that is now public.
 
 ## RESUME POINTER
 
-Parts I, II and III are proved, reviewed and merged into `main` locally (not pushed). Nothing is open in the proofs. Open with the author: the review of `th_main_smooth` (`HarmonicMap/MainTheorem.lean`), and whether to freeze it together with
-`link_classification_d6_self`, `main_n7_self` and `main_n7`. A change in a file deep in the import tree rebuilds Part III for several hours (`LEAN_NUM_THREADS=2 lake build HarmonicMap`); a change of a docstring recompiles only its own file.
+Parts I, II and III are proved, reviewed and merged into `main` locally (not pushed). Nothing is open in the proofs. The author froze `link_classification_d6_self`,
+`main_n7_self`, `main_n7` and `th_main_smooth` (`HarmonicMap/MainTheorem.lean`) on 2026-12-30 at commit `12d0489`; see `CLAUDE.md` and `STATEMENT_PLAN.md`. A change in a file deep in the import tree rebuilds Part III for several hours (`LEAN_NUM_THREADS=2 lake build HarmonicMap`); a change of a docstring recompiles only its own file.

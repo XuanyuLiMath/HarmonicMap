@@ -1,6 +1,6 @@
 # Part III · Codex plan for the six-sphere self-map case
 
-**Status, 2026-12-30: proved.** `link_classification_d6_self`, `main_n7_self` and `main_n7` have complete proofs with the axioms `propext`, `Classical.choice`, `Quot.sound` only, and the full build has no error, warning or `sorry`. The approval steps, the pilot and the team rules below belong to the earlier campaign and are kept as a record; the statements in `HarmonicMap/Statement.lean` were not changed. The review, the cleanup, the line references, the proposal `th_main_smooth` and the final build are also done; see the resume pointer of [FILL.md](FILL.md) for what is open with the author. The [pilot packet](PART3_PILOT.md) and the [progress log](PART3_PROGRESS.md) record the earlier work.
+**Status, 2026-12-30: proved.** `link_classification_d6_self`, `main_n7_self` and `main_n7` have complete proofs with the axioms `propext`, `Classical.choice`, `Quot.sound` only, and the full build has no error, warning or `sorry`. The approval steps, the pilot and the team rules below belong to the earlier campaign and are kept as a record; the statements in `HarmonicMap/Statement.lean` were not changed. The review, the cleanup, the line references, the proposal `th_main_smooth` and the final build are also done; the author froze the statements on 2026-12-30 (commit `12d0489`). See the resume pointer of [FILL.md](FILL.md). The [pilot packet](PART3_PILOT.md) and the [progress log](PART3_PROGRESS.md) record the earlier work.
 
 ## Brief for a new Codex session
 

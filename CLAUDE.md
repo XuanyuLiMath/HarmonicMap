@@ -69,6 +69,12 @@ which declarations are reusable, and the porting cost. Rules:
   Check with `sh .blueprint/sigSweep.sh 877c543` (no frozen name CHANGED or REMOVED) and
   `git diff 877c543 -- 'HarmonicMap/Defs/SixSphere*.lean'` (empty): the sweep reads only the text before
   `:=`, so it does not see a change in the body of a `def`.
+  Frozen on 2026-12-30 (commit `12d0489`): `link_classification_d6_self`, `main_n7_self`, `main_n7`
+  (`HarmonicMap/Statement.lean`) and `th_main_smooth` (`HarmonicMap/MainTheorem.lean`). The definitions they
+  use are in `HarmonicMap/Defs/` (`Calculus`, `Link`, `Sphere`, `TangentMap`) and were already frozen.
+  The definitions in `HarmonicMap/Defs/Self*.lean` and `IsStableTangentMap.congr` are intermediate and are
+  not frozen. Check with `python .blueprint/sig_sweep.py 12d0489` (no frozen name CHANGED or REMOVED); it
+  also compares the bodies of definitions.
 - Finite rational checks (main.tex I.5, 3D, 8 and the Python block at the end of main.tex)
   must be kernel-checked (`norm_num`, `decide`, certificates). `native_decide` is FORBIDDEN:
   it adds the axiom `Lean.ofReduceBool` and breaks the axiom gate

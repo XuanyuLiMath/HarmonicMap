@@ -4,7 +4,7 @@ public import HarmonicMap.Statement
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 
 /-!
-# The smooth classification theorem, all cases together (proposal, not frozen)
+# The smooth classification theorem, all cases together
 
 `th_main_smooth` is the smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`)
 for all dimensions `4 ≤ n ≤ 7`, in both directions. It is assembled from the statements in
