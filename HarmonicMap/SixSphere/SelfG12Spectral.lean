@@ -8,7 +8,7 @@ public import HarmonicMap.SixSphere.SelfLSMixed
 /-!
 # Spectral terms in the localized comparison
 
-III.1.20, `main.tex` lines 8908–9019. Combine (S1) and (LS) before
+III.1.20, `main.tex` lines 8908–9022. Combine (S1) and (LS) before
 estimating the odd tail. After the odd rotation cost, the coefficient
 .8166 is absorbed exactly by .3 from Parseval and the height .5166.
 -/

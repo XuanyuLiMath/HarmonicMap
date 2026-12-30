@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The radial coefficient of the weak interaction
 
-III.4C.1, `main.tex` lines 14575 and 14659–14660. Write the square
+III.4C.1, `main.tex` lines 14576 and 14643–14651. Write the square
 of L₀ as a polynomial in the radius. The angular coordinate has
 second moment one sixth.
 -/

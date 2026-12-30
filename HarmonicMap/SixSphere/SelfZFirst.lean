@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.Defs.ComparisonCore
 public import HarmonicMap.SixSphere.SelfFirstCost
+import HarmonicMap.SixSphere.SelfCenteredFirst
 import HarmonicMap.SixSphere.MatchedTest
 import HarmonicMap.SixSphere.SelfZC
 
@@ -22,14 +23,6 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "μ" => sphereMeasure (EuclideanSpace ℝ (Fin 7))
-
-private theorem z_first_mixed (z d : Fin 7 → ℝ) :
-    (∑ i, |z i| * |d i|) / 7 ≤ √((∑ i, z i ^ 2) / 7) * √((∑ i, d i ^ 2) / 7) := by
-  have h := Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun i => |z i|) (fun i => |d i|)
-  simp only [sq_abs] at h
-  rw [Real.sqrt_div' _ (by norm_num : (0 : ℝ) ≤ 7), Real.sqrt_div' _ (by norm_num : (0 : ℝ) ≤ 7),
-    div_mul_div_comm, Real.mul_self_sqrt (by norm_num)]
-  exact div_le_div_of_nonneg_right h (by norm_num)
 
 /-- The analogue of (FC) with the adjusted slope in (ZC). The correction
 is diagonal in the given basis, which may be the singular frame. -/
@@ -96,6 +89,6 @@ theorem self_z_first_projection_cost {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 
     ← Finset.mul_sum] at h
   change (∫ ξ, ⟪V ξ, v⟫ ^ 2 ∂μ) = (∑ i, m i ^ 2) / 7 at hm
   rw [hw, hz, hd, hl, hm]
-  linear_combination h / 7 + 10.8 * z_first_mixed z d
+  linear_combination h / 7 + 10.8 * self_centered_first_mixed z d
 
 end HarmonicMap

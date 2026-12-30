@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfG12Height
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -8,7 +9,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Height and mean coefficient for the positive diagonal variations
 
-III.1.13, `main.tex` lines 7700–7711 and 7755–7777. For the height,
+III.1.13, `main.tex` lines 7708–7717 and 7755–7777. For the height,
 retain the dependence of the rational term on the mass defect. For
 (MC), use the quadratic lower bound on the energy correction.
 -/
@@ -16,13 +17,6 @@ retain the dependence of the rational term on the mass defect. For
 public section
 
 namespace HarmonicMap
-
-private theorem z_height_fraction {z g : ℝ} (hz : z ≤ 0.44) (hg : 0 ≤ g) :
-    0 ≤ 4 * g / (1 - 13 * z / 54) ∧ 4 * g / (1 - 13 * z / 54) ≤ 4.48 * g := by
-  have hp : 0 < 1 - 13 * z / 54 := by linarith only [hz]
-  refine ⟨div_nonneg (by positivity) hp.le, ?_⟩
-  rw [div_le_iff₀ hp]
-  linarith only [hg, mul_le_mul_of_nonneg_right hz hg]
 
 /-- Bounds on the height for the trial with `β = .4` and `γ = .02`. -/
 theorem self_z_height {z w d : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 0.44)
@@ -50,7 +44,7 @@ theorem self_z_height {z w d : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 0.44)
     rw [eq_div_iff hp.ne', div_mul_eq_mul_div, div_eq_iff hq.ne']
     linarith only [htz]
   have hg0 : 0 ≤ g := by rw [hg]; exact div_nonneg hz hp.le
-  obtain ⟨hlo, hhi⟩ := z_height_fraction hz' hg0
+  obtain ⟨hlo, hhi⟩ := self_g_twelve_height_fraction hz' hg0
   have hg' : g * 4.48 ≤ 2.27 - 1.615 * w := by
     rw [hg, div_mul_eq_mul_div, div_le_iff₀ hp]
     have ha : 0 ≤ 2.27 - 1.615 * w := by linarith only [hw']
@@ -93,7 +87,7 @@ theorem self_z_mean_coeff {s t z w e d : ℝ} (hs : 0.932 ≤ s) (hs' : s ≤ 1)
     linarith only [pow_nonneg ht0 3]
   have hmc : 8.09 - 0.90 * d - 0.192 * z - 39.27 * w + 11.83 * g + 106.6 * z * e ≤ mc := by
     dsimp only [mc, H, B, L, c, L₀, G, A₀, T₀, h₀, β, γ, a]
-    linarith only [(z_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
+    linarith only [(self_g_twelve_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
       mul_nonneg (mul_nonneg hz he) hg0]
   have hquad := pow_le_pow_left₀ (by positivity) hlo 2
   linarith only [hmc, hg, hlo, hquad, hwz, hze, hd', mul_le_mul_of_nonneg_right hhi he,

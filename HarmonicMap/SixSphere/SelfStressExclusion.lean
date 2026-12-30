@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Scalar exclusion in the first stress comparison
 
-III.1.16, `main.tex` lines 8477–8518. Use the lower tangent in (S5)
+III.1.16, `main.tex` lines 8470–8518. Use the lower tangent in (S5)
 and keep the energy variable. After substituting the bounds on the
 pair term and the square cost, the gap is affine in the spread on
 each interval. At each endpoint, clearing the energy denominator

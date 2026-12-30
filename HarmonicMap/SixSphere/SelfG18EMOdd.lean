@@ -8,7 +8,7 @@ import HarmonicMap.SixSphere.SelfProjection
 /-!
 # Removing the mixed slice from the weighted even mean
 
-III.1.26, `main.tex` lines 10158–10255. Express the full weighted sum
+III.1.26, `main.tex` lines 10158–10175. Express the full weighted sum
 in the chosen target frame by the quadratic slice moment. Subtracting
 the reflection-odd part leaves precisely the sum used in (EM2).
 -/

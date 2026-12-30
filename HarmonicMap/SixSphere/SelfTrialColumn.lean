@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The scaled weak column
 
-III.2A.3, `main.tex` lines 10604–10629 and 10772–10816. Expand the
+III.2A.3–4, `main.tex` lines 10604–10629 and 10772–10816. Expand the
 Jacobi form of the combination of a rotation column, a projection
 column and an axial derivative. The coefficients remain free.
 -/

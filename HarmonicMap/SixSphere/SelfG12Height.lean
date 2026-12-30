@@ -17,7 +17,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_twelve_height_fraction {z g : ℝ} (hz : z ≤ 0.44) (hg : 0 ≤ g) :
+/-- Stated once for its uses here and in `SelfG14Height`, `SelfStressHeight`, `SelfZHeight`. -/
+theorem self_g_twelve_height_fraction {z g : ℝ} (hz : z ≤ 0.44) (hg : 0 ≤ g) :
     0 ≤ 4 * g / (1 - 13 * z / 54) ∧ 4 * g / (1 - 13 * z / 54) ≤ 4.48 * g := by
   have hp : 0 < 1 - 13 * z / 54 := by linarith only [hz]
   refine ⟨div_nonneg (by positivity) hp.le, ?_⟩
@@ -50,7 +51,7 @@ theorem self_g_twelve_height {z w d : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 0.44)
     rw [eq_div_iff hp.ne', div_mul_eq_mul_div, div_eq_iff hq.ne']
     linarith only [htz]
   have hg0 : 0 ≤ g := by rw [hg]; exact div_nonneg hz hp.le
-  obtain ⟨hlo, hhi⟩ := g_twelve_height_fraction hz' hg0
+  obtain ⟨hlo, hhi⟩ := self_g_twelve_height_fraction hz' hg0
   have hg' : g * 4.48 ≤ 2.27 - 1.615 * w := by
     rw [hg, div_mul_eq_mul_div, div_le_iff₀ hp]
     have ha : 0 ≤ 2.27 - 1.615 * w := by linarith only [hw']
@@ -93,7 +94,7 @@ theorem self_g_twelve_mean_coeff {s t z w e d : ℝ} (hs : 0.932 ≤ s) (hs' : s
     linarith only [pow_nonneg ht0 3]
   have hmc : 8.36 - 0.898 * d - 0.185 * z - 38.29 * w + 11.65 * g + 103.9 * z * e ≤ mc := by
     dsimp only [mc, H, B, L, c, L₀, G, A₀, T₀, h₀, β, γ, a]
-    linarith only [(g_twelve_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
+    linarith only [(self_g_twelve_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
       mul_nonneg (mul_nonneg hz he) hg0]
   have hquad := pow_le_pow_left₀ (by positivity) hlo 2
   linarith only [hmc, hg, hlo, hquad, hwz, hze, hd', mul_le_mul_of_nonneg_right hhi he,

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The two necessary inequalities from the full stress trials
 
-III.1.16, `main.tex` lines 8455–8478. Collect the constant, spread,
+III.1.16, `main.tex` lines 8447–8466. Collect the constant, spread,
 and correction terms after the odd gain. In row II retain the full
 spread gain and pair ratio for the subsequent exclusion.
 -/

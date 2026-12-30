@@ -43,7 +43,8 @@ private theorem z_finish {z d A R X M Y P o ro m E Q q b U T N Z B F H : ℝ}
   simp only [div_eq_mul_inv] at hl hg ⊢
   linarith only [hl, hg, hb, mul_nonneg h₁ hr, hR, mul_le_mul_of_nonneg_right hm he, he]
 
-private theorem z_theta {x : Fin 7 → ℝ} (hx : ∀ i, x i ≤ 1.89) :
+/-- Stated once for its uses here and in `SelfJFour`. -/
+theorem self_z_theta {x : Fin 7 → ℝ} (hx : ∀ i, x i ≤ 1.89) :
     7 / 11 + 14 / 99 * ((∑ i, x i * (x i - 1) ^ 2) / (7 * spread x)) ≤
       7 / 11 + 14 / 99 * 1.89 := by
   have hd := spread_nonneg x
@@ -124,7 +125,7 @@ theorem self_j_three_refined {u : 𝔼 → 𝔼} (hu : IsStableLink 6 6 u)
     (hd.trans (by norm_num))
   have hlin := self_z_linear hu.toIsSmoothLink hu.harmonic hF hs.le hX.le hmean
   have hro := (even_degree_identity (x := x) hu.toIsSmoothLink hs0 ht).2.2.2.2
-  have hl := self_z_leading hz0 hz'.le hd0 (z_theta hx')
+  have hl := self_z_leading hz0 hz'.le hd0 (self_z_theta hx')
   have hb := self_z_even_sum hu.toIsSmoothLink hu.harmonic hF hs0 ht hX.le hd hh.1 hh.2
   let U : TestCoeffs := ⟨6, 0.58, 1 - 0.58, 1.6, 0, 391 / 261, p⟩
   have hg := self_z_comparison hu hF hs ht ht' hzmax hZ.le hlin hem hC he' hw' hA U

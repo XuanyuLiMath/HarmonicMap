@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfZHigh
 public import HarmonicMap.SixSphere.SelfZAdjacent
 public import HarmonicMap.SixSphere.SelfZPayments
+import HarmonicMap.SixSphere.SelfG13EvenSum
 import HarmonicMap.SixSphere.SelfConcentration
 import HarmonicMap.SixSphere.SpreadBasic
 import HarmonicMap.SixSphere.EvenSums
@@ -21,13 +22,6 @@ public section
 namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
-
-private theorem z_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
-    (hq : p * q ≤ c * q) (h4 : h ≤ h') (h6 : r ≤ r') (hq4 : 0 ≤ q₄) (hq6 : 0 ≤ q₆)
-    (hh : h' * q₄ + r' * q₆ + S ≤ -b * U + T)
-    (ha : -(p * q + h * q₄ + r * q₆ + S) ≤ A) :
-    0 ≤ c * q - b * U + T + A := by
-  linarith only [hq, hh, ha, mul_le_mul_of_nonneg_right h4 hq4, mul_le_mul_of_nonneg_right h6 hq6]
 
 /-- The even harmonic terms cover `.75q + 1.31U` together with the
 centered mean cost. -/
@@ -74,7 +68,8 @@ theorem self_z_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6
     exact mul_le_mul_of_nonneg_right (self_z_payments hX hd0 hd hθ hH hH').2.2.2 (hq 2)
   obtain ⟨h4, h6, h46, -⟩ := self_z_payments hX hd0 hd (le_refl (0.10 : ℝ)) hH hH'
   have h6' : h₆ + 1 ≤ 42 * H + 5.36 := by unfold h₆; linarith
-  exact z_balance h2 h46 h6' (hq 4) (hq 6) (self_z_high hu hharm hF hs ht hX hd hH)
+  exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
+    (self_z_high hu hharm hF hs ht hX hd hH)
     (self_z_adjacent hu hharm hF hs ht hX h4 h6)
 
 end HarmonicMap

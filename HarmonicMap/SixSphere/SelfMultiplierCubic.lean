@@ -6,7 +6,7 @@ import HarmonicMap.Analysis.HarmonicLadder
 /-!
 # The cubic coordinate multiplier on the angular sphere
 
-III.2C.2, `main.tex` lines 11330–11334 and 11373–11383. The degree-three
+III.2C.2–3, `main.tex` lines 11330–11334 and 11373–11383. The degree-three
 ladder bounds give both the lower projection and the full coordinate moment.
 -/
 

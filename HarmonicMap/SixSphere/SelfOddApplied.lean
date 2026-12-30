@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfOddWeakApplied
 public import HarmonicMap.SixSphere.SelfRETwelveMatched
+import HarmonicMap.SixSphere.SelfMomentFourOdd
 
 /-!
 # The odd estimates in the signed comparison
@@ -21,10 +22,6 @@ namespace HarmonicMap
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
 local notation "μ" => sphereMeasure 𝔼
-
-private theorem odd_applied_le {A B C X Y Z : ℝ}
-    (h : A + (X + Y + Z) ≤ B) (hc : C ≤ X) :
-    A + (C + Y + Z) ≤ B := by linarith only [h, hc]
 
 /-- The complete odd block bound before replacing the even costs. -/
 theorem self_odd_applied {u : 𝔼 → 𝔼} (hu : IsStableLink 6 6 u)
@@ -134,6 +131,6 @@ theorem self_odd_applied {u : 𝔼 → 𝔼} (hu : IsStableLink 6 6 u)
   intro Uₛ hU
   refine ⟨Uₛ, hU.1, hU.2.1, hU.2.2.1, ?_⟩
   intro Aₛ T₃ Cₛ
-  exact odd_applied_le hr.2.2.2.2.2 hU.2.2.2
+  exact self_moment_four_odd_le hr.2.2.2.2.2 hU.2.2.2
 
 end HarmonicMap

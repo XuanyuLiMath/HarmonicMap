@@ -73,32 +73,4 @@ theorem self_cyl_resolve_profiles {y : 𝔼 → ℝ} (hy : ContDiffOn ℝ ∞ (h
     rw [harmonicProj_of_ae_eq hφ.symm] at he
     exact hz.trans (congrArg (fun r : ℝ => r ^ 2) he)
 
-/-- The mass and ordinary energy of each angular mode with the round reflection signs. -/
-theorem self_cyl_resolve {y : 𝔼 → ℝ} (hy : ContDiffOn ℝ ∞ (homExt y) {0}ᶜ)
-    (e : OrthonormalBasis (Fin 7) ℝ 𝔼) {T : 𝓛 →ₗᵢ[ℝ] 𝓛}
-    (hT : Function.Involutive T) (h₀ : ∀ φ ∈ sphericalHarmonic 6 0, T φ = φ)
-    (hM : ∀ i φ, T (sphereMul 6 (e i) φ) =
-      (if Fin.last 6 = i then (-1 : ℝ) else 1) • sphereMul 6 (e i) (T φ)) :
-    let I := fun w : 𝔽 => ∑ k : Fin 6, (w k : ℝ) • e k.castSucc
-    let a := e (Fin.last 6)
-    let F := fun (z : ℝ) (η : 𝕋) => I (Real.sqrt (1 - z ^ 2) • (η : 𝔽)) + z • a
-    let V := fun i z => harmonicProj 5 i (fun η => y (F z η))
-    let D := fun i z => harmonicProj 5 i (fun η => fderiv ℝ (homExt y) (F z η) a)
-    let ν := (μ).map (fun ξ : 𝕊 => (⟪(ξ : 𝔼), a⟫ : ℝ))
-    let P := fun j => harmonicProj 6 j (fun ξ : 𝕊 => y ξ)
-    let A := fun i t => (‖D i t‖ ^ 2 + sphericalEigenvalue 5 i * ‖V i t‖ ^ 2) / (1 - t ^ 2)
-    ∃ p : ℕ → ℕ → 𝓛,
-      (∀ j i, p j i ∈ sphericalHarmonic 6 j ∧ T (p j i) = ((-1 : ℝ) ^ (j + i)) • p j i ∧
-        (j < i → p j i = 0)) ∧
-      (∀ j, ‖p j 0‖ ^ 2 = (∫ ξ, selfZonal j ⟪(ξ : 𝔼), a⟫ * y ξ ∂μ) ^ 2) ∧
-      (∀ j, (∑ i ∈ Finset.range (j + 1), p j i) = P j ∧
-        (∑ i ∈ Finset.range (j + 1), ‖p j i‖ ^ 2) = ‖P j‖ ^ 2 ∧
-        ∀ i k, i ≠ k → ⟪p j i, p j k⟫ = 0) ∧
-      ∀ i, HasSum (fun j => ‖p j i‖ ^ 2) (∫ t, ‖V i t‖ ^ 2 ∂ν) ∧
-        Integrable (A i) ν ∧ Summable (fun j => sphericalEigenvalue 6 j * ‖p j i‖ ^ 2) ∧
-        (∫ t, A i t ∂ν) ≤ ∑' j, sphericalEigenvalue 6 j * ‖p j i‖ ^ 2 := by
-  intro I a F V D ν P A
-  obtain ⟨p, -, hp, hz, hr, hs⟩ := self_cyl_resolve_profiles hy e hT h₀ hM
-  exact ⟨p, hp, hz, hr, hs⟩
-
 end HarmonicMap

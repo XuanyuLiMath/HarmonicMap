@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfRotationSNThree
 public import HarmonicMap.SixSphere.SelfG15Slice
 public import HarmonicMap.Defs.SixSphereComparison
+import HarmonicMap.SixSphere.SelfG18MixedLoss
 import HarmonicMap.SixSphere.SelfG15Loss
 import HarmonicMap.SixSphere.SelfG15Theta
 import HarmonicMap.SixSphere.SelfG15QFour
@@ -24,15 +25,6 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "μ" => sphereMeasure 𝔼
-
-private theorem fifteen_degree_two_square {q p K : ℝ} (hq : 0 ≤ q) (hp : 0 ≤ p)
-    (hK : 0 < K) (A : ℝ) :
-    A * Real.sqrt (q * p) ≤ A ^ 2 / (4 * K) * q + K * p := by
-  have h := sq_nonneg (A * Real.sqrt q - 2 * K * Real.sqrt p)
-  rw [sub_sq, mul_pow, mul_pow (2 * K), Real.sq_sqrt hq, Real.sq_sqrt hp] at h
-  rw [Real.sqrt_mul hq, div_mul_eq_mul_div, ← sub_le_iff_le_add,
-    le_div_iff₀ (by positivity)]
-  linarith only [h]
 
 /-- Complete the square for any quadratic input with the two pairing bounds. -/
 theorem self_g_nineteen_degree_two_scalar {q p θ H a b z B : ℝ}
@@ -78,7 +70,7 @@ theorem self_g_nineteen_degree_two_scalar {q p θ H a b z B : ℝ}
       mul_nonneg (mul_nonneg hB (Real.sqrt_nonneg Y)) (Real.sqrt_nonneg (q * p))]
   have hloss := self_g_fifteen_loss hH hH' hz ht hB hB'
   dsimp only at hloss
-  have hs := fifteen_degree_two_square hq hp hK A
+  have hs := self_eighteen_mixed_square hq hp hK A
   unfold A X Y at hs hsum
   linarith only [hsum, hs, mul_le_mul_of_nonneg_right hloss hq]
 

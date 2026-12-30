@@ -183,7 +183,8 @@ private theorem q_four_projection (hF : IsSingularFrame u e x)
       rw [← degreeMass_eq u 2]
       ring
 
-private theorem q_four_add {κ : ℝ} {a b c : Fin 7 → ℝ}
+/-- Stated once for its uses here and in `SelfG15QFour`. -/
+theorem self_q_four_add {κ : ℝ} {a b c : Fin 7 → ℝ}
     (h : ∀ i, a i + κ * b i = c i) :
     (∑ i, a i) + κ * (∑ i, b i) = ∑ i, c i := by
   rw [Finset.mul_sum, ← sum_add_distrib]
@@ -205,11 +206,11 @@ private theorem q_four_pair (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonic
       ∑ α, ⟪quadraticOp m (fun i => -r i) (φ 2 α), φ 4 α⟫ :=
     q_four_integral (u := u) e (fun i => -r i)
   refine (congrArg₂ (fun a b : ℝ => a + κ * b) h₁ h₂).trans ?_
-  refine q_four_add fun α => ?_
+  refine self_q_four_add fun α => ?_
   have hm (i) : HarmonicLadder 6 (sphericalHarmonic 6) (m i) :=
     sphere_harmonicLadder (e.norm_eq_one i)
   simp only [inner_quadraticOp hm]
-  exact q_four_add fun i => by unfold z; ring
+  exact self_q_four_add fun i => by unfold z; ring
 
 private theorem q_four_cs (hu : IsSmoothLink 6 6 u) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) {z : Fin 7 → ℝ}

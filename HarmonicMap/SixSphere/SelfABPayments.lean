@@ -15,7 +15,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem ab_quadratic_payment {p h H X d θ Q k b r y : ℝ} (hθ : 0 ≤ θ)
+/-- Stated once for its uses here and in `SelfJPayments`. -/
+theorem self_ab_quadratic_payment {p h H X d θ Q k b r y : ℝ} (hθ : 0 ≤ θ)
     (hc : p / h * (0.146 + 0.056 * (X - 2)) ≤ r)
     (hq : k - 10 * H + (b + r) * θ ≤ Q) :
     p / h * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * θ) - Q + y * d ≤
@@ -57,7 +58,7 @@ theorem self_a_payments {H X d θ : ℝ} (hX : X ≤ 2.19) (hd : 0 ≤ d) (hd' :
       linarith only [hH, hd']
     unfold h₄
     linarith only [h, hd]
-  · refine ab_quadratic_payment (r := 2.28) hθ ?_ ?_
+  · refine self_ab_quadratic_payment (r := 2.28) hθ ?_ ?_
     · rw [div_mul_eq_mul_div, div_le_iff₀ h4p]
       linarith only [hX, h4]
     · dsimp only [QC, Dm, G, T, J, L, h₀, a, γ, β]
@@ -97,7 +98,7 @@ theorem self_b_payments {H X d θ : ℝ} (hX : X ≤ 2.19) (hd : 0 ≤ d) (hd' :
       linarith only [hH, hd']
     unfold h₄
     linarith only [h]
-  · refine ab_quadratic_payment (r := 2.50) hθ ?_ ?_
+  · refine self_ab_quadratic_payment (r := 2.50) hθ ?_ ?_
     · rw [div_mul_eq_mul_div, div_le_iff₀ h4p]
       linarith only [hX, h4]
     · dsimp only [QC, Dm, G, T, J, L, h₀, a, γ, β]

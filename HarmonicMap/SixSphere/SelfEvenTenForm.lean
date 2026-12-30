@@ -9,7 +9,7 @@ public import HarmonicMap.SixSphere.SelfEvenTenCombine
 /-!
 # Reflection-even quadratic bound before the mean term
 
-III.3C.4, `main.tex` lines 12600–12864. Use the same field in
+III.3C.4, `main.tex` lines 12600–12813. Use the same field in
 the scalar, skew and signed pairing estimates. Here I denotes
 the negative of the degree-four pairing in the paper.
 -/

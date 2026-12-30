@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.SelfEvenTenRates
 /-!
 # Uniform price of the projected scalar and skew pairing
 
-III.3C.4, `main.tex` lines 12764–12864. The commutator contributes
+III.3C.4, `main.tex` lines 12764–12813. The commutator contributes
 to the off-diagonal and mixed diagonal terms. The trace also pays
 for the interaction with the zonal amplitude.
 -/

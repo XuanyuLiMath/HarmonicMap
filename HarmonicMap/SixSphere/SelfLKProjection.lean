@@ -27,16 +27,6 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝕊" => sphere (0 : 𝔼) 1
 local notation "μ" => sphereMeasure 𝔼
 
-private theorem lk_quadratic (t : ℝ) : selfWRC 0 * selfZonal 2 t = t ^ 2 - 1 / 7 := by
-  have hc : selfZonalC 0 ^ 2 = 1 / 7 := by rw [self_zonal_c_sq]; norm_num
-  have h₀ := self_zonal_step 0 t
-  have h₁ := self_zonal_step 1 t
-  have hz : selfZonal 0 t = 1 := by rw [selfZonal]
-  norm_num only [selfZonalLower, Nat.reduceAdd, Nat.reduceSub, zero_mul, add_zero,
-    hz, mul_one] at h₀ h₁
-  rw [selfWRC, Nat.zero_add]
-  linear_combination -t * h₀ - selfZonalC 0 * h₁ - hc
-
 /-- The projection onto the first two even zonal modes. -/
 theorem self_lk_proj (a : 𝔼) (ha : ‖a‖ = 1) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc (-1) 1)) (t : ℝ) :
@@ -49,7 +39,7 @@ theorem self_lk_proj (a : 𝔼) (ha : ‖a‖ = 1) {f : ℝ → ℝ}
     unfold ν
     rw [h₂]
     ring
-  rw [selfLEProj, h₀, hm, ← lk_quadratic]
+  rw [selfLEProj, h₀, hm, ← self_wr_low_two]
   linear_combination (147 / 4 * selfZonalCoeff ν f 2 * selfZonal 2 t) * hc
 
 /-- Removing the two low modes subtracts their two squared coefficients. -/

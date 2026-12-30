@@ -69,33 +69,4 @@ theorem self_wh_conformal_with_charge (sharp : Bool) {u : 𝔼 → 𝔼} (hu : I
   rw [hl] at hg
   exact wh_insert hg (self_wh_projection_with_charge sharp hu e f hc.1 hc.2)
 
-/-- Conformal and even weak terms with the signed fourth-degree credit. -/
-theorem self_wh_conformal {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
-    {e f : OrthonormalBasis (Fin 7) ℝ 𝔼} {α : Fin 7 → ℝ}
-    (hA : ∀ i, firstHarmonic u (e i) = α i • f i) :
-    let B := fun y : 𝔽 => ∑ i : Fin 6, (y i : ℝ) • e i.castSucc
-    let a := e (Fin.last 6)
-    let ν := (μ).map (fun ξ : 𝕊 => (⟪(ξ : 𝔼), a⟫ : ℝ))
-    let r := fun z : ℝ => Real.sqrt (1 - z ^ 2)
-    let X := fun (z : ℝ) (η : 𝕋) => B (r z • (η : 𝔽)) + z • a
-    let Ω := fun η : 𝔽 => ∑ i : Fin 6, (η i : ℝ) • f i.castSucc
-    let F := fun t => ∫ η, ⟪u (X t η), Ω (η : 𝔽)⟫ ∂σ
-    let Y := fun t => ∫ η, ⟪u (X t η), f (Fin.last 6)⟫ ∂σ
-    let p := fun t => (Y t + Y (-t)) / 2
-    let J := ∫ t, r t * t ^ 2 * (t ^ 2 - 3 / 11) * ((F t + F (-t)) / 2) ∂ν
-    let b := (14 : ℝ) • (∫ ξ, (⟪(ξ : 𝔼), a⟫ ^ 2 - 1 / 7) • u ξ ∂μ)
-    let P : 𝔼 → 𝔽 := fun ξ => WithLp.toLp 2 (fun i : Fin 6 => (⟪ξ, f i.castSucc⟫ : ℝ))
-    let v := ⟪sphereAverage u, f (Fin.last 6)⟫ + ⟪b, f (Fin.last 6)⟫ / 5
-    let l := α (Fin.last 6) ^ 2
-    let G := ∫ ξ, ‖conformalField u a ξ‖ ^ 2 ∂μ
-    let δJ : ℝ := 9 / 4
-    let Λ := 5 - δJ * 0.68 / (1 + 0.10 / 4)
-    let c := Λ ^ 2 / (1.1 * δJ)
-    c * G + 26.25 * (∫ t, (t * p t) ^ 2 ∂ν) ≤
-      c * (1 / 7 + (linkEnergy u - 6) / 2 + 5 * l / 7) +
-        (7.5 * (1 - firstHarmonicMass u) + 17 * ‖P (sphereAverage u) + (0.2 : ℝ) • P b‖ ^ 2 +
-          29 * v ^ 2 - 55 * c / (32 / 11011) * J ^ 2) := by
-  exact self_wh_conformal_with_charge false hu hharm hA
-
 end HarmonicMap

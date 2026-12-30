@@ -6,7 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 /-!
 # Weighted averages for the six-axis row cost
 
-III.1.18–19, `main.tex` lines 8663 and 8868–8903. The squared
+III.1.18–19, `main.tex` lines 8664–8665 and 8868–8903. The squared
 differences give the common weights for the two averages in (LR).
 If their total vanishes, every weighted summand is zero.
 -/

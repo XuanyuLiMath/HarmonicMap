@@ -53,18 +53,4 @@ theorem self_ld_deriv (b v : 𝔽) (h : ℝ) (S N : 𝕄) (hs : Sᵀ = S) (ht : 
   rw [h₁, h₂, ld_scale, self_ld_rows h S N hs ht hn 0 0 _ _ t, h₃]
   rfl
 
-/-- With the derivative on the quadratic, the dual column and the reversed D column. -/
-theorem self_ld_dual (b v : 𝔽) (h : ℝ) (S N : 𝕄) (hs : Sᵀ = S) (ht : S.trace = 0)
-    (hn : Nᵀ = -N) (t : ℝ) (y Y : 𝓑) :
-    selfLBVarying b v h S N t y Y = selfLDDual b v h S N t y Y := by
-  let c := selfLBGammaVar t
-  let K := (12 : ℝ) • selfPairDOne b v t - selfPairP b v t
-  have he : (-3 * Real.sqrt 3) • c • K = selfLDADual b v t := by
-    rw [smul_smul, selfLDADual, (self_lc_weight t).1]
-  have hd := self_ld_deriv b v h S N hs ht hn t (-t) Y
-  dsimp only at hd
-  rw [mul_neg, neg_mul, neg_neg, neg_mul] at hd
-  dsimp only [selfLBVarying, selfLDDual]
-  rw [self_ld_rows h S N hs ht hn _ _ _ _ t, he, hd, sub_eq_add_neg]
-
 end HarmonicMap

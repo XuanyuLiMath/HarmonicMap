@@ -8,7 +8,7 @@ import HarmonicMap.SixSphere.EvenSums
 /-!
 # The odd part of the rotation error
 
-III.1.20, `main.tex` lines 9008–9019. Complete a square against
+III.1.20, `main.tex` lines 9008–9022. Complete a square against
 .400 of the odd excess. Retain the constant mode and the even
 series separately for the mixed mean and adjacency estimates.
 -/

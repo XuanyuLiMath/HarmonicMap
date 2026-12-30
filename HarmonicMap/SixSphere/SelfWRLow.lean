@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The two low modes of the weak radial profile
 
-III.4A.1–2, `main.tex` lines 13620–13626 and 13708–13778. The mean and
+III.4A.1–2, `main.tex` lines 13624–13632 and 13708–13778. The mean and
 centered second moment determine the projection onto degrees zero and two.
 Removing this projection subtracts the squared mass of both coefficients.
 -/
@@ -26,7 +26,8 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝕊" => Metric.sphere (0 : 𝔼) 1
 local notation "μ" => sphereMeasure 𝔼
 
-private theorem wr_low_two (t : ℝ) : selfWRC 0 * selfZonal 2 t = t ^ 2 - 1 / 7 := by
+/-- Stated once for its uses here and in `SelfFEProjection`, `SelfLKProjection`. -/
+theorem self_wr_low_two (t : ℝ) : selfWRC 0 * selfZonal 2 t = t ^ 2 - 1 / 7 := by
   have hc : selfZonalC 0 ^ 2 = 1 / 7 := by rw [self_zonal_c_sq]; norm_num
   have h₀ := self_zonal_step 0 t
   have h₁ := self_zonal_step 1 t
@@ -52,7 +53,7 @@ theorem self_wr_low (a : 𝔼) (ha : ‖a‖ = 1) {f : ℝ → ℝ} (hf : Contin
     rw [mul_div_cancel_left₀ _ (by norm_num : (14 : ℝ) ≠ 0), ← integral_const_mul]
     refine integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)
     dsimp only
-    rw [← mul_assoc, wr_low_two]
+    rw [← mul_assoc, self_wr_low_two]
   have hs : F 2 ^ 2 = 3 / 16 * b ^ 2 := by
     have he := congrArg (fun z : ℝ => z ^ 2) h₂
     have hc : selfWRC 0 ^ 2 = 4 / 147 := by norm_num [selfWRC, mul_pow, self_zonal_c_sq]

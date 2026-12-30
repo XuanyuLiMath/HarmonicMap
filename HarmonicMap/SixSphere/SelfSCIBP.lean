@@ -12,7 +12,7 @@ import Mathlib.Tactic.NormNum.OfScientific
 # The shift of the derivative of the lowering quadratic
 
 III.5C.3 of `main.tex`. Test the scalar projection onto b with the
-affine radial multiplier of (2B.3). The signed height measure
+affine radial multiplier of III.2B.3. The signed height measure
 already includes the endpoint density.
 -/
 

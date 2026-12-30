@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.SelfBlock
+import HarmonicMap.SixSphere.SelfXOCubicPrice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -22,18 +23,14 @@ namespace HarmonicMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private theorem ht_inner_sq (x y : E) :
-    ⟪x, y⟫ ^ 2 ≤ ‖x‖ ^ 2 * ‖y‖ ^ 2 := by
-  rw [sq]
-  simpa only [real_inner_self_eq_norm_sq] using real_inner_mul_inner_self_le x y
-
 private theorem ht_weighted_inputs (x y : Fin 3 → E) :
     ⟪x 0, y 0⟫ ^ 2 + ⟪x 0, y 1⟫ ^ 2 + ⟪x 0, y 2⟫ ^ 2 +
       ⟪x 1, y 1⟫ ^ 2 + ⟪x 1, y 2⟫ ^ 2 + 0.625 * ⟪x 2, y 2⟫ ^ 2 ≤
       (selfBlockMass x - 0.375 * ‖x 2‖ ^ 2) * selfBlockMass y := by
   unfold selfBlockMass
-  linarith only [ht_inner_sq (x 0) (y 0), ht_inner_sq (x 0) (y 1), ht_inner_sq (x 0) (y 2),
-    ht_inner_sq (x 1) (y 1), ht_inner_sq (x 1) (y 2), ht_inner_sq (x 2) (y 2),
+  linarith only [self_xo_inner_charge (x 0) (y 0), self_xo_inner_charge (x 0) (y 1),
+    self_xo_inner_charge (x 0) (y 2), self_xo_inner_charge (x 1) (y 1),
+    self_xo_inner_charge (x 1) (y 2), self_xo_inner_charge (x 2) (y 2),
     mul_nonneg (sq_nonneg ‖x 1‖) (sq_nonneg ‖y 0‖),
     mul_nonneg (sq_nonneg ‖x 2‖) (sq_nonneg ‖y 0‖),
     mul_nonneg (sq_nonneg ‖x 2‖) (sq_nonneg ‖y 1‖)]

@@ -23,7 +23,8 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
 local notation "μ" => sphereMeasure 𝔼
 
-private theorem moment_four_collect {A B C D E L X Y : ℝ}
+/-- Stated once for its uses here and in `SelfRETwelve`. -/
+theorem self_moment_four_collect_common {A B C D E L X Y : ℝ}
     (hc : A ≤ B - C) (hd : B + D + E ≤ X) (ht : X - C + L ≤ Y) :
     A + D + E + L ≤ Y := by linarith only [hc, hd, ht]
 
@@ -85,6 +86,6 @@ theorem self_moment_four_tail (e : OrthonormalBasis (Fin 7) ℝ 𝔼) {T : 𝓛 
   have hlb := self_odd_strong_tail e hs hl hv' hm₀ hm' hv P V hV hN hE
   dsimp only at hc hlb
   rw [← hv] at hc hlb
-  exact moment_four_collect hc hd hlb
+  exact self_moment_four_collect_common hc hd hlb
 
 end HarmonicMap

@@ -32,8 +32,8 @@ local notation "μ" => sphereMeasure 𝔼
 
 /-- (8.2) from (G19): `B₁ ≤ 0`. The numbers `β`, `y₀` are the weak components of the two moments,
 `w` is the variance of the strong axes, and `N` is the sum of the discarded masses. -/
-theorem self_final_budget {s w ℓ l p X V Y β y₀ N : ℝ} (hs : 0 < s) (hs' : s ≤ 1) (hℓ : 0 ≤ ℓ)
-    (hℓ' : ℓ ≤ 0.10) (hl : l = s * ℓ) (hp : 0 ≤ p) (hp' : p ≤ 1) (hw : 0 ≤ w)
+private theorem self_final_budget {s w ℓ l p X V Y β y₀ N : ℝ} (hs : 0 < s) (hs' : s ≤ 1)
+    (hℓ : 0 ≤ ℓ) (hℓ' : ℓ ≤ 0.10) (hl : l = s * ℓ) (hp : 0 ≤ p) (hp' : p ≤ 1) (hw : 0 ≤ w)
     (hm : (0.28064 - 0.0365 * p) * p ≤ Real.sqrt w) (hN : 0 ≤ N)
     (hM : 0 ≤ V ^ 2 - 0.4 * Y + X ^ 2 / 25)
     (h : 0.545 * s * w + 0.024 * (s * ℓ) + 6.45 * (V ^ 2 - 0.4 * Y + X ^ 2 / 25 + y₀ ^ 2) +

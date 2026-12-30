@@ -6,7 +6,7 @@ import HarmonicMap.SixSphere.SelfWJParseval
 /-!
 # Low adjacent pairs and the internal high interaction
 
-III.2B.2 and III.5B.2 of `main.tex`. The four raw terms include
+III.2B.3 and III.5B.2 of `main.tex`. The four raw terms include
 the pair of degrees three and four. All subsequent pairs are
 unchanged by removing the four low projections of both fields.
 -/

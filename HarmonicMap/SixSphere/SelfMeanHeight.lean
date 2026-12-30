@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Height moments of the weak component
 
-III.2B.1, `main.tex` lines 10908–10916 and 10940–10960. Integrate the axial
+III.2B.1, `main.tex` lines 10908–10917 and 10940–10960. Integrate the axial
 derivative of the weak component by parts against a transverse coordinate,
 then against its product with the height.
 -/

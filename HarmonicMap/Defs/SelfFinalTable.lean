@@ -6,8 +6,10 @@ public import HarmonicMap.Defs.SelfFinalPoly
 # The data of the last finite check
 
 III.8.5 and III.8.6 of `main.tex`: the rectangles in `(p, g)`, the four edges `L = 0, 1`,
-`R = 0, R̄`, the multipliers (8.12), the vector (8.15) and the test (8.17) at one index. The chord
-that replaces the function in (FE2) has decimal coefficients, rounded down.
+`R = 0, R̄`, the multipliers (8.12), the vector (8.15) and the test at one index. The test
+is (8.17) with the weaker conditions that the proof needs: `0 < B_*`, a non-strict discriminant, and
+nonnegative `T`, `t_-`, `g`. The line that replaces the chord of the function in (FE2) has decimal
+coefficients; the test `finalChord` checks that it lies below that function.
 
 The coefficients are written once, for any type with `+`, `-`, `*` and the image `κ` of `ℚ`. They
 are used for `PairPoly` in the finite check and for `ℝ` in the proof of its correctness.
@@ -66,7 +68,7 @@ structure FinalBox where
   /-- slope of the chord -/
   f₁ : ℚ
 
-/-- Chords below the function in (FE2), in units `10⁻⁵` and `10⁻³`. The order is that of
+/-- Lines below the function in (FE2), in units `10⁻⁵` and `10⁻³`. The order is that of
 `finalBox`: four edges for each of the six intervals in `g`, for each of the five in `p`. -/
 def finalChords : List (Int × Int) :=
   [(-183618, 35515), (-130704, 21609), (-129968, 21403), (-116716, 18598),
@@ -217,7 +219,7 @@ def genI : α :=
     (κ X.f₀ + κ X.f₁ * X.genF κ p g) +
     (κ X.q₀ + κ X.q₁ * g) * (κ (285 / 1000) + κ (70 / 1000) * p + κ (28 / 100) * y)
 
-/-- The two entries of the maximum in the last line of (8.9). -/
+/-- The first entry of the maximum in the last line of (8.9). -/
 def genN₁ : α := κ (144 / 1000) - κ (12 / 100) * p
 
 /-- The second entry of the maximum. -/
@@ -269,7 +271,8 @@ def finalQ (D M x₀ x₁ y₀ y₁ : ℚ) : ℚ :=
   (D * (x₀ * y₀) + 3266 / 100 * (x₀ * y₁ + x₁ * y₀) + M * (x₁ * y₁)) /
     (4 * (M * D - 3266 / 100 * (3266 / 100)))
 
-/-- The test (8.17) at one index, for the sign `σ`. -/
+/-- The conditions in (8.17) on `A_*`, `B_*`, `C_*` at one index, for the sign `σ`, in the weaker
+form `0 < B_*` and `C_*² ≤ 4 B_* (A_* - .002)`. -/
 def finalSign (p g Z T s w E A B C σ : ℚ) : Bool :=
   let D := Z + 464 / 10 + 712 / 100 * s
   let M := Z + 2287 / 100

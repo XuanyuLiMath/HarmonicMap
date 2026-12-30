@@ -37,12 +37,4 @@ theorem self_ht_contraction (i : ℕ) (A L : V) :
     sq_abs, real_inner_smul_left, real_inner_smul_right]
   linarith only [congrArg (fun t : ℝ => t * (‖A‖ ^ 2 + ‖L‖ ^ 2)) huv]
 
-/-- The raising part at degree two couples to the lowering part at degree four. -/
-theorem self_ht_contraction_two (A L : V) :
-    ‖A‖ ^ 2 + ‖L‖ ^ 2 - ‖selfModeU 2 • A + selfModeV 4 • L‖ ^ 2 =
-      ‖Real.sqrt 0.7 • A - Real.sqrt 0.3 • L‖ ^ 2 := by
-  have hu : selfModeU 2 = Real.sqrt 0.3 := by unfold selfModeU; congr 1; norm_num
-  have hv : selfModeV (2 + 2) = Real.sqrt 0.7 := by unfold selfModeV; congr 1; norm_num
-  exact (self_ht_contraction 2 A L).trans (by rw [hu, hv])
-
 end HarmonicMap

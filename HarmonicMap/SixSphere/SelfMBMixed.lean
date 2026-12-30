@@ -4,6 +4,7 @@ public import HarmonicMap.SixSphere.SelfG15MeanBound
 public import HarmonicMap.SixSphere.SelfG12MeanSix
 public import HarmonicMap.SixSphere.SelfG12OffPair
 public import HarmonicMap.SixSphere.SelfMeanAbsorption
+import HarmonicMap.SixSphere.SelfG15MeanAbsorption
 
 /-!
 # The uncompleted mixed term of (MB1)
@@ -48,24 +49,6 @@ theorem self_mb_first {B P₀ s r κ ρt v L CQ X₁ : ℝ} (hB : 0 ≤ B)
     rw [h8]
     linarith
   linarith
-
-private theorem mb_mean_square {t e B q U P X : ℝ} (ht : 0 ≤ t) (he : 0 ≤ e)
-    (hq : 0 ≤ q) (hU : 0 ≤ U) (hB : B = t * e) (hP : P = t * (q + U))
-    (hX : X ^ 2 ≤ 1.83 ^ 2 * (B * P)) :
-    (X + t * (0.451 * √(e * (q + U)) + 0.062 * √(e * q))) ^ 2 ≤
-      2.35 ^ 2 * (B * P) := by
-  have h : B * P = (t * √(e * (q + U))) ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt (by positivity), hB, hP]
-    ring
-  rw [h, ← mul_pow] at hX ⊢
-  have hx := (sq_le_sq.mp hX).trans (abs_of_nonneg (by positivity)).le
-  apply sq_le_sq.mpr
-  rw [abs_of_nonneg (by positivity : 0 ≤ 2.35 * (t * √(e * (q + U))))]
-  refine (abs_add_le _ _).trans ?_
-  rw [abs_of_nonneg (by positivity : 0 ≤ t * (0.451 * √(e * (q + U)) + 0.062 * √(e * q)))]
-  have hq' : e * q ≤ e * (q + U) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right hU) he
-  linarith only [hx, mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hq') ht,
-    mul_nonneg ht (Real.sqrt_nonneg (e * (q + U)))]
 
 /-- The absorption step (MC) using the signed degree-zero pair and
 the absolute degree-zero rotation term. -/
@@ -136,7 +119,7 @@ theorem self_mb_mixed {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
   have hq : ∀ j, 0 ≤ D.q j := (even_degree_identity (x := x) hu hs ht).2.2.2.1
   have he : 0 ≤ D.eStar := div_nonneg (sq_nonneg _) ht0.le
   have hb₀ : B = t * D.eStar := (mul_div_cancel₀ B ht0.ne').symm
-  have h₂' := mb_mean_square ht0.le he (hq 2)
+  have h₂' := self_g_fifteen_mean_square ht0.le he (hq 2)
     (show 0 ≤ D.U from tsum_nonneg fun i => hq (2 * i + 4)) hb₀ hmass h₂
   have hk := self_mb_first (L := Lc) hB hP hs hr (by norm_num : (0 : ℝ) < 7.1)
     (mul_pos ht0 hR) hQ hPv h₁

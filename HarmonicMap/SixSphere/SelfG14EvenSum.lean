@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfG14High
 public import HarmonicMap.SixSphere.SelfG14Adjacent
 public import HarmonicMap.SixSphere.SelfG14Payments
+import HarmonicMap.SixSphere.SelfG13EvenSum
 import HarmonicMap.SixSphere.EvenSums
 
 /-!
@@ -19,13 +20,6 @@ public section
 namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
-
-private theorem g_fourteen_even_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
-    (hq : p * q ≤ c * q) (h4 : h ≤ h') (h6 : r ≤ r') (hq4 : 0 ≤ q₄) (hq6 : 0 ≤ q₆)
-    (hh : h' * q₄ + r' * q₆ + S ≤ -b * U + T)
-    (ha : -(p * q + h * q₄ + r * q₆ + S) ≤ A) :
-    0 ≤ c * q - b * U + T + A := by
-  linarith only [hq, hh, ha, mul_le_mul_of_nonneg_right h4 hq4, mul_le_mul_of_nonneg_right h6 hq6]
 
 /-- Nonnegativity of the even contribution after the new charges. -/
 theorem self_g_fourteen_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u)
@@ -68,7 +62,7 @@ theorem self_g_fourteen_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmo
     · rw [h, mul_zero, mul_zero]
     exact mul_le_mul_of_nonneg_right (hp (hθ h)).2.2.2 (hq 2)
   have h6' : 42 * H + 2.50 + 1 ≤ 42 * H + 3.50 := by linarith only []
-  exact g_fourteen_even_balance h2 h46 h6' (hq 4) (hq 6)
+  exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
     (self_g_fourteen_high hu hharm hF hs ht hX hd hH)
     (self_g_fourteen_adjacent hu hharm hF hs ht hX h4 h6)
 

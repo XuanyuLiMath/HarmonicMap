@@ -17,7 +17,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem row_reciprocal {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+/-- Stated once for its uses here and in `SelfSecondTangents`, `SelfThirdTangents`. -/
+theorem self_row_reciprocal {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
     (2 * y - x) / y ^ 2 ≤ 1 / x := by
   rw [div_le_div_iff₀ (sq_pos_of_pos hy) hx]
   linarith only [sq_nonneg (x - y)]
@@ -27,7 +28,7 @@ private theorem row_tangent {z : ℝ} (hz : 0 < z) (hz' : z ≤ 2.323)
     (2 * (1 - 0.2407 * p) - (1 - 0.2407 * z)) / (1 - 0.2407 * p) ^ 2 ≤
       1 / (1 - 0.2407 * z) ∧
     (2 * p - z) / p ^ 2 ≤ 1 / z :=
-  ⟨row_reciprocal (by linarith only [hz']) (by linarith only [hp']), row_reciprocal hz hp⟩
+  ⟨self_row_reciprocal (by linarith only [hz']) (by linarith only [hp']), self_row_reciprocal hz hp⟩
 
 /-- The rounded lower lines used after (24), including the two lines for
 the comparison at mean parameter `0.2` and the bound beyond `z = 1.8`. -/

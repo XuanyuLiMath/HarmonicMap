@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfRESix
 public import HarmonicMap.SixSphere.SelfOddStrongComplete
 public import HarmonicMap.SixSphere.SelfOddStrongTail
+import HarmonicMap.SixSphere.SelfMomentFourTail
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -24,10 +25,6 @@ namespace HarmonicMap
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
 local notation "μ" => sphereMeasure 𝔼
-
-private theorem odd_twelve_collect {A B C D E L X Y : ℝ}
-    (hc : A ≤ B - C) (hd : B + D + E ≤ X) (ht : X - C + L ≤ Y) :
-    A + D + E + L ≤ Y := by linarith only [hc, hd, ht]
 
 /-- **(RE12)** retaining all higher modes before discarding angular degree three. -/
 theorem self_re_twelve (e : OrthonormalBasis (Fin 7) ℝ 𝔼) {T : 𝓛 →ₗᵢ[ℝ] 𝓛}
@@ -85,6 +82,6 @@ theorem self_re_twelve (e : OrthonormalBasis (Fin 7) ℝ 𝔼) {T : 𝓛 →ₗ�
   have hlb := self_odd_strong_tail e hs hl hv' hm₀ hm' hv P V hV hN hE
   dsimp only at hc hlb
   rw [← hv] at hc hlb
-  exact odd_twelve_collect hc hd hlb
+  exact self_moment_four_collect_common hc hd hlb
 
 end HarmonicMap

@@ -9,15 +9,15 @@ import Mathlib.Tactic.Ring
 /-!
 # The coefficients of the quadratic part
 
-III.8.4 of `main.tex`: comparison of the coefficients in (FS1) with `I`, `J`, `D_-` and `D_+` in
-(8.10). Here `C = 28 g + 1 + 3.60 p² + 2.4 (R + L)`, and `A` stands for `a` in (8.3).
+III.8.4 of `main.tex`: comparison of the coefficients behind (FS1), before rounding, with `I`, `J`,
+`D_-` and `D_+` in (8.10). Here `C = 28 g + 1 + 3.60 p² + 2.4 (R + L)`, and `A` stands for `a` in (8.3).
 -/
 
 public section
 
 namespace HarmonicMap
 
-/-- The numerical denominator of (FI6), as a rational factor. -/
+/-- The numerical denominator in (FL1), as a rational factor. -/
 theorem self_final_denominator (x : ℝ) : x / (693 * 0.84) = x * (25 / 14553) := by
   rw [show (693 * 0.84 : ℝ) = 14553 / 25 by norm_num, div_div_eq_mul_div, mul_div_assoc]
 

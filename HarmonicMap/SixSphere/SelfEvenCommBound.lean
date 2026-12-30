@@ -9,7 +9,7 @@ import HarmonicMap.SixSphere.SelfEvenFourthSpread
 /-!
 # Bounds on the matrix terms in the lower projection pairing
 
-III.3C.4, `main.tex` lines 12764–12836. The trace interaction is
+III.3C.4, `main.tex` lines 12764–12813. The trace interaction is
 separated into a zonal part and a strong diagonal part. The
 commutator acts only on the strong input.
 -/

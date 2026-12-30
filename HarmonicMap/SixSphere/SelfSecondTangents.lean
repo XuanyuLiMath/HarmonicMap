@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfRowTangents
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -19,11 +20,6 @@ public section
 
 namespace HarmonicMap
 
-private theorem second_reciprocal {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
-    (2 * y - x) / y ^ 2 ≤ 1 / x := by
-  rw [div_le_div_iff₀ (sq_pos_of_pos hy) hx]
-  linarith only [sq_nonneg (x - y)]
-
 private theorem second_tangent {z d a : ℝ} (ha : 0 < a) (haz : a ≤ z) (hz : z ≤ 2.323)
     (hd : 0 ≤ d) (hd' : d ≤ 0.75) :
     1.68 * ((2 * (1 - 0.2407 * a) - (1 - 0.2407 * z)) / (1 - 0.2407 * a) ^ 2)
@@ -32,9 +28,9 @@ private theorem second_tangent {z d a : ℝ} (ha : 0 < a) (haz : a ≤ z) (hz : 
     1.68 / (1 - 0.2407 * z) - 2.0422 - 0.00782 * z
       + ((0.047 + 0.308 * (21 * d / (9 + 23 * d))) / z - 0.03978) * d := by
   have hz0 := lt_of_lt_of_le ha haz
-  have h₁ := second_reciprocal (by linarith only [hz] : 0 < 1 - 0.2407 * z)
+  have h₁ := self_row_reciprocal (by linarith only [hz] : 0 < 1 - 0.2407 * z)
     (by linarith only [haz, hz] : 0 < 1 - 0.2407 * a)
-  have h₂ := second_reciprocal hz0 ha
+  have h₂ := self_row_reciprocal hz0 ha
   have hs : 0.80 * d ≤ 21 * d / (9 + 23 * d) := by
     rw [le_div_iff₀ (by positivity)]
     linarith only [mul_nonneg hd (sub_nonneg.mpr hd')]

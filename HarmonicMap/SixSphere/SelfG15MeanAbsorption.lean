@@ -22,7 +22,8 @@ namespace HarmonicMap
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "μ" => sphereMeasure (EuclideanSpace ℝ (Fin 7))
 
-private theorem g_fifteen_mean_square {t e B q U P X : ℝ} (ht : 0 ≤ t) (he : 0 ≤ e)
+/-- Stated once for its uses here and in `SelfMBMixed`. -/
+theorem self_g_fifteen_mean_square {t e B q U P X : ℝ} (ht : 0 ≤ t) (he : 0 ≤ e)
     (hq : 0 ≤ q) (hU : 0 ≤ U) (hB : B = t * e) (hP : P = t * (q + U))
     (hX : X ^ 2 ≤ 1.83 ^ 2 * (B * P)) :
     (X + t * (0.451 * √(e * (q + U)) + 0.062 * √(e * q))) ^ 2 ≤
@@ -109,7 +110,7 @@ theorem self_g_fifteen_mean_absorption {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 
   have hq : ∀ j, 0 ≤ D.q j := (even_degree_identity (x := x) hu hs ht).2.2.2.1
   have he : 0 ≤ D.eStar := div_nonneg (sq_nonneg _) ht0.le
   have hb₀ : B = t * D.eStar := (mul_div_cancel₀ B ht0.ne').symm
-  have h₂' := g_fifteen_mean_square ht0.le he (hq 2)
+  have h₂' := self_g_fifteen_mean_square ht0.le he (hq 2)
     (show 0 ≤ D.U from tsum_nonneg fun i => hq (2 * i + 4)) hb₀ hmass h₂
   have hcost : ((1 : ℝ) * √(2.35 ^ 2) + 0 * √(0 / (7 * s))) ^ 2 ≤ 4 * 5.4 * 0.256 := by
     rw [one_mul, zero_mul, add_zero, Real.sq_sqrt (sq_nonneg _)]

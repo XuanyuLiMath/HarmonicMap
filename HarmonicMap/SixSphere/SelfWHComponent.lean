@@ -79,23 +79,4 @@ theorem self_wh_component_with_charge (sharp : Bool) {a : 𝔼} (ha : ‖a‖ = 
     (wh_energy f hf).1
     hu hv ht⟩
 
-/-- Scalar projection estimate, with the full series and the degree-four credit. -/
-theorem self_wh_component {a : 𝔼} (ha : ‖a‖ = 1) {f : 𝔼 → ℝ}
-    (hf : ContDiffOn ℝ ∞ (homExt f) {0}ᶜ)
-    {c : ℝ} (hc : 4.97 ≤ c) (hc' : c ≤ 4.971) (w : Bool) :
-    let g := fun ξ : 𝔼 => ⟪ξ, a⟫ * f ξ
-    let U := fun j => harmonicComponentSq 6 j f
-    let V := fun j => harmonicComponentSq 6 j g
-    let W := fun i => (sphericalEigenvalue 6 (i + 3) - 14) * V (i + 3)
-    let Z := fun j => ∫ ξ, selfZonal j ⟪(ξ : 𝔼), a⟫ * g ξ ∂μ
-    let m := ∫ ξ, f ξ ∂μ
-    let b := 14 * (∫ ξ, (⟪(ξ : 𝔼), a⟫ ^ 2 - 1 / 7) * f ξ ∂μ)
-    let d : ℝ := if w then 26.25 else 0
-    let k : ℝ := if w then 29 else 17
-    Summable U ∧ Summable W ∧
-    c * (20 * V 1 - 2.5 * ∑' i, W i) + d * (∑' i, Z (2 * i + 1) ^ 2) ≤
-      7.5 * ((∑' j, U j) - U 1) + k * (m + b / 5) ^ 2 - 55 * c * V 4 := by
-  simpa only [selfWHCharge, Bool.false_eq_true, ite_false, ite_mul] using
-    self_wh_component_with_charge false ha hf hc hc' w
-
 end HarmonicMap

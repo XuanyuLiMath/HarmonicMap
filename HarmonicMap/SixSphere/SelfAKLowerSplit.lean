@@ -23,13 +23,6 @@ local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "σ" => sphereMeasure 𝔽
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-/-- L² angular fields have integrable pairings. -/
-theorem self_ak_inner_integrable {C B : 𝕋 → 𝔽} (hc : MemLp C 2 σ) (hb : MemLp B 2 σ) :
-    Integrable (fun η => ⟪C η, B η⟫) σ := by
-  refine (L2.integrable_inner (𝕜 := ℝ) (hc.toLp C) (hb.toLp B)).congr ?_
-  filter_upwards [hc.coeFn_toLp, hb.coeFn_toLp] with η h₁ h₂
-  exact congrArg₂ (inner ℝ) h₁ h₂
-
 /-- The normalized contraction of the cubic and its orthogonal complement. -/
 theorem self_ak_lower_split (F : 𝔽 → 𝔽) (hF : Continuous F) :
     let b₃ := fun k => harmonicProj 5 3 (fun η : 𝕋 => F η k)
@@ -58,7 +51,7 @@ theorem self_ak_lower_split (F : 𝔽 → 𝔽) (hF : Continuous F) :
   have e : (Y * Wᵀ).trace = (W * Yᵀ).trace := by
     rw [← trace_transpose (Y * Wᵀ), transpose_mul, transpose_transpose]
   simp only [R, inner_sub_left]
-  rw [integral_sub (self_ak_inner_integrable iF iW) (self_ak_inner_integrable iY iW),
+  rw [integral_sub (self_ak_shift_inner iF iW) (self_ak_shift_inner iY iW),
     self_ak_lower F (selfAKLower W) hF cW hW, h, self_ak_lower_pair Y W hy hz hw ht, e,
     sub_self]
 

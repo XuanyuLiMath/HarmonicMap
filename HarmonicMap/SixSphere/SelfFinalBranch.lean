@@ -76,7 +76,7 @@ private theorem final_branch_poly {p g : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hg
   ring
 
 /-- The coefficient `B` of (FI24) is below the chord between its bounds at `g = 0, 1`. -/
-theorem self_final_b {p g t k : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hg : 0 ≤ g) (hg' : g ≤ 1)
+private theorem self_final_b {p g t k : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hg : 0 ≤ g) (hg' : g ≤ 1)
     (ht : (1 + 0.28 * p + 0.04 * p ^ 2) * (g + 0.05 + 0.19 * p ^ 2) ≤ t)
     (hk : k ≤ 0.704 / (1 + 0.246 * t + 0.0147 * t ^ 2)) :
     selfOBB p k ≤ (1 - g) * (4.07 + 3.55 * p - 0.95 * p ^ 2) + 2.4 * g := by

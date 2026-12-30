@@ -11,18 +11,16 @@ import HarmonicMap.SixSphere.SelfFinalCheck.Part7
 import HarmonicMap.SixSphere.SelfFinalCheck.Part8
 import HarmonicMap.SixSphere.SelfFinalCheck.Part9
 import HarmonicMap.SixSphere.SelfFinalCheck.Part10
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# The final quadratic form is positive
+# Positivity on the edges
 
-III.8.5 and III.8.6 of `main.tex`: the finite check on all rectangles, the reduction to the four
-edges, and the contradiction with (8.11).
+III.8.5 and III.8.6 of `main.tex`: the finite check on all rectangles, the concavity of the function
+in (FE2), and the positivity of the form on each of the four edges.
 -/
 
 public section
@@ -66,7 +64,7 @@ theorem self_final_fe_concave {θ a b : ℝ} (h : 0 ≤ θ) (h' : θ ≤ 1) :
     ((hc a₉ b₉).trans_eq (by ring))
 
 /-- The form is affine in the value of the function in (FE2). -/
-theorem self_final_value (p g R L c d c₁ c₂ τ q f f' N k X₂ W V₂ Y U V e₁ e₂ e₃ : ℝ) :
+private theorem self_final_value (p g R L c d c₁ c₂ τ q f f' N k X₂ W V₂ Y U V e₁ e₂ e₃ : ℝ) :
     selfPLinear p g R L c d c₁ c₂ τ q f N k X₂ W V₂ Y U V e₁ e₂ e₃ =
       selfPLinear p g R L c d c₁ c₂ τ q f' N k X₂ W V₂ Y U V e₁ e₂ e₃ + (f - f') * X₂ := by
   unfold selfPLinear selfPI

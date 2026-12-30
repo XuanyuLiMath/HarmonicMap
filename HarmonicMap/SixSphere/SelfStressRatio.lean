@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfEASplit
 public import HarmonicMap.SixSphere.SelfStressJensen
+import HarmonicMap.SixSphere.SelfLRIncident
 import Mathlib.Algebra.BigOperators.Fin
 
 /-!
@@ -17,16 +18,6 @@ open Finset
 public section
 
 namespace HarmonicMap
-
-private theorem stress_pair_split (F : Fin 7 → Fin 7 → ℝ) :
-    (∑ i, ∑ j ∈ Ioi i, F i j) =
-      (∑ i : Fin 6, ∑ j ∈ Ioi i, F i.castSucc j.castSucc) +
-        ∑ i : Fin 6, F i.castSucc (Fin.last 6) := by
-  have h {n : ℕ} (i : Fin n) : Ioi i = univ.filter fun j => i < j := by ext; simp
-  have hlast (i : Fin 6) : i.castSucc < Fin.last 6 := i.isLt
-  have hnot (i : Fin 7) : ¬ Fin.last 6 < i := not_lt.mpr (Fin.le_last i)
-  simp only [h, sum_filter, Fin.sum_univ_castSucc (n := 6), Fin.castSucc_lt_castSucc_iff,
-    hlast, hnot, ite_true, ite_false, sum_const_zero, add_zero, sum_add_distrib]
 
 private theorem stress_six_mass {x : Fin 6 → ℝ} {y v : ℝ} (hs : ∑ i, x i = 6 * y)
     (hv : ∑ i, (x i - y) ^ 2 = 7 * v) :
@@ -77,7 +68,7 @@ theorem self_stress_ratio {x : Fin 7 → ℝ} (hs : ∑ i, x i = 7) (ha : Antito
     · rename_i h
       rw [h, zero_mul, zero_mul]
     · rfl
-  rw [hratio, stress_pair_split]
+  rw [hratio, self_lr_split]
   apply add_le_add
   · rw [stress_six_mass hs' hv, sum_mul]
     refine sum_le_sum fun i _ => ?_

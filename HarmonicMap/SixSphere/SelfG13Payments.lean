@@ -14,7 +14,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_thirteen_payment_affine {X d θ z p h Q b : ℝ} (hh : 0 < h) (hz : z ≤ θ)
+/-- Stated once for its uses here and in `SelfStressPayments`. -/
+theorem self_g_thirteen_payment_affine {X d θ z p h Q b : ℝ} (hh : 0 < h) (hz : z ≤ θ)
     (hq : b + 2 * (θ - z) ≤ Q)
     (hb : p * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * z) ≤ b * h)
     (hc : p * (0.146 + 0.056 * (X - 2)) ≤ 2 * h) :
@@ -45,7 +46,7 @@ theorem self_g_thirteen_payments {H X d θ : ℝ}
   intro a γ G L J Dm QC P h₄ h₆
   have h4 : 0 < h₄ := by unfold h₄; linarith only [hH]
   have h6 : 0 < h₆ := by unfold h₆; linarith only [hH]
-  refine ⟨h4, h6, ?_, g_thirteen_payment_affine (b := 7.25 - 10 * H) h4 hθ ?_ ?_ ?_⟩
+  refine ⟨h4, h6, ?_, self_g_thirteen_payment_affine (b := 7.25 - 10 * H) h4 hθ ?_ ?_ ?_⟩
   · rw [← le_sub_iff_add_le', div_le_iff₀ h6]
     unfold h₄ h₆
     linarith only [hH]

@@ -24,7 +24,8 @@ local notation "𝔽" => EuclideanSpace ℝ (Fin (5 + 1))
 local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "σ" => sphereMeasure 𝔽
 
-private theorem ak_shift_inner {C B : 𝕋 → 𝔽} (hc : MemLp C 2 σ) (hb : MemLp B 2 σ) :
+/-- Stated once for its uses here and in `SelfAKLowerSplit`. -/
+theorem self_ak_shift_inner {C B : 𝕋 → 𝔽} (hc : MemLp C 2 σ) (hb : MemLp B 2 σ) :
     Integrable (fun η => ⟪C η, B η⟫) σ := by
   refine (L2.integrable_inner (𝕜 := ℝ) (hc.toLp C) (hb.toLp B)).congr ?_
   filter_upwards [hc.coeFn_toLp, hb.coeFn_toLp] with η h₁ h₂
@@ -45,7 +46,7 @@ theorem self_ak_shift (B C : 𝕋 → 𝔽) (hB : MemLp B 2 σ) (hC : MemLp C 2 
       (∫ η, E η ∂σ) = (∫ η, S η ∂σ) - (∫ η, ‖C η‖ ^ 2 ∂σ) / d := by
   intro E S
   have iE : Integrable E σ :=
-    (hB.norm.integrable_sq.const_mul d).add ((ak_shift_inner hC hB).const_mul 2)
+    (hB.norm.integrable_sq.const_mul d).add ((self_ak_shift_inner hC hB).const_mul 2)
   have iC := hC.norm.integrable_sq.div_const d
   have he : S = fun η => E η + ‖C η‖ ^ 2 / d :=
     funext fun η => ak_shift_point (B η) (C η) d hd
@@ -72,10 +73,11 @@ theorem self_ak_shift_split (B₁ B₂ C₁ C₂ : 𝕋 → 𝔽)
   let E₁ := fun η => 150 * ‖B₁ η‖ ^ 2 + 2 * ⟪C₁ η, B₁ η⟫
   let E₂ := fun η => 100 * ‖B₂ η‖ ^ 2 + 2 * ⟪C₂ η, B₂ η⟫
   let D := fun η => ⟪C₁ η, B₂ η⟫ + ⟪C₂ η, B₁ η⟫
-  have iD : Integrable D σ := (ak_shift_inner hC₁ hB₂).add (ak_shift_inner hC₂ hB₁)
+  have iD : Integrable D σ := (self_ak_shift_inner hC₁ hB₂).add (self_ak_shift_inner hC₂ hB₁)
   have hD : (∫ η, D η ∂σ) = 0 := by
     unfold D
-    rw [integral_add (ak_shift_inner hC₁ hB₂) (ak_shift_inner hC₂ hB₁), h₁₂, h₂₁, add_zero]
+    rw [integral_add (self_ak_shift_inner hC₁ hB₂) (self_ak_shift_inner hC₂ hB₁), h₁₂, h₂₁,
+      add_zero]
   have he : E = fun η => E₁ η + E₂ η + 2 * D η := by
     funext η
     unfold E E₁ E₂ D

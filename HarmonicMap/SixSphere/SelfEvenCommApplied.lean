@@ -10,7 +10,7 @@ import HarmonicMap.SixSphere.SelfEvenWeight
 /-!
 # The pairing on the reflection-even subspace
 
-III.3C.4, `main.tex` lines 12764–12864. Apply the commutator
+III.3C.4, `main.tex` lines 12764–12813. Apply the commutator
 and trace bounds to the true weights in the shared singular frame.
 -/
 

@@ -4,7 +4,6 @@ public import HarmonicMap.Defs.SelfFinal
 public import HarmonicMap.SixSphere.SelfFinalCoeff
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!

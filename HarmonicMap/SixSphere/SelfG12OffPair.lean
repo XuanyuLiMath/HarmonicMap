@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.CubicMoments
 public import HarmonicMap.SixSphere.DegreeParity
+import HarmonicMap.SixSphere.SelfG18Centered
 import HarmonicMap.Link.ArrayCurrent
 
 /-!
@@ -23,25 +24,6 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "μ" => sphereMeasure (EuclideanSpace ℝ (Fin 7))
 
 variable {u : 𝔼 → 𝔼}
-
-private theorem off_centered_proj (hu : IsSmoothLink 6 6 u) (a : 𝔼) :
-    harmonicProj 6 2 (fun ξ => ⟪evenPart u ξ - sphereAverage u, a⟫) =
-      harmonicProj 6 2 (fun ξ => ⟪u ξ, a⟫) := by
-  have hc : ContDiffOn ℝ ∞ (homExt fun ξ => ⟪u ξ, a⟫) {0}ᶜ :=
-    hu.contDiffOn.inner ℝ contDiffOn_const
-  have hm : MemLp (fun ξ : sphere (0 : 𝔼) 1 => 1 / 2 * (⟪u ξ, a⟫ + ⟪u (-ξ), a⟫)) 2 μ :=
-    memLp_sphere_of_continuousOn_homExt 6 (fun ξ => 1 / 2 * (⟪u ξ, a⟫ + ⟪u (-ξ), a⟫))
-      (contDiffOn_const.mul (hc.add (contDiffOn_homExt_comp_neg hc))).continuousOn
-  have hm' : MemLp (fun _ : sphere (0 : 𝔼) 1 => ⟪sphereAverage u, a⟫) 2 μ := memLp_const _
-  have he : (fun ξ : sphere (0 : 𝔼) 1 => ⟪evenPart u ξ - sphereAverage u, a⟫) =
-      fun ξ : sphere (0 : 𝔼) 1 =>
-        1 * (1 / 2 * (⟪u ξ, a⟫ + ⟪u (-ξ), a⟫)) + (-1) * ⟪sphereAverage u, a⟫ := by
-    funext ξ
-    rw [inner_sub_left, evenPart, real_inner_smul_left, inner_add_left]
-    ring
-  rw [he, harmonicProj_linear_combo 1 (-1) hm.coeFn_toLp.symm hm'.coeFn_toLp.symm,
-    harmonicProj_evenPart hc, ite_eq_left (by decide), harmonicProj_const _ (by norm_num),
-    one_smul, smul_zero, add_zero]
 
 private theorem off_quadratic_entry (hu : IsSmoothLink 6 6 u)
     (e f : OrthonormalBasis (Fin 7) ℝ 𝔼) {i h : Fin 7} (hne : i ≠ h) :
@@ -74,7 +56,7 @@ private theorem off_quadratic_entry (hu : IsSmoothLink 6 6 u)
     (((continuous_sphere_evenPart hu).sub continuous_const).inner continuous_const
       ).memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   change ⟪ψ, harmonicProj 6 2 (fun ξ => ⟪u ξ, f h⟫)⟫ = _
-  rw [← off_centered_proj hu (f h), harmonicProj_of_ae_eq hm.coeFn_toLp.symm,
+  rw [← self_centered_even_two hu (f h), harmonicProj_of_ae_eq hm.coeFn_toLp.symm,
     inner_starProjection_of_mem hmem]
   exact inner_eq_integral_of_aeeq _ _ hψ hm.coeFn_toLp
 

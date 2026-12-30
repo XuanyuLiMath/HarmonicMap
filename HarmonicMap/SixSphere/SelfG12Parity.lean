@@ -18,7 +18,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_twelve_odd_step {A : ℕ → ℝ} (hA : Summable A) (j : ℕ) :
+/-- Stated once for its uses here and in `SelfEvenCollect`. -/
+theorem self_g_twelve_odd_step {A : ℕ → ℝ} (hA : Summable A) (j : ℕ) :
     (∑' i : ℕ, A (2 * i + j)) = A j + ∑' i : ℕ, A (2 * i + (j + 2)) := by
   have ho : Summable fun i : ℕ => A (2 * i + j) :=
     hA.comp_injective (i := fun i : ℕ => 2 * i + j) (fun _ _ h => by simpa using h)
@@ -34,8 +35,8 @@ theorem self_g_twelve_parity {A : ℕ → ℝ} (hA : Summable A) (h₁ : A 1 = 0
     hA.comp_injective (i := fun i : ℕ => 2 * i) (fun _ _ h => by simpa using h)
   have ho : Summable fun i : ℕ => A (2 * i + 1) :=
     hA.comp_injective (i := fun i : ℕ => 2 * i + 1) (fun _ _ h => by simpa using h)
-  rw [← tsum_even_add_odd he ho, g_twelve_odd_step hA 1, h₁, zero_add,
-    g_twelve_odd_step hA 3]
+  rw [← tsum_even_add_odd he ho, self_g_twelve_odd_step hA 1, h₁, zero_add,
+    self_g_twelve_odd_step hA 3]
 
 /-- Sum the odd estimates and restore the cubic correction in (G12). -/
 theorem self_g_twelve_sum {A q R J B : ℕ → ℝ} (hA : Summable A) (hq : Summable q)
@@ -52,7 +53,7 @@ theorem self_g_twelve_sum {A q R J B : ℕ → ℝ} (hA : Summable A) (hq : Summ
     ((hq'.add hr').add (tail hJ))
   rw [(hq'.add hr').tsum_add (tail hJ), hq'.tsum_add hr', tsum_mul_left, tsum_mul_left] at ht
   rw [(tail hB).tsum_sub (tail hJ)] at hm
-  rw [self_g_twelve_parity hA hA₁, g_twelve_odd_step hq 3]
+  rw [self_g_twelve_parity hA hA₁, self_g_twelve_odd_step hq 3]
   linarith only [ht, hm]
 
 end HarmonicMap

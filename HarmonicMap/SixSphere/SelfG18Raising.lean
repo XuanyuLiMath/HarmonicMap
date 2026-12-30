@@ -8,7 +8,7 @@ public import HarmonicMap.SixSphere.SelfG18Chord
 /-!
 # Raising the full mixed input
 
-III.1.26, `main.tex` lines 10191–10207. The degree-four estimate
+III.1.26, `main.tex` lines 10191–10209. The degree-four estimate
 on each coordinate pair sums without cross terms. Express the
 weight by the mixed slice mass, including zero components.
 -/

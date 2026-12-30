@@ -54,7 +54,7 @@ private theorem wsi_WP' (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass
     (quadraticOp_symm hm _ _ _).trans (real_inner_comm _ _)
 
 /-- `∑_α (u ξ α)² = 1` on the sphere. -/
-private theorem wsi_unit (hu : IsSmoothLink 6 k u) (ξ : sphere (0 : 𝔼 6) 1) :
+theorem self_wsi_unit (hu : IsSmoothLink 6 k u) (ξ : sphere (0 : 𝔼 6) 1) :
     (∑ α, u (ξ : 𝔼 6) α * u (ξ : 𝔼 6) α) = 1 := by
   have h1 : ‖u (ξ : 𝔼 6)‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ ξ.2)
   have h2 := EuclideanSpace.real_norm_sq_eq (u (ξ : 𝔼 6))
@@ -64,7 +64,7 @@ private theorem wsi_unit (hu : IsSmoothLink 6 k u) (ξ : sphere (0 : 𝔼 6) 1) 
   exact h2.symm
 
 /-- The harmonic-map substitution `Π_j (|∇u|² u_α) = λ_j Π_j u_α`. -/
-private theorem wsi_sub (hu : IsSmoothLink 6 k u)
+theorem self_wsi_sub (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (α : Fin (k + 1)) (j : ℕ) :
     harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 =>
         gradNormSq (homExt u) (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)
@@ -79,13 +79,14 @@ private theorem wsi_sub (hu : IsSmoothLink 6 k u)
   rw [hfun, harmonicProj_neg_laplacian j (contDiffOn_homExt_coord hu α)]
 
 /-- The second substitution `Π_j (-Δ(|∇u|² u_α)) = λ_j² Π_j u_α`. -/
-private theorem wsi_sub2 (hu : IsSmoothLink 6 k u)
+theorem self_wsi_sub2 (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (α : Fin (k + 1)) (j : ℕ) :
     harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 =>
         -Δ (homExt (fun ζ => gradNormSq (homExt u) ζ * u ζ α)) (ξ : 𝔼 6))
       = (sphericalEigenvalue 6 j * sphericalEigenvalue 6 j)
         • harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 => u (ξ : 𝔼 6) α) := by
-  rw [harmonicProj_neg_laplacian j (memLp_link_components hu α).1, wsi_sub hu hharm α j, smul_smul]
+  rw [harmonicProj_neg_laplacian j (memLp_link_components hu α).1, self_wsi_sub hu hharm α j,
+    smul_smul]
 
 /-- The weighted length integrals: `∑_α ∫ ζ (u_α · (c u_α)) = ∫ ζ c`. -/
 private theorem wsi_keysum (hu : IsSmoothLink 6 k u) (c : (𝔼 6) → ℝ)
@@ -109,7 +110,7 @@ private theorem wsi_keysum (hu : IsSmoothLink 6 k u) (c : (𝔼 6) → ℝ)
   beta_reduce
   rw [show (∑ α, lengthDefect u (ξ : 𝔼 6) * (u (ξ : 𝔼 6) α * (c (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)))
       = lengthDefect u (ξ : 𝔼 6) * c (ξ : 𝔼 6) * ∑ α, (u (ξ : 𝔼 6) α * u (ξ : 𝔼 6) α) from by
-    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun α _ => by ring, wsi_unit hu ξ, mul_one]
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun α _ => by ring, self_wsi_unit hu ξ, mul_one]
 
 /-- `∑_α ∫ ζ u_α² = 0`. -/
 private theorem wsi_V1 (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
@@ -179,7 +180,7 @@ private theorem wsi_V3 (hu : IsSmoothLink 6 k u)
           * (gradNormSq (homExt u) (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)))
       = lengthDefect u (ξ : 𝔼 6) * -Δ (homExt (gradNormSq (homExt u))) (ξ : 𝔼 6) := fun ξ => by
     have hc3 := sum_mul_laplacian_energy hu hharm ξ.2
-    have hu1 := wsi_unit hu ξ
+    have hu1 := self_wsi_unit hu ξ
     rw [← Finset.mul_sum, ← Finset.mul_sum,
       show (∑ α, u (ξ : 𝔼 6) α
           * -Δ (homExt (fun ζ => gradNormSq (homExt u) ζ * u ζ α)) (ξ : 𝔼 6))
@@ -231,7 +232,7 @@ private theorem wsi_summable (hu : IsSmoothLink 6 k u)
     simp only [Nat.add_zero] at h
     refine h.congr fun j => ?_
     rw [← harmonicProj_of_ae_eq hU.coeFn_toLp.symm, ← harmonicProj_of_ae_eq hW.coeFn_toLp.symm,
-      wsi_sub hu hharm α j, real_inner_smul_right]
+      self_wsi_sub hu hharm α j, real_inner_smul_right]
   refine ⟨?_, ?_⟩
   · rw [show weightedMass u = fun j => ∑ α, ⟪quadraticOp (fun i => sphereMul 6 (e i))
         (fun i => 1 - x i) (harmonicProj 6 j fun ξ => u ξ α), harmonicProj 6 j fun ξ => u ξ α⟫
@@ -270,7 +271,7 @@ private theorem wsi_S2 (hu : IsSmoothLink 6 k u)
         ∂(sphereMeasure (𝔼 6))) := by
     refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) => hasSum_lengthDefect_mul hF hs
       (contDiffOn_homExt_coord hu α) (memLp_link_components hu α).1)).congr_fun fun j => ?_
-    simp only [wsi_sub hu hharm, real_inner_smul_right]
+    simp only [self_wsi_sub hu hharm, real_inner_smul_right]
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
       ← Finset.mul_sum, ← wsi_WM hF hs j, ← wsi_WP hF hs j, wsi_WP' hF hs j]; ring
   rwa [wsi_V2 hu] at c
@@ -291,7 +292,7 @@ private theorem wsi_uw' (hu : IsSmoothLink 6 k u)
       ((contDiffOn_laplacian (memLp_link_components hu α).1 isOpen_compl_singleton).neg)
   refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) =>
     hasSum_lengthDefect_mul hF hs (contDiffOn_homExt_coord hu α) (hCDw' α))).congr_fun fun j => ?_
-  simp only [wsi_sub2 hu hharm, real_inner_smul_right]
+  simp only [self_wsi_sub2 hu hharm, real_inner_smul_right]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
     ← Finset.mul_sum, ← wsi_WM hF hs j, ← wsi_WP hF hs j, wsi_WP' hF hs j]; ring
 
@@ -306,7 +307,7 @@ private theorem wsi_ww (hu : IsSmoothLink 6 k u)
   refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) =>
     hasSum_lengthDefect_mul hF hs (memLp_link_components hu α).1
       (memLp_link_components hu α).1)).congr_fun fun j => ?_
-  simp only [wsi_sub hu hharm, map_smul, real_inner_smul_left, real_inner_smul_right]
+  simp only [self_wsi_sub hu hharm, map_smul, real_inner_smul_left, real_inner_smul_right]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [← Finset.mul_sum]
   rw [← wsi_WM hF hs j, ← wsi_WP hF hs j, wsi_WP' hF hs j]; ring

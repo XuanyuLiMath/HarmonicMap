@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfOSInteraction
 public import HarmonicMap.SixSphere.SelfGapProjection
 public import HarmonicMap.SixSphere.SelfPairIntegral
+import HarmonicMap.SixSphere.SelfAKNet
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.NormNum
@@ -27,19 +28,6 @@ local notation "𝕊" => sphere (0 : 𝔼) 1
 local notation "μ" => sphereMeasure 𝔼
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-/-- The Frobenius pairing is continuous along the two matrix profiles. -/
-theorem self_os_pair_continuous {F G : ℝ → 𝕄}
-    (hf : ContinuousOn F (Icc (-1) 1)) (hg : ContinuousOn G (Icc (-1) 1)) :
-    ContinuousOn (fun t => (F t * (G t)ᵀ).trace) (Icc (-1) 1) := by
-  have he (M N : 𝕄) :
-      (M * Nᵀ).trace = (‖M + N‖ ^ 2 - ‖M‖ ^ 2 - ‖N‖ ^ 2) / 2 := by
-    rw [← self_ak_trace, transpose_add, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add,
-      trace_add, trace_add, trace_add, self_ak_trace, self_ak_trace,
-      ← trace_transpose (N * Mᵀ), transpose_mul, transpose_transpose]
-    ring
-  simp_rw [he]
-  exact ((((hf.add hg).norm.pow 2).sub (hf.norm.pow 2)).sub (hg.norm.pow 2)).div_const _
-
 /-- The mixed charges in (FI25) from the two first harmonic components. -/
 theorem self_os_payments (a : 𝔼) (ha : ‖a‖ = 1) (S₀ : 𝕄) {S N A D : ℝ → 𝕄}
     (cs : ContinuousOn S (Icc (-1) 1)) (cn : ContinuousOn N (Icc (-1) 1))
@@ -59,7 +47,7 @@ theorem self_os_payments (a : 𝔼) (ha : ‖a‖ = 1) (S₀ : 𝕄) {S N A D : 
   intro ν I P X Y Z
   have iI : Integrable I ν := self_pair_integrable a ha
     ((continuousOn_const.mul continuousOn_id).mul
-      ((self_os_pair_continuous cs ca).add (self_os_pair_continuous cn cd)))
+      ((self_ak_trace_continuous cs ca).add (self_ak_trace_continuous cn cd)))
   have iP : Integrable P ν := self_pair_integrable a ha (by unfold P; fun_prop)
   have iX : Integrable X ν := self_pair_integrable a ha (cs.norm.pow 2)
   have iY : Integrable Y ν := self_pair_integrable a ha ((ca.sub continuousOn_const).norm.pow 2)

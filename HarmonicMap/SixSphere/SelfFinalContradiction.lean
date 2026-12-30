@@ -10,10 +10,10 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# The contradiction with (8.11)
+# The rectangles and the coordinates
 
-III.8.5 and III.8.6 of `main.tex`: on the domain (8.5) the right side of (8.11) plus `k B₁` is
-positive, so (8.11) and (8.2) cannot both hold.
+III.8.5 and III.8.6 of `main.tex`: the formulas for the piecewise functions on each rectangle, the
+rectangle that contains a point, and the normalized coordinates `x`, `z`.
 -/
 
 public section

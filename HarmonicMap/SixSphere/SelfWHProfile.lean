@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.Basic
 /-!
 # Lifting the signed height modes to the round sphere
 
-III.4A.1 and III.4A.4, `main.tex` lines 13618–13680 and 13839–13933.
+III.4A.1 and III.4A.4, `main.tex` lines 13618–13700 and 13839–13933.
 Pull the recurrence and the normalization back from the height law.
 -/
 

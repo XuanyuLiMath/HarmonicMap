@@ -5,7 +5,9 @@ public import HarmonicMap.SixSphere.SelfWZCost
 public import HarmonicMap.SixSphere.SelfWZSum
 public import HarmonicMap.SixSphere.SelfWHHighTotal
 public import HarmonicMap.SixSphere.SelfCylSeparate
-public import HarmonicMap.SixSphere.SelfWDMatched
+public import HarmonicMap.SixSphere.SelfWDRadial
+public import HarmonicMap.SixSphere.SelfWDFrame
+public import HarmonicMap.SixSphere.SelfWJRadial
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 

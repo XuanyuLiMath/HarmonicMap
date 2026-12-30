@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfFourthMoment
+import HarmonicMap.SixSphere.SelfG12Moments
 import Mathlib.Algebra.Order.Chebyshev
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Tactic.FieldSimp
@@ -90,12 +91,6 @@ private theorem ea_axis_product {r t : ℝ} (hr : 2 ≤ r) (ht : 0 < t) (ht' : t
   rw [he]
   exact mul_nonneg (by positivity) hbrace
 
-private theorem ea_product {P I P₀ I₀ A : ℝ} (hA : 0 < A) (hI : 0 ≤ I₀)
-    (hm : A * I₀ ≤ P₀) (hl : P₀ ≤ P) (hh : P - P₀ ≤ A * (I₀ - I)) :
-    P * I ≤ P₀ * I₀ := by
-  have hd := nonneg_of_mul_nonneg_right ((sub_nonneg.mpr hl).trans hh) hA
-  linarith only [mul_le_mul_of_nonneg_right hh hI, mul_le_mul_of_nonneg_right (hm.trans hl) hd]
-
 private theorem ea_interpolate {n : ℕ} {x : Fin n → ℝ} {l y r : ℝ}
     (hr : 0 < r) (hl : 0 < l) (hy : 0 < y) (hx : ∀ i, l ≤ x i)
     (hn : (n : ℝ) = 1 + r) (hs : ∑ i, x i = l + r * y)
@@ -150,7 +145,7 @@ private theorem ea_interpolate {n : ℕ} {x : Fin n → ℝ} {l y r : ℝ}
     rw [← sub_nonneg, hP]
     exact Finset.sum_nonneg fun i _ => hs0 i
   have ha : 0 < c * (l * y ^ 2) := mul_pos hc (mul_pos hl (pow_pos hy 2))
-  refine ea_product ha (by positivity) hm hge ?_
+  refine self_g_twelve_moment_bound ha (by positivity) hm hge ?_
   rw [hP, mul_assoc c, ← hI]
   apply le_of_mul_le_mul_left _ (show 0 < c from hc)
   have ht : c * (∑ i, S (x i)) ≤ c * (c * ∑ i, S (x i) / x i) +

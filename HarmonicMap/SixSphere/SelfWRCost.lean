@@ -34,14 +34,4 @@ theorem self_wr_cost (D A F η h r c R W : ℝ) (hR : 0 < R) (hW : 0 < W) :
       field_simp
       ring
 
-/-- At zero R both sides vanish when the pairing and potential vanish. -/
-theorem self_wr_cost_zero (D A F η h r c R W : ℝ) (hR : R = 0) (hA : A = 0)
-    (hD : D = 0) (hc : c = 0) :
-    let L := D + W * A ^ 2 / (14 * R)
-    let K := L * F - W * A * c / (14 * R)
-    D * (F + η) ^ 2 + 2 * r * h * (A * (F + η) - c) ≤
-      D * F ^ 2 + W * (A * F - c) ^ 2 / (14 * R) + 2 * K * η + L * η ^ 2 +
-        14 * R * (r ^ 2 / W) * h ^ 2 := by
-  simp [hR, hA, hD, hc]
-
 end HarmonicMap

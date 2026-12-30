@@ -11,15 +11,15 @@ import Mathlib.Tactic.Ring
 /-!
 # The inverse costs
 
-III.8.3 of `main.tex`: the bound (8.8) for the two squares of the trace row, and the bound (8.6)
-for all inverse costs.
+III.8.3 of `main.tex`: the bound (8.8) for the two squares of the trace row, and the bounds for the
+other squares in (8.6). They are combined in `SelfFinalTrace`.
 -/
 
 public section
 
 namespace HarmonicMap
 
-/-- The eliminated denominator in (8.7) is positive. -/
+/-- Both denominators in (8.7) are positive. -/
 theorem self_final_schur {Z s : ℝ} (hZ : 0 < Z) (hs : 0.05 ≤ s) :
     0 < Z + 46.4 + 7.12 * s ∧ 0 < Z + 22.87 - 32.66 * (32.66 / (Z + 46.4 + 7.12 * s)) := by
   have hD : 0 < Z + 46.4 + 7.12 * s := by linarith only [hZ, hs]

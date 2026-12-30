@@ -5,7 +5,7 @@ public import HarmonicMap.Defs.SelfEvenCore
 /-!
 # Matrix sums for the scalar and skew projections
 
-III.3C.4, `main.tex` lines 12764–12845. Each sum involves the
+III.3C.4, `main.tex` lines 12764–12813. Each sum involves the
 first six target components. The seventh has zero skew row.
 -/
 

@@ -7,7 +7,7 @@ public import HarmonicMap.SixSphere.SelfEvenSkewCancel
 /-!
 # Antisymmetrizing the two lower-degree pairings
 
-III.3C.4, `main.tex` lines 12764–12799. The trace removed from
+III.3C.4, `main.tex` lines 12743–12764. The trace removed from
 the degree-two projection contributes -16/847. Exchanging the
 two target components cancels the third-index weights.
 -/

@@ -31,7 +31,8 @@ local notation "σ" => sphereMeasure 𝔽
 
 local notation "𝕂" => Set.prod (Icc (-1 : ℝ) 1) (univ : Set 𝕋)
 
-private theorem aw_diagonal_mean (z d y : ℝ) :
+/-- Stated once for its uses here and in `SelfWZPoint`. -/
+theorem self_aw_diagonal_mean (z d y : ℝ) :
     (selfWRBc + 1.14 * (1 - z ^ 2) + selfWRSigma / (1 - z ^ 2)) * d ^ 2 +
       selfWRPotential z * y ^ 2 = selfWRForm z d y := by
   unfold selfWRForm
@@ -90,7 +91,7 @@ theorem self_aw_diagonal_matched {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     have hs := self_aw_diagonal_link hu e f z hz (A z) (B z) selfWRSigma
       (selfWRPotential z) (W z) (k z)
     have hl : (B z + selfWRSigma / s z) * (∫ η, D z η ∂σ) ^ 2 +
-        selfWRPotential z * (∫ η : 𝕋, y z η ∂σ) ^ 2 = L z := aw_diagonal_mean z _ _
+        selfWRPotential z * (∫ η : 𝕋, y z η ∂σ) ^ 2 = L z := self_aw_diagonal_mean z _ _
     rw [← hl]
     exact hs.tsum_eq.symm
   have i₁ : Integrable (fun z => R z - L z) ν := iR.sub iL

@@ -16,12 +16,6 @@ public section
 
 namespace HarmonicMap
 
-/-- The negative of the upward matrix entry is nonnegative from degree three. -/
-theorem self_wh_one_coupling (j : ℕ) (hj : 3 ≤ j) : 0 ≤ selfWHOneCoupling j := by
-  have hj' : (3 : ℝ) ≤ j := by exact_mod_cast hj
-  refine mul_nonneg (mul_nonneg ?_ (self_wh_one_step j).1) (self_wh_one_step (j + 1)).1
-  linarith only [hj', sq_nonneg (j : ℝ)]
-
 /-- Each successive odd pivot is positive and satisfies the elimination inequality. -/
 theorem self_wh_one_pivots (i : ℕ) :
     let j := 2 * i + 3

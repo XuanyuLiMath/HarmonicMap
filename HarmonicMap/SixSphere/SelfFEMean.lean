@@ -27,7 +27,8 @@ local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "μ" => sphereMeasure 𝔼
 local notation "σ" => sphereMeasure 𝔽
 
-private theorem fe_even_weight {ν : Measure ℝ}
+/-- Stated once for its uses here and in `SelfWRMean`. -/
+theorem self_fe_even_weight {ν : Measure ℝ}
     (hr : MeasurePreserving (fun t : ℝ => -t) ν ν) (F W : ℝ → ℝ)
     (he : ∀ t, W (-t) = W t) (hi : Integrable (fun t => W t * F t) ν) :
     (∫ t, W t * ((F t + F (-t)) / 2) ∂ν) = ∫ t, W t * F t ∂ν := by
@@ -66,7 +67,7 @@ theorem self_fe_mean {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
       (∫ t, W t * p t ∂ν) = ⟪(∫ ξ : 𝕊, W ⟪(ξ : 𝔼), a⟫ • u ξ ∂μ), w⟫ := by
     have hi : Integrable (fun t => W t * F t) ν :=
       self_pair_integrable a ha (hc.continuousOn.mul hF)
-    refine (fe_even_weight (self_angular_reflect a) F W he hi).trans ?_
+    refine (self_fe_even_weight (self_angular_reflect a) F W he hi).trans ?_
     have cu : Continuous fun ξ : 𝕊 => u ξ := continuous_sphere_restrict hu.contDiffOn.continuousOn
     have cw : Continuous fun ξ : 𝕊 => W ⟪(ξ : 𝔼), a⟫ • u ξ :=
       (hc.comp (continuous_subtype_val.inner continuous_const)).smul cu

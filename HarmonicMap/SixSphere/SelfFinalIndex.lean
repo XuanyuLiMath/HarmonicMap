@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -26,7 +25,8 @@ theorem self_final_dual_one {b d : ℝ} (hd : 0 < d) (e : ℝ) :
   linarith only [sq_nonneg (b - 2 * d * e)]
 
 /-- A dual lower bound for the cost of a pair of sources. -/
-theorem self_final_dual_two {D M c : ℝ} (hD : 0 < D) (hd : 0 < M * D - c * c) (x y U V : ℝ) :
+private theorem self_final_dual_two {D M c : ℝ} (hD : 0 < D) (hd : 0 < M * D - c * c)
+    (x y U V : ℝ) :
     x * U + y * V - (M * U ^ 2 - 2 * c * (U * V) + D * V ^ 2) ≤
       (D * (x * x) + c * (x * y + y * x) + M * (y * y)) / (4 * (M * D - c * c)) := by
   rw [le_div_iff₀ (by positivity)]
@@ -40,7 +40,7 @@ theorem self_final_dual_two {D M c : ℝ} (hD : 0 < D) (hd : 0 < M * D - c * c) 
   exact sub_nonneg.mp (nonneg_of_mul_nonneg_right h₁ hD)
 
 /-- A quadratic form with a positive discriminant margin is positive on the closed quadrant. -/
-theorem self_final_quadrant {A B C x z : ℝ} (hx : 0 ≤ x) (hz : 0 ≤ z)
+private theorem self_final_quadrant {A B C x z : ℝ} (hx : 0 ≤ x) (hz : 0 ≤ z)
     (hxz : 20 * x ^ 2 + 280 * z ^ 2 = 1) (hB : 0 < B)
     (h : (C ≤ 0 ∧ 2 / 1000 ≤ A) ∨ C * C ≤ 4 * B * (A - 2 / 1000)) :
     0 < A * x ^ 2 + B * z ^ 2 - C * (x * z) := by

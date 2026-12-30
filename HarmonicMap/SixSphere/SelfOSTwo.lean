@@ -35,7 +35,7 @@ local notation "σ" => sphereMeasure 𝔽
 local notation "𝓛" => Lp ℝ 2 σ
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-/-- The original (AW2) integral with the two matrix costs of (5F.1)–(5F.2). -/
+/-- The original (AW2) integral with the two matrix costs treated in III.5F.1 and III.5F.2. -/
 theorem self_os_two {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     {e f : OrthonormalBasis (Fin 7) ℝ 𝔼} {α : Fin 7 → ℝ}
     (hA : ∀ i, firstHarmonic u (e i) = α i • f i) :

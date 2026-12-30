@@ -36,13 +36,13 @@ private theorem quadraticOp_shift {𝓗 ι : Type*} [NormedAddCommGroup 𝓗] [I
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- Swap a coordinate sum past a weighted finite sum (real-valued, so cheap). -/
-private theorem sum_comm_mul {ι : Type*} [Fintype ι] (s : Finset ℕ) (c : ℕ → ℝ) (f : ι → ℕ → ℝ) :
+theorem self_sum_comm_mul {ι : Type*} [Fintype ι] (s : Finset ℕ) (c : ℕ → ℝ) (f : ι → ℕ → ℝ) :
     (∑ a : ι, ∑ i ∈ s, c i * f a i) = ∑ i ∈ s, c i * ∑ a : ι, f a i := by
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
 
 /-- Sum a family of tridiagonal partial-sum inequalities over the coordinates (real-valued). -/
-private theorem odd_sum_over_coords {ι : Type*} [Fintype ι] (n : ℕ) (p κ : ℕ → ℝ)
+theorem self_odd_sum_over_coords {ι : Type*} [Fintype ι] (n : ℕ) (p κ : ℕ → ℝ)
     (D O : ι → ℕ → ℝ) (Dcl Ocl : ℕ → ℝ)
     (hA : ∀ a, 0 ≤ (∑ i ∈ Finset.range (n + 1), p i * D a i)
       + 2 * ∑ i ∈ Finset.range n, κ i * O a i)
@@ -50,14 +50,14 @@ private theorem odd_sum_over_coords {ι : Type*} [Fintype ι] (n : ℕ) (p κ : 
     0 ≤ (∑ i ∈ Finset.range (n + 1), p i * Dcl i)
       + 2 * ∑ i ∈ Finset.range n, κ i * Ocl i := by
   have h := Finset.sum_nonneg (fun a (_ : a ∈ Finset.univ) => hA a)
-  rw [Finset.sum_add_distrib, sum_comm_mul, ← Finset.mul_sum, sum_comm_mul] at h
+  rw [Finset.sum_add_distrib, self_sum_comm_mul, ← Finset.mul_sum, self_sum_comm_mul] at h
   simp_rw [hD, hO] at h
   exact h
 
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
 
 /-- The band operators resolve the identity: `∑ ⟨m_i φ, m_i ψ⟩ = ⟨φ, ψ⟩`. -/
-private theorem odd_hmap (φ ψ : 𝓛 6) :
+theorem self_odd_hmap (φ ψ : 𝓛 6) :
     (∑ i, ⟪sphereMul 6 (e i) φ, sphereMul 6 (e i) ψ⟫) = ⟪φ, ψ⟫ := by
   have hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)) :=
     fun i => sphere_harmonicLadder (e.norm_eq_one i)
@@ -70,7 +70,7 @@ private theorem odd_Rrel (φ ψ : 𝓛 6) :
     ⟪quadraticOp (fun i => sphereMul 6 (e i)) (fun i => x 0 - x i) φ, ψ⟫
       = (x 0 - 1) * ⟪φ, ψ⟫
         + ⟪quadraticOp (fun i => sphereMul 6 (e i)) (fun i => 1 - x i) φ, ψ⟫ :=
-  quadraticOp_shift (fun i => sphere_harmonicLadder (e.norm_eq_one i)) odd_hmap (x 0) x φ ψ
+  quadraticOp_shift (fun i => sphere_harmonicLadder (e.norm_eq_one i)) self_odd_hmap (x 0) x φ ψ
 
 /-- `R = ∑ (x_0 - x_i) m_i²` is symmetric. -/
 private theorem odd_Rsymm (φ ψ : 𝓛 6) :
@@ -117,7 +117,7 @@ private theorem odd_hv (α : Fin (k + 1)) {i j : ℕ} (hij : i + 2 ≤ j) :
   ring
 
 /-- `0 < λ_{2i+5} - 24`. -/
-private theorem odd_hp (i : ℕ) : (0 : ℝ) < sphericalEigenvalue 6 (2 * i + 5) - 24 := by
+theorem self_odd_hp (i : ℕ) : (0 : ℝ) < sphericalEigenvalue 6 (2 * i + 5) - 24 := by
   have hi : (0 : ℝ) ≤ (i : ℝ) := Nat.cast_nonneg i
   simp only [sphericalEigenvalue]; push_cast; nlinarith [hi]
 
@@ -171,7 +171,7 @@ private theorem odd_hsummed (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonic
         * ((x 0 - 1) * degreeMass u (2 * i + 5) + weightedMass u (2 * i + 5)))
       + 2 * ∑ i ∈ Finset.range n, (9 / 13 * (cDegree (2 * i + 5) - 22))
         * weightedPair u (2 * i + 5) := by
-  refine odd_sum_over_coords n (fun i => sphericalEigenvalue 6 (2 * i + 5) - 24)
+  refine self_odd_sum_over_coords n (fun i => sphericalEigenvalue 6 (2 * i + 5) - 24)
     (fun i => 9 / 13 * (cDegree (2 * i + 5) - 22))
     (fun α i => ⟪quadraticOp (fun i => sphereMul 6 (e i)) (fun i => x 0 - x i)
         (harmonicProj 6 (2 * i + 5) (fun ξ => u ξ α)), harmonicProj 6 (2 * i + 5) (fun ξ => u ξ α)⟫)
@@ -184,7 +184,7 @@ private theorem odd_hsummed (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonic
   exact tridiagonal_nonneg (v := fun i => harmonicProj 6 (2 * i + 5) (fun ξ => u ξ α))
     (p := fun i => sphericalEigenvalue 6 (2 * i + 5) - 24)
     (κ := fun i => 9 / 13 * (cDegree (2 * i + 5) - 22)) odd_Rsymm (odd_Rpos hF hs)
-    (fun i j hij => odd_hv α hij) odd_hp odd_hκ n
+    (fun i j hij => odd_hv α hij) self_odd_hp odd_hκ n
 
 /-- The partial sums of the odd-tail tridiagonal form are nonnegative. -/
 theorem odd_tail_pointwise (hF : IsSingularFrame u e x)

@@ -17,7 +17,8 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 
-private theorem mean_variance_center (x : Fin 7 → ℝ) (r : ℝ) :
+/-- Stated once for its uses here and in `SelfZVariance`. -/
+theorem self_mean_variance_center (x : Fin 7 → ℝ) (r : ℝ) :
     ∃ c : ℝ, (∫ ξ, (firstLength x ξ ^ 2 - 2 * r * firstLength x ξ - c) ^ 2
       ∂(sphereMeasure 𝔼)) = lengthVariance x r := by
   let Y := fun ξ : sphere (0 : 𝔼) 1 => (firstLength x ξ - r) ^ 2
@@ -50,8 +51,8 @@ theorem self_mean_variance {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
   have hθ0 : 0 ≤ θ := by linarith only [hθ]
   have hθ1 : θ ≤ 1 := by unfold θ; linarith only [hr']
   have hreq : r = (1 - θ) * 0.90 + θ * 1 := by unfold θ; ring
-  obtain ⟨c₀, hc₀⟩ := mean_variance_center x 0.90
-  obtain ⟨c₁, hc₁⟩ := mean_variance_center x 1
+  obtain ⟨c₀, hc₀⟩ := self_mean_variance_center x 0.90
+  obtain ⟨c₁, hc₁⟩ := self_mean_variance_center x 1
   have hi := lengthVariance_le_interpolate x (c0 := c₀) (c1 := c₁) hθ0 hθ1 hreq
   rw [hc₀, hc₁] at hi
   have hl := self_seventh_variance hx hsum hX (hd.trans (by norm_num)) 0.90 le_rfl (by norm_num)

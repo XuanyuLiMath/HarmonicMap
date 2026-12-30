@@ -7,7 +7,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Coefficients of the angular-one and angular-three block
 
-III.3B.1, `main.tex` lines 12163–12199 and 12285–12309. Restore the
+III.3B.1 and III.3B.3, `main.tex` lines 12163–12199 and 12285–12309. Restore the
 two squared masses after lowering. The degree-one weighted term keeps
 its exact coefficient β₃ for the diagonal in (RE6).
 -/

@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # Scalar bounds for the even-degree elimination in (DE)
 
-III.3A.1, `main.tex` lines 11817–11821 and 11891–11910. After clearing
+III.3A.1, `main.tex` lines 11891–11898. After clearing
 the positive denominator the comparison is affine in the concentration
 and concave quadratic in the height.
 -/
@@ -15,13 +15,6 @@ and concave quadratic in the height.
 public section
 
 namespace HarmonicMap
-
-/-- The coupling constant between degrees two and four lies in the stated interval. -/
-theorem self_de_constants :
-    let G := (0.8782093 : ℝ)
-    let J := 0.95 * (2.16 + 16 * G + 52.5 * 0.236708 + 2 * 2.2459176)
-    31.47 < J ∧ J < 31.48 := by
-  norm_num
 
 /-- The degree-two coefficient retained for the seventh column after elimination. -/
 theorem self_de_elimination {H θ : ℝ} (hl : 0.9045 ≤ H) (hh : H ≤ 0.995)

@@ -198,27 +198,4 @@ theorem isometry_or_matched_bounds_self
       mul_div_cancel₀ _ ht.ne']
     linarith only [hgap]
 
-/-- **III.1.3, (20)–(21).** In the nonorthogonal case the normalized first harmonic
-has positive mass and bounded spread. The first singular direction has index zero. -/
-theorem isometry_or_initial_bounds_self
-    {u : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin 7)}
-    (hu : IsStableLink 6 6 u)
-    (hnc : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
-      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ ≠ u η) :
-    (∃ A : Matrix (Fin 7) (Fin 7) ℝ, Aᵀ * A = 1 ∧
-      ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
-        u ξ = toEuclideanLin A ξ) ∨
-    ∃ (e : OrthonormalBasis (Fin 7) ℝ (EuclideanSpace ℝ (Fin 7)))
-      (x : Fin 7 → ℝ), IsSingularFrame u e x ∧
-      let D := sixScalars u x
-      (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 7 ∧
-      linkEnergy u / (1 - D.B) - 6 < 1.8 ∧
-      0 < D.t ∧ D.t < 1.8 ∧ 0 ≤ D.eStar ∧ D.eStar < 0.2 ∧
-      D.Z₀ < 2.323 ∧ 0.704 < D.s ∧
-      D.w ≤ D.z * (1 / 8 + 1.75 * D.eStar) ∧
-      x 0 < 2.963 ∧ spread x < 1.51 := by
-  rcases isometry_or_matched_bounds_self hu hnc with h | ⟨e, _, _, x, hF, -, -, -, -, hb⟩
-  · exact Or.inl h
-  · exact Or.inr ⟨e, x, hF, hb⟩
-
 end HarmonicMap

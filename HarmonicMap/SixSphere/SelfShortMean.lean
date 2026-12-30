@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Sharper mean estimates when the normalized energy is small
 
-III.1.9, `main.tex` lines 6526–6534 and 6690–6705. On the shorter
+III.1.9, `main.tex` lines 6526–6534 and 6690–6711. On the shorter
 interval the endpoint polynomial permits the factor 1.55. The last
 row retains the difference between the two mean payments.
 -/

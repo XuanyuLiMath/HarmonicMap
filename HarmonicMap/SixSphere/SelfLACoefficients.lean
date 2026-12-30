@@ -51,22 +51,4 @@ theorem self_la_coefficients (b v : 𝔽) {t : ℝ} (ht : t ∈ Icc (-1 : ℝ) 1
   unfold J
   module
 
-/-- The radial divergence identity and the two changes of derivative placement. -/
-theorem self_la_divergence (b v : 𝔽) (t : ℝ) :
-    let B := (1 - 7 * t ^ 2) • selfPairD b v t + (12 * t ^ 2 * (1 - t ^ 2)) • b
-    selfPairP b v t - (3 : ℝ) • selfPairDOne b v t = -B ∧
-      selfLAGDual b v t = selfLAG b v t + (2 : ℝ) • B ∧
-      selfLAHDual b v t = selfLAH b v t - (2 : ℝ) • B := by
-  intro B
-  have h₁ : selfPairP b v t - (3 : ℝ) • selfPairDOne b v t = -B := by
-    unfold B selfPairP selfPairDOne selfPairD
-    module
-  have h₂ : B = (3 : ℝ) • selfPairDOne b v t - selfPairP b v t := by
-    rw [← neg_sub, h₁, neg_neg]
-  refine ⟨h₁, ?_, ?_⟩ <;> rw [h₂]
-  · unfold selfLAGDual selfLAG
-    module
-  · unfold selfLAHDual selfLAH
-    module
-
 end HarmonicMap

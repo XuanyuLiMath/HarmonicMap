@@ -17,28 +17,9 @@ and concave in `L` on the two edges in `R`. So it is at least the average of its
 `Y = ± X V` and at the four points (8.13).
 -/
 
-@[expose] public section
+public section
 
 namespace HarmonicMap
-
-/-- The form in (8.11) plus `k B₁`, with the inverse costs at fixed dual variables. -/
-noncomputable def selfPLinear (p g R L c d c₁ c₂ τ q f N k X₂ W V₂ Y U V e₁ e₂ e₃ : ℝ) : ℝ :=
-  let a := selfPA p g R L
-  let Z := selfPZ p g R L
-  let s := selfPS p g R L
-  let T := τ * a
-  selfPK p g R L c d c₁ c₂ τ q + 0.0253 * s - (0.000893 + 0.000868 * p) * g +
-    selfPI p g R L q f N * X₂ + selfPJ p g R L * V₂ - selfPMinus p g R L * (W - Y) / 2 -
-    selfPPlus p g R L * (W + Y) / 2 +
-    k * (-0.03394 + 0.545 * ((0.28064 - 0.0365 * p) * p) ^ 2 + 0.0024 * L +
-      (0.0241 + 0.0104 * L) * R + (0.35175 + 0.04068 * L) * X₂ + 6.45 * V₂ - 2.58 * Y) -
-    (((1.448 * T + 0.187 * g) * e₁ - (Z + 38.72 * T) * e₁ ^ 2) +
-      (0.134 * g * e₂ - (18.5 + 38.72 * g) * e₂ ^ 2) +
-      (((1.094 + 0.117 * p) * g + 0.148 * p * T) * e₃ - (47.25 + 11.68 * g) * e₃ ^ 2)) -
-    (((31.1 + 5.5 * p) * X₂ - 62.5 * Y + (4.4 + 15.2 * p) * W + 26 * V₂ + 0.102 * T -
-        0.116 * p ^ 2 * a + 0.008) * U +
-      ((-2.3 + 1.1 * p) * X₂ - 12.5 * Y + (2.8 + 3.3 * p) * W + 5 * V₂ + 1.120 * T) * V -
-      ((Z + 22.87) * U ^ 2 - 65.32 * (U * V) + (Z + 46.4 + 7.12 * s) * V ^ 2))
 
 /-- The value of an inverse cost at its dual variable. -/
 private theorem dual_value {b d : ℝ} (hd : 0 < d) :

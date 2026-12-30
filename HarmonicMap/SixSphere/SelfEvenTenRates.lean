@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Coefficients of the skew costs on the actual interval
 
-III.3C.4, `main.tex` lines 12716–12864. A quadratic numerator
+III.3C.4, `main.tex` lines 12716–12813. A quadratic numerator
 divided by K is bounded by the secant through zero. The trace
 term linear in m uses the smaller denominator at zero, giving
 .46 in place of the endpoint value .39 before doubling.
@@ -28,8 +28,8 @@ private theorem even_ten_rate {m C R : ℝ} (hm : 0 ≤ m) (hm' : m ≤ 0.243)
   have hl := mul_nonneg (mul_nonneg hr hm) (sub_nonneg.mpr hm')
   linarith only [he, hl]
 
-/-- Cost per squared nonzonal norm of the skew square, and per squared
-off-diagonal norm of the pure commutator. -/
+/-- Cost per squared nonzonal norm of the skew square, cost per squared off-diagonal norm of the pure
+commutator, and the coefficient of the mixed product of the two norms. -/
 theorem self_even_ten_rates {m q : ℝ} (hm : 0 ≤ m) (hm' : m ≤ 0.243)
     (hq : 0 ≤ q) (hq' : q ≤ 49.48) :
     let K := 27.636 + 20.5 * m

@@ -29,7 +29,8 @@ local notation "𝓛" => Lp ℝ 2 σ
 local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-private theorem lt_width {w : ℝ} (hw : w < 0.059) : Real.sqrt w < 0.243 := by
+/-- Stated once for its uses here and in `SelfMDBalance`. -/
+theorem self_lt_width {w : ℝ} (hw : w < 0.059) : Real.sqrt w < 0.243 := by
   rcases le_or_gt w 0 with h | h
   · rw [Real.sqrt_eq_zero_of_nonpos h]
     norm_num
@@ -55,7 +56,7 @@ theorem self_lt_balance {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
   unfold selfLTBalance
   intro M₀' ρ₀ S₀' p' a' b₀ π₀' b' v' g' β y₀ R l δ j hB d₀ χ δ₁ a₀ d s₀ ℓ w m' c
     γ t C M D Ps ζ C₁ C₀ hw hc hc₀ hb
-  have h := self_lt_even hu e f α l R δ hB ζ C₁ C₀ hp hg (lt_width hs)
+  have h := self_lt_even hu e f α l R δ hB ζ C₁ C₀ hp hg (self_lt_width hs)
   exact le_trans (add_le_add (add_le_add h le_rfl) le_rfl) (hP ζ C₁ C₀ hw hc hc₀ hb)
 
 end HarmonicMap

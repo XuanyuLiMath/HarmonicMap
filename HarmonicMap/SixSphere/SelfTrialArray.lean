@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Stability with reciprocal scalings and the axial correction
 
-III.2A.3, `main.tex` lines 10604–10629 and 10772–10818. The seventh
+III.2A.3–4, `main.tex` lines 10604–10629 and 10772–10818. The seventh
 column of the height rotation vanishes. Scaling the two remaining
 terms reciprocally preserves their mixed entry.
 -/

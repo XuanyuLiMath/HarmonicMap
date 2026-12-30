@@ -24,7 +24,8 @@ namespace HarmonicMap
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
 
-private theorem even_strong_pair (a b : 𝔼) {φ ψ : 𝓛}
+/-- Stated once for its uses here and in `SelfEvenCross`. -/
+theorem self_even_strong_pair_common (a b : 𝔼) {φ ψ : 𝓛}
     (hφ : φ ∈ sphericalHarmonic 6 2) (hψ : ψ ∈ sphericalHarmonic 6 2) :
     11 * ⟪sphereMul 6 a φ, sphereMul 6 b ψ⟫ =
       ⟪a, b⟫ * ⟪φ, ψ⟫ + 9 *
@@ -65,7 +66,7 @@ theorem self_even_strong_lift (a b : 𝔼) (ha : ‖a‖ = 1) (hab : ⟪a, b⟫ 
     have hzero : ⟪dirStep 6 1 a φ, dirStep 6 1 b ψ⟫ = (0 : ℝ) := by
       rw [hz, inner_zero_left]
     rw [inner_sub_left, inner_dirStep_left _ _ _ hψ, real_inner_smul_left, he]
-    linarith only [even_strong_pair a b hφ hψ, hzero, congrArg (· * ⟪φ, ψ⟫) hab]
+    linarith only [self_even_strong_pair_common a b hφ hψ, hzero, congrArg (· * ⟪φ, ψ⟫) hab]
   exact sub_eq_zero.mp (inner_self_eq_zero.mp
     (hp _ (Submodule.sub_mem _ (dirStep_mem _ _ _) (Submodule.smul_mem _ _ h₂))))
 

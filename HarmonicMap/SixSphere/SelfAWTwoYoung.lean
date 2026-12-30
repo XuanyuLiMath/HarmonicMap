@@ -8,7 +8,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Young bounds at angular degree two
 
-III.4C.3, `main.tex` lines 14755–14795. Apply the same weighted
+III.4C.3, `main.tex` lines 14755–14803. Apply the same weighted
 estimate for the two parity norms to each mixed term. Separate the
 constant and linear terms in the radius before rounding the entries
 of the table for (4C.7).

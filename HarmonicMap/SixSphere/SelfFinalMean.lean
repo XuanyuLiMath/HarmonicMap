@@ -25,7 +25,7 @@ namespace HarmonicMap
 local notation "𝔽" => EuclideanSpace ℝ (Fin 6)
 
 /-- The two products with `j` in (FL1). -/
-theorem self_final_products (b v : 𝔽) :
+private theorem self_final_products (b v : 𝔽) :
     let j := (0.74 : ℝ) • b - (4.25 : ℝ) • v
     ‖j‖ ^ 2 = 0.5476 * ‖b‖ ^ 2 - 6.29 * ⟪b, v⟫ + 18.0625 * ‖v‖ ^ 2 ∧
       ⟪(0.6 : ℝ) • b + (2 : ℝ) • v, j⟫ = 0.444 * ‖b‖ ^ 2 - 1.07 * ⟪b, v⟫ - 8.5 * ‖v‖ ^ 2 := by

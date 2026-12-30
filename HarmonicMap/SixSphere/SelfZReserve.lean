@@ -9,7 +9,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # The remaining projection cost for positive diagonal variations
 
-III.1.13, `main.tex` lines 7744–7751. Subtract the even exterior
+III.1.13, `main.tex` lines 7752–7756. Subtract the even exterior
 product cost from the amount paid by the inverse moment. The exact cubic
 estimate allows the same inverse moment constant as in III.1.12.
 -/

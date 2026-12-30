@@ -18,13 +18,6 @@ public section
 
 namespace HarmonicMap
 
-/-- The two rounded coefficients obtained from the squared angular bounds. -/
-theorem self_ht_interaction_rates :
-    2 * 2.82 * Real.sqrt (4 / 3) ≤ 6.514 ∧
-    2 * 2.82 * Real.sqrt 1.4 ≤ 6.674 := by
-  constructor <;> apply le_of_sq_le_sq _ (by norm_num) <;>
-    rw [mul_pow, Real.sq_sqrt (by norm_num)] <;> norm_num
-
 private theorem ht_interaction_linear {n c : ℝ} (hn : 0 ≤ n)
     (hd : (32 ≤ n ^ 2 ∧ c ≤ 6.514) ∨ (34 ≤ n ^ 2 ∧ c ≤ 6.674)) :
     43.5 + c * n ≤ 14.21 * n := by

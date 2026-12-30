@@ -27,7 +27,8 @@ local notation "𝓛" => Lp ℝ 2 μ
 
 variable {u : 𝔼 → 𝔼}
 
-private theorem centered_even_two (hu : IsSmoothLink 6 6 u) (a : 𝔼) :
+/-- Stated once for its uses here and in `SelfG12OffPair`. -/
+theorem self_centered_even_two (hu : IsSmoothLink 6 6 u) (a : 𝔼) :
     harmonicProj 6 2 (fun ξ => ⟪evenPart u ξ - sphereAverage u, a⟫) =
       harmonicProj 6 2 (fun ξ => ⟪u ξ, a⟫) := by
   let g := fun ξ : 𝔼 => ⟪u ξ, a⟫
@@ -59,6 +60,6 @@ theorem self_g_eighteen_centered (hu : IsSmoothLink 6 6 u)
       (∑ i, ‖(2 : ℝ)⁻¹ • (P i - T (P i))‖ ^ 2) ≤ ∫ ξ, ‖p ξ‖ ^ 2 ∂μ := by
   intro p P
   have hp : Continuous fun ξ : 𝕊 => p ξ := (continuous_evenPart_sphere hu).sub continuous_const
-  simpa only [p, P, centered_even_two hu] using self_g_eighteen_bessel f ha hT p hp
+  simpa only [p, P, self_centered_even_two hu] using self_g_eighteen_bessel f ha hT p hp
 
 end HarmonicMap

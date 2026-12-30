@@ -25,7 +25,8 @@ namespace HarmonicMap
 local notation "𝔽" => EuclideanSpace ℝ (Fin (5 + 1))
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔽)
 
-private theorem product_residual (a : 𝔽) (c b f g : Fin 6 → 𝓛) (t r s : ℝ) :
+/-- Stated once for its uses here and in `SelfTransverseNext`. -/
+theorem self_product_residual (a : 𝔽) (c b f g : Fin 6 → 𝓛) (t r s : ℝ) :
     selfModeProduct a c (t • (b - (r • f + s • g))) =
       t * (selfModeProduct a c b - (r * selfModeProduct a c f + s * selfModeProduct a c g)) := by
   simp only [selfModeProduct, Pi.smul_apply, Pi.sub_apply, Pi.add_apply, real_inner_smul_right,
@@ -55,7 +56,7 @@ theorem self_mode_reverse {a : 𝔽} {i p : ℕ} {c : Fin 6 → 𝓛}
     rw [ha, inner_zero_right, mul_zero] at h
     exact h
   rw [self_mode_line, hz, ha, inner_zero_left, inner_zero_right, self_mode_swap,
-    selfChainTangent, selfChainResidual, product_residual,
+    selfChainTangent, selfChainResidual, self_product_residual,
     self_mode_product_axial a (self_chain_mem hp hx), ha, map_zero, inner_zero_left,
     hA, reverse_lower hc hz hx]
   simp only [mul_zero, add_zero, sub_zero]

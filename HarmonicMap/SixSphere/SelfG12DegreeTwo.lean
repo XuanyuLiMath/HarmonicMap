@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfRotationEstimates
 public import HarmonicMap.SixSphere.SelfG12Slice
 public import HarmonicMap.Defs.SixSphereComparison
+import HarmonicMap.SixSphere.SelfG18MixedLoss
 import HarmonicMap.SixSphere.SelfG12Loss
 
 /-!
@@ -22,15 +23,6 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "μ" => sphereMeasure 𝔼
-
-private theorem degree_two_square {q p K : ℝ} (hq : 0 ≤ q) (hp : 0 ≤ p)
-    (hK : 0 < K) (A : ℝ) :
-    A * Real.sqrt (q * p) ≤ A ^ 2 / (4 * K) * q + K * p := by
-  have h := sq_nonneg (A * Real.sqrt q - 2 * K * Real.sqrt p)
-  rw [sub_sq, mul_pow, mul_pow (2 * K), Real.sq_sqrt hq, Real.sq_sqrt hp] at h
-  rw [Real.sqrt_mul hq, div_mul_eq_mul_div, ← sub_le_iff_le_add,
-    le_div_iff₀ (by positivity)]
-  linarith only [h]
 
 private theorem degree_two_scalar {q p θ H a b : ℝ}
     (hq : 0 ≤ q) (hp : 0 ≤ p) (hθ : q ≠ 0 → 0.135 ≤ θ)
@@ -71,7 +63,7 @@ private theorem degree_two_scalar {q p θ H a b : ℝ}
     unfold A
     linarith only [ha', hb', mul_nonneg (Real.sqrt_nonneg X) (Real.sqrt_nonneg (q * p)),
       mul_nonneg (Real.sqrt_nonneg Y) (Real.sqrt_nonneg (q * p))]
-  refine hsum.trans ((degree_two_square hq hp hK A).trans (add_le_add ?_ le_rfl))
+  refine hsum.trans ((self_eighteen_mixed_square hq hp hK A).trans (add_le_add ?_ le_rfl))
   apply mul_le_mul_of_nonneg_right _ hq
   exact le_trans (le_add_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 0.11))
     (self_g_twelve_loss hH hH' ht)

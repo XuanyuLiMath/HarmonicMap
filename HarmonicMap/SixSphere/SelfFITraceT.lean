@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # The weighted first moment in the cubic trace estimate
 
-III.3A.3 and III.3D.1, `main.tex` lines 12093 and 12927–12937.
+III.3A.3 and III.3D.1, `main.tex` lines 12093–12098 and 12927–12937.
 The deviation bound implies a strict lower bound on every strong
 axis, so the rationalized moment estimate applies.
 -/

@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfRotationEstimates
 public import HarmonicMap.SixSphere.SelfSpectral
+import HarmonicMap.SixSphere.SelfG12HighAdjacent
 import HarmonicMap.SixSphere.CoreEven
 import HarmonicMap.SixSphere.SelfG15Adjacent
 import HarmonicMap.SixSphere.SelfG15HighPair
@@ -45,30 +46,6 @@ private theorem high_adjacent_abs {a d n m F q q' c l K : ℝ}
   refine (add_le_add (add_le_add (mul_le_mul_of_nonneg_left hn (abs_nonneg a))
     (mul_le_mul_of_nonneg_left hm hp)) (mul_le_mul_of_nonneg_left hF (by norm_num))).trans ?_
   exact le_trans (le_of_eq (by ring)) (mul_le_mul_of_nonneg_right hK (Real.sqrt_nonneg _))
-
-private theorem high_adjacent_sum {q A : ℕ → ℝ} (hq : ∀ j, 0 ≤ q j)
-    (he : Summable fun j => sphericalEigenvalue 6 j * q j)
-    (hp : ∀ j, 8 ≤ j →
-      |A j| ≤ 0.22 * sphericalEigenvalue 6 j * Real.sqrt (q j * q (j + 2))) :
-    Summable A := by
-  have he' : Summable fun j => sphericalEigenvalue 6 (j + 2) * q (j + 2) :=
-    (summable_nat_add_iff 2).mpr he
-  refine Summable.of_norm_bounded_eventually_nat ((he.add he').mul_left 0.22) ?_
-  filter_upwards [Filter.eventually_ge_atTop 8] with j hj
-  have hl : 0 ≤ sphericalEigenvalue 6 j ∧
-      sphericalEigenvalue 6 j ≤ sphericalEigenvalue 6 (j + 2) := by
-    unfold sphericalEigenvalue
-    push_cast
-    constructor <;> linarith only [Nat.cast_nonneg (α := ℝ) j, sq_nonneg (j : ℝ)]
-  have hs : Real.sqrt (q j * q (j + 2)) ≤ q j + q (j + 2) := by
-    refine Real.sqrt_le_iff.mpr ⟨add_nonneg (hq _) (hq _), ?_⟩
-    linarith only [sq_nonneg (q j - q (j + 2)), mul_nonneg (hq j) (hq (j + 2))]
-  rw [Real.norm_eq_abs]
-  refine (hp j hj).trans ((mul_le_mul_of_nonneg_left hs
-    (mul_nonneg (by norm_num) hl.1)).trans ?_)
-  rw [mul_assoc, mul_add]
-  exact mul_le_mul_of_nonneg_left
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_right hl.2 (hq _))) (by norm_num)
 
 private theorem high_adjacent_original {u : 𝔼 → 𝔼}
     {e : OrthonormalBasis (Fin 7) ℝ 𝔼} {x : Fin 7 → ℝ} (hF : IsSingularFrame u e x)
@@ -143,7 +120,7 @@ theorem self_g_fifteen_high_adjacent {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 
       (self_g_fifteen_adjacent hj)
     rw [mul_pow]
     exact (mul_le_of_le_one_left (sq_nonneg _) hb).trans (hf j (by omega))
-  have hA : Summable A := high_adjacent_sum hq he fun j hj => by
+  have hA : Summable A := self_high_adjacent_sum hq he fun j hj => by
     simpa only [ite_eq_right (not_lt.mpr hj)] using hp j (.inr (.inr hj))
   exact ⟨hA, self_g_fifteen_high_pair hq (self_spectral_parseval (x := x) hu ht).1.summable
     he hA hp hH⟩

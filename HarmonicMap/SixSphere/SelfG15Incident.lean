@@ -10,7 +10,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # The six pairs incident to the last axis in (J10)
 
-III.1.23, `main.tex` lines 9566–9576. Bound the denominator at the
+III.1.23, `main.tex` lines 9564–9576. Bound the denominator at the
 largest allowed last axis. The resulting quadratic inequality holds
 at both endpoints of the first six axes. Cauchy then keeps the
 square of the mean in the second term of (LR).

@@ -20,20 +20,22 @@ local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
 
-private theorem skip_zero_odd_term {f : ℕ → ℝ} (hf : Summable f) {j : ℕ} (hj : f j = 0) :
+/-- Stated once for its uses here and in `SelfOddSum`. -/
+theorem self_skip_zero_odd_term {f : ℕ → ℝ} (hf : Summable f) {j : ℕ} (hj : f j = 0) :
     (∑' i : ℕ, f (2 * i + j)) = ∑' i : ℕ, f (2 * i + (j + 2)) := by
   have ho : Summable fun i : ℕ => f (2 * i + j) :=
     hf.comp_injective (i := fun i : ℕ => 2 * i + j) (fun _ _ h => by simpa using h)
   rw [← ho.sum_add_tsum_nat_add 1, Finset.sum_range_one, mul_zero, zero_add, hj, zero_add]
   exact tsum_congr fun i => by rw [show 2 * (i + 1) + j = 2 * i + (j + 2) from by omega]
 
-private theorem sum_even_odd_three {f : ℕ → ℝ} (hf : Summable f) (h1 : f 1 = 0) :
+/-- Stated once for its uses here and in `SelfOddSum`. -/
+theorem self_sum_even_odd_three {f : ℕ → ℝ} (hf : Summable f) (h1 : f 1 = 0) :
     (∑' j, f j) = (∑' i, f (2 * i)) + ∑' i, f (2 * i + 3) := by
   have he : Summable fun i : ℕ => f (2 * i) :=
     hf.comp_injective (i := fun i : ℕ => 2 * i) (fun _ _ h => by simpa using h)
   have ho : Summable fun i : ℕ => f (2 * i + 1) :=
     hf.comp_injective (i := fun i : ℕ => 2 * i + 1) (fun _ _ h => by simpa using h)
-  rw [← tsum_even_add_odd he ho, skip_zero_odd_term hf h1]
+  rw [← tsum_even_add_odd he ho, self_skip_zero_odd_term hf h1]
 
 /-- The lower bound for `P₃` used in III.1.7, (GC). Both coefficients at degree
 three vanish, so the bound for the odd tail applies to the whole odd contribution. -/
@@ -62,7 +64,7 @@ theorem self_cubic_even_le (hu : IsSmoothLink 6 k u)
     unfold F
     rw [(ha.mul_left (13 / 44)).tsum_add (hb.mul_left (9 / 22)), tsum_mul_left, tsum_mul_left,
       add_assoc]
-  rw [hp, sum_even_odd_three hf h1, skip_zero_odd_term hf h3, ← add_assoc, sub_eq_add_neg]
+  rw [hp, self_sum_even_odd_three hf h1, self_skip_zero_odd_term hf h3, ← add_assoc, sub_eq_add_neg]
   exact add_le_add_right (self_spectral_odd_tail hu hharm hF hs ht) _
 
 /-- Parseval in the form needed to replace eighteen times the odd mass in (GC). -/
@@ -83,11 +85,11 @@ theorem self_odd_mass_eq (hu : IsSmoothLink 6 k u) (ht : 6 < linkEnergy u) :
   have hr3 : Summable fun i : ℕ => R (2 * i + 3) := hr.comp_injective hinj
   have hq3 : Summable fun i : ℕ => D.q (2 * i + 3) := hq.summable.comp_injective hinj
   have hodd : (∑' i : ℕ, F (2 * i + 3)) = D.rOdd + 18 * ∑' i : ℕ, D.q (2 * i + 3) := by
-    rw [show D.rOdd = (∑' i : ℕ, R (2 * i + 3)) from (skip_zero_odd_term hr h3).symm,
+    rw [show D.rOdd = (∑' i : ℕ, R (2 * i + 3)) from (self_skip_zero_odd_term hr h3).symm,
       ← hq3.tsum_mul_left 18, ← hr3.tsum_add (hq3.mul_left 18)]
     exact tsum_congr fun i => by dsimp only [F, R]; ring
   have h : (∑' j, F j) = 1 := hL.tsum_eq
-  rw [sum_even_odd_three hf h1, hodd] at h
+  rw [self_sum_even_odd_three hf h1, hodd] at h
   linear_combination h
 
 /-- The contribution discarded when replacing `18 γ q₃` by the full odd mass

@@ -6,7 +6,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Cost of the first mixed term in (4C.5)
 
-III.4E.2 and (FR4), `main.tex` lines 15245–15256 and 20070–20084.
+III.4E.2 and (FR4), `main.tex` lines 15245–15256 and 19792–19802.
 The moment budget bounds the squared coupling by a concave quadratic
 in the strong moment ratio. Its maximum is strictly below 64.
 -/

@@ -4,6 +4,7 @@ public import HarmonicMap.Defs.SelfLD
 public import HarmonicMap.SixSphere.SelfLCWeight
 public import HarmonicMap.SixSphere.SelfLBLift
 public import HarmonicMap.SixSphere.SelfLBMaps
+import HarmonicMap.SixSphere.SelfLCCoefficients
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Positivity
@@ -34,10 +35,6 @@ local notation "𝓛" => Lp ℝ 2 σ
 local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-private theorem ld_inverse : (Real.sqrt 3)⁻¹ = Real.sqrt 3 / 3 := by
-  have h : Real.sqrt 3 ≠ 0 := by positivity
-  rw [← one_div, div_eq_div_iff h (by norm_num), Real.mul_self_sqrt (by norm_num), one_mul]
-
 private theorem ld_coefficients (U M H L : 𝔽) (c : ℝ) :
     let n := -3 * Real.sqrt 3 * c
     let A := (-3 * Real.sqrt 3) • L
@@ -49,7 +46,7 @@ private theorem ld_coefficients (U M H L : 𝔽) (c : ℝ) :
       selfLBCoeffD U M H c L = (1 + n) • U + (12 : ℝ) • M + (7 : ℝ) • H + A := by
   intro n A
   unfold n A selfLBCoeffA selfLBCoeffB selfLBCoeffD
-  rw [_root_.mul_inv_rev, ld_inverse]
+  rw [_root_.mul_inv_rev, self_lc_inverse]
   exact ⟨by module, by module, by module⟩
 
 /-- Algebraic form of the six rows for arbitrary derivative placement. -/

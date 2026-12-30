@@ -33,14 +33,4 @@ theorem self_xo_tail {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u) :
   exact tsum_nonneg fun i =>
     mul_nonneg (sub_nonneg.mpr (sphericalEigenvalue_six_ge (Nat.le_add_left 4 (2 * i)))) (hn _)
 
-/-- The even tail equals the even mass minus the two lowest even degrees. -/
-theorem self_xo_tail_mass {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u) :
-    let n := degreeMass u
-    (∑' i : ℕ, n (2 * i + 4)) = (∑' i : ℕ, n (2 * i)) - n 0 - n 2 := by
-  intro n
-  have h : (∑' i : ℕ, n (2 * i)) = n 0 + n 2 + ∑' i : ℕ, n (2 * i + 4) :=
-    self_even_two_terms (degreeMass_sums hu).1.summable 0
-  rw [h]
-  ring
-
 end HarmonicMap

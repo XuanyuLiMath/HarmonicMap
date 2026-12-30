@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum.OfScientific
 /-!
 # Allocation of the higher round degrees by angular degree
 
-III.4E.2–3 and III.4F.4, `main.tex` lines 15336–15350 and 15936–15948.
+III.4E.2–3 and III.4F.4, `main.tex` lines 15336–15350 and 15906–15921.
 Compare the costs on each angular degree with the available round coefficient
 in (RE11). The final mass collects angular degrees four and higher.
 -/

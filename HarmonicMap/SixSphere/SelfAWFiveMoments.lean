@@ -10,11 +10,10 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.Linarith
 
 /-!
-# The weak moments and strong mean in (4C.5)
+# The weak moments in (4C.5)
 
-III.4C.2 and III.4D.1 of `main.tex`. The two scalar coefficients
-are the weak coordinates of the vector moments. At every height,
-subtracting the angular unit vector preserves the strong mean.
+III.4C.2 and III.4D.1 of `main.tex`. The two scalar coefficients are the weak coordinates of the
+vector moments.
 -/
 
 open MeasureTheory Metric Set
@@ -57,27 +56,5 @@ theorem self_aw_five_moments {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     refine congrArg ((14 : ℝ) * ·) (integral_congr_ae (ae_of_all _ fun ξ => ?_))
     dsimp only [w]
     rw [real_inner_smul_right, real_inner_comm]
-
-private theorem aw_five_displacement (p : 𝕋 → 𝔽) (cp : Continuous p) :
-    (∫ η, p η ∂σ) = ∫ η, p η - (η : 𝔽) ∂σ := by
-  have iη : Integrable (fun η : 𝕋 => (η : 𝔽)) σ :=
-    integrable_sphere_of_continuous 5 _ continuous_subtype_val
-  have hη : (∫ η : 𝕋, (η : 𝔽) ∂σ) = 0 :=
-    sphere_integral_eq_zero_of_odd' (d := 5) (f := fun x => x) fun _ => rfl
-  rw [integral_sub (integrable_sphere_of_continuous 5 _ cp) iη, hη, sub_zero]
-
-/-- The strong mean equals the mean displacement, including at the poles. -/
-theorem self_aw_five_average {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
-    (e f : OrthonormalBasis (Fin 7) ℝ 𝔼) (z : ℝ) (hz : z ^ 2 ≤ 1) :
-    let B := fun w : 𝔽 => ∑ i : Fin 6, (w i : ℝ) • e i.castSucc
-    let a := e (Fin.last 6)
-    let P := fun ξ : 𝔼 => WithLp.toLp 2 (fun i : Fin 6 => (⟪ξ, f i.castSucc⟫ : ℝ))
-    let X := fun (t : ℝ) (η : 𝕋) => B (Real.sqrt (1 - t ^ 2) • (η : 𝔽)) + t • a
-    let p := fun t η => P (u (X t η))
-    let F := fun t => ∫ η, p t η ∂σ
-    F z = ∫ η, p z η - (η : 𝔽) ∂σ := by
-  intro B a P X p F
-  have hz' : z ∈ Icc (-1 : ℝ) 1 := ⟨by nlinarith only [hz], by nlinarith only [hz]⟩
-  exact aw_five_displacement (p z) (self_aw_slice (g := p) (self_aw_coordinates hu e f).2 hz')
 
 end HarmonicMap

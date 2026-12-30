@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfModeRotation
 public import HarmonicMap.SixSphere.SelfModeSplit
+public import HarmonicMap.SixSphere.SelfWHModes
 public import HarmonicMap.Defs.SelfMode
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
@@ -34,23 +35,6 @@ private theorem ht_mode_factors (i : ℕ) :
   rw [Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
   push_cast
   constructor <;> field_simp <;> ring
-
-/-- The two normalized scalar contractions fit inside the vector mode. -/
-theorem self_ht_mode_mass (i : ℕ) {b : Fin 6 → 𝓛}
-    (hb : ∀ k, b k ∈ sphericalHarmonic 5 (i + 1)) :
-    let p := ∑ k, degreeStep 5 (i + 2) k (b k)
-    let q := ∑ k, degreeStep 5 i k (b k)
-    ‖(selfModeU (i + 1))⁻¹ • p‖ ^ 2 + ‖(selfModeV (i + 1))⁻¹ • q‖ ^ 2 ≤
-      ∑ k, ‖b k‖ ^ 2 := by
-  intro p q
-  have hv : selfModeV (i + 1) = Real.sqrt (((i : ℝ) + 4) / (2 * i + 4)) := by
-    unfold selfModeV
-    push_cast
-    congr 1
-    ring
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hm⟩ := self_mode_split i hb
-  rw [hv, hm]
-  exact le_add_of_nonneg_right (sum_nonneg fun _ _ => sq_nonneg _)
 
 private theorem ht_raw_rotation (i : ℕ) {b c : Fin 6 → 𝓛}
     (hb : ∀ k, b k ∈ sphericalHarmonic 5 (i + 1)) :
@@ -96,7 +80,7 @@ theorem self_ht_mode_rotation (i : ℕ) {B : 𝔽 → 𝔽} (hB : ContDiffOn ℝ
   have h := ht_raw_rotation (c := c) i hb (self_mode_rotation i hB)
   change (∑ k, ⟪c k, b k⟫) = M + (2 * (i : ℝ) + 4) * ‖q‖ ^ 2 -
     (2 * (i : ℝ) + 8) * ‖p‖ ^ 2 at h
-  refine ⟨self_ht_mode_mass i hb, ?_⟩
+  refine ⟨self_wh_modes i hb, ?_⟩
   have hu : 0 < selfModeU (i + 1) := by unfold selfModeU; positivity
   have hv : 0 < selfModeV (i + 1) := by unfold selfModeV; positivity
   rw [h, ht_normal_cost hv (ht_mode_factors i).2, ht_normal_cost hu (ht_mode_factors i).1]

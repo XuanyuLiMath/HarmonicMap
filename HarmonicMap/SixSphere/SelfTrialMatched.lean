@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The seven columns of the matched trial test
 
-III.2A.3, `main.tex` lines 10604–10629 and 10753–10818. Use the actual
+III.2A.3–4, `main.tex` lines 10604–10629 and 10753–10818. Use the actual
 profile and constants in (2A.4), with the same source and target frames.
 The weak amplitude can in particular be the last singular value.
 -/

@@ -21,7 +21,8 @@ namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-private theorem ab_payment {B q P Q U A c₄ c₆ S b d T G y : ℝ}
+/-- Stated once for its uses here and in `SelfJEven`. -/
+theorem self_ab_payment {B q P Q U A c₄ c₆ S b d T G y : ℝ}
     (hq : 0 ≤ q) (hp : P - Q + y * d ≤ -B) (hg : G * b = 0.265 * G + y)
     (hh : c₄ + c₆ + S ≤ -G * b * d * U + T) (ha : -(P * q + c₄ + c₆ + S) ≤ A) :
     B * q ≤ Q * q + (-G * 0.265 * d * U + T) + A - y * d * (q + U) := by
@@ -137,7 +138,7 @@ theorem self_a_even {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u
     (h46.trans hc4) (le_trans (sub_add_cancel _ (1 : ℝ)).le hc6) hc8
   have hg : G * (0.265 + 0.40 / G) = 0.265 * G + 0.40 := by
     rw [mul_add, mul_div_cancel₀ _ hG.ne', mul_comm G]
-  exact ab_payment hq h2 hg hh ha
+  exact self_ab_payment hq h2 hg hh ha
 
 private theorem b_high {H d X : ℝ} (hX : X ≤ 2.19) (hd : 0 ≤ d)
     (hd' : d ≤ 0.335) (hH : 0.6094 ≤ H) :
@@ -249,6 +250,6 @@ theorem self_b_even {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u
     (h46.trans hc4) (le_trans (sub_add_cancel _ (1 : ℝ)).le hc6) hc8
   have hg : G * (0.265 + 0.345 / G) = 0.265 * G + 0.345 := by
     rw [mul_add, mul_div_cancel₀ _ hG.ne', mul_comm G]
-  exact ab_payment hq h2 hg hh ha
+  exact self_ab_payment hq h2 hg hh ha
 
 end HarmonicMap

@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Angular adjacent series for the strong field
 
-III.2B.2 and III.5B.2 of `main.tex`. Sum the two diagonals of multiplication
+III.2B.3 and III.5B.2 of `main.tex`. Sum the two diagonals of multiplication
 by a coordinate, allowing different vector fields on the two sides.
 -/
 

@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SpectralIdentities
 import HarmonicMap.SixSphere.SelfCubicPair
 public import HarmonicMap.Link.Stress
+import HarmonicMap.SixSphere.SpectralOddTail
 
 /-!
 # III.1.4. Polarized spectral identities
@@ -53,17 +54,6 @@ private theorem polarized_mean_zero (hw : ∑ i, w i = 0)
   simp_rw [integral_const_mul, h]
   rw [← Finset.sum_mul, hw, zero_mul]
 
-/-- Pairings of the operator `ζ` with an element without component in the reached degrees. -/
-private theorem band_zero (hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)))
-    (c : Fin 7 → ℝ) (i j : ℕ) (h0 : i ≠ j) (h1 : i ≠ j + 2) (h2 : j ≠ i + 2)
-    (φ : Lp ℝ 2 (sphereMeasure (𝔼 6))) (hφ : φ ∈ sphericalHarmonic 6 i)
-    (ψ : Lp ℝ 2 (sphereMeasure (𝔼 6))) (hψ : ψ ∈ sphericalHarmonic 6 j) :
-    ⟪quadraticOp (fun i => sphereMul 6 (e i)) c φ, ψ⟫ = 0 := by
-  have h := starProjection_quadraticOp_eq_zero hm c hφ h0.symm h2 h1
-  rw [Submodule.starProjection_apply_eq_zero_iff, Submodule.mem_orthogonal] at h
-  rw [real_inner_comm]
-  exact h ψ hψ
-
 /-- `∫ ζ f g` as a sum over the degrees, for smooth scalar functions. -/
 private theorem polarized_band
     (hζ : ∀ ξ : sphere (0 : 𝔼 6) 1, ζ ξ = ∑ i, w i * ⟪(ξ : 𝔼 6), e i⟫ ^ 2)
@@ -86,7 +76,7 @@ private theorem polarized_band
   have h := hasSum_inner_band (H := sphericalHarmonic 6) hasSum_inner_starProjection
     (T := quadraticOp (fun i => sphereMul 6 (e i)) w)
     (fun φ ψ => quadraticOp_symm hm _ φ ψ)
-    (fun i j h0 h1 h2 φ hφ ψ hψ => band_zero hm _ i j h0 h1 h2 φ hφ ψ hψ)
+    (fun i j h0 h1 h2 φ hφ ψ hψ => self_band_zero hm _ i j h0 h1 h2 φ hφ ψ hψ)
     (hF'.toLp _) (hG'.toLp _)
   have h1 : ⟪quadraticOp (fun i => sphereMul 6 (e i)) w (hF'.toLp _), hG'.toLp _⟫
       = ∫ ξ, ζ ξ * (f ξ * g ξ) ∂(sphereMeasure (𝔼 6)) := by
@@ -214,40 +204,6 @@ private theorem pol_WP'
   exact Finset.sum_congr rfl fun α _ =>
     (quadraticOp_symm hm _ _ _).trans (real_inner_comm _ _)
 
-/-- `∑_α (u ξ α)² = 1` on the sphere. -/
-private theorem pol_unit (hu : IsSmoothLink 6 k u) (ξ : sphere (0 : 𝔼 6) 1) :
-    (∑ α, u (ξ : 𝔼 6) α * u (ξ : 𝔼 6) α) = 1 := by
-  have h1 : ‖u (ξ : 𝔼 6)‖ = 1 := mem_sphere_zero_iff_norm.mp (hu.mapsTo_sphere ξ ξ.2)
-  have h2 := EuclideanSpace.real_norm_sq_eq (u (ξ : 𝔼 6))
-  rw [h1, one_pow] at h2
-  rw [show (∑ α, u (ξ : 𝔼 6) α * u (ξ : 𝔼 6) α) = ∑ α, u (ξ : 𝔼 6) α ^ 2 from
-    Finset.sum_congr rfl fun α _ => by ring]
-  exact h2.symm
-
-/-- The harmonic-map substitution `Π_j (|∇u|² u_α) = λ_j Π_j u_α`. -/
-private theorem pol_sub (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (α : Fin (k + 1)) (j : ℕ) :
-    harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 =>
-        gradNormSq (homExt u) (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)
-      = sphericalEigenvalue 6 j
-        • harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 => u (ξ : 𝔼 6) α) := by
-  have hfun : (fun ξ : sphere (0 : 𝔼 6) 1 => gradNormSq (homExt u) (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)
-      = (fun ξ : sphere (0 : 𝔼 6) 1 => -Δ (homExt (fun ζ => u ζ α)) (ξ : 𝔼 6)) := by
-    funext ξ
-    have h := laplacian_homExt_CLM_comp_link u hu hharm (EuclideanSpace.proj α) (ξ : 𝔼 6) ξ.2
-    simp only [EuclideanSpace.coe_proj, smul_eq_mul] at h
-    rw [h]; ring
-  rw [hfun, harmonicProj_neg_laplacian j (contDiffOn_homExt_coord hu α)]
-
-/-- The second substitution `Π_j (-Δ(|∇u|² u_α)) = λ_j² Π_j u_α`. -/
-private theorem pol_sub2 (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (α : Fin (k + 1)) (j : ℕ) :
-    harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 =>
-        -Δ (homExt (fun ζ => gradNormSq (homExt u) ζ * u ζ α)) (ξ : 𝔼 6))
-      = (sphericalEigenvalue 6 j * sphericalEigenvalue 6 j)
-        • harmonicProj 6 j (fun ξ : sphere (0 : 𝔼 6) 1 => u (ξ : 𝔼 6) α) := by
-  rw [harmonicProj_neg_laplacian j (memLp_link_components hu α).1, pol_sub hu hharm α j, smul_smul]
-
 /-- The weighted length integrals: `∑_α ∫ ζ (u_α · (c u_α)) = ∫ ζ c`. -/
 private theorem pol_keysum (hu : IsSmoothLink 6 k u)
     (hζ : ∀ ξ : sphere (0 : 𝔼 6) 1, ζ ξ = ∑ i, w i * ⟪(ξ : 𝔼 6), e i⟫ ^ 2) (c : (𝔼 6) → ℝ)
@@ -268,7 +224,7 @@ private theorem pol_keysum (hu : IsSmoothLink 6 k u)
   beta_reduce
   rw [show (∑ α, ζ (ξ : 𝔼 6) * (u (ξ : 𝔼 6) α * (c (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)))
       = ζ (ξ : 𝔼 6) * c (ξ : 𝔼 6) * ∑ α, (u (ξ : 𝔼 6) α * u (ξ : 𝔼 6) α) from by
-    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun α _ => by ring, pol_unit hu ξ, mul_one]
+    rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun α _ => by ring, self_wsi_unit hu ξ, mul_one]
 
 /-- `∑_α ∫ ζ u_α² = 0`. -/
 private theorem pol_V1 (hu : IsSmoothLink 6 k u)
@@ -328,7 +284,7 @@ private theorem pol_V3 (hu : IsSmoothLink 6 k u)
           * (gradNormSq (homExt u) (ξ : 𝔼 6) * u (ξ : 𝔼 6) α)))
       = ζ (ξ : 𝔼 6) * -Δ (homExt (gradNormSq (homExt u))) (ξ : 𝔼 6) := fun ξ => by
     have hc3 := sum_mul_laplacian_energy hu hharm ξ.2
-    have hu1 := pol_unit hu ξ
+    have hu1 := self_wsi_unit hu ξ
     rw [← Finset.mul_sum, ← Finset.mul_sum,
       show (∑ α, u (ξ : 𝔼 6) α
           * -Δ (homExt (fun ζ => gradNormSq (homExt u) ζ * u ζ α)) (ξ : 𝔼 6))
@@ -380,7 +336,7 @@ private theorem pol_summable (hu : IsSmoothLink 6 k u)
     simp only [Nat.add_zero] at h
     refine h.congr fun j => ?_
     rw [← harmonicProj_of_ae_eq hU.coeFn_toLp.symm, ← harmonicProj_of_ae_eq hW.coeFn_toLp.symm,
-      pol_sub hu hharm α j, real_inner_smul_right]
+      self_wsi_sub hu hharm α j, real_inner_smul_right]
   refine ⟨?_, ?_⟩
   · rw [show 𝕄ζ = fun j => ∑ α, ⟪quadraticOp (fun i => sphereMul 6 (e i))
         w (harmonicProj 6 j fun ξ => u ξ α), harmonicProj 6 j fun ξ => u ξ α⟫
@@ -419,7 +375,7 @@ private theorem pol_S2 (hu : IsSmoothLink 6 k u)
         ∂(sphereMeasure (𝔼 6))) := by
     refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) => polarized_band hζ
       (contDiffOn_homExt_coord hu α) (memLp_link_components hu α).1)).congr_fun fun j => ?_
-    simp only [pol_sub hu hharm, real_inner_smul_right]
+    simp only [self_wsi_sub hu hharm, real_inner_smul_right]
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
       ← Finset.mul_sum, ← pol_WM (u := u) hζ j, ← pol_WP (u := u) hζ j, pol_WP' (u := u) hζ j]; ring
   rwa [pol_V2 hu hζ] at c
@@ -440,7 +396,7 @@ private theorem pol_uw' (hu : IsSmoothLink 6 k u)
       ((contDiffOn_laplacian (memLp_link_components hu α).1 isOpen_compl_singleton).neg)
   refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) =>
     polarized_band hζ (contDiffOn_homExt_coord hu α) (hCDw' α))).congr_fun fun j => ?_
-  simp only [pol_sub2 hu hharm, real_inner_smul_right]
+  simp only [self_wsi_sub2 hu hharm, real_inner_smul_right]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
     ← Finset.mul_sum, ← pol_WM (u := u) hζ j, ← pol_WP (u := u) hζ j, pol_WP' (u := u) hζ j]; ring
 
@@ -455,7 +411,7 @@ private theorem pol_ww (hu : IsSmoothLink 6 k u)
   refine (hasSum_sum (fun α (_ : α ∈ Finset.univ) =>
     polarized_band hζ (memLp_link_components hu α).1
       (memLp_link_components hu α).1)).congr_fun fun j => ?_
-  simp only [pol_sub hu hharm, map_smul, real_inner_smul_left, real_inner_smul_right]
+  simp only [self_wsi_sub hu hharm, map_smul, real_inner_smul_left, real_inner_smul_right]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [← Finset.mul_sum]
   rw [← pol_WM (u := u) hζ j, ← pol_WP (u := u) hζ j, pol_WP' (u := u) hζ j]; ring
@@ -477,7 +433,7 @@ private theorem pol_S3 (hu : IsSmoothLink 6 k u)
     ((pol_uw' hu hharm hζ).sub (pol_ww hu hharm hζ)).congr_fun fun j => by ring
   rwa [pol_V3 hu hharm hw hζ] at c
 
-/-- The five weighted spectral identities (`main.tex` lines 3017–3030): for a harmonic link the
+/-- The five weighted spectral identities (`main.tex` lines 4920–4941): for a harmonic link the
 weighted masses `M_j = ∫ ζ |u_j|²` and pairs `N_j = ∫ ζ u_j · u_{j+2}` satisfy
 `∑ (M_j + 2 N_j) = 0`, `∑ (λ_j M_j + (λ_j + λ_{j+2}) N_j) = ∫ |∇u|² ζ`, and
 `∑ (λ_{j+2} - λ_j)² N_j = 14 ∫ |∇u|² ζ`, with both series summable. -/
@@ -563,7 +519,8 @@ theorem polarized_mass_one (hu : IsSmoothLink 6 k u)
   rw [he, integral_const_mul, integral_sub iz im, polarized_mean_zero hw hζ]
   ring
 
-private theorem erase_one_summable {f : ℕ → ℝ} (hf : Summable f) (t : ℝ) :
+/-- Stated once for its uses here and in `SelfSpectral`. -/
+theorem self_erase_one_summable {f : ℕ → ℝ} (hf : Summable f) (t : ℝ) :
     Summable (fun j => if j = 1 then 0 else f j / t) := by
   refine ((hf.hasSum.sub (hasSum_ite_eq 1 (f 1))).div_const t).summable.congr fun j => ?_
   by_cases hj : j = 1
@@ -587,10 +544,10 @@ theorem polarized_spectral_summable (hu : IsSmoothLink 6 k u)
     push_cast
     ring
   let t := linkEnergy u - 6
-  refine ⟨erase_one_summable hM t, ?_, erase_one_summable hN t, ?_⟩
-  · refine (erase_one_summable hL t).congr fun j => ?_
+  refine ⟨self_erase_one_summable hM t, ?_, self_erase_one_summable hN t, ?_⟩
+  · refine (self_erase_one_summable hL t).congr fun j => ?_
     simp only [t, mul_ite, mul_zero, mul_div_assoc]
-  · refine (erase_one_summable hC t).congr fun j => ?_
+  · refine (self_erase_one_summable hC t).congr fun j => ?_
     simp only [t, mul_ite, mul_zero, mul_div_assoc]
 
 /-- Pass a raw identity to the normalized coefficients, retaining the pair at degree one. -/
@@ -615,59 +572,6 @@ private theorem normalized_polarized_sum (hu : IsSmoothLink 6 k u)
   · subst j
     simp
   · simp [t, hj, add_div, mul_div_assoc]
-
-/-- **III.1.4, (S).** Both identities for a polarized multiplier, with
-`m = (9/2)s ∫ ζ (1 - |V|²) / t` and `k = ∫ |∇u|² ζ / t`. -/
-theorem polarized_spectral_identities (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hs : 0 < firstHarmonicMass u)
-    (hw : ∑ i, w i = 0) (hζ : ∀ ξ : sphere (0 : 𝔼 6) 1, ζ ξ = ∑ i, w i * ⟪(ξ : 𝔼 6), e i⟫ ^ 2) :
-    𝓶ζ = (∑' j, (7 / 4 * sphericalEigenvalue 6 j - 6) * 𝓜ζ j)
-        + 3 / 2 * ∑' j, cDegree j * 𝓝ζ j ∧
-    𝓴ζ = 9 / 2 * (∑' j, (sphericalEigenvalue 6 j - 6) * 𝓜ζ j)
-        + 5 * ∑' j, cDegree j * 𝓝ζ j := by
-  obtain ⟨-, -, h₁, h₂, h₃⟩ := polarized_raw_identities hu hharm hw hζ
-  obtain ⟨hM, hL, -, hC⟩ := polarized_spectral_summable hu hharm hw hζ
-  constructor
-  · have h := normalized_polarized_sum hu hs hw hζ (fun j => 7 / 4 * sphericalEigenvalue 6 j - 6)
-        (fun j => 3 / 2 * cDegree j) 0 (by
-      have h := ((h₂.mul_left (7 / 4)).sub (h₁.mul_left 6)).sub (h₃.mul_left (1 / 8))
-      convert h.congr_fun (g := fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * 𝕄ζ j
-        + 3 / 2 * cDegree j * ℕζ j) (fun j => by
-          simp only [sphericalEigenvalue, cDegree]
-          push_cast
-          ring) using 1
-      ring)
-    have hA : Summable (fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * 𝓜ζ j) :=
-      ((hL.mul_left (7 / 4)).sub (hM.mul_left 6)).congr fun j => by ring
-    have h' := (hA.hasSum.add (hC.hasSum.mul_left (3 / 2))).congr_fun
-      (g := fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * 𝓜ζ j
-        + 3 / 2 * cDegree j * 𝓝ζ j) fun j => by ring
-    have h'' := h.unique h'
-    norm_num only [zero_div, zero_add, mul_zero, zero_mul, add_zero, sub_zero,
-      show sphericalEigenvalue 6 1 = 6 by norm_num [sphericalEigenvalue],
-      show cDegree 1 = 0 by norm_num [cDegree]] at h''
-    linarith only [h'']
-  · let K := ∫ ξ, gradNormSq (homExt u) ξ * ζ ξ ∂(sphereMeasure (𝔼 6))
-    have h := normalized_polarized_sum hu hs hw hζ
-        (fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6)) (fun j => 5 * cDegree j) K (by
-      have h := ((h₂.mul_left (9 / 2)).sub (h₁.mul_left 27)).sub (h₃.mul_left (1 / 4))
-      convert h.congr_fun (g := fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6) * 𝕄ζ j
-        + 5 * cDegree j * ℕζ j) (fun j => by
-          simp only [sphericalEigenvalue, cDegree]
-          push_cast
-          ring) using 1
-      dsimp only [K]
-      ring)
-    have hA : Summable (fun j => (sphericalEigenvalue 6 j - 6) * 𝓜ζ j) :=
-      (hL.sub (hM.mul_left 6)).congr fun j => by ring
-    have h' := ((hA.hasSum.mul_left (9 / 2)).add (hC.hasSum.mul_left 5)).congr_fun
-      (g := fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6) * 𝓜ζ j
-        + 5 * cDegree j * 𝓝ζ j) fun j => by ring
-    have h'' := h.unique h'
-    norm_num only [zero_div, zero_add, mul_zero, zero_mul, add_zero, sub_zero,
-      show sphericalEigenvalue 6 1 = 6 by norm_num [sphericalEigenvalue],
-      show cDegree 1 = 0 by norm_num [cDegree]] at h''
-    exact h''
 
 /-- **III.1.4, (S1).** The cubic term is `P₃ = 9 ∫ ζ u₁ · u₃ / t`.
 The degree-three coefficients in the second line vanish separately. -/
@@ -808,43 +712,6 @@ theorem polarized_cubic_pair (hu : IsSmoothLink 6 k u) (hs : 0 < firstHarmonicMa
     polarized_mass_one hu hs hw hζ, div_mul_eq_div_div]
   ring
 
-
-/-- The fourth moment `∫ ξ_i² ξ_j² = (1 + 2 δ_{ij}) / 63`. -/
-private theorem polarized_moment4 (i j : Fin 7) :
-    (∫ ξ, ⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2 ∂(sphereMeasure (𝔼 6)))
-      = (1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63 := by
-  have h := sphere_inner_sq_mul_inner_sq (e.norm_eq_one i) (e j)
-  have hnorm : ‖e j‖ ^ 2 = 1 := by rw [e.norm_eq_one j]; norm_num
-  have hinner : ⟪e j, e i⟫ ^ 2 = (if i = j then (1 : ℝ) else 0) := by
-    rw [e.inner_eq_ite j i]
-    split_ifs with h1 h2 h2
-    · norm_num
-    · exact absurd h1.symm h2
-    · exact absurd h2.symm h1
-    · norm_num
-  rw [hnorm, hinner] at h
-  push_cast at h
-  linarith [h]
-
-/-- The double fourth-moment integral. -/
-private theorem polarized_double_moment (c : Fin 7 → Fin 7 → ℝ) :
-    (∫ ξ, (∑ i, ∑ j, c i j * (⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2))
-      ∂(sphereMeasure (𝔼 6)))
-      = ∑ i, ∑ j, c i j * ((1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63) := by
-  have hintj : ∀ i j, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
-      c i j * (⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2)) (sphereMeasure (𝔼 6)) := fun i j =>
-    integrable_sphere_of_continuous 6 _ (by fun_prop)
-  have hinti : ∀ i, Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
-      ∑ j, c i j * (⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2))
-      (sphereMeasure (𝔼 6)) := fun i =>
-    integrable_sphere_of_continuous 6 _ (by fun_prop)
-  rw [integral_finsetSum _ (fun i _ => hinti i)]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [integral_finsetSum _ (fun j _ => hintj i j)]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [integral_const_mul, polarized_moment4]
-
-
 /-- Polarizing the identity `(9/2) ∫ ζ² = d` in the singular frame. -/
 theorem polarized_cross_moment {x : Fin 7 → ℝ} (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (hw : ∑ i, w i = 0)
@@ -858,7 +725,7 @@ theorem polarized_cross_moment {x : Fin 7 → ℝ} (hF : IsSingularFrame u e x)
     rw [hζ ξ, lengthDefect_eq hF hs (mem_sphere_zero_iff_norm.mp ξ.2), mul_comm,
       Finset.sum_mul_sum]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-  rw [hq, polarized_double_moment, Finset.mul_sum, Finset.sum_div]
+  rw [hq, self_integral_double_moment, Finset.mul_sum, Finset.sum_div]
   refine Finset.sum_congr rfl fun i _ => ?_
   have h : ∀ j, ((1 - x i) * w j) * ((1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63)
       = (1 - x i) / 63 * w j + (if i = j then 2 * ((1 - x i) * w j) / 63 else 0) :=
@@ -907,39 +774,6 @@ theorem polarized_stress (hu : IsSmoothLink 6 k u)
   rw [he, hsplit, hw, div_mul_eq_div_div]
   ring
 
-/-- Swap a coordinate sum past a weighted finite sum (real-valued, so cheap). -/
-private theorem sum_comm_mul {ι : Type*} [Fintype ι] (s : Finset ℕ) (c : ℕ → ℝ) (f : ι → ℕ → ℝ) :
-    (∑ a : ι, ∑ i ∈ s, c i * f a i) = ∑ i ∈ s, c i * ∑ a : ι, f a i := by
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
-
-/-- Sum a family of tridiagonal partial-sum inequalities over the coordinates (real-valued). -/
-private theorem pol_sum_coords {ι : Type*} [Fintype ι] (n : ℕ) (p κ : ℕ → ℝ)
-    (D O : ι → ℕ → ℝ) (Dcl Ocl : ℕ → ℝ)
-    (hA : ∀ a, 0 ≤ (∑ i ∈ Finset.range (n + 1), p i * D a i)
-      + 2 * ∑ i ∈ Finset.range n, κ i * O a i)
-    (hD : ∀ i, (∑ a, D a i) = Dcl i) (hO : ∀ i, (∑ a, O a i) = Ocl i) :
-    0 ≤ (∑ i ∈ Finset.range (n + 1), p i * Dcl i)
-      + 2 * ∑ i ∈ Finset.range n, κ i * Ocl i := by
-  have h := Finset.sum_nonneg (fun a (_ : a ∈ Finset.univ) => hA a)
-  rw [Finset.sum_add_distrib, sum_comm_mul, ← Finset.mul_sum, sum_comm_mul] at h
-  simp_rw [hD, hO] at h
-  exact h
-
-/-- The band operators resolve the identity: `∑ ⟨m_i φ, m_i ψ⟩ = ⟨φ, ψ⟩`. -/
-private theorem pol_hmap (φ ψ : 𝓛 6) :
-    (∑ i, ⟪sphereMul 6 (e i) φ, sphereMul 6 (e i) ψ⟫) = ⟪φ, ψ⟫ := by
-  have hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)) :=
-    fun i => sphere_harmonicLadder (e.norm_eq_one i)
-  conv_rhs => rw [← sum_sphereMul_basis e φ]
-  rw [sum_inner]
-  exact Finset.sum_congr rfl fun i _ => ((hm i).symm _ _).symm
-
-/-- `0 < λ_{2i+5} - 24`. -/
-private theorem pol_hp (i : ℕ) : (0 : ℝ) < sphericalEigenvalue 6 (2 * i + 5) - 24 := by
-  have hi : (0 : ℝ) ≤ (i : ℝ) := Nat.cast_nonneg i
-  simp only [sphericalEigenvalue]; push_cast; nlinarith [hi]
-
 local notation "𝓙" => (fun i : ℕ => 2 * i + 5)
 local notation "𝓟" => (fun i : ℕ => sphericalEigenvalue 6 (𝓙 i) - 24)
 local notation "𝓚" => (fun i : ℕ => 9 / 13 * (cDegree (𝓙 i) - 22))
@@ -968,15 +802,15 @@ private theorem pol_psd {y : Fin 7 → ℝ} (hy : ∀ i, 0 ≤ y i)
     rw [inner_quadraticOp hm]
     exact Finset.sum_nonneg fun i _ => mul_nonneg (hy i)
       (by rw [real_inner_self_eq_norm_sq]; exact sq_nonneg _)
-  apply pol_sum_coords n 𝓟 (fun i => a * 𝓚 i)
+  apply self_odd_sum_over_coords n 𝓟 (fun i => a * 𝓚 i)
     (fun α i => ⟪𝓣 y (𝓤 i α), 𝓤 i α⟫) (fun α i => ⟪𝓣 y (𝓤 i α), 𝓤 (i + 1) α⟫)
     D O _ hD hO
   intro α
   exact tridiagonal_nonneg (v := fun i => 𝓤 i α)
     (p := 𝓟) (κ := fun i => a * 𝓚 i) (quadraticOp_symm hm y) hpos
-    (fun i j hij => band_zero hm y (2 * i + 5) (2 * j + 5)
+    (fun i j hij => self_band_zero hm y (2 * i + 5) (2 * j + 5)
       (by omega) (by omega) (by omega) _ (harmonicProj_mem _ _ _) _ (harmonicProj_mem _ _ _))
-    pol_hp ha n
+    self_odd_hp ha n
 
 private theorem pol_identity_diag (i : ℕ) : (∑ α, ⟪𝓤 i α, 𝓤 i α⟫) = degreeMass u (𝓙 i) := by
   simp only [real_inner_self_eq_norm_sq, degreeMass_eq]
@@ -1019,7 +853,7 @@ private theorem pol_operator_x {x : Fin 7 → ℝ} (hF : IsSingularFrame u e x)
   have hm : ∀ i, HarmonicLadder 6 (sphericalHarmonic 6) (sphereMul 6 (e i)) :=
     fun i => sphere_harmonicLadder (e.norm_eq_one i)
   have he : ∀ φ ψ, ⟪𝓣 x φ, ψ⟫ = ⟪φ, ψ⟫ - ⟪𝓣 (fun i => 1 - x i) φ, ψ⟫ := fun φ ψ => by
-    rw [inner_quadraticOp hm, inner_quadraticOp hm, ← pol_hmap (e := e) φ ψ,
+    rw [inner_quadraticOp hm, inner_quadraticOp hm, ← self_odd_hmap (e := e) φ ψ,
       ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by ring
   have hζ := fun ξ : sphere (0 : 𝔼 6) 1 =>
@@ -1049,7 +883,7 @@ private theorem pol_operator_shift {x : Fin 7 → ℝ} (hF : IsSingularFrame u e
   have he : ∀ φ ψ, ⟪𝓣 y φ, ψ⟫ = ⟪𝓣 w φ, ψ⟫ - b * ⟪φ, ψ⟫ + 0.60 * ⟪𝓣 x φ, ψ⟫ :=
     fun φ ψ => by
       rw [inner_quadraticOp hm, inner_quadraticOp hm, inner_quadraticOp hm,
-        ← pol_hmap (e := e) φ ψ]
+        ← self_odd_hmap (e := e) φ ψ]
       exact pol_mul_sum b w x (fun j => ⟪sphereMul 6 (e j) φ, sphereMul 6 (e j) ψ⟫)
   exact pol_transfer (φ := 𝓤 i) (ψ := 𝓤 (i + 1)) (I := fun v z => ⟪v, z⟫)
     (T := fun v z => ⟪𝓣 y v, z⟫) (W := fun v z => ⟪𝓣 w v, z⟫)
@@ -1067,7 +901,7 @@ private theorem pol_partial_bound {x : Fin 7 → ℝ} (hF : IsSingularFrame u e 
       + ∑ i ∈ Finset.range n, 2 * 𝓚 i * ℕζ (𝓙 i) := by
   have h₁ := pol_psd (e := e) (u := u) (y := fun j => w j - b + 0.60 * x j)
     (fun i => by linarith only [hb i]) (a := 1)
-    (fun i => by linarith only [pol_corr i, mul_pos (pol_hp i) (pol_hp (i + 1))])
+    (fun i => by linarith only [pol_corr i, mul_pos (self_odd_hp i) (self_odd_hp (i + 1))])
     (D := fun i => 𝕄ζ (𝓙 i) - b * degreeMass u (𝓙 i)
       + 0.60 * (degreeMass u (𝓙 i) - weightedMass u (𝓙 i)))
     (O := fun i => ℕζ (𝓙 i) + 0.60 * (-weightedPair u (𝓙 i)))
@@ -1084,7 +918,7 @@ private theorem pol_partial_bound {x : Fin 7 → ℝ} (hF : IsSingularFrame u e 
   exact congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => by ring)
     (Finset.sum_congr rfl fun i _ => by ring)
 
-/-- III.1.19, mixed odd estimate for a multiplier bounded below by `b - 0.60 φ²`.
+/-- III.1.20, mixed odd estimate for a multiplier bounded below by `b - 0.60 φ²`.
 Here `degreeMass - weightedMass = ∫ φ² |uⱼ|²` and `1.02 = 0.60 × 1.70`.
 This version is multiplied through by `44 t / 13`. -/
 theorem polarized_odd_estimate {x : Fin 7 → ℝ} (hu : IsSmoothLink 6 k u)
@@ -1114,7 +948,6 @@ theorem polarized_odd_estimate {x : Fin 7 → ℝ} (hu : IsSmoothLink 6 k u)
       ((h3.sub h2).mul_left 1.02)).congr fun i => ?_
     simp only [Function.comp_apply]
     ring
-
 
 /-- III.1.19, (LS). The last coordinate is numbered six in the ordered Lean frame. -/
 theorem self_six_axis_cubic {x : Fin 7 → ℝ} (hu : IsSmoothLink 6 k u)

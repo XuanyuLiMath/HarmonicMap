@@ -41,7 +41,8 @@ private theorem zd_four_cost {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothL
   have hpay := mul_le_mul_of_nonneg_right hz hp
   linear_combination 5 * L * hc + hpay + 8 / 15 * Z * hθ
 
-private theorem zd_subtract {A B C W q T : ℝ} (b : ℝ) (h : (A + B + C - W) * q ≤ T) :
+/-- Stated once for its uses here and in `SelfCenteredEven`. -/
+theorem self_zd_subtract {A B C W q T : ℝ} (b : ℝ) (h : (A + B + C - W) * q ≤ T) :
     (A - b + B + C - W) * q ≤ T - b * q := by
   linear_combination h
 
@@ -90,7 +91,7 @@ theorem self_zd_high_bound {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLin
   have hf (i : ℕ) : HC (2 * i + 4) * D.q (2 * i + 4) ≤ f i := by
     have h := self_high_coeff hu hharm hF hs ht hG hJ hL hγ hγ' H 0 i
     simp only [zero_mul, sub_zero, mul_zero, mul_comm G (8 : ℝ)] at h
-    exact zd_subtract b h
+    exact self_zd_subtract b h
   have hf₄ : (HC 4 + L * (85 * x 0 / 8 - x 0)) * D.q 4 ≤ f 0 := by
     change _ ≤ tail 4 - b * D.q 4
     dsimp only [HC, tail]

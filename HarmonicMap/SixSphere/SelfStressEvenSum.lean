@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfStressHigh
 public import HarmonicMap.SixSphere.SelfStressAdjacent
 public import HarmonicMap.SixSphere.SelfStressPayments
+import HarmonicMap.SixSphere.SelfG13EvenSum
 import HarmonicMap.SixSphere.EvenSums
 
 /-!
@@ -20,13 +21,6 @@ public section
 namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
-
-private theorem stress_even_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
-    (hq : p * q ≤ c * q) (h4 : h ≤ h') (h6 : r ≤ r') (hq4 : 0 ≤ q₄) (hq6 : 0 ≤ q₆)
-    (hh : h' * q₄ + r' * q₆ + S ≤ -b * U + T)
-    (ha : -(p * q + h * q₄ + r * q₆ + S) ≤ A) :
-    0 ≤ c * q - b * U + T + A := by
-  linarith only [hq, hh, ha, mul_le_mul_of_nonneg_right h4 hq4, mul_le_mul_of_nonneg_right h6 hq6]
 
 /-- In either stress row the even terms cover the diagonal charges and
 the adjacent losses with the correction to (AC). -/
@@ -76,7 +70,7 @@ theorem self_stress_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothL
       · rw [h, mul_zero, mul_zero]
       exact mul_le_mul_of_nonneg_right (hp (hθ h)).2.2.2 (hq 2)
     have h6' : 42 * H + 2.50 + 1 ≤ 42 * H + 3.50 := by linarith only []
-    exact stress_even_balance h2 h46 h6' (hq 4) (hq 6)
+    exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
       (self_stress_high hu hharm hF hs ht (k₄ := 5.22) (k₆ := 3.50)
         (.inl ⟨hβ, hτ, hu₀, rfl, rfl, hX, hd, hH⟩))
       (self_stress_adjacent hu hharm hF hs ht (p₂ := 114.4) (p₄ := 15.6)
@@ -91,7 +85,7 @@ theorem self_stress_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothL
       exact mul_le_mul_of_nonneg_right (hp (hθ h)).2.2.2 (hq 2)
     have h6' : 42 * H + 2.8 + 1 ≤ 42 * H + 3.80 := by linarith only []
     rw [show (5.6 : ℝ) = 5.60 by norm_num] at h46
-    exact stress_even_balance h2 h46 h6' (hq 4) (hq 6)
+    exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
       (self_stress_high hu hharm hF hs ht (k₄ := 5.60) (k₆ := 3.80)
         (.inr ⟨hβ, hτ, hu₀, rfl, rfl, hX, hd, hH⟩))
       (self_stress_adjacent hu hharm hF hs ht (p₂ := 123) (p₄ := 13.7)

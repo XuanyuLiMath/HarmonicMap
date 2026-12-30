@@ -33,12 +33,6 @@ local notation "σ" => sphereMeasure 𝔽
 local notation "𝓛" => Lp ℝ 2 μ
 local notation "𝓗" => Lp ℝ 2 σ
 
-private theorem wz_mean (z d y : ℝ) :
-    (selfWRBc + 1.14 * (1 - z ^ 2) + selfWRSigma / (1 - z ^ 2)) * d ^ 2 +
-      selfWRPotential z * y ^ 2 = selfWRForm z d y := by
-  unfold selfWRForm
-  ring
-
 /-- (4C.2) before applying the estimate for the centered multiplier. -/
 theorem self_wz_point {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     (e f : OrthonormalBasis (Fin 7) ℝ 𝔼) (β Y₀ α : ℝ) :
@@ -93,7 +87,7 @@ theorem self_wz_point {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
   have h₂ := hy (-z) (by rw [neg_sq]; exact (sub_pos.mp hz).le)
   have hd : (B z + selfWRSigma / s z) * ‖X 0 z‖ ^ 2 + D₂ z + J₁ z ≤ R z - L z := by
     unfold L
-    rw [← wz_mean]
+    rw [← self_aw_diagonal_mean]
     exact self_wz_kinetic hu e f z hz (A z) (B z) selfWRSigma (selfWRPotential z) hb
   exact self_wz_split hd (self_wz_mass (continuous_sphere_restrict h₁.continuousOn))
     (self_wz_mass (continuous_sphere_restrict h₂.continuousOn))

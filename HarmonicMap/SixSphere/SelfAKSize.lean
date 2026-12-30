@@ -51,28 +51,4 @@ theorem self_ak_size (S N : 𝕄) (hs : Sᵀ = S) (hs₀ : S.trace = 0) (hn : N�
     Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)]
   ring
 
-/-- The linear field normalized by √6 has squared angular mass equal to the matrix mass. -/
-theorem self_ak_size_linear (P : 𝕄) :
-    (∫ η : 𝕋, ‖Real.sqrt 6 • Matrix.toEuclideanLin P η‖ ^ 2 ∂σ) = ‖P‖ ^ 2 := by
-  let R := fun i : Fin 6 => (WithLp.toLp 2 (P i) : 𝔽)
-  have hR (i : Fin 6) (w : 𝔽) : ⟪w, R i⟫ = (Matrix.toEuclideanLin P w i : ℝ) := by
-    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
-    rfl
-  have hP : ‖P‖ ^ 2 = ∑ i, ‖R i‖ ^ 2 := by
-    simp only [self_ak_frobenius, EuclideanSpace.real_norm_sq_eq]
-    rfl
-  have hi (i) : Integrable (fun η : 𝕋 => ⟪(η : 𝔽), R i⟫ ^ 2) σ :=
-    integrable_sphere_of_continuous 5 _
-      ((continuous_subtype_val.inner (𝕜 := ℝ) continuous_const).pow 2)
-  simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, Real.sq_sqrt (by norm_num :
-    (0 : ℝ) ≤ 6), integral_const_mul]
-  simp_rw [EuclideanSpace.real_norm_sq_eq (Matrix.toEuclideanLin P _), ← hR]
-  rw [integral_finsetSum _ fun i _ => hi i, mul_sum, hP]
-  refine sum_congr rfl fun i _ => ?_
-  rw [show (fun η : 𝕋 => ⟪(η : 𝔽), R i⟫ ^ 2) =
-    (fun η : 𝕋 => ⟪(η : 𝔽), R i⟫ * ⟪(η : 𝔽), R i⟫) from funext fun _ => sq _,
-    sphere_inner_moment, real_inner_self_eq_norm_sq]
-  push_cast
-  ring
-
 end HarmonicMap

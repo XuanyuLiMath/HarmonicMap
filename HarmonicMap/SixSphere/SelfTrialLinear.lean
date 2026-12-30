@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Linear and conformal terms in the trial form
 
-III.2A.3, `main.tex` lines 10753–10772 and 10792–10818. The two
+III.2A.3–4, `main.tex` lines 10753–10772 and 10792–10818. The two
 mixed projection terms have the same coefficient. The strong
 conformal trace omits exactly the energy of the last axis.
 -/

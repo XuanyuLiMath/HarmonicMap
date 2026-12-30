@@ -22,7 +22,8 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 
-private theorem fi_three_variance {n V s p : ℝ} (hs : 0 < s) (hn : n = 7 * V / s)
+/-- Stated once for its uses here and in `SelfOAFrame`. -/
+theorem self_fi_three_variance {n V s p : ℝ} (hs : 0 < s) (hn : n = 7 * V / s)
     (hV : V = 7 * (75 * Real.pi / 256) ^ 2 / 6 * (6.85 * p / 52) ^ 2) :
     s * n ≤ 7 * 0.01716 * p ^ 2 := by
   obtain ⟨hl, hu⟩ := self_radial_reference_bounds
@@ -96,7 +97,7 @@ theorem self_fi_three {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     self_fi_trace a δ hd hd2 ha hA hd' hℓ hl hv'.le hs.le hn₀,
     self_fi_norm a δ hd hd2 ha hA hd' hℓ hl hv' hs.le hn₀, ?_⟩
   exact self_fi_alignment a δ hd hd2 ha hA hd' hℓ hl hv' hs.le hp₀ hp' hn'
-    (fi_three_variance hs hn hV) (hm'.trans
+    (self_fi_three_variance hs hn hV) (hm'.trans
       (mul_le_mul_of_nonneg_right (by linarith only [hp']) hp₀))
 
 end HarmonicMap

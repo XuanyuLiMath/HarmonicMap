@@ -80,15 +80,4 @@ theorem self_mode_divergence (hB : ContDiffOn ℝ ∞ (homExt B) {0}ᶜ)
   rw [integral_congr_ae (Filter.Eventually.of_forall he), integral_sub iD (i₁.sub' i₂),
     integral_sub i₁ i₂, integral_const_mul, hi, sub_self, sub_zero]
 
-/-- Equation (2C.2) when the angular trace equals the rotation eigenvalue times the contraction. -/
-theorem self_mode_divergence_eigen (hB : ContDiffOn ℝ ∞ (homExt B) {0}ᶜ)
-    (hy : ContDiffOn ℝ ∞ (homExt y) {0}ᶜ) (ρ : ℝ)
-    (ht : ∀ η : 𝕋, (∑ i, (⟪fderiv ℝ (homExt B) η (EuclideanSpace.basisFun (Fin 6) ℝ i),
-      EuclideanSpace.basisFun (Fin 6) ℝ i⟫ : ℝ)) = ρ * ⟪(η : 𝔽), B η⟫) :
-    (∫ η : 𝕋, fderiv ℝ (homExt y) η (B η) ∂σ) =
-      (5 - ρ) * ∫ η : 𝕋, ⟪(η : 𝔽), B η⟫ * y η ∂σ := by
-  rw [self_mode_divergence hB hy, ← integral_const_mul]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun η => ?_)
-  simp only [ht η, sub_mul, mul_assoc]
-
 end HarmonicMap

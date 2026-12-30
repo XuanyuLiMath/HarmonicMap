@@ -1,7 +1,6 @@
 module
 
-public import HarmonicMap.Defs.SelfFinalPoly
-public import Mathlib.Basic.Real.Basic
+public import HarmonicMap.Defs.SelfFinalEval
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -14,24 +13,11 @@ values, and on a rectangle the value is the average of the Bernstein coefficient
 `(4, 2)`.
 -/
 
-@[expose] public section
+public section
 
 namespace HarmonicMap
 
-/-- Value of a row at `x`. -/
-def rowEval (x : ℝ) : List ℚ → ℝ
-  | [] => 0
-  | c :: a => c + x * rowEval x a
-
-/-- Value of a list of rows at `(x, y)`. -/
-def rowsEval (x y : ℝ) : List (List ℚ) → ℝ
-  | [] => 0
-  | r :: a => rowEval x r + y * rowsEval x y a
-
-/-- Value of a polynomial at `(x, y)`. -/
-def PairPoly.eval (x y : ℝ) (q : PairPoly) : ℝ := rowsEval x y q.rows
-
-theorem rowEval_add (x : ℝ) : ∀ a b, rowEval x (rowAdd a b) = rowEval x a + rowEval x b
+private theorem rowEval_add (x : ℝ) : ∀ a b, rowEval x (rowAdd a b) = rowEval x a + rowEval x b
   | [], b => by simp [rowAdd, rowEval]
   | c :: a, [] => by simp [rowAdd, rowEval]
   | c :: a, d :: b => by
@@ -39,21 +25,21 @@ theorem rowEval_add (x : ℝ) : ∀ a b, rowEval x (rowAdd a b) = rowEval x a + 
     push_cast
     ring
 
-theorem rowEval_smul (x : ℝ) (c : ℚ) : ∀ a, rowEval x (rowSmul c a) = c * rowEval x a
+private theorem rowEval_smul (x : ℝ) (c : ℚ) : ∀ a, rowEval x (rowSmul c a) = c * rowEval x a
   | [] => by simp [rowSmul, rowEval]
   | d :: a => by
     simp only [rowSmul, rowEval, rowEval_smul x c a]
     push_cast
     ring
 
-theorem rowEval_mul (x : ℝ) : ∀ a b, rowEval x (rowMul a b) = rowEval x a * rowEval x b
+private theorem rowEval_mul (x : ℝ) : ∀ a b, rowEval x (rowMul a b) = rowEval x a * rowEval x b
   | [], b => by simp [rowMul, rowEval]
   | c :: a, b => by
     simp only [rowMul, rowEval, rowEval_add, rowEval_smul, rowEval_mul x a b]
     push_cast
     ring
 
-theorem rowsEval_add (x y : ℝ) :
+private theorem rowsEval_add (x y : ℝ) :
     ∀ a b, rowsEval x y (rowsAdd a b) = rowsEval x y a + rowsEval x y b
   | [], b => by simp [rowsAdd, rowsEval]
   | c :: a, [] => by simp [rowsAdd, rowsEval]
@@ -61,14 +47,14 @@ theorem rowsEval_add (x y : ℝ) :
     simp only [rowsAdd, rowsEval, rowEval_add, rowsEval_add x y a b]
     ring
 
-theorem rowsEval_smul (x y : ℝ) (r : List ℚ) :
+private theorem rowsEval_smul (x y : ℝ) (r : List ℚ) :
     ∀ a, rowsEval x y (rowsSmul r a) = rowEval x r * rowsEval x y a
   | [] => by simp [rowsSmul, rowsEval]
   | d :: a => by
     simp only [rowsSmul, rowsEval, rowEval_mul, rowsEval_smul x y r a]
     ring
 
-theorem rowsEval_mul (x y : ℝ) :
+private theorem rowsEval_mul (x y : ℝ) :
     ∀ a b, rowsEval x y (rowsMul a b) = rowsEval x y a * rowsEval x y b
   | [], b => by simp [rowsMul, rowsEval]
   | c :: a, b => by
@@ -100,13 +86,6 @@ theorem eval_varG : varG.eval x y = y := by
   simp [varG, eval, rowsEval, rowEval]
 
 end PairPoly
-
-/-- The average of the values `F i j` with the Bernstein weights of degree `(4, 2)`; `u, v` and
-`w, z` are the barycentric coordinates in the two intervals. -/
-def bernSum (u v w z : ℝ) (F : ℕ → ℕ → ℝ) : ℝ :=
-  let S := fun j => u ^ 4 * F 0 j + 4 * u ^ 3 * v * F 1 j + 6 * u ^ 2 * v ^ 2 * F 2 j +
-    4 * u * v ^ 3 * F 3 j + v ^ 4 * F 4 j
-  w ^ 2 * S 0 + 2 * w * z * S 1 + z ^ 2 * S 2
 
 /-- The average is positive if all values at the indices are positive. -/
 theorem bernSum_pos {u v w z : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w) (hz : 0 ≤ z)
@@ -170,7 +149,7 @@ theorem bernSum_const (u w c : ℝ) : bernSum u (1 - u) w (1 - w) (fun _ _ => c)
   unfold bernSum; ring
 
 /-- The value of a row of length at most five in terms of its Bernstein coefficients. -/
-theorem rowEval_bern (a b : ℚ) (u : ℝ) :
+private theorem rowEval_bern (a b : ℚ) (u : ℝ) :
     ∀ r : List ℚ, r.length ≤ 5 → rowEval (u * a + (1 - u) * b) r =
       u ^ 4 * (rowDot (bernFour a b 0) r : ℝ) +
         4 * u ^ 3 * (1 - u) * (rowDot (bernFour a b 1) r : ℝ) +

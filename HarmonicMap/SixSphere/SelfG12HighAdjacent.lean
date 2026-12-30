@@ -46,7 +46,8 @@ private theorem high_adjacent_abs {a d n m F q q' c l K : ℝ}
     (mul_le_mul_of_nonneg_left hm hp)) (mul_le_mul_of_nonneg_left hF (by norm_num))).trans ?_
   exact le_trans (le_of_eq (by ring)) (mul_le_mul_of_nonneg_right hK (Real.sqrt_nonneg _))
 
-private theorem high_adjacent_sum {q A : ℕ → ℝ} (hq : ∀ j, 0 ≤ q j)
+/-- Stated once for its uses here and in `SelfG15HighAdjacent`. -/
+theorem self_high_adjacent_sum {q A : ℕ → ℝ} (hq : ∀ j, 0 ≤ q j)
     (he : Summable fun j => sphericalEigenvalue 6 j * q j)
     (hp : ∀ j, 8 ≤ j →
       |A j| ≤ 0.22 * sphericalEigenvalue 6 j * Real.sqrt (q j * q (j + 2))) :
@@ -131,7 +132,7 @@ theorem self_g_twelve_high_adjacent {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u
     exact high_adjacent_abs hc (hq j) (hq (j + 2))
       (high_adjacent_original hF hs ht hX (j := j) (by omega)) hn (hf j (by omega))
       (self_g_twelve_adjacent hj)
-  have hA : Summable A := high_adjacent_sum hq he fun j hj => by
+  have hA : Summable A := self_high_adjacent_sum hq he fun j hj => by
     simpa only [ite_eq_right (not_lt.mpr hj)] using hp j (.inr (.inr hj))
   exact ⟨hA, self_g_twelve_high_pair hq (self_spectral_parseval (x := x) hu ht).1.summable
     he hA hp hH⟩

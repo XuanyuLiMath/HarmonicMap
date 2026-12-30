@@ -59,14 +59,4 @@ theorem self_mode_trace (hB : ContDiffOn ℝ ∞ (homExt B) {0}ᶜ) (η : 𝕋) 
       simp only [EuclideanSpace.basisFun_apply, inner_single_coord,
         ContinuousLinearMap.comp_apply, EuclideanSpace.coe_proj]
 
-/-- Equation (2C.2) for a smooth pointwise eigenfield of the angular current. -/
-theorem self_mode_divergence_current (hB : ContDiffOn ℝ ∞ (homExt B) {0}ᶜ)
-    (hy : ContDiffOn ℝ ∞ (homExt y) {0}ᶜ) (ρ : ℝ)
-    (he : ∀ η : 𝕋, currentOperator B η = ρ • B η) :
-    (∫ η : 𝕋, fderiv ℝ (homExt y) η (B η) ∂σ) =
-      (5 - ρ) * ∫ η : 𝕋, ⟪(η : 𝔽), B η⟫ * y η ∂σ := by
-  apply self_mode_divergence_eigen hB hy ρ
-  intro η
-  rw [self_mode_trace hB η, he η, real_inner_smul_right]
-
 end HarmonicMap

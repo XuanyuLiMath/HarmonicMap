@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The unscaled part of the trial trace
 
-III.2A.3, `main.tex` lines 10604–10629 and 10753–10818. Expand the full
+III.2A.3–4, `main.tex` lines 10604–10629 and 10753–10818. Expand the full
 array before adjusting the seventh column. The two rotation profiles
 remain arbitrary smooth fields.
 -/

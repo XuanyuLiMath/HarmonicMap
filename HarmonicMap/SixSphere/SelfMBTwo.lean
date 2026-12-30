@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # Two square completions for the mean
 
-III.1.25, `main.tex` lines 10073–10096. In (MB1) use c to absorb
+III.1.25, `main.tex` lines 10084–10103. In (MB1) use c to absorb
 the mixed spread term and σ for the mixed mean term. Apply the
 moment estimates only to the remaining nonnegative coefficients.
 -/

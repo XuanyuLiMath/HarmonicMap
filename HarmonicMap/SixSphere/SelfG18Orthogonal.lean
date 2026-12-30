@@ -6,7 +6,7 @@ public import HarmonicMap.Analysis.QuadraticLadder
 /-!
 # Orthogonal raising of the mixed quadratic slices
 
-III.1.26, `main.tex` lines 10191–10207. A diagonal multiplier and
+III.1.26, `main.tex` lines 10191–10209. A diagonal multiplier and
 its harmonic projections preserve the signs of a coordinate pair.
 Distinct pairs therefore have orthogonal images in every degree.
 -/

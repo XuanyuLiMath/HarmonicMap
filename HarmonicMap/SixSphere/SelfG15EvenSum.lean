@@ -9,7 +9,7 @@ import HarmonicMap.SixSphere.EvenSums
 /-!
 # The even sum in the localized comparison
 
-III.1.23, `main.tex` lines 9667–9691. The adjacent estimate consumes
+III.1.23, `main.tex` lines 9673–9694. The adjacent estimate consumes
 all of degree six. Its remaining charge at degree four is exactly
 the difference between 6.65 and 5.1.
 -/

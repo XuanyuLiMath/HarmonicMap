@@ -18,7 +18,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_twelve_pair_ge {q q' u v A c : ℝ} (hq : 0 ≤ q) (hq' : 0 ≤ q')
+/-- Stated once for its uses here and in `SelfG15HighPair`. -/
+theorem self_g_twelve_pair_ge {q q' u v A c : ℝ} (hq : 0 ≤ q) (hq' : 0 ≤ q')
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hA : |A| ≤ c * Real.sqrt (q * q'))
     (hc : c ^ 2 ≤ 4 * u * v) : -(u * q + v * q') ≤ A := by
   have h := pow_le_pow_left₀ (abs_nonneg _) hA 2
@@ -56,7 +57,7 @@ private theorem g_twelve_high_tail {q A : ℕ → ℝ} (hq : ∀ j, 0 ≤ q j)
     linarith only [Nat.cast_nonneg (α := ℝ) i, sq_nonneg (i : ℝ)]
   have hg (i : ℕ) : -(U i * q (2 * i + 8) + U i * q (2 * (i + 1) + 8)) ≤ A (2 * i + 8) := by
     rw [show 2 * (i + 1) + 8 = 2 * i + 8 + 2 by omega]
-    refine g_twelve_pair_ge (hq _) (hq _) (hu i) (hu i) (hp _ (by omega)) ?_
+    refine self_g_twelve_pair_ge (hq _) (hq _) (hu i) (hu i) (hp _ (by omega)) ?_
     unfold U
     exact le_of_eq (by ring)
   have h := tsum_absorb (q := fun i => q (2 * i + 8)) (u := U) (v := U)
@@ -78,11 +79,11 @@ theorem self_g_twelve_high_pair {q A : ℕ → ℝ} {H : ℝ} (hq : ∀ j, 0 ≤
     -(∑' i : ℕ, A (2 * i + 4)) ≤ (7.15 - 5.39) * q 4 + (42 * H + 4.4) * q 6 +
       ∑' i : ℕ, (0.546 * sphericalEigenvalue 6 (2 * i + 8) - 25 - 0.90) * q (2 * i + 8) := by
   have h₄ : -((7.15 - 5.39) * q 4 + (42 * H + 1.9) * q 6) ≤ A 4 := by
-    refine g_twelve_pair_ge (hq 4) (hq 6) (by norm_num) (by linarith only [hH])
+    refine self_g_twelve_pair_ge (hq 4) (hq 6) (by norm_num) (by linarith only [hH])
       (c := 12.8) (hp 4 (.inl rfl)) ?_
     linarith only [hH]
   have h₆ : -(2.5 * q 6 + 16.4 * q 8) ≤ A 6 :=
-    g_twelve_pair_ge (hq 6) (hq 8) (by norm_num) (by norm_num) (c := 12.8)
+    self_g_twelve_pair_ge (hq 6) (hq 8) (by norm_num) (by norm_num) (c := 12.8)
       (hp 6 (.inr (.inl rfl))) (by norm_num)
   have htail := g_twelve_high_tail hq hs he hA fun j hj => by
     simpa only [ite_eq_right (not_lt.mpr hj)] using hp j (.inr (.inr hj))

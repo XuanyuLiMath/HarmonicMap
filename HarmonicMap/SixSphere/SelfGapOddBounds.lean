@@ -28,7 +28,6 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝕊" => Metric.sphere (0 : 𝔼) 1
 local notation "μ" => sphereMeasure 𝔼
 
-
 private theorem first_projection {t : ℝ} (ht : t ∈ Ioo (-1 : ℝ) 1)
     (w d : ℝ) :
     let s := 1 - t ^ 2
@@ -92,32 +91,5 @@ theorem self_gap_odd_bounds (a : 𝔼) (ha : ‖a‖ = 1) {f D : ℝ → ℝ}
       rw [← hq t]
       ring
     · exact fun t ht => (eQ t (Ioo_subset_Icc_self ht)).symm
-
-/-- Both equalities and their projected bounds for the same odd profile. -/
-theorem self_gap_odd (a : 𝔼) (ha : ‖a‖ = 1) {f D : ℝ → ℝ}
-    (hf : ContinuousOn f (Icc (-1) 1)) (hD : ContinuousOn D (Icc (-1) 1))
-    (he : ∀ t ∈ Icc (-1) 1, f (-t) = -f t)
-    (hd : ∀ t ∈ Ioo (-1) 1, HasDerivAt f (D t / (1 - t ^ 2)) t)
-    {B : ℝ} (hb : 6.3536 ≤ B) :
-    let ν := (μ).map (fun ξ : 𝕊 => (⟪(ξ : 𝔼), a⟫ : ℝ))
-    let s := fun t : ℝ => 1 - t ^ 2
-    let r := fun t => Real.sqrt (s t)
-    let q := dslope f 0
-    let d := 4 * (∫ t, t / r t * f t ∂ν)
-    let c := 7 * (∫ t, t * f t ∂ν)
-    let W := fun t => B + 1.14 * s t
-    (∫ t, W t * D t ^ 2 ∂ν) = (∫ t, (5 * B + 7 * 1.14 * s t) * f t ^ 2 ∂ν) +
-      (∫ t, W t * (D t - q t) ^ 2 ∂ν) ∧
-    (∫ t, (25.41 + 6.38 * s t) * (f t - d * (t / r t)) ^ 2 ∂ν) ≤
-      (∫ t, W t * (D t - q t) ^ 2 ∂ν) ∧
-    (∫ t, W t * D t ^ 2 ∂ν) = (∫ t, (8 * B * s t + 10 * 1.14 * s t ^ 2) * f t ^ 2 ∂ν) +
-      (∫ t, W t * (D t - s t * q t) ^ 2 ∂ν) ∧
-    (∫ t, (8 * B * s t + 10 * 1.14 * s t ^ 2) * f t ^ 2 ∂ν) +
-      (∫ t, (8 * B + 72 * 1.14 / 7 * s t) * (f t - c * t) ^ 2 ∂ν) ≤
-      ∫ t, W t * D t ^ 2 ∂ν := by
-  intro ν s r q d c W
-  obtain ⟨h₁, h₂⟩ := self_gap_odd_height a ha hf hD he hd B
-  obtain ⟨h₃, h₄⟩ := self_gap_odd_bounds a ha hf hD he hd hb
-  exact ⟨h₁, h₃, h₂, (add_le_add le_rfl h₄).trans_eq h₂.symm⟩
 
 end HarmonicMap

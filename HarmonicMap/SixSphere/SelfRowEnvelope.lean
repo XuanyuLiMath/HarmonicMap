@@ -50,16 +50,6 @@ theorem self_row_envelope_mono {Y B C : ℝ} (hY : Y ≤ 0.097) (hB : 0 ≤ B) (
   · linarith only [he, hc v hv hv', mul_le_mul_of_nonneg_left h hv]
   · linarith only [he', hb u hu hu', mul_nonneg (sub_nonneg.mpr hu') (sub_nonneg.mpr h)]
 
-/-- The maximum is 1-Lipschitz on the nonnegative half-line. -/
-theorem self_row_envelope_lipschitz {Y B C : ℝ} (hY : Y ≤ 0.097) (hB : 0 ≤ B)
-    (hC : 0 ≤ C) : |rowT Y B - rowT Y C| ≤ |B - C| := by
-  rcases le_total C B with h | h
-  · obtain ⟨hm, hl⟩ := self_row_envelope_mono hY hC h
-    rwa [abs_of_nonneg (sub_nonneg.mpr hm), abs_of_nonneg (sub_nonneg.mpr h)]
-  · obtain ⟨hm, hl⟩ := self_row_envelope_mono hY hB h
-    rwa [abs_sub_comm, abs_sub_comm B C, abs_of_nonneg (sub_nonneg.mpr hm),
-      abs_of_nonneg (sub_nonneg.mpr h)]
-
 /-- Evaluate both endpoint quadratics at a maximizer for the interpolated payment. -/
 theorem self_row_envelope_convex {Y B C a b : ℝ} (hY : Y ≤ 0.097) (hB : 0 ≤ B)
     (hC : 0 ≤ C) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :

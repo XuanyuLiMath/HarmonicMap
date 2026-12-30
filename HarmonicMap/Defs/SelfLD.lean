@@ -51,9 +51,4 @@ noncomputable def selfLDSource (b v : 𝔽) (h : ℝ) (S N : 𝕄)
   selfLDRows h S N (selfLAU b v t) (selfLAM b v t) (selfLAH b v t) (selfLDA b v t)
     (selfLCNu t) y + t * selfLDDeriv b v h' S' N' t y
 
-/-- The adjoint placement, with the derivative on the quadratic. -/
-noncomputable def selfLDDual (b v : 𝔽) (h : ℝ) (S N : 𝕄) (t : ℝ) (y Y : 𝓑) : ℝ :=
-  selfLDRows h S N (selfLAU b v t) (selfLAM b v t) (selfLAHDual b v t) (selfLDADual b v t)
-    (selfLCNu t) y - t * selfLDDeriv b v h S N t Y
-
 end HarmonicMap

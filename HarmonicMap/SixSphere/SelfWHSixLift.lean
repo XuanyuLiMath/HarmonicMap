@@ -37,11 +37,4 @@ theorem self_wh_six_lift (b : 𝔽) :
   rw [← Real.sqrt_sq (norm_nonneg v), hn, show ((5 : ℕ) : ℝ) + 1 = 6 by norm_num,
     Real.sqrt_div (sq_nonneg _), Real.sqrt_sq (norm_nonneg b)]
 
-/-- Pairing any angular field with the lifted vector gives its linear moment. -/
-theorem self_wh_six_lift_inner (b : 𝔽) (φ : 𝓗) :
-    let w := harmonicProj 5 1 (fun η : 𝕋 => (⟪(η : 𝔽), b⟫ : ℝ))
-    ⟪φ, w⟫ = ∫ η : 𝕋, φ η * ⟪(η : 𝔽), b⟫ ∂σ := by
-  intro w
-  exact inner_eq_integral_of_aeeq φ w Filter.EventuallyEq.rfl (self_wh_six_lift b).2.1
-
 end HarmonicMap

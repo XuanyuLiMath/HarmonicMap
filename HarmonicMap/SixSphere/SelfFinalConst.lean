@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The constant coefficient
 
-III.8.4 of `main.tex`: the bounds for `u`, and the comparison of the constant term in (FS1) with
+III.8.4 of `main.tex`: the bounds for `u`, and the comparison of the constant term behind (FS1) with
 `K` in (8.10).
 -/
 
@@ -41,7 +41,7 @@ theorem self_final_k {p g R L m t u ℓ r e q c d k c₁ c₂ τ : ℝ} (hp : 0 
     (hm : 0.202 * p ≤ 0.83 * m) (ht : selfPA p g R L ≤ t) (ht' : t ≤ τ * selfPA p g R L)
     (hu : u ≤ 1.007 + 0.085 * L - 0.1524 * p ^ 2 + 0.30875 * p ^ 2 * g)
     (hℓ : L / 10 ≤ ℓ) (hr : 2 * r ≤ R + L) (he : e ≤ 0.16 - 0.228 * q) (hq : 0 ≤ q)
-    (hk : k ≤ 10 * d) (hc₁ : 0 ≤ c₂) :
+    (hk : k ≤ 10 * d) (hc₂ : 0 ≤ c₂) :
     let A := selfPA p g R L
     let s := (6.85 / 52) ^ 2 * p ^ 2
     selfPK p g R L c d c₁ c₂ τ q ≤
@@ -86,7 +86,7 @@ theorem self_final_k {p g R L m t u ℓ r e q c d k c₁ c₂ τ : ℝ} (hp : 0 
       linarith only [hR]
     have := mul_le_mul hle hℓ (by positivity) (hG.trans hle)
     linarith only [mul_le_mul_of_nonneg_left this (mul_nonneg hR (by norm_num : (0 : ℝ) ≤ 0.039))]
-  have h₅ := mul_le_mul_of_nonneg_left h₃ hc₁
+  have h₅ := mul_le_mul_of_nonneg_left h₃ hc₂
   unfold selfPK
   dsimp only
   change _ + 0.01735 * p ^ 2 * B + _ - _ - _ - A * (c + d * L) - 0.00165 * (τ * A) * L + _ ≤ _

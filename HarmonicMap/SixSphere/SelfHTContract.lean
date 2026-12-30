@@ -70,7 +70,7 @@ theorem self_ht_contract {B : 𝔽 → 𝔽} (hB : Continuous fun η : 𝕋 => B
     | zero =>
       rw [h₀, norm_zero, zero_pow (by decide : 2 ≠ 0), add_zero]
       exact ht_constant_mass (hb 0)
-    | succ i => exact self_ht_mode_mass i (hb _)
+    | succ i => exact self_wh_modes i (hb _)
   have hg : HasSum C ((∫ η : 𝕋, ⟪(η : 𝔽), B η⟫ ^ 2 ∂σ) - ‖L 1‖ ^ 2) := by
     have hv : selfModeV 1 = 1 := by norm_num [selfModeV]
     have h : ‖L 1‖ ^ 2 = (∫ η : 𝕋, ⟪(η : 𝔽), B η⟫ ∂σ) ^ 2 := by

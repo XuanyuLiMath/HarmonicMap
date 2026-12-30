@@ -18,7 +18,7 @@ public section
 namespace HarmonicMap
 
 /-- The spread pays the term `.116 p² a` in the column. -/
-theorem self_final_spread {p m a t : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : 0 ≤ a)
+private theorem self_final_spread {p m a t : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : 0 ≤ a)
     (hm : (0.28064 - 0.0365 * p) * p ≤ m) (ht : (1 + 0.28 * p + 0.04 * p ^ 2) * a ≤ t) :
     0.116 * p ^ 2 * a ≤ 1.59 * m ^ 2 * t := by
   have hn : 0 ≤ (0.28064 - 0.0365 * p) * p := mul_nonneg (by linarith only [hp']) hp
@@ -31,7 +31,7 @@ theorem self_final_spread {p m a t : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (ha : 0
   linarith only [h₁, h₄]
 
 /-- Both signs of the third trace coordinate after the elimination. -/
-theorem self_final_low {p g r X V Y Z t u J B k a T : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1)
+private theorem self_final_low {p g r X V Y Z t u J B k a T : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1)
     (hX : 0 ≤ X) (hV : 0 ≤ V) (hY : |Y| ≤ X * V) (hg : g = 20 * X ^ 2 + 280 * V ^ 2)
     (hk : k = selfNYK 0.87 Z t) (hk₀ : 0.33 ≤ k) (hk₁ : k ≤ 0.71) (hga : g ≤ a) (haT : a ≤ T)
     (htT : t ≤ T) (hu : u ≤ 1.3805) (hr : 0.116 * p ^ 2 * a ≤ 1.59 * r * t)

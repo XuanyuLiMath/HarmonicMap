@@ -60,15 +60,4 @@ theorem self_wh_low_with_charge (sharp : Bool) (m b F₂ F₄ c : ℝ) (h₂ : F
       7.5 * (m ^ 2 + F₂ ^ 2 + F₄ ^ 2) + 32 * F₄ ^ 2 + selfWHCharge sharp m b
     linarith only [hm, h₄, hpos, hneg, sq_nonneg (m + b / 2), sq_nonneg (X + Y)]
 
-/-- The two low-mode estimates in (4A.3), with `w = true` for the weak component. -/
-theorem self_wh_low (m b F₂ F₄ c : ℝ) (h₂ : F₂ ^ 2 = 3 / 16 * b ^ 2)
-    (hc : 4.97 ≤ c) (hc' : c ≤ 4.971) (w : Bool) :
-    let d : ℝ := if w then 26.25 else 0
-    let k : ℝ := if w then 29 else 17
-    (20 * c + d) * (m + b / 2) ^ 2 / 7 -
-      (25 * c - d) * (selfZonalC 2 * F₂ + selfZonalC 3 * F₄) ^ 2 ≤
-      7.5 * (m ^ 2 + F₂ ^ 2 + F₄ ^ 2) + 32 * F₄ ^ 2 + k * (m + b / 5) ^ 2 := by
-  simpa only [selfWHCharge, Bool.false_eq_true, ite_false, ite_mul] using
-    self_wh_low_with_charge false m b F₂ F₄ c h₂ hc hc' w
-
 end HarmonicMap

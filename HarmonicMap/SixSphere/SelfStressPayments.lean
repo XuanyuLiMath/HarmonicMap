@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfG13Payments
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
@@ -15,15 +16,6 @@ is controlled separately.
 public section
 
 namespace HarmonicMap
-
-private theorem stress_payment_affine {X d θ z p h Q b : ℝ} (hh : 0 < h) (hz : z ≤ θ)
-    (hq : b + 2 * (θ - z) ≤ Q)
-    (hb : p * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * z) ≤ b * h)
-    (hc : p * (0.146 + 0.056 * (X - 2)) ≤ 2 * h) :
-    p / h * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * θ) ≤ Q := by
-  rw [div_mul_eq_mul_div, div_le_iff₀ hh]
-  linarith only [hb, mul_le_mul_of_nonneg_right hq hh.le,
-    mul_le_mul_of_nonneg_right hc (sub_nonneg.mpr hz)]
 
 /-- The two adjacent payments in rows I and II, retaining the stress
 contribution to the degree-two coefficient. -/
@@ -55,7 +47,7 @@ theorem self_stress_payments {H X d θ β τ α c' q₀ p₂ p₄ k₄ k₆ C₄
     ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hX, hd, hθ, hH, hH'⟩
   · have h4 : 0 < h₄ := by unfold h₄; linarith only [hH]
     have h6 : 0 < h₆ := by unfold h₆; linarith only [hH]
-    refine ⟨h4, h6, ?_, stress_payment_affine (b := 7.238 - 10 * H) h4 hθ ?_ ?_ ?_⟩
+    refine ⟨h4, h6, ?_, self_g_thirteen_payment_affine (b := 7.238 - 10 * H) h4 hθ ?_ ?_ ?_⟩
     · rw [← le_sub_iff_add_le', div_le_iff₀ h6]
       unfold h₄ h₆
       linarith only [hH]
@@ -67,7 +59,7 @@ theorem self_stress_payments {H X d θ β τ α c' q₀ p₂ p₄ k₄ k₆ C₄
       linarith only [hX, hH]
   · have h4 : 0 < h₄ := by unfold h₄; linarith only [hH]
     have h6 : 0 < h₆ := by unfold h₆; linarith only [hH]
-    refine ⟨h4, h6, ?_, stress_payment_affine (b := 8.77 - 10 * H) h4 hθ ?_ ?_ ?_⟩
+    refine ⟨h4, h6, ?_, self_g_thirteen_payment_affine (b := 8.77 - 10 * H) h4 hθ ?_ ?_ ?_⟩
     · rw [← le_sub_iff_add_le', div_le_iff₀ h6]
       unfold h₄ h₆
       linarith only [hH]

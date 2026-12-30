@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfTransverseAxis
+import HarmonicMap.SixSphere.SelfModeReverse
 import HarmonicMap.SixSphere.SelfModeTriangle
 import HarmonicMap.SixSphere.SelfModeLowerRow
 import HarmonicMap.SixSphere.SelfModeProductAxial
@@ -63,13 +64,6 @@ private theorem next_lower {a : 𝔽} {i p : ℕ}
   simp only [selfChainLower, h, ite_true, Nat.succ_sub_one]
   exact lower_main hb hz (self_chain_mem (Nat.le_of_lt_succ h) hx) _
 
-private theorem product_residual (a : 𝔽) (b c d e : Fin 6 → 𝓛) (r s t : ℝ) :
-    selfModeProduct a b (r • (c - (s • d + t • e))) = r * (selfModeProduct a b c -
-      (s * selfModeProduct a b d + t * selfModeProduct a b e)) := by
-  simp only [selfModeProduct, Pi.smul_apply, Pi.sub_apply, Pi.add_apply,
-    real_inner_smul_right, inner_sub_right, inner_add_right, ← mul_sum,
-    sum_sub_distrib, sum_add_distrib]
-
 /-- The middle output tested on any tangential input, including the new primitive. -/
 theorem self_transverse_next {a : 𝔽} (ha : ‖a‖ = 1) {i p : ℕ}
     {b : Fin 6 → 𝓛} (hb : ∀ k, b k ∈ sphericalHarmonic 5 i)
@@ -81,7 +75,7 @@ theorem self_transverse_next {a : 𝔽} (ha : ‖a‖ = 1) {i p : ℕ}
   have he : selfModeProduct a b (selfChainRaise a (i + 1) p x) = 0 := by
     rw [← self_mode_only_product]
     exact self_mode_na i hb hz (self_chain_mem (Nat.le.step hp) hx) _ _ _
-  rw [selfChainTangent, selfChainResidual, product_residual, he, mul_zero, zero_add,
+  rw [selfChainTangent, selfChainResidual, self_product_residual, he, mul_zero, zero_add,
     next_axial ha hb hp hx, next_lower hb hz hp hx]
   ring
 

@@ -19,9 +19,9 @@ public section
 
 namespace HarmonicMap
 
-/-- Positivity of the linear form at `Y = ± X V` on one rectangle, for all `L` and `R` in the
-domain (8.5). -/
-theorem self_final_rectangle {i j : ℕ} (hi : i < 5) (hj : j < 6) {p g L R x z : ℝ}
+/-- Positivity of the linear form at `Y = ± X V` on one rectangle, for all `L` and `R` in the range
+`selfPRange`, which is contained in the domain (8.5). -/
+private theorem self_final_rectangle {i j : ℕ} (hi : i < 5) (hj : j < 6) {p g L R x z : ℝ}
     (hp : 0 ≤ p) (hg : 0 ≤ g) (hg' : g ≤ 5 / 3) (h₁ : (finalP i : ℝ) ≤ p)
     (h₂ : p ≤ (finalP (i + 1) : ℝ)) (h₃ : (finalG j : ℝ) ≤ g) (h₄ : g ≤ (finalG (j + 1) : ℝ))
     (hL : 0 ≤ L) (hL' : L ≤ 1) (hR : 0 ≤ R)

@@ -29,8 +29,6 @@ local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "σ" => sphereMeasure 𝔽
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔽)
 
-
-
 /-- The degree-zero contraction is the linear form of the mean. -/
 theorem self_mode_vector_mean {b : 𝔽 → 𝔽} (hb : Continuous fun η : 𝕋 => b η) :
     let F := ∫ η : 𝕋, b η ∂σ
@@ -78,40 +76,5 @@ theorem self_mode_vector_q {b : 𝔽 → 𝔽} (hb : Continuous fun η : 𝕋 =>
   rw [h₃, Pi.add_apply, h₁, h] at h₂
   rw [real_inner_smul_right]
   exact add_left_cancel h₂
-
-/-- The lowering projection of degree two and first mass of (2C.1). -/
-theorem self_mode_vector_projection {b : 𝔽 → 𝔽} (hb : Continuous fun η : 𝕋 => b η) :
-    let F := ∫ η : 𝕋, b η ∂σ
-    let G := ∫ η : 𝕋, (⟪(η : 𝔽), b η⟫ : ℝ) • (η : 𝔽) ∂σ
-    let Y := (Real.sqrt 5)⁻¹ • ((6 : ℝ) • G - F)
-    let b₂ := fun k => harmonicProj 5 2 (fun η : 𝕋 => b η k)
-    let q := ∑ k, degreeStep 5 1 k (b₂ k)
-    let v := Real.sqrt (5 / 6)
-    let L := fun k => v⁻¹ • degreeStep 5 2 k (v⁻¹ • q)
-    let H := fun w : 𝔽 => (Real.sqrt 5)⁻¹ • ((6 * ⟪w, Y⟫) • w - Y)
-    (∀ k, ⇑(L k) =ᵐ[σ] fun η => H η k) ∧
-      ‖harmonicProj 5 1 (fun η => ⟪(η : 𝔽), b η⟫)‖ ^ 2 =
-        ‖F + Real.sqrt 5 • Y‖ ^ 2 / 6 := by
-  intro F G Y b₂ q v L H
-  have hG : (6 : ℝ) • G = F + Real.sqrt 5 • Y := (self_mode_vector_dual hb Y).1
-  refine ⟨fun k => ?_, ?_⟩
-  · have h₁ : v⁻¹ * v⁻¹ = 6 / 5 := by
-      rw [← sq, inv_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5 / 6)]
-      norm_num
-    have hq : ⇑q =ᵐ[σ] fun η => ⟪(η : 𝔽), Real.sqrt 5 • Y⟫ :=
-      self_mode_vector_q hb
-    unfold L
-    rw [map_smul, smul_smul, h₁]
-    filter_upwards [self_mode_linear_step hq k,
-      Lp.coeFn_smul (6 / 5 : ℝ) (degreeStep 5 2 k q)] with η h₂ h₃
-    rw [h₃, Pi.smul_apply, smul_eq_mul, h₂, real_inner_smul_right]
-    simp only [H, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]
-    have h₄ : (Real.sqrt 5)⁻¹ = Real.sqrt 5 / 5 := by
-      field_simp
-      norm_num
-    rw [h₄]
-    ring
-  · rw [← hG]
-    exact (self_mode_first hb).2
 
 end HarmonicMap

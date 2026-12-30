@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The projected spread in the angular cubic
 
-III.3A.2, `main.tex` lines 12069–12091. Completing the square along
+III.3A.3, `main.tex` lines 12069–12091. Completing the square along
 the centered singular values identifies Λₐ. The centered fourth moment
 then bounds the part orthogonal to that direction.
 -/

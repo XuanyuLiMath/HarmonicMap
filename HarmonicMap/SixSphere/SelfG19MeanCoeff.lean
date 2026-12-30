@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfG15Height
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -15,13 +16,6 @@ bound on the energy excess before the final reserve correction.
 public section
 
 namespace HarmonicMap
-
-private theorem mb_height_fraction {z g : ℝ} (hz : z ≤ 0.388) (hg : 0 ≤ g) :
-    0 ≤ 4 * g / (1 - 13 * z / 54) ∧ 4 * g / (1 - 13 * z / 54) ≤ 4.413 * g := by
-  have hp : 0 < 1 - 13 * z / 54 := by linarith only [hz]
-  refine ⟨div_nonneg (by positivity) hp.le, ?_⟩
-  rw [div_le_iff₀ hp]
-  linarith only [hg, mul_le_mul_of_nonneg_right hz hg]
 
 /-- The quadratic lower bound for the uncompleted mean coefficient. -/
 theorem self_g_nineteen_mean_coeff {s t z w e d q : ℝ} (hs : 1 / 1.044 ≤ s) (hs' : s ≤ 1)
@@ -59,7 +53,7 @@ theorem self_g_nineteen_mean_coeff {s t z w e d q : ℝ} (hs : 1 / 1.044 ≤ s) 
     linarith only [pow_nonneg ht0 3]
   have hmc : 10.10 - 0.898 * d - 0.185 * z - 50.52 * w + 13.82 * g + 138 * z * e ≤ mc := by
     dsimp only [mc, H, B, L, c, L₀, G, A₀, T₀, h₀, β, γ, a]
-    linarith only [(mb_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
+    linarith only [(self_g_fifteen_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
       mul_nonneg (mul_nonneg hz he) hg0]
   have hquad := pow_le_pow_left₀ (by positivity) hlo 2
   linarith only [hmc, hg, hlo, hquad, hwz, hd', mul_le_mul_of_nonneg_right hhi he,

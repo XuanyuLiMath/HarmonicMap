@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfRadialCompare
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.DSlope
@@ -38,30 +39,6 @@ private theorem radial_five_derivative {f : ℝ → ℝ} {t d : ℝ} (ht : t ≠
   field_simp
   ring
 
-private theorem radial_five_compare {ψ F G : ℝ → ℝ}
-    (hc : ContinuousOn ψ (Icc (-1) 1)) (hF : ContinuousOn F (Icc (-1) 1))
-    (hd : ∀ t ∈ Ioo (-1) 1, t ≠ 0 → HasDerivAt ψ (F t - G t) t)
-    (hg : ∀ t, 0 ≤ G t) :
-    ψ 1 - ψ (-1) ≤ ∫ t in (-1 : ℝ)..1, F t := by
-  have hL : (-1 : ℝ) ≤ 0 := by norm_num
-  have hR : (0 : ℝ) ≤ 1 := by norm_num
-  have sL : Icc (-1 : ℝ) 0 ⊆ Icc (-1) 1 := Icc_subset_Icc le_rfl hR
-  have sR : Icc (0 : ℝ) 1 ⊆ Icc (-1) 1 := Icc_subset_Icc hL le_rfl
-  have left : ψ 0 - ψ (-1) ≤ ∫ t in (-1 : ℝ)..0, F t :=
-    intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le
-      (g' := fun t => F t - G t) hL (hc.mono sL)
-      (fun t ht => (hd t ⟨ht.1, ht.2.trans_le hR⟩ ht.2.ne).hasDerivWithinAt)
-      (hF.mono sL).integrableOn_Icc (fun t _ => sub_le_self _ (hg t))
-  have right : ψ 1 - ψ 0 ≤ ∫ t in (0 : ℝ)..1, F t :=
-    intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le
-      (g' := fun t => F t - G t) hR (hc.mono sR)
-      (fun t ht => (hd t ⟨hL.trans_lt ht.1, ht.2⟩ ht.1.ne').hasDerivWithinAt)
-      (hF.mono sR).integrableOn_Icc (fun t _ => sub_le_self _ (hg t))
-  rw [← intervalIntegral.integral_add_adjacent_intervals
-    (ContinuousOn.intervalIntegrable_of_Icc hL (hF.mono sL))
-    (ContinuousOn.intervalIntegrable_of_Icc hR (hF.mono sR))]
-  linarith only [left, right]
-
 /-- Gap five for the radial derivative, with the value at the equator as center. -/
 theorem self_radial_five {f D : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1) 1))
     (hD : ContinuousOn D (Icc (-1) 1))
@@ -90,7 +67,7 @@ theorem self_radial_five {f D : ℝ → ℝ} (hf : ContinuousOn f (Icc (-1) 1))
     (cs.pow 2).mul (hD.pow 2)
   have hF : ContinuousOn (fun t => (1 - t ^ 2) ^ 2 * D t ^ 2 -
       5 * (1 - t ^ 2) ^ 2 * (f t - f 0) ^ 2) (Icc (-1) 1) := cR.sub cL
-  have hgap := radial_five_compare (G := G) hc hF (fun t ht hne =>
+  have hgap := self_radial_compare (G := G) hc hF (fun t ht hne =>
     radial_five_derivative hne (by
       linarith only [mul_pos (sub_pos.mpr ht.2) (sub_pos.mpr ht.1)]) (hd t ht))
     (fun _ => mul_nonneg (sq_nonneg _) (sq_nonneg _))

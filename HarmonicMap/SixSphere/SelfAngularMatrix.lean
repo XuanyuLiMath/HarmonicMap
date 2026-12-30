@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfAKPair
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Tactic.Abel
@@ -24,16 +25,10 @@ namespace HarmonicMap
 
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-private theorem angular_frobenius (M : 𝕄) :
-    ‖M‖ ^ 2 = ∑ i, ∑ j, M i j ^ 2 := by
-  rw [frobenius_norm_def, ← Real.sqrt_eq_rpow]
-  simp only [Real.rpow_two, Real.norm_eq_abs, sq_abs]
-  exact Real.sq_sqrt (sum_nonneg fun _ _ => sum_nonneg fun _ _ => sq_nonneg _)
-
 private theorem angular_parallelogram (K : 𝕄) :
     ‖K + Kᵀ‖ ^ 2 + ‖K - Kᵀ‖ ^ 2 = 4 * ‖K‖ ^ 2 := by
   have he : ‖K + Kᵀ‖ ^ 2 + ‖K - Kᵀ‖ ^ 2 = 2 * ‖K‖ ^ 2 + 2 * ‖Kᵀ‖ ^ 2 := by
-    simp only [angular_frobenius, Matrix.add_apply, Matrix.sub_apply, mul_sum,
+    simp only [self_ak_frobenius, Matrix.add_apply, Matrix.sub_apply, mul_sum,
       ← sum_add_distrib]
     exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
   rw [he, frobenius_norm_transpose]
@@ -58,7 +53,7 @@ private theorem angular_centered (M : 𝕄) :
     change M.trace = 6 * t
     unfold t
     ring
-  rw [angular_frobenius, angular_frobenius]
+  rw [self_ak_frobenius, self_ak_frobenius]
   simp only [he, sum_add_distrib, sum_sub_distrib, sum_const, card_univ, Fintype.card_fin,
     nsmul_eq_mul, ← mul_sum, hm]
   push_cast

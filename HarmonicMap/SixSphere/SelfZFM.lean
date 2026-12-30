@@ -47,31 +47,6 @@ private theorem z_columns (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMa
     real_inner_smul_right, real_inner_smul_right, hi]
   ring
 
-private theorem z_linear_bound (hu : IsStableLink 6 6 u) {D : ℝ}
-    (hD : IsLinearBound u 6 D) (g : 𝔼) :
-    reducedTrace (d := 6) 6 (hShift 6) u (fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) 0
-      ≤ D * (‖g‖ ^ 2 / 7) := by
-  rw [reducedTrace_inner_smul hu.toIsSmoothLink hu.harmonic]
-  refine (hD g).trans_eq ?_
-  have h := sphere_inner_moment 6 g g
-  rw [real_inner_self_eq_norm_sq] at h
-  norm_num only [Nat.cast_ofNat, show (6 : ℝ) + 1 = 7 by norm_num] at h
-  simp_rw [sq] at h ⊢
-  rw [h]
-
-private theorem z_variation_opt {A D p q B H : ℝ} (hp : 0 < p) (hD : 0 < D)
-    (hu : H ≤ D * (q / 7))
-    (h : 0 ≤ A + p * (B / p) ^ 2 - 2 * (B / p) * B
-      - 2 * (1 / D) * (q / 7) + (1 / D) ^ 2 * H) :
-    0 ≤ A - B ^ 2 / p - q / (7 * D) := by
-  have he : A - B ^ 2 / p - q / (7 * D) =
-      A + p * (B / p) ^ 2 - 2 * (B / p) * B
-      - 2 * (1 / D) * (q / 7) + (1 / D) ^ 2 * (D * (q / 7)) := by
-    field_simp
-    ring
-  rw [he]
-  exact h.trans (by gcongr)
-
 /-- (FM) and (MR) for the corrected array. Both the centered slope and
 the extra mean pairing are retained with their signs. -/
 theorem self_z_mean_linear (hu : IsStableLink 6 6 u) (hF : IsSingularFrame u e x)
@@ -129,6 +104,6 @@ theorem self_z_mean_linear (hu : IsStableLink 6 6 u) (hF : IsSingularFrame u e x
   dsimp only at h
   rw [hsum, hj, self_z_slope hu.toIsSmoothLink hu.harmonic hs T.a T.b c T.kZ W g] at h
   erw [show (⟪g, g⟫ : ℝ) = ‖g‖ ^ 2 from real_inner_self_eq_norm_sq _] at h
-  exact z_variation_opt (B := F) hp hD (z_linear_bound hu hlin g) h
+  exact self_variation_opt (B := F) hp hD (self_linear_bound hu hlin g) h
 
 end HarmonicMap

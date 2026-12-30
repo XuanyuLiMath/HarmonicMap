@@ -1,6 +1,8 @@
 module
 
-public import HarmonicMap.SixSphere.SelfWDMatched
+public import HarmonicMap.SixSphere.SelfWDRadial
+public import HarmonicMap.SixSphere.SelfWDFrame
+public import HarmonicMap.SixSphere.SelfWJRadial
 import HarmonicMap.SixSphere.SelfWZTwoFee
 import Mathlib.Tactic.FunProp
 

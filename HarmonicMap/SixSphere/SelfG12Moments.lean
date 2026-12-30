@@ -23,7 +23,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_twelve_moment_bound {P I P₀ I₀ A : ℝ} (hA : 0 < A) (hI : 0 ≤ I₀)
+/-- Stated once for its uses here and in `SelfEAMoments`. -/
+theorem self_g_twelve_moment_bound {P I P₀ I₀ A : ℝ} (hA : 0 < A) (hI : 0 ≤ I₀)
     (hm : A * I₀ ≤ P₀) (hl : P₀ ≤ P) (hh : P - P₀ ≤ A * (I₀ - I)) :
     P * I ≤ P₀ * I₀ := by
   have hd := nonneg_of_mul_nonneg_right ((sub_nonneg.mpr hl).trans hh) hA
@@ -79,7 +80,7 @@ theorem self_g_twelve_moments {x : Fin 6 → ℝ} {y V b : ℝ}
       field_simp
       ring
     linarith only [h, hi]
-  refine g_twelve_moment_bound (A := 0.53 * b ^ 2 * 1.89) (by positivity)
+  refine self_g_twelve_moment_bound (A := 0.53 * b ^ 2 * 1.89) (by positivity)
     (by unfold I; positivity) (by linarith only [hm]) ?_ ?_
   · rw [← sub_nonneg, hP]
     exact sum_nonneg fun i _ => hS i

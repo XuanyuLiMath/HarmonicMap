@@ -8,7 +8,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # The initial round degrees of the weak coordinate
 
-III.4E.3 and III.4F.3–4, `main.tex` lines 15336–15350 and 15936–15948.
+III.4E.3 and III.4F.3–4, `main.tex` lines 15336–15350 and 15906–15921.
 At round degrees two and three the angular degree-two costs use eigenvalues
 14 and 24. The remaining even and higher odd tails start at 36 and 84.
 -/

@@ -65,7 +65,9 @@ private theorem centered_coordinate (m d z : ℝ) {p : ℝ} (hp : -0.026 ≤ p) 
   · unfold B C
     ring
 
-private theorem centered_first_mixed (z d : Fin 7 → ℝ) :
+/-- Stated once for its uses here and in `SelfG12First`, `SelfG15First`, `SelfStressFirst`,
+`SelfZFirst`. -/
+theorem self_centered_first_mixed (z d : Fin 7 → ℝ) :
     (∑ i, |z i| * |d i|) / 7 ≤ √((∑ i, z i ^ 2) / 7) * √((∑ i, d i ^ 2) / 7) := by
   have h := Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun i => |z i|) (fun i => |d i|)
   simp only [sq_abs] at h
@@ -139,6 +141,6 @@ theorem self_centered_first_projection_cost {u : 𝔼 → 𝔼} (hu : IsSmoothLi
     ← Finset.mul_sum] at h
   change (∫ ξ, ⟪V ξ, v⟫ ^ 2 ∂μ) = (∑ i, m i ^ 2) / 7 at hm
   rw [hw, hz, hd, hl, hm]
-  linear_combination h / 7 + 12.2 * centered_first_mixed z d
+  linear_combination h / 7 + 12.2 * self_centered_first_mixed z d
 
 end HarmonicMap

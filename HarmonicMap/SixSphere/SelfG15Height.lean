@@ -17,7 +17,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem g_fifteen_height_fraction {z g : ℝ} (hz : z ≤ 0.388) (hg : 0 ≤ g) :
+/-- Stated once for its uses here and in `SelfG19MeanCoeff`, `SelfMBMeanCoeff`. -/
+theorem self_g_fifteen_height_fraction {z g : ℝ} (hz : z ≤ 0.388) (hg : 0 ≤ g) :
     0 ≤ 4 * g / (1 - 13 * z / 54) ∧ 4 * g / (1 - 13 * z / 54) ≤ 4.413 * g := by
   have hp : 0 < 1 - 13 * z / 54 := by linarith only [hz]
   refine ⟨div_nonneg (by positivity) hp.le, ?_⟩
@@ -50,7 +51,7 @@ theorem self_g_fifteen_height {z w d : ℝ} (hz : 0 ≤ z) (hz' : z ≤ 0.388)
     rw [eq_div_iff hp.ne', div_mul_eq_mul_div, div_eq_iff hq.ne']
     linarith only [htz]
   have hg0 : 0 ≤ g := by rw [hg]; exact div_nonneg hz hp.le
-  obtain ⟨hlo, hhi⟩ := g_fifteen_height_fraction hz' hg0
+  obtain ⟨hlo, hhi⟩ := self_g_fifteen_height_fraction hz' hg0
   have hg' : 4.413 * g ≤ 0.435 + 3.97 * z - 1.56 * w := by
     rw [hg, ← mul_div_assoc, div_le_iff₀ hp]
     linarith only [hz', hw, mul_le_mul_of_nonneg_right hz' hz,
@@ -94,7 +95,7 @@ theorem self_g_fifteen_mean_coeff {s t z w e d : ℝ} (hs : 0.938 ≤ s) (hs' : 
     linarith only [pow_nonneg ht0 3]
   have hmc : 10.10 - 0.898 * d - 0.185 * z - 50.52 * w + 13.82 * g + 138 * z * e ≤ mc := by
     dsimp only [mc, H, B, L, c, L₀, G, A₀, T₀, h₀, β, γ, a]
-    linarith only [(g_fifteen_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
+    linarith only [(self_g_fifteen_height_fraction hz' hg0).2, hg0, hw, hz, hd, mul_nonneg hz he,
       mul_nonneg (mul_nonneg hz he) hg0]
   have hquad := pow_le_pow_left₀ (by positivity) hlo 2
   linarith only [hmc, hg, hlo, hquad, hwz, hze, hd', mul_le_mul_of_nonneg_right hhi he,

@@ -3,7 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfLQLowering
 public import HarmonicMap.SixSphere.SelfLQRaising
 public import HarmonicMap.SixSphere.SelfLQTangential
-public import HarmonicMap.SixSphere.SelfLQInverse
+public import HarmonicMap.SixSphere.SelfLQBlock
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 

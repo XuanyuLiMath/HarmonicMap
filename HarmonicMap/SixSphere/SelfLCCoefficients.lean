@@ -30,7 +30,8 @@ local notation "𝓛" => Lp ℝ 2 σ
 local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-private theorem lc_inverse : (Real.sqrt 3)⁻¹ = Real.sqrt 3 / 3 := by
+/-- Stated once for its uses here and in `SelfLDRows`. -/
+theorem self_lc_inverse : (Real.sqrt 3)⁻¹ = Real.sqrt 3 / 3 := by
   have h : Real.sqrt 3 ≠ 0 := by positivity
   rw [← one_div, div_eq_div_iff h (by norm_num), Real.mul_self_sqrt (by norm_num), one_mul]
 
@@ -53,12 +54,12 @@ theorem self_lc_coefficients (b v : 𝔽) (t : ℝ) :
   refine ⟨?_, ?_, ?_⟩
   · change U - H + (selfLCV t / 45) • (U + (20 : ℝ) • M) +
       (1 / 5 : ℝ) • selfLCAThree b v t + (216 * r) • P = _
-    rw [ha, hv, selfLBCoeffA, _root_.mul_inv_rev, lc_inverse]
+    rw [ha, hv, selfLBCoeffA, _root_.mul_inv_rev, self_lc_inverse]
     module
   · change U - (3 : ℝ) • M + (2 : ℝ) • H -
       (selfLCV t / 9) • (U + (5 : ℝ) • M) - (2 / 3 : ℝ) • selfLCAThree b v t -
       (432 * r) • P = _
-    rw [ha, hv, selfLBCoeffB, lc_inverse]
+    rw [ha, hv, selfLBCoeffB, self_lc_inverse]
     module
   · change (Real.sqrt 120)⁻¹ • ((1 + selfLCV t) • U + (12 : ℝ) • M +
       (7 : ℝ) • H + selfLCAThree b v t + (648 * r) • P) = _

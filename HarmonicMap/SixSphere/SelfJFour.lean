@@ -7,6 +7,7 @@ public import HarmonicMap.SixSphere.SelfZLinear
 public import HarmonicMap.SixSphere.SelfZHeight
 public import HarmonicMap.SixSphere.SelfZVariance
 public import HarmonicMap.SixSphere.SelfJBounds
+import HarmonicMap.SixSphere.SelfJThree
 import HarmonicMap.SixSphere.EvenSums
 import HarmonicMap.SixSphere.AngularFrame
 import HarmonicMap.SixSphere.CoupledScalars
@@ -41,19 +42,6 @@ private theorem centered_finish {z d A R X M P o ro m E Q q b U T N Z Z' Z'' B F
   have h₁ : 0 ≤ o := by linarith only [ho, hH, hX]
   simp only [div_eq_mul_inv] at hl hg ⊢
   linarith only [hl, hg, hb, hq, mul_nonneg h₁ hr, hR, mul_le_mul_of_nonneg_right hm he, he]
-
-private theorem centered_theta {x : Fin 7 → ℝ} (hx : ∀ i, x i ≤ 1.89) :
-    7 / 11 + 14 / 99 * ((∑ i, x i * (x i - 1) ^ 2) / (7 * spread x)) ≤
-      7 / 11 + 14 / 99 * 1.89 := by
-  have hd := spread_nonneg x
-  apply add_le_add_right
-  apply mul_le_mul_of_nonneg_left _ (by norm_num)
-  rcases hd.eq_or_lt with h | h
-  · rw [← h, mul_zero, div_zero]
-    norm_num
-  rw [div_le_iff₀ (by positivity), spread, mul_div_cancel₀ _ (by norm_num : (7 : ℝ) ≠ 0),
-    Finset.mul_sum]
-  exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hx i) (sq_nonneg _)
 
 /-- **(J4)** in the form used for (G8), with the .62 bound on pairs
 among the first six axes. -/
@@ -129,7 +117,7 @@ theorem self_j_four {u : 𝔼 → 𝔼} (hu : IsStableLink 6 6 u)
     (hd.trans (by norm_num))
   have hlin := self_z_linear hu.toIsSmoothLink hu.harmonic hF hs.le hX.le hmean
   have hro := (even_degree_identity (x := x) hu.toIsSmoothLink hs0 ht).2.2.2.2
-  have hlead := self_z_leading hz0 hz'.le hd0 (centered_theta hx')
+  have hlead := self_z_leading hz0 hz'.le hd0 (self_z_theta hx')
   have hb := self_centered_even_sum hu.toIsSmoothLink hu.harmonic hF hs0 ht hX.le hd h₆ hl hh.1 hh.2
   let U : TestCoeffs := ⟨6, 0.58, 1 - 0.58, 1.6, 0, 391 / 261, p⟩
   have hg := self_centered_comparison hu hF hs ht ht' hzmax hZ.le hlin hem hC hA U

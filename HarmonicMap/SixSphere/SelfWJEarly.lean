@@ -17,7 +17,7 @@ public section
 
 namespace HarmonicMap
 
-/-- Degree-14 coefficient certificate on the radius interval [0.987, 1]. -/
+/-- Degree-14 certificate for `selfWJB` on the radius interval [0.987, 1]. -/
 theorem self_wj_b_first (r : ℝ) (hl : 0.987 ≤ r) (hr : r ≤ 1) :
     selfWJB r ≤ 6914 := by
   let u := r - 0.987
@@ -48,7 +48,7 @@ theorem self_wj_b_first (r : ℝ) (hl : 0.987 ≤ r) (hr : r ≤ 1) :
   unfold selfWJB selfWJCoeffB selfWJCoeffV selfWJD u v
   ring
 
-/-- Degree-14 coefficient certificate on the radius interval [0.948, 0.988]. -/
+/-- Degree-14 certificate for `selfWJA` on the radius interval [0.948, 0.988]. -/
 theorem self_wj_a_second (r : ℝ) (hl : 0.948 ≤ r) (hr : r ≤ 0.988) :
     selfWJA r ≤ 3005 := by
   let u := r - 0.948
@@ -79,7 +79,7 @@ theorem self_wj_a_second (r : ℝ) (hl : 0.948 ≤ r) (hr : r ≤ 0.988) :
   unfold selfWJA selfWJCoeffB selfWJCoeffV selfWJD u v
   ring
 
-/-- Degree-14 coefficient certificate on the radius interval [0.948, 0.988]. -/
+/-- Degree-14 certificate for `selfWJB` on the radius interval [0.948, 0.988]. -/
 theorem self_wj_b_second (r : ℝ) (hl : 0.948 ≤ r) (hr : r ≤ 0.988) :
     selfWJB r ≤ 5549 := by
   let u := r - 0.948
@@ -110,7 +110,7 @@ theorem self_wj_b_second (r : ℝ) (hl : 0.948 ≤ r) (hr : r ≤ 0.988) :
   unfold selfWJB selfWJCoeffB selfWJCoeffV selfWJD u v
   ring
 
-/-- Degree-14 coefficient certificate on the radius interval [0.774, 0.949]. -/
+/-- Degree-14 certificate for `selfWJA` on the radius interval [0.774, 0.949]. -/
 theorem self_wj_a_third (r : ℝ) (hl : 0.774 ≤ r) (hr : r ≤ 0.949) :
     selfWJA r ≤ 1694 := by
   let u := r - 0.774
@@ -141,7 +141,7 @@ theorem self_wj_a_third (r : ℝ) (hl : 0.774 ≤ r) (hr : r ≤ 0.949) :
   unfold selfWJA selfWJCoeffB selfWJCoeffV selfWJD u v
   ring
 
-/-- Degree-14 coefficient certificate on the radius interval [0.774, 0.949]. -/
+/-- Degree-14 certificate for `selfWJB` on the radius interval [0.774, 0.949]. -/
 theorem self_wj_b_third (r : ℝ) (hl : 0.774 ≤ r) (hr : r ≤ 0.949) :
     selfWJB r ≤ 2511 := by
   let u := r - 0.774

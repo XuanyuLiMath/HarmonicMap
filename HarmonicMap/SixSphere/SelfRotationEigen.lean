@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Sphere.DirStep
+import HarmonicMap.SixSphere.SelfMomentElevenAxial
 import HarmonicMap.Analysis.LadderNorms
 
 /-!
@@ -22,13 +23,6 @@ namespace HarmonicMap
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
-
-/-- Transpose a directional step between two prescribed degrees. -/
-theorem self_rotation_adjoint {m n : ℕ} (a : 𝔼) {φ ψ : 𝓛}
-    (hφ : φ ∈ sphericalHarmonic 6 n) (hψ : ψ ∈ sphericalHarmonic 6 m) :
-    ⟪dirStep 6 m a φ, ψ⟫ = ⟪φ, dirStep 6 n a ψ⟫ := by
-  rw [inner_dirStep_left m a φ hψ, real_inner_comm (dirStep 6 n a ψ) φ,
-    inner_dirStep_left n a ψ hφ, ← sphereMul_symm, real_inner_comm]
 
 private theorem rotation_polar {l : ℕ} {a : 𝔼} (ha : ‖a‖ = 1) {w v : 𝓛}
     (hw : w ∈ sphericalHarmonic 6 (l + 1)) (hv : v ∈ sphericalHarmonic 6 (l + 1)) :
@@ -55,9 +49,10 @@ private theorem rotation_lower {l : ℕ} {a : 𝔼} (ha : ‖a‖ = 1) {φ : �
   have h (v : 𝓛) (hv : v ∈ sphericalHarmonic 6 (l + 1)) : ⟪x, v⟫ = ⟪y, v⟫ := by
     have h₁ := congrArg (fun p : 𝓛 => ⟪p, dirStep 6 (l + 2) a v⟫) he
     simp only [real_inner_smul_left] at h₁
-    rw [← self_rotation_adjoint a hφ hv] at h₁
+    rw [← self_moment_eleven_adjoint a hφ hv] at h₁
     unfold x y
-    rw [real_inner_smul_left, real_inner_smul_left, self_rotation_adjoint a (dirStep_mem l a _) hv]
+    rw [real_inner_smul_left, real_inner_smul_left,
+      self_moment_eleven_adjoint a (dirStep_mem l a _) hv]
     linear_combination h₁ - (2 * (l : ℝ) + 7) * rotation_polar ha hw hv
   have hh := h (x - y) (Submodule.sub_mem _ (Submodule.smul_mem _ _ (dirStep_mem _ _ _))
     (Submodule.smul_mem _ _ hw))
@@ -85,7 +80,7 @@ theorem self_rotation_eigen {l : ℕ} {a : 𝔼} (ha : ‖a‖ = 1) {φ : 𝓛}
     have hh := congrArg (fun p : 𝓛 => ⟪p, dirStep 6 1 a w⟫) he
     change ⟪((2 * ((0 : ℕ) : ℝ) + 7) * (2 * ((0 : ℕ) : ℝ) + 5)) •
       dirStep 6 1 a w, dirStep 6 1 a w⟫ = ⟪r • φ, dirStep 6 1 a w⟫ at hh
-    rw [real_inner_smul_left, real_inner_smul_left, ← self_rotation_adjoint a hφ hw,
+    rw [real_inner_smul_left, real_inner_smul_left, ← self_moment_eleven_adjoint a hφ hw,
       real_inner_self_eq_norm_sq] at hh
     change _ = r * ⟪w, w⟫ at hh
     rw [real_inner_self_eq_norm_sq] at hh

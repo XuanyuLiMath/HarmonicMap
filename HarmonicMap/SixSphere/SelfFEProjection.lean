@@ -24,16 +24,6 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝕊" => Metric.sphere (0 : 𝔼) 1
 local notation "μ" => sphereMeasure 𝔼
 
-private theorem fe_quadratic (t : ℝ) : selfWRC 0 * selfZonal 2 t = t ^ 2 - 1 / 7 := by
-  have hc : selfZonalC 0 ^ 2 = 1 / 7 := by rw [self_zonal_c_sq]; norm_num
-  have h₀ := self_zonal_step 0 t
-  have h₁ := self_zonal_step 1 t
-  have hz : selfZonal 0 t = 1 := by rw [selfZonal]
-  norm_num only [selfZonalLower, Nat.reduceAdd, Nat.reduceSub, zero_mul, add_zero,
-    hz, mul_one] at h₀ h₁
-  rw [selfWRC, Nat.zero_add]
-  linear_combination -t * h₀ - selfZonalC 0 * h₁ - hc
-
 /-- The residual has no degree zero or two, and retains every coefficient from four up. -/
 theorem self_fe_projection (a : 𝔼) (ha : ‖a‖ = 1) {F : ℝ → ℝ}
     (hF : ContinuousOn F (Icc (-1) 1)) :
@@ -61,7 +51,7 @@ theorem self_fe_projection (a : 𝔼) (ha : ‖a‖ = 1) {F : ℝ → ℝ}
   have hf : f = fun t => 1 * F t + (-1) * P t := by
     funext t
     unfold f P
-    rw [show selfZonal 0 t = 1 by rw [selfZonal], ← fe_quadratic, he]
+    rw [show selfZonal 0 t = 1 by rw [selfZonal], ← self_wr_low_two, he]
     ring
   have h (j : ℕ) : selfZonalCoeff ν f j = selfZonalCoeff ν F j -
       (m * (if 0 = j then 1 else 0) + selfZonalCoeff ν F 2 * (if 2 = j then 1 else 0)) := by

@@ -38,14 +38,6 @@ private theorem ne_joint_bound (b v J r α β γ : ℝ) (hJ : 0 ≤ J)
     mul_le_mul_of_nonneg_right h₂ (mul_nonneg h₁.le (sq_nonneg b)),
     mul_le_mul_of_nonneg_right h₅ (mul_nonneg h₁.le (sq_nonneg v))]
 
-/-- The completion in (7B.2) absorbs the additional terms when the mixed entry is nonpositive. -/
-theorem self_ne_joint (b v J r α β γ : ℝ) (hJ : 0 ≤ J) (hr : 0 ≤ r)
-    (hr' : r ≤ 0.507) (ha : -15.66 ≤ α) (hb : 14 ≤ β) (hb' : r * β ≤ 33.05)
-    (hc : -0.45 ≤ γ) :
-    0 ≤ J * ((21.64 + r * α) * b ^ 2 + (-33.05 + r * β) * b * v +
-      (33.05 ^ 2 / (4 * 21.64) + r * γ) * v ^ 2) :=
-  ne_joint_bound b v J r α β γ hJ hr hr' ha hb (by linarith only [hb', hr']) hc
-
 /-- The same completion for the actual weights in (FI24), with β denoting β + κ. -/
 theorem self_ne_joint_range (b v J w k α β γ : ℝ) (hJ : 0 ≤ J)
     (hw : 0 ≤ w) (hw' : w ≤ 0.025) (hk : 6.77 ≤ k) (hk' : k ≤ 10.13)

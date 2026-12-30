@@ -1,6 +1,13 @@
 module
 
-public import HarmonicMap.SixSphere.SelfTwoBThree
+public import HarmonicMap.Defs.SelfComparison
+public import HarmonicMap.SixSphere.SelfWSeven
+public import HarmonicMap.SixSphere.SelfAE
+public import HarmonicMap.SixSphere.SelfAFXY
+public import HarmonicMap.SixSphere.SelfJC
+public import HarmonicMap.SixSphere.SelfAngularSplitBudget
+public import HarmonicMap.SixSphere.SelfAxesMatched
+public import HarmonicMap.SixSphere.SelfAdjacentMatched
 import HarmonicMap.SixSphere.AngularFrame
 import HarmonicMap.SixSphere.SelfTwoBThreeScalar
 import HarmonicMap.SixSphere.SelfWSMixed

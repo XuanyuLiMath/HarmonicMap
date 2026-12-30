@@ -9,7 +9,8 @@ import Mathlib.Tactic.Ring
 /-!
 # The directional costs
 
-III.8.4 of `main.tex`, the five bounds (8.9). The multiplier `k` is `λ_R`, `w` is the inverse
+III.8.4 of `main.tex`: the first three lines of (8.9), for the terms with `V₀`, `F_±` and `μ_*`. The
+last line is in `SelfFinalBranch`. The multiplier `k` is `λ_R`, `w` is the inverse
 weight, and `ρ = g / (24 t)`.
 -/
 
@@ -29,7 +30,7 @@ theorem self_final_ratio {p g t : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hg : 0 �
     nlinarith only [hp, h₂, h₃]
   nlinarith only [mul_le_mul_of_nonneg_left h hc, mul_le_mul_of_nonneg_right hq hg]
 
-/-- The first line of (8.9). -/
+/-- The first line of (8.9), with `.16 / .70` rounded to `.228`. -/
 theorem self_final_mu {p g L u k t w q : ℝ} (hp : 0 ≤ p) (hp' : p ≤ 1) (hg : 0 ≤ g)
     (hL : L ≤ 1) (hu : u ≤ 1.007 + 0.085 * L - 0.1524 * p ^ 2 + 0.30875 * p ^ 2 * g)
     (hk : 0.394 ≤ k) (hk' : k ≤ 0.71) (ht : 0.05 + g ≤ t) (hw' : w ≤ 0.025)

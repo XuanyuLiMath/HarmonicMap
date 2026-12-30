@@ -7,7 +7,7 @@ import HarmonicMap.SixSphere.LengthChebyshev
 /-!
 # Variance at the second localized center
 
-III.1.23, `main.tex` lines 9645–9652. Keeping the spread in the upper
+III.1.23, `main.tex` lines 9644–9652. Keeping the spread in the upper
 bound on the normalized inverse moment places the new center in
 the interval [.90, 1].
 -/

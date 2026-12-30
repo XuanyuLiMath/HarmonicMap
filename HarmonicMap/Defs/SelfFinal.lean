@@ -94,13 +94,35 @@ noncomputable def selfPB (p R L X V Y : ℝ) : ℝ :=
   -0.03394 + 0.545 * ((0.28064 - 0.0365 * p) * p) ^ 2 + 0.0024 * L +
     (0.0241 + 0.0104 * L) * R + (0.35175 + 0.04068 * L) * X ^ 2 + 6.45 * V ^ 2 - 2.58 * Y
 
-/-- The ranges of the parameters that hold for every link, together with `B₁ ≤ 0` in (8.2). -/
+/-- The form in (8.11) plus `k B₁`, with the inverse costs at fixed dual variables. -/
+noncomputable def selfPLinear (p g R L c d c₁ c₂ τ q f N k X₂ W V₂ Y U V e₁ e₂ e₃ : ℝ) : ℝ :=
+  let a := selfPA p g R L
+  let Z := selfPZ p g R L
+  let s := selfPS p g R L
+  let T := τ * a
+  selfPK p g R L c d c₁ c₂ τ q + 0.0253 * s - (0.000893 + 0.000868 * p) * g +
+    selfPI p g R L q f N * X₂ + selfPJ p g R L * V₂ - selfPMinus p g R L * (W - Y) / 2 -
+    selfPPlus p g R L * (W + Y) / 2 +
+    k * (-0.03394 + 0.545 * ((0.28064 - 0.0365 * p) * p) ^ 2 + 0.0024 * L +
+      (0.0241 + 0.0104 * L) * R + (0.35175 + 0.04068 * L) * X₂ + 6.45 * V₂ - 2.58 * Y) -
+    (((1.448 * T + 0.187 * g) * e₁ - (Z + 38.72 * T) * e₁ ^ 2) +
+      (0.134 * g * e₂ - (18.5 + 38.72 * g) * e₂ ^ 2) +
+      (((1.094 + 0.117 * p) * g + 0.148 * p * T) * e₃ - (47.25 + 11.68 * g) * e₃ ^ 2)) -
+    (((31.1 + 5.5 * p) * X₂ - 62.5 * Y + (4.4 + 15.2 * p) * W + 26 * V₂ + 0.102 * T -
+        0.116 * p ^ 2 * a + 0.008) * U +
+      ((-2.3 + 1.1 * p) * X₂ - 12.5 * Y + (2.8 + 3.3 * p) * W + 5 * V₂ + 1.120 * T) * V -
+      ((Z + 22.87) * U ^ 2 - 65.32 * (U * V) + (Z + 46.4 + 7.12 * s) * V ^ 2))
+
+/-- The ranges of the parameters that hold for every link in the second alternative of
+`isometry_or_og_self`, together with `B₁ ≤ 0` in (8.2). The bound for `R` comes from (FR4) and
+`r ≥ .114 g`; it is stronger than (8.5). -/
 def selfPRange (p g R L X V Y : ℝ) : Prop :=
   0 ≤ p ∧ p ≤ 1 ∧ 0 ≤ X ∧ 0 ≤ V ∧ |Y| ≤ X * V ∧ g = 20 * X ^ 2 + 280 * V ^ 2 ∧ g ≤ 5 / 3 ∧
     0 ≤ R ∧ 0 ≤ L ∧ L ≤ 1 ∧ R ≤ 0.954 - 0.228 * p ^ 2 - 0.241 * L - 0.114 * g ∧
     selfPB p R L X V Y ≤ 0
 
-/-- The admissible values of the piecewise functions `c(p)`, `C_L`, `c₁`, `c₂` in (8.10). -/
+/-- The admissible values of `c(p)`, of the price that replaces `C_L` in III.8.5, and of `c₁`, `c₂`
+in the table after (FI11). -/
 def selfPChoice (p g c d c₁ c₂ : ℝ) : Prop :=
   ((p ≤ 0.315 ∧ c = 0.1311) ∨ (0.315 ≤ p ∧ p ≤ 0.90 ∧ c = 0.172 - 0.130 * p) ∨
       (0.90 ≤ p ∧ c = 0.109 - 0.060 * p)) ∧

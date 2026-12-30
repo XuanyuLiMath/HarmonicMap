@@ -52,7 +52,7 @@ private theorem normSq_firstHarmonic (hF : IsSingularFrame u e x) {ξ : 𝔼 6} 
   · intro h; exact absurd (Finset.mem_univ i) h
 
 /-- The fourth moment `∫ ξ_i² ξ_j² = (1 + 2 δ_{ij}) / 63`. -/
-private theorem moment4 (i j : Fin 7) :
+theorem self_moment4 (i j : Fin 7) :
     (∫ ξ, ⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2 ∂(sphereMeasure (𝔼 6)))
       = (1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63 := by
   have h := sphere_inner_sq_mul_inner_sq (e.norm_eq_one i) (e j)
@@ -69,7 +69,7 @@ private theorem moment4 (i j : Fin 7) :
   linarith [h]
 
 /-- The double fourth-moment integral. -/
-private theorem integral_double_moment (c : Fin 7 → Fin 7 → ℝ) :
+theorem self_integral_double_moment (c : Fin 7 → Fin 7 → ℝ) :
     (∫ ξ, (∑ i, ∑ j, c i j * (⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2))
       ∂(sphereMeasure (𝔼 6)))
       = ∑ i, ∑ j, c i j * ((1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63) := by
@@ -83,7 +83,7 @@ private theorem integral_double_moment (c : Fin 7 → Fin 7 → ℝ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [integral_finsetSum _ (fun j _ => hintj i j)]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [integral_const_mul, moment4]
+  rw [integral_const_mul, self_moment4]
 
 /-- `M_1 = -(2/9) s d`. -/
 theorem weightedMass_one (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
@@ -108,7 +108,7 @@ theorem weightedMass_one (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
     rw [h, normSq_firstHarmonic hF, lengthDefect_eq hF hs (mem_sphere_zero_iff_norm.mp ξ.2),
       Finset.mul_sum, Finset.sum_mul_sum, Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-  rw [weightedMass, integral_congr_ae hceq, integral_double_moment]
+  rw [weightedMass, integral_congr_ae hceq, self_integral_double_moment]
   have hinner : ∀ i, (∑ j, firstHarmonicMass u * ((1 - x j) * x i)
         * ((1 + 2 * (if i = j then (1 : ℝ) else 0)) / 63))
       = 2 * firstHarmonicMass u / 63 * (x i * (1 - x i)) := fun i => by
@@ -330,7 +330,7 @@ theorem integral_cubic_link (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e 
     rw [inner_eq_integral_of_aeeq _ _ hρae (eta_ae 1 (firstHarmonic u (e i))),
       integral_congr_ae (g := fun ξ : sphere (0 : 𝔼 6) 1 => firstHarmonicMass u * x i
         * (⟪(ξ : 𝔼 6), e i⟫ ^ 2 * ⟪(ξ : 𝔼 6), e j⟫ ^ 2)) ?_,
-      integral_const_mul, moment4, ite_eq_right hij]
+      integral_const_mul, self_moment4, ite_eq_right hij]
     · push_cast; ring
     · filter_upwards [harmonicPart_one_ae hu.contDiffOn] with ξ h
       rw [h, show ⟪firstHarmonic u (ξ : 𝔼 6), firstHarmonic u (e i)⟫

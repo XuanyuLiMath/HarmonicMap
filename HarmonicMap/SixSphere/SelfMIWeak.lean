@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 # The weak parameter in (FI6)
 
 III.7C.1 of `main.tex`. Scale the weak moment estimate from (WR4)
-by the squared last coordinate and divide by the positive trace budget.
+by the squared last coordinate and divide by the weak denominator `B_*` in (ET).
 -/
 
 public section

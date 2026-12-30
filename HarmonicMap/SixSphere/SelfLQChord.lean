@@ -20,14 +20,6 @@ public section
 
 namespace HarmonicMap
 
-private theorem lq_identity (a b d e u v g : ℝ) :
-    let F := fun t => (a + b * t) * (d + e * t) - (u + v * t) ^ 2
-    8.6 * F g = (8.6 - g) * F 0 + g * F 8.6 +
-      8.6 * (v ^ 2 - b * e) * g * (8.6 - g) := by
-  intro F
-  unfold F
-  ring
-
 /-- It suffices to test the two endpoint determinants and the quadratic coefficient. -/
 theorem self_lq_chord {a b d e u v g z : ℝ}
     (hg : 0 ≤ g) (hg' : g ≤ 8.6) (hp : 0 ≤ a + b * g) (hz : 0 < z)

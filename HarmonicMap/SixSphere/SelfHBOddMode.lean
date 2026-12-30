@@ -55,7 +55,7 @@ theorem self_hb_odd_mode {p r : ℝ} (hp : p ≤ 1) (hr : 0 ≤ r)
     W + 2.40 * M + (1.4 * ‖L‖ ^ 2 + 5.6 * M) +
       (6.3536 + 1.14 * s) * (∑ k, ‖T k‖ ^ 2) ≤ selfHBForm true p r b T := by
   intro s P L M W
-  have hm : ‖P‖ ^ 2 + ‖L‖ ^ 2 ≤ M := self_ht_mode_mass 1 hb
+  have hm : ‖P‖ ^ 2 + ‖L‖ ^ 2 ≤ M := self_wh_modes 1 hb
   simp only [selfHBForm, ↓reduceIte, sub_zero]
   exact add_le_add_left (hb_odd_scalar hp hr (sq_nonneg _) (sq_nonneg _) hm) _
 

@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfCenteredEven
 public import HarmonicMap.SixSphere.SelfZAdjacent
 public import HarmonicMap.SixSphere.SelfCenteredPayments
+import HarmonicMap.SixSphere.SelfG13EvenSum
 import HarmonicMap.SixSphere.SelfCenteredQuadratic
 import HarmonicMap.SixSphere.SpreadBasic
 import HarmonicMap.SixSphere.EvenSums
@@ -21,13 +22,6 @@ public section
 namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
-
-private theorem centered_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
-    (hq : p * q ≤ c * q) (h4 : h ≤ h') (h6 : r ≤ r') (hq4 : 0 ≤ q₄) (hq6 : 0 ≤ q₆)
-    (hh : h' * q₄ + r' * q₆ + S ≤ -b * U + T)
-    (ha : -(p * q + h * q₄ + r * q₆ + S) ≤ A) :
-    0 ≤ c * q - b * U + T + A := by
-  linarith only [hq, hh, ha, mul_le_mul_of_nonneg_right h4 hq4, mul_le_mul_of_nonneg_right h6 hq6]
 
 /-- The even harmonic terms cover `(.783 + .116 θ) q + 2.26 U` together with the
 centered mean cost. -/
@@ -76,7 +70,7 @@ theorem self_centered_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoot
   obtain ⟨h4, h6, h46, -⟩ :=
     self_centered_payments hX hd0 hd (le_refl (0.12 : ℝ)) hH hH'
   have h6' : h₆ + 1 ≤ 42 * H + 4.41 := by unfold h₆; linarith
-  exact centered_balance h2 h46 h6' (hq 4) (hq 6)
+  exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
     (self_centered_high hu hharm hF hs ht hX hd h₅ hH)
     (self_z_adjacent hu hharm hF hs ht hX h4 h6)
 

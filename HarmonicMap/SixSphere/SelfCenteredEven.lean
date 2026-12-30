@@ -47,10 +47,6 @@ private theorem centered_four_cost {k : ℕ} {u : (𝔼 6) → 𝔼 k}
   have hpay := mul_le_mul_of_nonneg_right hz hp
   linear_combination 5 * L * hc + hpay + 8 / 15 * Z * hθ + hgain
 
-private theorem centered_subtract {A B C W q T : ℝ} (b : ℝ) (h : (A + B + C - W) * q ≤ T) :
-    (A - b + B + C - W) * q ≤ T - b * q := by
-  linear_combination h
-
 /-- Sum (HC) with the fourth-degree gain from the six largest axes. -/
 theorem self_centered_high_bound {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1))
@@ -96,7 +92,7 @@ theorem self_centered_high_bound {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmo
   have hf (i : ℕ) : HC (2 * i + 4) * D.q (2 * i + 4) ≤ f i := by
     have h := self_high_coeff hu hharm hF hs ht hG hJ hL hγ hγ' H 0 i
     simp only [zero_mul, sub_zero, mul_zero, mul_comm G (8 : ℝ)] at h
-    exact centered_subtract b h
+    exact self_zd_subtract b h
   have hf₄ : (HC 4 + L * (85 * x 0 / 8 - x 0) + 1.25) * D.q 4 ≤ f 0 := by
     change _ ≤ tail 4 - b * D.q 4
     dsimp only [HC, tail]

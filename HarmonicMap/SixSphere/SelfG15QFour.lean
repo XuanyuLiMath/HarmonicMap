@@ -1,13 +1,14 @@
 module
 
 public import HarmonicMap.SixSphere.SelfProjection
+import HarmonicMap.SixSphere.SelfG12QFour
 import HarmonicMap.SixSphere.SelfEASplit
 import HarmonicMap.SixSphere.DegreeSums
 
 /-!
 # The combined quadratic to quartic pairing for (G15)
 
-III.1.23, `main.tex` lines 9713–9725. Apply the three-degree identity
+III.1.23, `main.tex` lines 9720–9728. Apply the three-degree identity
 of (Q4) to the modified axes. Completing the square at `4/11` gives
 an affine estimate directly on each component of the quadratic part.
 The bound `(1 - z i) ^ 2 ≤ 1` suffices in the diagonal moment.
@@ -186,12 +187,6 @@ private theorem q_four_projection (hF : IsSingularFrame u e x)
       rw [← degreeMass_eq u 2]
       ring
 
-private theorem q_four_add {κ : ℝ} {a b c : Fin 7 → ℝ}
-    (h : ∀ i, a i + κ * b i = c i) :
-    (∑ i, a i) + κ * (∑ i, b i) = ∑ i, c i := by
-  rw [Finset.mul_sum, ← sum_add_distrib]
-  exact sum_congr rfl fun i _ => h i
-
 /-- The two adjusted pairings form a single diagonal quadratic multiplier. -/
 theorem self_g_fifteen_q_four_pair (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
     (r : Fin 7 → ℝ) (κ : ℝ) :
@@ -209,11 +204,11 @@ theorem self_g_fifteen_q_four_pair (hF : IsSingularFrame u e x) (hs : 0 < firstH
       ∑ α, ⟪quadraticOp m (fun i => -r i) (φ 2 α), φ 4 α⟫ :=
     q_four_integral (u := u) e (fun i => -r i)
   refine (congrArg₂ (fun a b : ℝ => a + κ * b) h₁ h₂).trans ?_
-  refine q_four_add fun α => ?_
+  refine self_q_four_add fun α => ?_
   have hm (i) : HarmonicLadder 6 (sphericalHarmonic 6) (m i) :=
     sphere_harmonicLadder (e.norm_eq_one i)
   simp only [inner_quadraticOp hm]
-  exact q_four_add fun i => by unfold z; ring
+  exact self_q_four_add fun i => by unfold z; ring
 
 private theorem q_four_cs (hu : IsSmoothLink 6 6 u) (hF : IsSingularFrame u e x)
     (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) {z : Fin 7 → ℝ}

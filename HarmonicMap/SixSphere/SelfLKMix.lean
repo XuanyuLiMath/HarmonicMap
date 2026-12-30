@@ -19,7 +19,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem lk_product :
+/-- Stated once for its uses here and in `SelfFEDelta`. -/
+theorem self_lk_product :
     selfZonalA 4 * selfZonalD 4 = selfZonalC 2 * selfZonalC 3 := by
   apply (sq_eq_sq₀ (by unfold selfZonalA selfZonalD; positivity)
     (mul_nonneg (self_zonal_c_pos _).le (self_zonal_c_pos _).le)).mp
@@ -29,7 +30,7 @@ private theorem lk_diff (n x : ℝ) :
     (selfZonalA 4 * x - selfZonalD 4 * n) ^ 2 - (selfZonalA 4 * x) ^ 2 =
     4 / 33 * n ^ 2 - 2 * (selfZonalC 2 * selfZonalC 3) * n * x := by
   have h : selfZonalD 4 ^ 2 = 4 / 33 := by norm_num [self_zonal_d_sq]
-  rw [← h, ← lk_product]
+  rw [← h, ← self_lk_product]
   ring
 
 /-- Recover the low entries and both mixed terms from the first transformed square. -/

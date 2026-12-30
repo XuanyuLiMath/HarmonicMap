@@ -46,7 +46,7 @@ theorem eval_data :
 end FinalBox
 
 /-- The form increases with the coefficient `A`. -/
-theorem finalForm_mono {x z σ U V e₁ e₂ e₃ g h Z T s w S A A' B C : ℝ} (hA : A ≤ A') :
+private theorem finalForm_mono {x z σ U V e₁ e₂ e₃ g h Z T s w S A A' B C : ℝ} (hA : A ≤ A') :
     finalForm x z σ U V e₁ e₂ e₃ g h Z T s w S A B C ≤
       finalForm x z σ U V e₁ e₂ e₃ g h Z T s w S A' B C := by
   unfold finalForm
@@ -54,7 +54,7 @@ theorem finalForm_mono {x z σ U V e₁ e₂ e₃ g h Z T s w S A A' B C : ℝ} 
 
 /-- One index of the finite check, in real numbers: the chord, and the form for both signs and both
 entries of the maximum. -/
-theorem finalIndex_sound {X : FinalBox} {i j : ℕ} {Z T s w S A₁ A₂ B Cm Cp F : PairPoly}
+private theorem finalIndex_sound {X : FinalBox} {i j : ℕ} {Z T s w S A₁ A₂ B Cm Cp F : PairPoly}
     (h : finalIndex X i j Z T s w S A₁ A₂ B Cm Cp F = true) :
     let v := fun q : PairPoly => rowsDot (bernFour X.p₀ X.p₁ i) (bernTwo X.g₀ X.g₁ j) q.rows
     finalChord X (v F) = true ∧ ∀ x z : ℝ, 0 ≤ x → 0 ≤ z → 20 * x ^ 2 + 280 * z ^ 2 = 1 →

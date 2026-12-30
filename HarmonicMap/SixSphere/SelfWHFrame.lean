@@ -98,19 +98,4 @@ theorem self_wh_frame_with_charge (sharp : Bool)
   simpa only [decide_eq_true_eq] using
     self_wh_component_with_charge sharp ha (ht i) hc hc' (decide (i = Fin.last 6))
 
-/-- The component estimate summed over six strong directions and one weak direction. -/
-theorem self_wh_frame {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u) {a : 𝔼} (ha : ‖a‖ = 1)
-    (f : OrthonormalBasis (Fin 7) ℝ 𝔼) {c : ℝ} (hc : 4.97 ≤ c) (hc' : c ≤ 4.971) :
-    let g := fun ξ : 𝔼 => (⟪ξ, a⟫ : ℝ) • u ξ
-    let W := fun j => (sphericalEigenvalue 6 (j + 3) - 14) * degreeMass g (j + 3)
-    let Z := fun j => ∫ ξ, selfZonal j ⟪(ξ : 𝔼), a⟫ *
-      (⟪(ξ : 𝔼), a⟫ * ⟪u ξ, f (Fin.last 6)⟫) ∂μ
-    let b := (14 : ℝ) • (∫ ξ, (⟪(ξ : 𝔼), a⟫ ^ 2 - 1 / 7) • u ξ ∂μ)
-    let P : 𝔼 → 𝔽 := fun ξ => WithLp.toLp 2 (fun i : Fin 6 => (⟪ξ, f i.castSucc⟫ : ℝ))
-    let v := ⟪sphereAverage u, f (Fin.last 6)⟫ + ⟪b, f (Fin.last 6)⟫ / 5
-    c * (20 * degreeMass g 1 - 2.5 * ∑' j, W j) + 26.25 * (∑' i, Z (2 * i + 1) ^ 2) ≤
-      7.5 * (1 - firstHarmonicMass u) + 17 * ‖P (sphereAverage u) + (0.2 : ℝ) • P b‖ ^ 2 +
-        29 * v ^ 2 - 55 * c * degreeMass g 4 := by
-  exact self_wh_frame_with_charge false hu ha f hc hc'
-
 end HarmonicMap

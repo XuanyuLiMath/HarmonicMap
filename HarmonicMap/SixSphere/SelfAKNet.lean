@@ -48,7 +48,8 @@ theorem self_ak_net (T S N : 𝕄) (ht : Tᵀ = T) (ht₀ : T.trace = 0)
   rw [hJ, hC]
   ring
 
-private theorem ak_trace_continuous {U V : ℝ → 𝕄}
+/-- Stated once for its uses here and in `SelfAKEvenContinuous`, `SelfOSPayments`. -/
+theorem self_ak_trace_continuous {U V : ℝ → 𝕄}
     (hu : ContinuousOn U (Icc (-1) 1)) (hv : ContinuousOn V (Icc (-1) 1)) :
     ContinuousOn (fun z => (U z * (V z)ᵀ).trace) (Icc (-1) 1) := by
   have hc : Continuous (fun p : 𝕄 × 𝕄 => (p.1 * p.2ᵀ).trace) :=
@@ -74,10 +75,10 @@ theorem self_ak_net_continuous (T : 𝕄) (ht : Tᵀ = T) (ht₀ : T.trace = 0)
   have cSM : ContinuousOn (fun z => S z * M) (Icc (-1) 1) := cS.mul continuousOn_const
   have cNM : ContinuousOn (fun z => N z * M) (Icc (-1) 1) := cN.mul continuousOn_const
   have cT : ContinuousOn (fun _ : ℝ => T) (Icc (-1) 1) := continuousOn_const
-  have c₁ := ak_trace_continuous cSM cS
-  have c₂ := ak_trace_continuous cNM cS
-  have c₃ := ak_trace_continuous cNM cN
-  have c₄ := ak_trace_continuous cT cS
+  have c₁ := self_ak_trace_continuous cSM cS
+  have c₂ := self_ak_trace_continuous cNM cS
+  have c₃ := self_ak_trace_continuous cNM cN
+  have c₄ := self_ak_trace_continuous cT cS
   have cc : ContinuousOn (fun z => (1 + 0.3 * t z / 155) * (S z * M * (S z)ᵀ).trace +
       2 * (1 - 0.25 * t z / 155) * (N z * M * (S z)ᵀ).trace + (N z * M * (N z)ᵀ).trace -
         (1 + 0.75 * t z / 155) * h z * (T * (S z)ᵀ).trace - I z / 155 -

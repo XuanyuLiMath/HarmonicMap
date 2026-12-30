@@ -16,16 +16,6 @@ public section
 
 namespace HarmonicMap
 
-/-- The diagonal estimate for the squared norm of the projection of rA. -/
-theorem self_wr_five_projected {U b Y : ℝ} (hU : 0 ≤ U)
-    (hu : U ≤ 0.602 * |b| + 0.040 * |Y|) :
-    U ^ 2 ≤ 0.38 * b ^ 2 + 0.04 * Y ^ 2 := by
-  calc
-    _ ≤ (0.602 * |b| + 0.040 * |Y|) ^ 2 := pow_le_pow_left₀ hU hu 2
-    _ ≤ 0.38 * |b| ^ 2 + 0.04 * |Y| ^ 2 := by
-      linarith only [sq_nonneg (2 * |b| - 3 * |Y|), sq_nonneg |b|, sq_nonneg |Y|]
-    _ = _ := by rw [sq_abs, sq_abs]
-
 /-- The two mixed terms in (WR5) with X equal to the norm of η. -/
 theorem self_wr_five_mixed {h₀ U V b Y A B X : ℝ} (hh : 0 ≤ h₀) (hh' : h₀ ≤ 0.021)
     (hu : U ^ 2 ≤ 0.38 * b ^ 2 + 0.04 * Y ^ 2)

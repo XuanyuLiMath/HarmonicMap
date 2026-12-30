@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfLSSeries
+import HarmonicMap.SixSphere.SelfG12Split
 
 /-!
 # Splitting the localized even series
@@ -13,12 +14,6 @@ two before summing the higher estimates.
 public section
 
 namespace HarmonicMap
-
-private theorem split_even_two {a : ℕ → ℝ} (h : Summable (fun i => a (2 * i + 2))) :
-    (∑' i, a (2 * i + 2)) = a 2 + ∑' i, a (2 * i + 4) := by
-  rw [h.tsum_eq_zero_add]
-  refine congrArg (a 2 + ·) (tsum_congr fun i => ?_)
-  rw [show 2 * (i + 1) + 2 = 2 * i + 4 by omega]
 
 /-- The degree split with the coefficient `21.182886` after the exterior product. -/
 theorem self_g_fifteen_split {M N N₀ F : ℕ → ℝ}
@@ -52,8 +47,8 @@ theorem self_g_fifteen_split {M N N₀ F : ℕ → ℝ}
   have h := ((((ha.comp_injective hi).hasSum.add
     ((hN₀.comp_injective hi).hasSum.mul_left (2 * 0.061047))).add
       ((hk.comp_injective hi).hasSum.mul_left 0.30)).sub (hF.hasSum.mul_left (0.893 * b)))
-  rw [← split_even_two (a := P) (hp.comp_injective hi),
-    ← split_even_two (a := Z) (hZ.comp_injective hi)]
+  rw [← self_split_even_two (a := P) (hp.comp_injective hi),
+    ← self_split_even_two (a := Z) (hZ.comp_injective hi)]
   refine h.unique ?_
   refine (((hp.comp_injective hi).hasSum.add (hZ.comp_injective hi).hasSum).congr_fun
     fun i => ?_)

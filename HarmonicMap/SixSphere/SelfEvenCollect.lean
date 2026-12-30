@@ -3,6 +3,7 @@ module
 public import HarmonicMap.SixSphere.SelfEvenLimit
 public import HarmonicMap.SixSphere.SelfEvenHead
 public import HarmonicMap.Defs.SelfDE
+import HarmonicMap.SixSphere.SelfG12Parity
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -18,18 +19,10 @@ public section
 
 namespace HarmonicMap
 
-/-- Extract the first term of an even tail. -/
-theorem self_even_one_term {F : ℕ → ℝ} (h : Summable F) (k : ℕ) :
-    (∑' i : ℕ, F (2 * i + k)) = F k + ∑' i : ℕ, F (2 * i + (k + 2)) := by
-  have ht : Summable (fun i : ℕ => F (2 * i + k)) :=
-    h.comp_injective (i := fun i => 2 * i + k) (fun _ _ e => by simpa using e)
-  rw [ht.tsum_eq_zero_add, Nat.mul_zero, zero_add]
-  exact congrArg (F k + ·) (tsum_congr fun i => congrArg F (by omega))
-
 /-- Extract two terms from the even tail at an arbitrary starting degree. -/
 theorem self_even_two_terms {F : ℕ → ℝ} (h : Summable F) (k : ℕ) :
     (∑' i : ℕ, F (2 * i + k)) = F k + F (k + 2) + ∑' i : ℕ, F (2 * i + (k + 4)) := by
-  rw [self_even_one_term h k, self_even_one_term h (k + 2), ← add_assoc]
+  rw [self_g_twelve_odd_step h k, self_g_twelve_odd_step h (k + 2), ← add_assoc]
 
 /-- Expand each affine diagonal in terms of energy and mass. -/
 theorem self_even_affine_sum {n : ℕ → ℝ} (hn : Summable n)
@@ -67,8 +60,8 @@ theorem self_even_collect {n M C : ℕ → ℝ} {m H : ℝ}
   have hr := self_even_root hn se
   have ha := self_even_affine_sum sn se 1 6 4
   simp only [one_mul] at ha
-  rw [self_even_one_term sn 6] at ht
-  rw [self_even_one_term sM 4, self_even_one_term sC 4, ha, self_even_affine_sum sn se,
+  rw [self_g_twelve_odd_step sn 6] at ht
+  rw [self_g_twelve_odd_step sM 4, self_g_twelve_odd_step sC 4, ha, self_even_affine_sum sn se,
     self_even_two_terms sn 4,
     self_even_two_terms se 4, show sphericalEigenvalue 6 4 = 36 by norm_num [sphericalEigenvalue],
     show sphericalEigenvalue 6 (4 + 2) = 66 by norm_num [sphericalEigenvalue]]

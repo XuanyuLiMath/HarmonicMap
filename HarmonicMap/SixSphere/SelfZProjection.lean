@@ -10,7 +10,7 @@ import HarmonicMap.SixSphere.StressFrame
 /-!
 # Projection and contraction costs with the diagonal variation
 
-III.1.13, `main.tex` lines 7703–7751. Combine (ZC) and (RC) with the
+III.1.13, `main.tex` lines 7703–7756. Combine (ZC) and (RC) with the
 extra charge from the even exterior product.
 -/
 

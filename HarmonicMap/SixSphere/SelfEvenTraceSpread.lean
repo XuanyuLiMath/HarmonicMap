@@ -6,7 +6,7 @@ import Mathlib.Algebra.Order.Chebyshev
 /-!
 # The two trace contributions to the skew pairing
 
-III.3C.4, `main.tex` lines 12779–12836. Each skew trace uses the
+III.3C.4, `main.tex` lines 12764–12793. Each skew trace uses the
 designated off-diagonal row in each input. Symmetry charges each
 squared entry only once out of its two occurrences in the full norm.
 -/

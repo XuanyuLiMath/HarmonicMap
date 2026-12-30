@@ -4,6 +4,7 @@ public import HarmonicMap.SixSphere.SelfOCBlock
 public import HarmonicMap.SixSphere.SelfHTExpansion
 public import HarmonicMap.SixSphere.SelfBlockSum
 public import HarmonicMap.SixSphere.SelfBlockLift
+import HarmonicMap.SixSphere.SelfHTBound
 import HarmonicMap.SixSphere.SelfBlockEstimate
 import HarmonicMap.SixSphere.SelfModeComplementBound
 import HarmonicMap.SixSphere.SelfChainWeight
@@ -27,15 +28,6 @@ namespace HarmonicMap
 
 local notation "𝔽" => EuclideanSpace ℝ (Fin (5 + 1))
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔽)
-
-
-private theorem oc_block_outside {a : 𝔽} (ha : ‖a‖ = 1) {i p : ℕ}
-    {x y : Fin 3 → 𝓛} (hx : selfBlockValid a i p x) (hy : selfBlockValid a (i + 1) p y)
-    (w d e : ℝ) (hp : i + 1 < p) :
-    selfBlockForm i p w d e x y = 0 := by
-  have h := self_block_pair ha hx hy w d e
-  rw [ite_eq_left rfl, self_block_absent a i p hx hp, self_mode_zero_left] at h
-  exact h.symm
 
 private theorem oc_mass (even : Bool) (x : Fin 3 → 𝓛) :
     let δ : ℝ := if even then 0.5 else 0
@@ -94,7 +86,7 @@ theorem self_oc_bound {a : 𝔽} (ha : ‖a‖ = 1) (even first : Bool) (u m h :
   · intro p _
     rcases le_or_gt p 3 with hp | hp
     · exact oc_one_block even first hp (hx p) (y p) u m h h₀ (hC p (by omega))
-    · rw [oc_block_outside ha (hx p) (hy p) _ _ _ hp, abs_zero]
+    · rw [self_ht_block_outside ha (hx p) (hy p) _ _ _ hp, abs_zero]
       positivity
   · exact (self_mode_complement_bound ha hB hD hBz hDz (u - m) (m - h) (m + h)).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h₁ (Real.sqrt_nonneg _))

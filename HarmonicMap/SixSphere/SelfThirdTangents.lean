@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfRowTangents
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -17,24 +18,19 @@ public section
 
 namespace HarmonicMap
 
-private theorem third_reciprocal {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
-    (2 * y - x) / y ^ 2 ≤ 1 / x := by
-  rw [div_le_div_iff₀ (sq_pos_of_pos hy) hx]
-  linarith only [sq_nonneg (x - y)]
-
 private theorem third_reference {z : ℝ} (hz : 0 < z) (hz' : z ≤ 0.94) :
     0.049 + ((max 0.60 z - 0.60) / 0.34) * (0.107 - 0.049) <
       1.2 / (1 - 0.2407 * z) - 1.6158 - 0.0056 * z + 0.1848 / z := by
   have hp : 0 < 1 - 0.2407 * z := by linarith only [hz']
   rcases le_total z 0.60 with h | h
   · rw [max_eq_left h]
-    have ha := third_reciprocal hp (by norm_num : (0 : ℝ) < 1 - 0.2407 * 0.60)
-    have hb := third_reciprocal hz (by norm_num : (0 : ℝ) < 0.60)
+    have ha := self_row_reciprocal hp (by norm_num : (0 : ℝ) < 1 - 0.2407 * 0.60)
+    have hb := self_row_reciprocal hz (by norm_num : (0 : ℝ) < 0.60)
     ring_nf at ha hb ⊢
     linarith only [ha, hb, h]
   · rw [max_eq_right h]
-    have ha := third_reciprocal hp (by norm_num : (0 : ℝ) < 1 - 0.2407 * 0.82)
-    have hb := third_reciprocal hz (by norm_num : (0 : ℝ) < 0.82)
+    have ha := self_row_reciprocal hp (by norm_num : (0 : ℝ) < 1 - 0.2407 * 0.82)
+    have hb := self_row_reciprocal hz (by norm_num : (0 : ℝ) < 0.82)
     ring_nf at ha hb ⊢
     linarith only [ha, hb, h, hz']
 

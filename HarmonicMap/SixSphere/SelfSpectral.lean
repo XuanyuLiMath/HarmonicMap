@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SpectralOddTail
 public import HarmonicMap.SixSphere.CubicCoupling
+import HarmonicMap.SixSphere.SelfPolarized
 
 /-!
 # The two spectral identities of III.1.4
@@ -20,14 +21,6 @@ namespace HarmonicMap
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
 variable {k : ℕ} {u : (𝔼 6) → 𝔼 k} {e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)} {x : Fin 7 → ℝ}
-
-private theorem erase_one_summable {f : ℕ → ℝ} (hf : Summable f) (t : ℝ) :
-    Summable (fun j => if j = 1 then 0 else f j / t) := by
-  refine ((hf.hasSum.sub (hasSum_ite_eq 1 (f 1))).div_const t).summable.congr fun j => ?_
-  by_cases hj : j = 1
-  · subst j
-    simp
-  · simp [hj]
 
 /-- The two Parseval identities preceding (S), with `x = (1 - s) / t` in the paper. -/
 theorem self_spectral_parseval (hu : IsSmoothLink 6 k u) (ht : 6 < linkEnergy u) :
@@ -67,10 +60,10 @@ theorem self_spectral_summable (hu : IsSmoothLink 6 k u)
     push_cast
     ring
   let t := linkEnergy u - 6
-  refine ⟨erase_one_summable hM t, ?_, erase_one_summable hN t, ?_⟩
-  · refine (erase_one_summable hL t).congr fun j => ?_
+  refine ⟨self_erase_one_summable hM t, ?_, self_erase_one_summable hN t, ?_⟩
+  · refine (self_erase_one_summable hL t).congr fun j => ?_
     simp only [sixHarmonics, t, mul_ite, mul_zero, mul_div_assoc]
-  · refine (erase_one_summable hC t).congr fun j => ?_
+  · refine (self_erase_one_summable hC t).congr fun j => ?_
     simp only [sixHarmonics, t, mul_ite, mul_zero, mul_div_assoc]
 
 /-- Pass a raw identity to the normalized coefficients, retaining the pair at degree one. -/
@@ -97,59 +90,6 @@ private theorem normalized_weighted_sum (hu : IsSmoothLink 6 k u)
   · subst j
     simp [sixHarmonics]
   · simp [sixHarmonics, t, hj, add_div, mul_div_assoc]
-
-/-- **III.1.4, (S).** Both identities in the singular frame. The same computation
-applies to every target dimension. -/
-theorem self_spectral_identities (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) :
-    let D := sixHarmonics u x
-    D.m = (∑' j, (7 / 4 * sphericalEigenvalue 6 j - 6) * D.M j)
-        + 3 / 2 * ∑' j, cDegree j * D.N j ∧
-    D.kE = 9 / 2 * (∑' j, (sphericalEigenvalue 6 j - 6) * D.M j)
-        + 5 * ∑' j, cDegree j * D.N j := by
-  obtain ⟨-, -, h₁, h₂, h₃⟩ := weighted_spectral_identities hu hharm hF hs
-  obtain ⟨hM, hL, -, hC⟩ := self_spectral_summable hu hharm hF hs
-  let D := sixHarmonics u x
-  constructor
-  · have h := normalized_weighted_sum hu hF hs (fun j => 7 / 4 * sphericalEigenvalue 6 j - 6)
-        (fun j => 3 / 2 * cDegree j) 0 (by
-      have h := ((h₂.mul_left (7 / 4)).sub (h₁.mul_left 6)).sub (h₃.mul_left (1 / 8))
-      convert h.congr_fun (g := fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * weightedMass u j
-        + 3 / 2 * cDegree j * weightedPair u j) (fun j => by
-          simp only [sphericalEigenvalue, cDegree]
-          push_cast
-          ring) using 1
-      ring)
-    have hA : Summable (fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * D.M j) :=
-      ((hL.mul_left (7 / 4)).sub (hM.mul_left 6)).congr fun j => by ring
-    have h' := (hA.hasSum.add (hC.hasSum.mul_left (3 / 2))).congr_fun
-      (g := fun j => (7 / 4 * sphericalEigenvalue 6 j - 6) * D.M j
-        + 3 / 2 * cDegree j * D.N j) fun j => by ring
-    have h'' := h.unique h'
-    norm_num [show sphericalEigenvalue 6 1 = 6 by norm_num [sphericalEigenvalue],
-      show cDegree 1 = 0 by norm_num [cDegree]] at h''
-    linarith only [h'']
-  · let K := ∫ ξ, gradNormSq (homExt u) ξ * lengthDefect u ξ ∂(sphereMeasure (𝔼 6))
-    have h := normalized_weighted_sum hu hF hs
-        (fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6)) (fun j => 5 * cDegree j) K (by
-      have h := ((h₂.mul_left (9 / 2)).sub (h₁.mul_left 27)).sub (h₃.mul_left (1 / 4))
-      convert h.congr_fun (g := fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6) * weightedMass u j
-        + 5 * cDegree j * weightedPair u j) (fun j => by
-          simp only [sphericalEigenvalue, cDegree]
-          push_cast
-          ring) using 1
-      dsimp only [K]
-      ring)
-    have hA : Summable (fun j => (sphericalEigenvalue 6 j - 6) * D.M j) :=
-      (hL.sub (hM.mul_left 6)).congr fun j => by ring
-    have h' := ((hA.hasSum.mul_left (9 / 2)).add (hC.hasSum.mul_left 5)).congr_fun
-      (g := fun j => 9 / 2 * (sphericalEigenvalue 6 j - 6) * D.M j
-        + 5 * cDegree j * D.N j) fun j => by ring
-    have h'' := h.unique h'
-    norm_num [show sphericalEigenvalue 6 1 = 6 by norm_num [sphericalEigenvalue],
-      show cDegree 1 = 0 by norm_num [cDegree]] at h''
-    exact h''
 
 /-- **III.1.4, (S1).** The cubic term is `P₃ = 9 ∫ ζ u₁ · u₃ / t`.
 The degree-three coefficients in the second line vanish separately. -/

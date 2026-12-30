@@ -17,7 +17,8 @@ public section
 
 namespace HarmonicMap
 
-private theorem eighteen_mixed_square {q p K : ℝ} (hq : 0 ≤ q) (hp : 0 ≤ p)
+/-- Stated once for its uses here and in `SelfG12DegreeTwo`, `SelfG15DegreeTwo`. -/
+theorem self_eighteen_mixed_square {q p K : ℝ} (hq : 0 ≤ q) (hp : 0 ≤ p)
     (hK : 0 < K) (A : ℝ) :
     A * Real.sqrt (q * p) ≤ A ^ 2 / (4 * K) * q + K * p := by
   have h := sq_nonneg (A * Real.sqrt q - 2 * K * Real.sqrt p)
@@ -52,7 +53,7 @@ theorem self_g_eighteen_mixed_loss {q p H r b ℓ a c : ℝ} (hq : 0 ≤ q) (hp 
     linarith only [ha', mul_le_mul_of_nonneg_left hc' hb,
       mul_nonneg (Real.sqrt_nonneg ν) (Real.sqrt_nonneg (q * p))]
   have hK : 0 < 12 * H + 5.1 := by linarith only [hH]
-  have hs := hsum.trans (eighteen_mixed_square hq hp hK A)
+  have hs := hsum.trans (self_eighteen_mixed_square hq hp hK A)
   have h := self_g_eighteen_loss hH hH' hb hb' hl hr hr'
   dsimp only at h
   unfold A ν at hs

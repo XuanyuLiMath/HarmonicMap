@@ -1,8 +1,10 @@
 module
 
 public import HarmonicMap.SixSphere.SelfSpectral
-public import HarmonicMap.SixSphere.SelfThird
+public import HarmonicMap.SixSphere.CubicCoupling
+public import HarmonicMap.SixSphere.SpreadBasic
 public import HarmonicMap.SixSphere.DegreeCoupling
+import HarmonicMap.SixSphere.SelfEvenSum
 import HarmonicMap.SixSphere.EvenSums
 
 /-!
@@ -81,21 +83,6 @@ theorem self_odd_sum_le (hu : IsSmoothLink 6 k u)
   rw [step hA, step hq.summable, show D.rOdd = ∑' i, R (2 * i + 5) from rfl]
   linarith only [he, hb]
 
-private theorem skip_zero_odd_term {f : ℕ → ℝ} (hf : Summable f) {j : ℕ} (hj : f j = 0) :
-    (∑' i : ℕ, f (2 * i + j)) = ∑' i : ℕ, f (2 * i + (j + 2)) := by
-  have ho : Summable fun i : ℕ => f (2 * i + j) :=
-    hf.comp_injective (i := fun i : ℕ => 2 * i + j) (fun _ _ h => by simpa using h)
-  rw [← ho.sum_add_tsum_nat_add 1, Finset.sum_range_one, mul_zero, zero_add, hj, zero_add]
-  exact tsum_congr fun i => by rw [show 2 * (i + 1) + j = 2 * i + (j + 2) from by omega]
-
-private theorem sum_even_odd_three {f : ℕ → ℝ} (hf : Summable f) (h1 : f 1 = 0) :
-    (∑' j, f j) = (∑' i, f (2 * i)) + ∑' i, f (2 * i + 3) := by
-  have he : Summable fun i : ℕ => f (2 * i) :=
-    hf.comp_injective (i := fun i : ℕ => 2 * i) (fun _ _ h => by simpa using h)
-  have ho : Summable fun i : ℕ => f (2 * i + 1) :=
-    hf.comp_injective (i := fun i : ℕ => 2 * i + 1) (fun _ _ h => by simpa using h)
-  rw [← tsum_even_add_odd he ho, skip_zero_odd_term hf h1]
-
 /-- The even comparison in (GC) with the cubic correction retained. -/
 private theorem odd_even_raw (hu : IsSmoothLink 6 k u)
     (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
@@ -110,7 +97,7 @@ private theorem odd_even_raw (hu : IsSmoothLink 6 k u)
     ((hL.mul_left 0.4).add (hM.mul_left 2.1)).congr fun j => by unfold A D; ring
   have h1 : A 1 = 0 := by simp [A, D, sixHarmonics]
   have he : D.m - 0.3 * D.kE = ∑' j, A j := (self_spectral_cubic hu hharm hF hs).1
-  rw [he, sum_even_odd_three hA h1, add_assoc, add_sub_assoc]
+  rw [he, self_sum_even_odd_three hA h1, add_assoc, add_sub_assoc]
   exact add_le_add_right (self_odd_sum_le hu hharm hF hs ht) _
 
 /-- The even comparison with the (TC1) surplus subtracted from the even sum,
@@ -129,17 +116,5 @@ theorem self_spectral_even_le_reserve (hu : IsSmoothLink 6 k u)
   refine (odd_even_raw hu hharm hF hs ht).trans_eq ?_
   change (∑' i, A (2 * i)) + 5.4 * (∑' i, D.q (2 * i + 3)) + 0.4 * D.rOdd - C = _
   ring
-
-/-- The even comparison after applying (TC1). -/
-theorem self_spectral_even_le (hu : IsSmoothLink 6 k u)
-    (hharm : IsHarmonicMapOn (homExt u) (sphere 0 1)) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (ht : 6 < linkEnergy u) :
-    let D := sixHarmonics u x
-    let A := fun j => (0.4 * sphericalEigenvalue 6 j + 2.1) * D.M j
-    D.m - 0.3 * D.kE ≤ (∑' i, A (2 * i)) + 5.4 * (∑' i, D.q (2 * i + 3)) +
-      0.4 * D.rOdd - (0.44 * (9 * weightedPair u 1 / (linkEnergy u - 6)) -
-        0.308 * (1 - spreadGain x) * D.m) := by
-  exact (odd_even_raw hu hharm hF hs ht).trans
-    (sub_le_sub_left (self_third_estimates hu hF hs ht).2.2 _)
 
 end HarmonicMap

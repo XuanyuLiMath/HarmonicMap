@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Displacement and moment bounds in angular coordinates
 
-III.2A.1, `main.tex` lines 10453–10465 and 10495–10526. Divide
+III.2A.1, `main.tex` lines 10453–10467 and 10495–10526. Divide
 the displacement by the radial moment and split the simultaneous
 bounds (MB3) and (MB4) into strong and weak contributions.
 -/

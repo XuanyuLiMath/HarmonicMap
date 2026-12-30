@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Norms of the moment directions
 
-III.3E.4, `main.tex` lines 13309–13318 and 13373–13404. The
+III.3E.4, `main.tex` lines 13309–13318 and 13373–13416. The
 normalization of the two moments gives a weighted Cauchy–Schwarz
 bound for the directions in (M.7) and the scalar terms in (M.9).
 -/

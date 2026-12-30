@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfMDEven
+import HarmonicMap.SixSphere.SelfLTBalance
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -29,12 +30,6 @@ local notation "𝓛" => Lp ℝ 2 σ
 local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-private theorem md_width {w : ℝ} (hw : w < 0.059) : Real.sqrt w < 0.243 := by
-  rcases le_or_gt w 0 with h | h
-  · rw [Real.sqrt_eq_zero_of_nonpos h]
-    norm_num
-  nlinarith only [Real.sq_sqrt h.le, hw]
-
 /-- The comparison for independent choices of the two angular weights. -/
 theorem self_md_balance {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     {e f : OrthonormalBasis (Fin 7) ℝ 𝔼} {α x : Fin 7 → ℝ}
@@ -56,7 +51,7 @@ theorem self_md_balance {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
   unfold selfMDBalance
   intro M₀' ρ₀ S₀' p' a' b₀ π₀' b' v' g' β y₀ R l δ j hB d₀ χ δ₁ a₀ d s₀ ℓ w m' c
     γ t C M D Ps ζ ζ' C₁ C₀ hw hw' hc hc₀ hb
-  have h := self_md_even hu e f α hA l R δ hB ζ ζ' C₁ C₀ hw' hp hg (md_width hs)
+  have h := self_md_even hu e f α hA l R δ hB ζ ζ' C₁ C₀ hw' hp hg (self_lt_width hs)
   exact le_trans (add_le_add (add_le_add h le_rfl) le_rfl) (hP ζ C₁ C₀ hw hc hc₀ hb)
 
 end HarmonicMap

@@ -37,11 +37,4 @@ theorem self_g_nineteen_tangent {d : ℝ} (hd : 0 ≤ d) (hd' : d ≤ 0.226) :
   have h := sq_nonneg (d - 1 / 6)
   linarith only [h, mul_nonneg (sub_nonneg.mpr hd') h]
 
-/-- Rounding the slope down for positive displacement and up for negative displacement. -/
-theorem self_g_nineteen_tangent_rounded {d : ℝ} (hd : 0 ≤ d) (hd' : d ≤ 0.226) :
-    0.0129 + (if 1 / 6 ≤ d then 0.13630 else 0.13632) * (d - 1 / 6) +
-        0.18 * (d - 1 / 6) ^ 2 ≤
-      (0.308 * (21 * d / (9 + 23 * d)) - 0.0066) * d := by
-  split_ifs with h <;> linarith only [self_g_nineteen_tangent hd hd', h]
-
 end HarmonicMap

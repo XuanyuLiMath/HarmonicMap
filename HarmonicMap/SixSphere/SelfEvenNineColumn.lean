@@ -28,7 +28,8 @@ theorem self_even_weight_sum (e : OrthonormalBasis (Fin 7) ℝ 𝔼)
   rw [sum_add_distrib, (self_re_weight e hδ).1, ← mul_sum, sum_sub_distrib, hs]
   norm_num
 
-private theorem even_weight_diagonal (c : Fin 7 → ℝ) :
+/-- Stated once for its uses here and in `SelfEvenPriceOff`. -/
+theorem self_even_weight_diagonal (c : Fin 7 → ℝ) :
     (∑ i, ∑ j, Matrix.diagonal c i j ^ 2) = ∑ i, c i ^ 2 := by
   refine sum_congr rfl fun i _ => ?_
   rw [sum_eq_single i]
@@ -68,7 +69,7 @@ theorem self_even_nine_column {x : Fin 7 → ℝ} (hs : ∑ i, x i = 7)
     nlinarith only [hi, hm₂, sq_abs (δ i), sq_nonneg m, hm]
   obtain ⟨h₀, h₁, hd, hd', hq, hq', hw, -⟩ := self_even_weight hs hl₀ hl hv'
   have hw' : (∑ j, W j ^ 2) = 7 * d ^ 2 / 6 + 7 * v * q ^ 2 :=
-    (even_weight_diagonal W).symm.trans hw
+    (self_even_weight_diagonal W).symm.trans hw
   have hd₁ : d ≤ 41.34 := by
     change d < 41.34 - 31.47 * ℓ at hd'
     change 0 ≤ ℓ at hl₀

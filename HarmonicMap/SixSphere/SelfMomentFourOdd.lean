@@ -22,7 +22,8 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin 7)
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔼)
 local notation "μ" => sphereMeasure 𝔼
 
-private theorem moment_four_odd_le {A B C X Y Z : ℝ}
+/-- Stated once for its uses here and in `SelfOddApplied`. -/
+theorem self_moment_four_odd_le {A B C X Y Z : ℝ}
     (h : A + (X + Y + Z) ≤ B) (hc : C ≤ X) :
     A + (C + Y + Z) ≤ B := by linarith only [h, hc]
 
@@ -143,6 +144,6 @@ theorem self_moment_four_odd {u : 𝔼 → 𝔼} (hu : IsStableLink 6 6 u)
   refine Exists.elim hU.2.2.2 ?_
   intro F hF₃
   refine ⟨F, hF₃.1, hF₃.2.1, hF₃.2.2.1, ?_⟩
-  exact moment_four_odd_le hr.2.2.2.2.2 hF₃.2.2.2
+  exact self_moment_four_odd_le hr.2.2.2.2.2 hF₃.2.2.2
 
 end HarmonicMap

@@ -27,7 +27,8 @@ local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "μ" => sphereMeasure 𝔼
 local notation "σ" => sphereMeasure 𝔽
 
-/-- The first moment matrix of the strong displacement, integrated against r. -/
+/-- The radial moments of the trace, the symmetric part and the skew part of the first moment matrix
+of the strong displacement. -/
 theorem self_angular_matched {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     {e f : OrthonormalBasis (Fin 7) ℝ 𝔼} {α : Fin 7 → ℝ}
     (hA : ∀ i, firstHarmonic u (e i) = α i • f i) :

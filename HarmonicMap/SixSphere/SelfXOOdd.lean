@@ -16,11 +16,6 @@ public section
 
 namespace HarmonicMap
 
-/-- The four interpolation values of Q. -/
-theorem self_xo_nodes :
-    selfXOQ 0 = 0 ∧ selfXOQ 0.08 = 1.87 ∧ selfXOQ 0.125 = 2.15 ∧ selfXOQ 0.40 = 2.60 := by
-  norm_num [selfXOQ]
-
 /-- Both estimates in (4D.3), including the breakpoint at 0.08. -/
 theorem self_xo_odd {g χ : ℝ} (hg : 0 ≤ g) (hc : χ ≤ 1) (h : χ ≤ g / (g + 0.055)) :
     2.6 * χ ≤ selfXOQ g + 0.27 ∧ (0.08 ≤ g → 2.6 * χ ≤ selfXOQ g) := by

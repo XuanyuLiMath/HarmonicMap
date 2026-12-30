@@ -11,7 +11,7 @@ Basic pointwise objects used to state the harmonic-map equation and the second v
 
 * `HarmonicMap.gradNormSq f x` is `|∇f(x)|² = ∑ᵢ |∂ᵢ f(x)|²`, the squared Hilbert–Schmidt norm of
   the Fréchet derivative, computed in `stdOrthonormalBasis ℝ E` (the value does not depend on the
-  orthonormal basis; that lemma is not yet proved).
+  orthonormal basis, see `sum_normSq_apply_orthonormalBasis`).
 * `HarmonicMap.homExt u` is the degree-0 homogeneous extension `x ↦ u (x / |x|)` of a function `u`
   on the unit sphere. Following the project convention ("calculus on `S^d` is extrinsic"), a
   function on `S^d` is identified with this extension and its differential/Laplacian are the

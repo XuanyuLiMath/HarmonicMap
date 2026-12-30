@@ -308,5 +308,4 @@ import HarmonicMap.SixSphere.StressTest
 import HarmonicMap.SixSphere.SevenColumns
 import HarmonicMap.SixSphere.LastTests
 import HarmonicMap.SixSphere.Exclusion
-import HarmonicMap.SixSphere.SelfEstimates
 import HarmonicMap.Statement

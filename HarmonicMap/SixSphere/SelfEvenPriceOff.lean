@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.Defs.SelfEvenPrice
+import HarmonicMap.SixSphere.SelfEvenNineColumn
 public import Mathlib.Analysis.Real.Sqrt
 import HarmonicMap.SixSphere.SelfEvenTenDeviation
 import HarmonicMap.SixSphere.SelfEvenTenOff
@@ -23,16 +24,6 @@ open Finset
 public section
 
 namespace HarmonicMap
-
-/-- The matrix norm used in the projection cost reduces to the diagonal sum. -/
-theorem self_even_price_diagonal_sum (W : Fin 7 → ℝ) :
-    (∑ i, ∑ j, Matrix.diagonal W i j ^ 2) = ∑ i, W i ^ 2 := by
-  refine sum_congr rfl fun i _ => ?_
-  rw [sum_eq_single i]
-  · rw [Matrix.diagonal_apply_eq]
-  · intro j _ hj
-    rw [Matrix.diagonal_apply_ne _ hj.symm, zero_pow (by decide)]
-  · simp
 
 private theorem even_price_off_cost (d q : ℝ) {a b m : ℝ}
     (hab : (a ^ 2 + b ^ 2) / 2 ≤ 7 / 2 * m ^ 2) :
@@ -73,7 +64,7 @@ theorem self_even_price_off {x : Fin 7 → ℝ} (hs : ∑ i, x i = 7)
   obtain ⟨-, h₁, hd, hd', hq, hq', hw, -⟩ := self_even_weight hs hl₀ hl hv'
   have hS : S = 7 * d ^ 2 / 6 + 7 * m ^ 2 * q ^ 2 := by
     rw [hm₂]
-    exact (self_even_price_diagonal_sum W).symm.trans hw
+    exact (self_even_weight_diagonal W).symm.trans hw
   change ∀ k : Fin 6, W k.castSucc = -d / 6 - q * δ k at h₁
   change 38.18 < d at hd
   change 49.47 < q at hq

@@ -2,6 +2,7 @@ module
 
 public import HarmonicMap.SixSphere.SelfFECollect
 public import HarmonicMap.SixSphere.SelfZonalMass
+import HarmonicMap.SixSphere.SelfLKMix
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum.OfScientific
@@ -17,15 +18,6 @@ public section
 
 namespace HarmonicMap
 
-private theorem fe_product : selfZonalA 4 * selfZonalD 4 = selfZonalC 2 * selfZonalC 3 := by
-  have ha : 0 ≤ selfZonalA 4 * selfZonalD 4 :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  have hc : 0 ≤ selfZonalC 2 * selfZonalC 3 :=
-    mul_nonneg (self_zonal_c_pos _).le (self_zonal_c_pos _).le
-  apply (sq_eq_sq₀ ha hc).mp
-  rw [mul_pow, mul_pow, self_zonal_a_sq, self_zonal_d_sq, self_zonal_c_sq, self_zonal_c_sq]
-  norm_num
-
 private theorem fe_change {F f : ℕ → ℝ} {b : ℝ} (h₂ : F 2 = Real.sqrt 3 / 4 * b)
     (hf : f 2 = 0) (h₄ : f 4 = F 4) :
     selfZonalH F 4 ^ 2 - selfZonalH f 4 ^ 2 =
@@ -34,7 +26,7 @@ private theorem fe_change {F f : ℕ → ℝ} {b : ℝ} (h₂ : F 2 = Real.sqrt 
   have hr : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   rw [selfZonalH, selfZonalH, show 4 - 2 = (2 : ℕ) by decide, hf, h₂, h₄,
     mul_zero, sub_zero, sub_sq, mul_pow (selfZonalD 4), mul_pow (Real.sqrt 3 / 4),
-    div_pow, hr, hd, mul_assoc (Real.sqrt 3 / 4) (selfZonalC 2), ← fe_product]
+    div_pow, hr, hd, mul_assoc (Real.sqrt 3 / 4) (selfZonalC 2), ← self_lk_product]
   ring
 
 /-- The exact low term and signed cross term of Δ in (5C.2). -/

@@ -36,7 +36,8 @@ private theorem self_columns (hF : IsSingularFrame u e x) (hs : 0 < firstHarmoni
   simp only [smul_apply, real_inner_smul_right, hi, ← Finset.mul_sum, (normalized_frame hF hs).2.2]
   ring
 
-private theorem self_linear_bound (hu : IsStableLink 6 6 u) {D : ℝ}
+/-- Stated once for its uses here and in `SelfZFM`. -/
+theorem self_linear_bound (hu : IsStableLink 6 6 u) {D : ℝ}
     (hD : IsLinearBound u 6 D) (g : 𝔼) :
     reducedTrace (d := 6) 6 (hShift 6) u (fun ζ => (⟪ζ, g⟫ : ℝ) • u ζ) 0
       ≤ D * (‖g‖ ^ 2 / 7) := by
@@ -48,7 +49,8 @@ private theorem self_linear_bound (hu : IsStableLink 6 6 u) {D : ℝ}
   simp_rw [sq] at h ⊢
   rw [h]
 
-private theorem self_variation_opt {A D p q B H : ℝ} (hp : 0 < p) (hD : 0 < D)
+/-- Stated once for its uses here and in `SelfZFM`. -/
+theorem self_variation_opt {A D p q B H : ℝ} (hp : 0 < p) (hD : 0 < D)
     (hu : H ≤ D * (q / 7))
     (h : 0 ≤ A + p * (B / p) ^ 2 - 2 * (B / p) * B
       - 2 * (1 / D) * (q / 7) + (1 / D) ^ 2 * H) :

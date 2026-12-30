@@ -42,14 +42,6 @@ local notation "𝓡" => (ℝ × ℝ × ℝ)
 local notation "𝓒" => (ℝ × ℝ × ℝ × ℝ)
 local notation "𝓟" => (Fin 6 → Fin 6 → 𝕄)
 
-private theorem oa_frame_variance {n V s p : ℝ} (hs : 0 < s) (hn : n = 7 * V / s)
-    (hV : V = 7 * (75 * Real.pi / 256) ^ 2 / 6 * (6.85 * p / 52) ^ 2) :
-    s * n ≤ 7 * 0.01716 * p ^ 2 := by
-  obtain ⟨hl, hu⟩ := self_radial_reference_bounds
-  have h := pow_le_pow_left₀ (by linarith only [hl]) hu.le 2
-  rw [hn, mul_div_cancel₀ _ hs.ne', hV]
-  linarith only [mul_le_mul_of_nonneg_right h (sq_nonneg p), sq_nonneg p]
-
 /-- The entrywise and parallel estimates for the actual source, also at zero spread. -/
 theorem self_oa_frame {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
     {e : OrthonormalBasis (Fin 7) ℝ 𝔼} {x α : Fin 7 → ℝ}
@@ -97,7 +89,7 @@ theorem self_oa_frame {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
   have hn' := (self_re_n_bounds hs' hs₁ hp₀ hp' hl hV hn hS).2.1
   obtain ⟨k, hk, hk', he, hd₀⟩ :=
     self_oa_alignment a δ hd hd2 ha (fun i => (ha' i).le) hd' hℓ hl hv' hs.le hs₁ hp₀ hp' hn'
-      (oa_frame_variance hs hn hV) (hm'.trans
+      (self_fi_three_variance hs hn hV) (hm'.trans
         (mul_le_mul_of_nonneg_right (by linarith only [hp']) hp₀))
   let D := selfHRSource x s
   have hc (i) : C i i = D i - (∑ j, D j) / 6 := by

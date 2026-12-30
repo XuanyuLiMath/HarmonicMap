@@ -10,7 +10,7 @@ import Mathlib.Tactic.Linarith
 /-!
 # Cancellation of the scalar and skew pairings
 
-III.3C.3–4, `main.tex` lines 12547–12569 and 12764–12792.
+III.3C.3–4, `main.tex` lines 12547–12569 and 12743–12764.
 The scalar multiplier commutes
 with each coordinate, so the full pairing vanishes by skew symmetry.
 With zero diagonal entries the scalar product has no constant part,

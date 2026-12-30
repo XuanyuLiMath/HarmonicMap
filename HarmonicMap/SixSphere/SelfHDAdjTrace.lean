@@ -14,7 +14,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The trace contribution to adjacent angular pairs
 
-III.2B.2 and III.5B.2 of `main.tex`. Apply the rotation coefficients
+III.2B.3 and III.5B.2 of `main.tex`. Apply the rotation coefficients
 to the two orientations of the trace term before recombining the series.
 -/
 

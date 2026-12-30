@@ -30,7 +30,8 @@ local notation "𝓑" => (Fin 6 → 𝓛)
 local notation "𝓢" => (𝓛 × 𝓛 × 𝓑)
 local notation "𝕄" => Matrix (Fin 6) (Fin 6) ℝ
 
-/-- The matrix of cubic coefficients is diagonal in the singular frame. -/
+/-- The pairing with a diagonal matrix, here the matrix of cubic coefficients, sees only the diagonal
+entries. -/
 theorem self_mo_diagonal (d : Fin 6 → ℝ) (T : 𝕄) :
     (diagonal d * Tᵀ).trace = ∑ i, d i * T i i := by
   simp only [trace, diag_apply, diagonal_mul, transpose_apply]

@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 /-!
 # The two norm bounds for the strong-axis spread
 
-III.3A.2, `main.tex` lines 12069–12122. The centered squares bound
+III.3A.3, `main.tex` lines 12069–12122. The centered squares bound
 the difference of the two lengths in (RE14). The squared comparison
 also applies when the centered amplitudes vanish.
 -/

@@ -21,7 +21,9 @@ namespace HarmonicMap
 
 local notation "𝔼 " n:max => EuclideanSpace ℝ (Fin (n + 1))
 
-private theorem g_thirteen_even_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
+/-- Stated once for its uses here and in `SelfCenteredEvenSum`, `SelfG14EvenSum`,
+`SelfStressEvenSum`, `SelfZEvenSum`. -/
+theorem self_g_thirteen_even_balance {b U T A p c q h h' r r' q₄ q₆ S : ℝ}
     (hq : p * q ≤ c * q) (h4 : h ≤ h') (h6 : r ≤ r') (hq4 : 0 ≤ q₄) (hq6 : 0 ≤ q₆)
     (hh : h' * q₄ + r' * q₆ + S ≤ -b * U + T)
     (ha : -(p * q + h * q₄ + r * q₆ + S) ≤ A) :
@@ -69,7 +71,7 @@ theorem self_g_thirteen_even_sum {k : ℕ} {u : (𝔼 6) → 𝔼 k} (hu : IsSmo
     · rw [h, mul_zero, mul_zero]
     exact mul_le_mul_of_nonneg_right (hp (hθ h)).2.2.2 (hq 2)
   have h6' : 42 * H + 2.50 + 1 ≤ 42 * H + 3.50 := by linarith only []
-  exact g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
+  exact self_g_thirteen_even_balance h2 h46 h6' (hq 4) (hq 6)
     (self_stress_high hu hharm hF hs ht (β := 0.425) (τ := 0.030) (u₀ := 1.15)
       (k₄ := 5.22) (k₆ := 3.50)
       (.inl ⟨rfl, rfl, rfl, rfl, rfl, hX.trans (by norm_num), hd.trans (by norm_num), hH⟩))

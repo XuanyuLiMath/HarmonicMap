@@ -1,5 +1,6 @@
 module
 
+import HarmonicMap.SixSphere.SelfABPayments
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
@@ -14,14 +15,6 @@ the concentration estimates, including at zero quadratic mass.
 public section
 
 namespace HarmonicMap
-
-private theorem j_quadratic_payment {p h H X d θ Q k b r y : ℝ} (hθ : 0 ≤ θ)
-    (hc : p / h * (0.146 + 0.056 * (X - 2)) ≤ r)
-    (hq : k - 10 * H + (b + r) * θ ≤ Q) :
-    p / h * (0.098 * d + 0.036 + (0.146 + 0.056 * (X - 2)) * θ) - Q + y * d ≤
-      -(k - 10 * H + b * θ - y * d - p * (0.098 * d + 0.036) / h) := by
-  rw [mul_add, ← mul_assoc, div_mul_eq_mul_div]
-  linarith only [hq, mul_le_mul_of_nonneg_right hc hθ]
 
 /-- Row one retains 2.00 times θ after the degree-two payment. -/
 theorem self_j_one_payments {H X d θ : ℝ} (hX : X ≤ 2) (hd : 0 ≤ d) (hd' : d ≤ 0.335)
@@ -57,7 +50,7 @@ theorem self_j_one_payments {H X d θ : ℝ} (hX : X ≤ 2) (hd : 0 ≤ d) (hd' 
       linarith only [hH, hd']
     unfold h₄
     linarith only [h]
-  · refine j_quadratic_payment (r := 1.97) hθ ?_ ?_
+  · refine self_ab_quadratic_payment (r := 1.97) hθ ?_ ?_
     · rw [div_mul_eq_mul_div, div_le_iff₀ h4p]
       linarith only [hX, h4]
     · dsimp only [QC, Dm, G, T, J, L, h₀, a, γ, β]
@@ -97,7 +90,7 @@ theorem self_j_two_payments {H X d θ : ℝ} (hX : X ≤ 2) (hd : 0 ≤ d) (hd' 
       linarith only [hH, hd']
     unfold h₄
     linarith only [h]
-  · refine j_quadratic_payment (r := 2.34) hθ ?_ ?_
+  · refine self_ab_quadratic_payment (r := 2.34) hθ ?_ ?_
     · rw [div_mul_eq_mul_div, div_le_iff₀ h4p]
       linarith only [hX, h4]
     · dsimp only [QC, Dm, G, T, J, L, h₀, a, γ, β]

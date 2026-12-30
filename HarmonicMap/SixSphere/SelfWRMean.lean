@@ -1,6 +1,7 @@
 module
 
 public import HarmonicMap.SixSphere.SelfAngularWeak
+import HarmonicMap.SixSphere.SelfFEMean
 import HarmonicMap.SixSphere.SelfPairIntegral
 import Mathlib.MeasureTheory.Group.MeasurableEquiv
 import Mathlib.Tactic.Ring
@@ -26,20 +27,6 @@ local notation "𝕊" => sphere (0 : 𝔼) 1
 local notation "𝕋" => sphere (0 : 𝔽) 1
 local notation "μ" => sphereMeasure 𝔼
 local notation "σ" => sphereMeasure 𝔽
-
-private theorem wr_even_weight {ν : Measure ℝ}
-    (hr : MeasurePreserving (fun t : ℝ => -t) ν ν) (F W : ℝ → ℝ)
-    (he : ∀ t, W (-t) = W t) (hi : Integrable (fun t => W t * F t) ν) :
-    (∫ t, W t * ((F t + F (-t)) / 2) ∂ν) = ∫ t, W t * F t ∂ν := by
-  let g := fun t => W t * F t
-  have hi' : Integrable (fun t => g (-t)) ν := hr.integrable_comp_of_integrable hi
-  have hg : (∫ t, g (-t) ∂ν) = ∫ t, W t * F t ∂ν :=
-    hr.integral_comp (MeasurableEquiv.neg ℝ).measurableEmbedding g
-  refine (self_pair_mean (H := fun t => W t * ((F t + F (-t)) / 2)) hi hi' rfl hg
-    (ae_of_all _ fun t => ?_)).2
-  unfold g
-  rw [he]
-  ring
 
 /-- The three low moments of the weak radial profile in the matched target frame. -/
 theorem self_wr_mean {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
@@ -68,7 +55,7 @@ theorem self_wr_mean {u : 𝔼 → 𝔼} (hu : IsSmoothLink 6 6 u)
       (∫ t, W t * p t ∂ν) = ⟪(∫ ξ : 𝕊, W ⟪(ξ : 𝔼), a⟫ • u ξ ∂μ), f (Fin.last 6)⟫ := by
     have hi : Integrable (fun t => W t * F t) ν :=
       self_pair_integrable a ha (hc.continuousOn.mul hF)
-    refine (wr_even_weight (self_angular_reflect a) F W he hi).trans ?_
+    refine (self_fe_even_weight (self_angular_reflect a) F W he hi).trans ?_
     have cu : Continuous fun ξ : 𝕊 => u ξ := continuous_sphere_restrict hu.contDiffOn.continuousOn
     have cw : Continuous fun ξ : 𝕊 => W ⟪(ξ : 𝔼), a⟫ • u ξ :=
       (hc.comp (continuous_subtype_val.inner continuous_const)).smul cu

@@ -81,24 +81,4 @@ theorem self_wh_scalar_with_charge (sharp : Bool)
   have hu₀ (j : ℕ) := (sq_nonneg _).trans (hF j)
   linarith only [h, hp, hu₀ 3, hu₀ 5]
 
-/-- A single real target component of (4A.3), with its degree-four penalty retained. -/
-theorem self_wh_scalar {c : ℝ} (hc : 4.97 ≤ c) (hc' : c ≤ 4.971) (w : Bool)
-    (U V F Z : ℕ → ℝ) (m b : ℝ)
-    (hF : ∀ j, F j ^ 2 ≤ U j) (hZ : ∀ j, Z j ^ 2 ≤ V j)
-    (h₀ : F 0 = m) (h₂ : F 2 ^ 2 = 3 / 16 * b ^ 2)
-    (h₁ : Z 1 ^ 2 = (m + b / 2) ^ 2 / 7)
-    (hz : ∀ j, Z j = selfZonalC j * F (j + 1) + selfZonalLower j * F (j - 1))
-    (ho : 20 * (V 1 - Z 1 ^ 2) - 25 * (V 3 - Z 3 ^ 2) ≤
-      1.5 * (U 2 - F 2 ^ 2 + (U 4 - F 4 ^ 2)))
-    (hE : Summable (fun j => selfWRLambda j * U j))
-    (hu : Summable U) (hv : Summable (fun i => (selfWRLambda (i + 3) - 14) * V (i + 3)))
-    (hs : Summable (fun i => Z (2 * i + 1) ^ 2)) :
-    let d : ℝ := if w then 26.25 else 0
-    let k : ℝ := if w then 29 else 17
-    c * (20 * V 1 - 2.5 * ∑' i, (selfWRLambda (i + 3) - 14) * V (i + 3)) +
-      d * (∑' i, Z (2 * i + 1) ^ 2) ≤ 7.5 * ((∑' j, U j) - U 1) +
-        k * (m + b / 5) ^ 2 - 55 * c * V 4 := by
-  simpa only [selfWHCharge, Bool.false_eq_true, ite_false, ite_mul] using
-    self_wh_scalar_with_charge false hc hc' w U V F Z m b hF hZ h₀ h₂ h₁ hz ho hE hu hv hs
-
 end HarmonicMap

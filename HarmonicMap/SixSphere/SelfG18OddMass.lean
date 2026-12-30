@@ -10,7 +10,7 @@ import HarmonicMap.Sphere.Measure
 /-!
 # The mass of the mixed quadratic input
 
-III.1.26, `main.tex` lines 9953–9964 and 10149–10176. The mixed
+III.1.26, `main.tex` lines 9956–9967 and 10149–10176. The mixed
 coordinate products change sign under the last reflection, so their
 pairings survive unchanged in the odd part. Summing in the target
 frame recovers the squared norms of the six vector moments.

@@ -51,7 +51,9 @@ the headlines, so these are not vacuous.
 All proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
 reports only `propext`, `Classical.choice` and `Quot.sound`. The proof of
 `link_classification_d6_high`, from which `main_n7_high` follows, uses one lemma for each chapter of
-Part II of `main.tex`; they are in `HarmonicMap/SixSphere/`. Definitions are in `HarmonicMap/Defs/`.
+Part II of `main.tex`; they are in `HarmonicMap/SixSphere/`. The proof of
+`link_classification_d6_self` is `isometry_of_stable_self` in `SixSphere/SelfClassification.lean`;
+it uses the files `SixSphere/Self*.lean` for Part III. Definitions are in `HarmonicMap/Defs/`.
 -/
 
 open Metric Matrix MeasureTheory

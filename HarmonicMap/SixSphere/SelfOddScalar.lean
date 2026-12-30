@@ -49,15 +49,4 @@ theorem self_odd_scalar_data {m N Z d c U q : ℝ} (hm : 0 ≤ m) (hN : 0 ≤ N)
     rw [he, mul_pow, mul_pow, ht, ha, hb]
     linarith only [hq, hm', hd, hN, hZ, mul_nonneg hm hN]
 
-/-- The bound (3B.1) in angular degrees zero and two. -/
-theorem self_odd_scalar {m N Z d c U q : ℝ} (hm : 0 ≤ m) (hN : 0 ≤ N) (hZ : 0 ≤ Z)
-    (hd : -(2.416 * m) * N ≤ d) (hc : c ^ 2 ≤ 7 * m ^ 2 * (N * Z))
-    (hU : 2 / 231 * U = 3 * N + 3 / 2 * Z)
-    (hq : 13 * (2 / 231 * q) =
-      6 * (11.5 * ((N + 7 / 6 * Z) - (3 * N + 3 / 2 * Z) / 7) - 18 * (2 * (d - c / 3)))) :
-    ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ U = a ^ 2 + b ^ 2 ∧
-      q ≤ 3.372 * a ^ 2 + 2 * 3.47 * m * a * b + (1.012 + 13.41 * m) * b ^ 2 := by
-  obtain ⟨a, b, ha, hb, -, -, hu, he⟩ := self_odd_scalar_data hm hN hZ hd hc hU hq
-  exact ⟨a, b, ha, hb, hu, he⟩
-
 end HarmonicMap

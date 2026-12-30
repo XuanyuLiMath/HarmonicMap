@@ -29,8 +29,8 @@ namespace HarmonicMap
 local notation "𝔽" => EuclideanSpace ℝ (Fin (5 + 1))
 local notation "𝓛" => Lp ℝ 2 (sphereMeasure 𝔽)
 
-
-private theorem ht_block_outside {a : 𝔽} (ha : ‖a‖ = 1) {i p : ℕ}
+/-- Stated once for its uses here and in `SelfOCBound`. -/
+theorem self_ht_block_outside {a : 𝔽} (ha : ‖a‖ = 1) {i p : ℕ}
     {x y : Fin 3 → 𝓛} (hx : selfBlockValid a i p x) (hy : selfBlockValid a (i + 1) p y)
     (w d e : ℝ) (hp : i + 1 < p) :
     selfBlockForm i p w d e x y = 0 := by
@@ -86,7 +86,7 @@ theorem self_ht_bound {a : 𝔽} (ha : ‖a‖ = 1) (u m h : ℝ)
   · intro p _
     rcases le_or_gt p 4 with hp | hp
     · exact ht_one_block hp (hx p) (y p) u m h h₀ (hC p (by omega))
-    · rw [ht_block_outside ha (hx p) (hy p) _ _ _ hp, abs_zero]
+    · rw [self_ht_block_outside ha (hx p) (hy p) _ _ _ hp, abs_zero]
       positivity
   · exact (self_mode_complement_bound ha hB hD hBz hDz (u - m) (m - h) (m + h)).trans
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h₁ (Real.sqrt_nonneg _))
