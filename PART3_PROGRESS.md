@@ -1,6 +1,8 @@
 # Part III · Progress and handoff
 
-**2026-12-30 UTC · Campaign active.** The author authorized autonomous completion of the smooth-link case, including subagent work. Full Sobolev regularity is outside the requested scope. The current goal requires approval of the [exact pilot and placement change](PART3_PILOT.md) before any new freeze. That decision is pending. Independent helper proofs continue. The three existing public drafts are still open. No new placeholders, frozen declarations or completed audit seals have been added.
+**2026-12-30 · Finished.** Part III is proved; see [Resume](#resume) and the resume pointer of [FILL.md](FILL.md). The rest of this file is the record of the campaign as it was written then: the proofs it calls pending are complete, and the approval steps it mentions were not carried out.
+
+**2026-12-30 UTC · Campaign active (record).** The author authorized autonomous completion of the smooth-link case, including subagent work. Full Sobolev regularity is outside the requested scope. The current goal requires approval of the [exact pilot and placement change](PART3_PILOT.md) before any new freeze. That decision is pending. Independent helper proofs continue. The three existing public drafts are still open. No new placeholders, frozen declarations or completed audit seals have been added.
 
 ```text
 DRAFT_ANCHORS: 0 registered for Part III

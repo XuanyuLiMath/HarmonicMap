@@ -424,8 +424,12 @@ are a few lines too generous; special cases of more general lemmas that are not 
 **Proposal: `th_main_smooth`** (`HarmonicMap/MainTheorem.lean`, NOT frozen, waiting for the author's review). One equivalence for all cases `4 ≤ n = k + 1 ≤ 7` and `n = 7 ≤ k`: `U` is a nonconstant smooth stable homogeneous harmonic map if and only if
 `U x = O (x / |x|)` for `x ≠ 0` with `Oᵀ O = 1`. It uses only the statements of `Statement.lean` and one new lemma, `IsStableTangentMap.congr`: the hypotheses do not depend on the value at the origin.
 
+**Final check after the review** (2026-12-30). The first build after commit `b6d984e` failed in six modules: five merged lemmas were still used under their old names in 16 files, and two hint lemmas had been removed although a tactic used them.
+Repaired in `18d12f9`; a docstring line that was too long is shortened in `c20c2d3`. The full build then passed: 14,678 jobs, no error, no warning. `.blueprint/axiomsAll.lean` prints `propext`, `Classical.choice`, `Quot.sound` for all headline theorems and
+for `th_main_smooth`. `git diff 877c543 -- 'HarmonicMap/Defs/SixSphere*.lean'` is empty, and `python .blueprint/sig_sweep.py 877c543` reports nothing in `Statement.lean` or `Defs/`. Outside the frozen names it lists 14 lemmas and definitions of Part II
+that are removed or merged into private copies, and one that is now public.
+
 ## RESUME POINTER
 
-Parts I, II and III are proved. After the review of Part III (commit `b6d984e`) the library must be rebuilt once in full (`LEAN_NUM_THREADS=2 lake build HarmonicMap`, several hours, because the removals change the interface of files deep in the import tree).
-If that build has no error and no warning, what is left is: `lake env lean .blueprint/axiomsAll.lean` (only `propext`, `Classical.choice`, `Quot.sound`), `python .blueprint/sig_sweep.py 877c543` (nothing in `Statement.lean` or `Defs/SixSphere*`), and
-the local merge of `n7-self` into `main` (do not push). A change of a docstring recompiles only its own file.
+Parts I, II and III are proved, reviewed and merged into `main` locally (not pushed). Nothing is open in the proofs. Open with the author: the review of `th_main_smooth` (`HarmonicMap/MainTheorem.lean`), and whether to freeze it together with
+`link_classification_d6_self`, `main_n7_self` and `main_n7`. A change in a file deep in the import tree rebuilds Part III for several hours (`LEAN_NUM_THREADS=2 lake build HarmonicMap`); a change of a docstring recompiles only its own file.
