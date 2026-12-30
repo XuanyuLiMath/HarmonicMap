@@ -75,8 +75,8 @@ the three arithmetic conditions hold, then `C` is an inverse-moment constant. -/
 
 /-- A constant `C` is admissible if `χ_i ≤ (1 + η) Γ_i²`, `ν_ii ≤ 18 c Γ_i⁴` and the three numerical
 conditions hold. -/
-theorem isInverseMomentConstant_of {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
-    (hsum : ∑ i, x i = 7) (hd : spread x ≤ 1.35) {s C η cinv : ℝ}
+theorem isInverseMomentConstant_of_wide {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
+    (hsum : ∑ i, x i = 7) (hd : spread x ≤ 1.51) {s C η cinv : ℝ}
     (hη : 0 ≤ η) (hcinv : 0 ≤ cinv)
     (hchi : ∀ i, lengthChi x i ≤ (1 + η) * lengthGamma x i ^ 2)
     (hnu : ∀ i, lengthNuDiag x i ≤ 18 * cinv * lengthGamma x i ^ 4)
@@ -112,15 +112,15 @@ theorem isInverseMomentConstant_of {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
 /-! ### Row helpers -/
 
 /-- `χ_i ≤ (1+η) Γ_i²` from `chiRatioBound m ≤ 1 + η` and `2 < m ≤ k_i`. -/
-theorem chi_row {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i : Fin 7) {m η : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
+theorem chi_row_wide {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
+    (hd : spread x ≤ 1.51) (i : Fin 7) {m η : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
     (hr : chiRatioBound m ≤ 1 + η) :
     lengthChi x i ≤ (1 + η) * lengthGamma x i ^ 2 :=
   (lengthChi_le hx hsum hd i hm hmk).trans (mul_le_mul_of_nonneg_right hr (sq_nonneg _))
 
 /-- `ν_ii ≤ 18 c Γ_i⁴` from `b(x_i)·chiRatioBound m ≤ 18 c` and `2 < m ≤ k_i`. -/
-theorem nuDiag_row {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i : Fin 7) {m c : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
+theorem nuDiag_row_wide {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
+    (hd : spread x ≤ 1.51) (i : Fin 7) {m c : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
     (hbr : bVal (x i) * chiRatioBound m ≤ 18 * c) :
     lengthNuDiag x i ≤ 18 * c * lengthGamma x i ^ 4 := by
   have hchi := lengthChi_le hx hsum hd i hm hmk
@@ -133,5 +133,30 @@ theorem nuDiag_row {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x 
     _ ≤ 18 * c * lengthGamma x i ^ 4 := mul_le_mul_of_nonneg_right hbr (by positivity)
 
 /-! ### The table -/
+
+/-- Part II specialization of `isInverseMomentConstant_of_wide`. -/
+theorem isInverseMomentConstant_of {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i)
+    (hsum : ∑ i, x i = 7) (hd : spread x ≤ 1.35) {s C η cinv : ℝ}
+    (hη : 0 ≤ η) (hcinv : 0 ≤ cinv)
+    (hchi : ∀ i, lengthChi x i ≤ (1 + η) * lengthGamma x i ^ 2)
+    (hnu : ∀ i, lengthNuDiag x i ≤ 18 * cinv * lengthGamma x i ^ 4)
+    (hC1 : cinv ≤ C) (hC2 : 1 + η ≤ 18 * s * C)
+    (hC3 : cinv * η ≤ (C - cinv) * (18 * s * C - 1 - η)) :
+    IsInverseMomentConstant s x C :=
+  isInverseMomentConstant_of_wide hx hsum (hd.trans (by norm_num)) hη hcinv hchi hnu hC1 hC2 hC3
+
+/-- Part II specialization of `chi_row_wide`. -/
+theorem chi_row {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
+    (hd : spread x ≤ 1.35) (i : Fin 7) {m η : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
+    (hr : chiRatioBound m ≤ 1 + η) :
+    lengthChi x i ≤ (1 + η) * lengthGamma x i ^ 2 :=
+  chi_row_wide hx hsum (hd.trans (by norm_num)) i hm hmk hr
+
+/-- Part II specialization of `nuDiag_row_wide`. -/
+theorem nuDiag_row {x : Fin 7 → ℝ} (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
+    (hd : spread x ≤ 1.35) (i : Fin 7) {m c : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i)
+    (hbr : bVal (x i) * chiRatioBound m ≤ 18 * c) :
+    lengthNuDiag x i ≤ 18 * c * lengthGamma x i ^ 4 :=
+  nuDiag_row_wide hx hsum (hd.trans (by norm_num)) i hm hmk hbr
 
 end HarmonicMap

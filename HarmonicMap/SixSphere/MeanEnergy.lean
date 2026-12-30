@@ -5,10 +5,11 @@ public import HarmonicMap.Link.StressHessian
 public import HarmonicMap.SixSphere.Projection
 
 /-!
-# II.1.1: the mean of a stable link
+# II.1.1 and III.1.2: the mean of a stable link
 
 `main.tex` lines 943–979. The first row of (E.2) bounds `|∇u|²` in each degree `i ≥ 2`, and `∫
 |∇u|² u = 0` turns this into (E.4), `E B ≤ a_E (E - 6 + 6 B)` with `B = |ū|²` (`energy_mean_le`).
+For `k = 6` the same argument gives (10) of Part III (`energy_mean_le_self`).
 
 The paper tests the stress with the Hessians of all degrees. Here only the degrees two and three
 are tested (`sq_harmonic_pairing_le`): from degree four on, the variance term of (E.2) alone gives
@@ -318,17 +319,14 @@ theorem weighted_pairing_nonneg (hu : IsSmoothLink 6 k u)
         have hi : (0 : ℝ) ≤ i := Nat.cast_nonneg i
         nlinarith [mul_nonneg hi hj, mul_nonneg (mul_nonneg hi hi) hj, mul_nonneg hi hi]
 
-/-- **(E.4), second inequality**, with the denominator of `a_E` cleared (`main.tex` lines 958–972).
-For `j = k - 6` it is `E B ≤ a_E (E - 6 + 6 B)`. -/
-theorem energy_mean_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u) :
+-- The weighted pairing only requires `j = k - 6 ≥ 0`, including the self-map case.
+private theorem energy_mean_le_of_six_le (hk : 6 ≤ k) (hu : IsStableLink 6 k u) :
     linkEnergy u * ‖sphereAverage u‖ ^ 2 * ((504 + 144 * ((k : ℝ) - 6)) / 81)
       ≤ (355 / 72 + 25 / 27 * ((k : ℝ) - 6) - (21 + 11 * ((k : ℝ) - 6)) / 81 * linkEnergy u)
         * (linkEnergy u - 6 * (1 - ‖sphereAverage u‖ ^ 2)) := by
   have hs := hu.toIsSmoothLink
   have hh := hu.harmonic
-  have hj : (0 : ℝ) ≤ (k : ℝ) - 6 := by
-    have : (7 : ℝ) ≤ k := by exact_mod_cast hk
-    linarith
+  have hj : (0 : ℝ) ≤ (k : ℝ) - 6 := sub_nonneg.mpr (by exact_mod_cast hk)
   have hφ : ContDiffOn ℝ ∞ (homExt fun ξ => (⟪u ξ, sphereAverage u⟫ : ℝ)) ({0}ᶜ : Set (𝔼 6)) :=
     ContDiffOn.inner ℝ hs.contDiffOn contDiffOn_const
   have huc : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => u ξ :=
@@ -350,7 +348,7 @@ theorem energy_mean_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u) :
   have h1 := weighted_pairing_nonneg hs hh hφ h0 hj
   obtain ⟨h2, h3⟩ := integral_component_eq (d := 6) hs hh (sphereAverage u)
   obtain ⟨h4, h5⟩ := residual_le_total hs hh (sphereAverage u)
-  have hY := energy_variance_le (by omega : 6 ≤ k) hu
+  have hY := energy_variance_le hk hu
   have hV : 0 ≤ energySq u - linkEnergy u ^ 2 := sub_nonneg.mpr (sq_linkEnergy_le hs.contDiffOn)
   have hZ : 0 ≤ stressMass u := integral_nonneg fun ξ => stressNormSq_nonneg hs ξ.2
   rw [real_inner_self_eq_norm_sq] at h2
@@ -401,5 +399,24 @@ theorem energy_mean_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u) :
       exact mul_nonneg hKP hT0
     · refine le_of_mul_le_mul_left ?_ (mul_pos hE1 hB1)
       linarith
+
+/-- **(E.4), second inequality**, with the denominator of `a_E` cleared (`main.tex` lines 958–972).
+For `j = k - 6` it is `E B ≤ a_E (E - 6 + 6 B)`. -/
+theorem energy_mean_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u) :
+    linkEnergy u * ‖sphereAverage u‖ ^ 2 * ((504 + 144 * ((k : ℝ) - 6)) / 81)
+      ≤ (355 / 72 + 25 / 27 * ((k : ℝ) - 6) - (21 + 11 * ((k : ℝ) - 6)) / 81 * linkEnergy u)
+        * (linkEnergy u - 6 * (1 - ‖sphereAverage u‖ ^ 2)) :=
+  energy_mean_le_of_six_le (by omega) hu
+
+/-- **(10) of III.1.2.** The mean bound for self-maps of the six-sphere. -/
+theorem energy_mean_le_self
+    {u : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin 7)}
+    (hu : IsStableLink 6 6 u) :
+    linkEnergy u * ‖sphereAverage u‖ ^ 2 ≤
+      (355 / 32 - 7 * linkEnergy u / 12) / 14 *
+        (linkEnergy u - 6 + 6 * ‖sphereAverage u‖ ^ 2) := by
+  have h := energy_mean_le_of_six_le le_rfl hu
+  norm_num at h
+  linarith only [h]
 
 end HarmonicMap

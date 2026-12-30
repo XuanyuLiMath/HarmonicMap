@@ -8,7 +8,7 @@ public import Mathlib.Analysis.MeanInequalities
 /-!
 # Decay and convexity estimates for the Laplace kernel
 
-`main.tex` lines 3510–3516.  When `d = spread x ≤ 1.35`, at least three of the `x_i` are positive,
+`main.tex` lines 3510–3516.  When `d = spread x ≤ 1.51`, at least three of the `x_i` are positive,
 so the product `P(t) = ∏_k (1+x_k t)` grows at least like `(1+t)^{3}`, giving the decay bound
 `J(t) ≤ C (1+t)^{-3/2}`.  The arithmetic–geometric mean inequality gives
 `P(t) (1+x_i t)² ≥ (1+μ_i t)^{9}` with `μ_i = (7+2x_i)/9`, and the tangent-line form of concavity of
@@ -35,8 +35,8 @@ theorem sumSq_eq (hsum : ∑ k, x k = 7) : ∑ k, x k ^ 2 = 7 * (1 + spread x) :
   rw [spread, h, hsum]
   ring
 
-/-- At least three coordinates are positive when `spread x ≤ 1.35` and `∑ x_k = 7`. -/
-theorem three_le_card_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) :
+/-- At least three coordinates are positive when `spread x ≤ 1.51` and `∑ x_k = 7`. -/
+theorem three_le_card_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) :
     3 ≤ (Finset.univ.filter (fun k => 0 < x k)).card := by
   set P := Finset.univ.filter (fun k => 0 < x k) with hP
   have hsumP : ∑ k ∈ P, x k = 7 := by
@@ -59,10 +59,10 @@ theorem three_le_card_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : 
       _ ≤ (P.card : ℝ) * (7 * (1 + spread x)) :=
           mul_le_mul_of_nonneg_left hsqP (Nat.cast_nonneg _)
   have hsp : (0:ℝ) ≤ spread x := spread_nonneg x
-  have : (49:ℝ) ≤ (P.card : ℝ) * (7 * (1 + 1.35)) := by
+  have : (49:ℝ) ≤ (P.card : ℝ) * (7 * (1 + 1.51)) := by
     refine le_trans hbound (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
     nlinarith [hd]
-  have hcard : (49:ℝ) ≤ (P.card : ℝ) * 16.45 := by linarith [this]
+  have hcard : (49:ℝ) ≤ (P.card : ℝ) * 17.57 := by linarith [this]
   by_contra hlt
   rw [not_le] at hlt
   have h2 : (P.card : ℝ) ≤ 2 := by exact_mod_cast Nat.lt_succ_iff.mp hlt
@@ -70,7 +70,7 @@ theorem three_le_card_pos (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : 
 
 /-- A positive lower bound on the product `∏ (1 + x_k t)`: there is `δ > 0` with
 `(1 + δ t)^3 ≤ ∏_k (1 + x_k t)` for all `t ≥ 0`. -/
-theorem exists_prodKernel_ge (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) :
+theorem exists_prodKernel_ge (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 ≤ t → (1 + δ * t) ^ 3 ≤ prodKernel x t := by
   have hcard := three_le_card_pos hx hsum hd
   set P := Finset.univ.filter (fun k => 0 < x k) with hP
@@ -101,7 +101,7 @@ theorem exists_prodKernel_ge (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd
       _ = prodKernel x t := by rw [prodKernel]
 
 /-- The decay bound `J(t) ≤ (1 + δ t)^{-3/2}` for a suitable `δ > 0`. -/
-theorem exists_jKer_decay (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35) :
+theorem exists_jKer_decay (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51) :
     ∃ δ : ℝ, 0 < δ ∧ ∀ t, 0 ≤ t → jKer x t ≤ (1 + δ * t) ^ (-(3:ℝ)/2) := by
   obtain ⟨δ, hδpos, hge⟩ := exists_prodKernel_ge hx hsum hd
   refine ⟨δ, hδpos, fun t ht => ?_⟩

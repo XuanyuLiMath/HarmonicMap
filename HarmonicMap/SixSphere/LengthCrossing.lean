@@ -273,7 +273,7 @@ theorem lapB_pos {m : ℝ} (hm : 2 ≤ m) : 0 < lapB m := by
 
 /-- **(E.IM, reverse Hölder)** (`main.tex` lines 3493–3509): `χ_i ≤ chiRatioBound(m)·Γ_i²` for
 `2 < m ≤ k_i`. -/
-theorem lengthChi_le (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem lengthChi_le (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) {m : ℝ} (hm : 2 < m) (hmk : m ≤ kVal x i) :
     lengthChi x i ≤ chiRatioBound m * lengthGamma x i ^ 2 := by
   have hm0 : 0 < m := by linarith

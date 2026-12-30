@@ -37,7 +37,7 @@ theorem coord_sub (v w : 𝔼 k) (α : Fin (k + 1)) : (v - w) α = v α - w α :
 
 /-- The first (E.ID) estimate. -/
 theorem inverse_defect_bound (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35)
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51)
     {C : ℝ} (hC : IsInverseMomentConstant (firstHarmonicMass u) x C) :
     ∫ ξ, ‖weightedOdd u ξ - lengthWeight (firstHarmonicMass u) x • normalizedHarmonic u ξ‖ ^ 2
         ∂(sphereMeasure (𝔼 6))
@@ -242,7 +242,7 @@ theorem sq_mul_evenContractionMass_le (hu : IsSmoothLink 6 k u) (b : ℝ) :
 
 /-- The second (E.ID) estimate: `‖V · p‖² ≤ C (ℐ + 18 ℱ)`. -/
 theorem evenContractionMass_le_defect (hu : IsSmoothLink 6 k u) (hF : IsSingularFrame u e x)
-    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.35)
+    (hs : 0 < firstHarmonicMass u) (hd : spread x ≤ 1.51)
     {C : ℝ} (hC : IsInverseMomentConstant (firstHarmonicMass u) x C) :
     evenContractionMass u ≤ C * (angularDefect u x + 18 * cubicTail u) := by
   obtain ⟨hxnn, hsum7, -, -, -⟩ := frame_facts hF hs

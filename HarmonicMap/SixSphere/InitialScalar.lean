@@ -39,12 +39,14 @@ theorem sum_weight_split (w s G m C : Fin 7 → ℝ) (a b c d : ℝ) :
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- (E.7) with the enlarged denominators and the weights (`main.tex` lines 1173–1191), for the
-scaled vector `τ σ` of sum `t` and a lower bound `L` of `∑ √(w_i τ σ_i)`. -/
-theorem second_comparison_upper {j x μ g a t τ L : ℝ} {σ G m R X w : Fin 7 → ℝ} (hj1 : 1 ≤ j)
+scaled vector `τ σ` of sum `t` and a lower bound `L` of `(∑ √(w_i τ σ_i))²`.
+The case `j = 0` gives the second comparison in (19) of III.1.3. -/
+theorem second_comparison_upper_of_nonneg {j x μ g a t τ L : ℝ} {σ G m R X w : Fin 7 → ℝ}
+    (hj1 : 0 ≤ j)
     (hx0 : 0 ≤ x) (hμ0 : 0 ≤ μ) (hg0 : 0 ≤ g) (ht : t = 35 / 6 - 7 / 8 * x) (hτ0 : 0 < τ)
     (hτ1 : τ ≤ 1) (hσ0 : ∀ i, 0 ≤ σ i) (hsum : ∑ i, τ * σ i = t) (hG0 : ∀ i, 0 ≤ G i)
     (hm0 : ∀ i, 0 ≤ m i) (hR0 : ∀ i, 0 ≤ R i) (hX0 : ∀ i, 0 ≤ X i) (w0 : ∀ i, 0 ≤ w i)
-    (w1 : ∀ i, w i ≤ 1) (w3 : ∑ i, w i = 3) (hL : L ^ 2 ≤ (∑ i, √(w i * (τ * σ i))) ^ 2)
+    (w1 : ∀ i, w i ≤ 1) (w3 : ∑ i, w i = 3) (hL : L ≤ (∑ i, √(w i * (τ * σ i))) ^ 2)
     (hm : ∑ i, m i ≤ μ)
     (hC0 : ∀ i, 0 ≤ 1 / 4 - (4 / 3 + x) + 47 / 28 * σ i + 35.75 * R i + 3 * X i)
     (hC : ∑ i, (1 / 4 - (4 / 3 + x) + 47 / 28 * σ i + 35.75 * R i + 3 * X i)
@@ -53,7 +55,7 @@ theorem second_comparison_upper {j x μ g a t τ L : ℝ} {σ G m R X w : Fin 7 
         + (9 + 3 * j) * R i + 0.1 * (2 + j) * X i))
         * (((22.5 + 0.25 * j) / 7) ^ 2 * (1 + μ) + (2 + j) / 7 * g) ≤ g)
     (ha : ∑ i, w i * G i ≤ a * (22 / 3 + x)) :
-    L ^ 2 * (((22.5 + 0.25 * j) / 7) ^ 2 * (1 + μ) + (2 + j) / 7 * g)
+    L * (((22.5 + 0.25 * j) / 7) ^ 2 * (1 + μ) + (2 + j) / 7 * g)
       ≤ g * secondBracket j x μ a := by
   have hσ' : ∀ i, 0 ≤ τ * σ i := fun i => mul_nonneg hτ0.le (hσ0 i)
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = (9 + 3 * j) / 35.75 := ⟨_, rfl⟩
@@ -123,6 +125,25 @@ theorem second_comparison_upper {j x μ g a t τ L : ℝ} {σ G m R X w : Fin 7 
         * ∑ i, w i * D i := by ring
     _ ≤ g * ∑ i, w i * D i := mul_le_mul_of_nonneg_right h7 hN0
     _ ≤ g * secondBracket j x μ a := mul_le_mul_of_nonneg_left hwD hg0
+
+/-- The second comparison in II.1.3, with a lower bound `L` on the sum of roots. -/
+theorem second_comparison_upper {j x μ g a t τ L : ℝ} {σ G m R X w : Fin 7 → ℝ} (hj1 : 1 ≤ j)
+    (hx0 : 0 ≤ x) (hμ0 : 0 ≤ μ) (hg0 : 0 ≤ g) (ht : t = 35 / 6 - 7 / 8 * x) (hτ0 : 0 < τ)
+    (hτ1 : τ ≤ 1) (hσ0 : ∀ i, 0 ≤ σ i) (hsum : ∑ i, τ * σ i = t) (hG0 : ∀ i, 0 ≤ G i)
+    (hm0 : ∀ i, 0 ≤ m i) (hR0 : ∀ i, 0 ≤ R i) (hX0 : ∀ i, 0 ≤ X i) (w0 : ∀ i, 0 ≤ w i)
+    (w1 : ∀ i, w i ≤ 1) (w3 : ∑ i, w i = 3) (hL : L ^ 2 ≤ (∑ i, √(w i * (τ * σ i))) ^ 2)
+    (hm : ∑ i, m i ≤ μ)
+    (hC0 : ∀ i, 0 ≤ 1 / 4 - (4 / 3 + x) + 47 / 28 * σ i + 35.75 * R i + 3 * X i)
+    (hC : ∑ i, (1 / 4 - (4 / 3 + x) + 47 / 28 * σ i + 35.75 * R i + 3 * X i)
+      ≤ 13.5 + j / 4 - (4 + j) * (4 / 3 + x))
+    (h7 : (∑ i, σ i / ((5.5 + 0.75 * j) * (1 + μ) + (1 + 2 * j / 7) * σ i + G i + (5 + j) * m i
+        + (9 + 3 * j) * R i + 0.1 * (2 + j) * X i))
+        * (((22.5 + 0.25 * j) / 7) ^ 2 * (1 + μ) + (2 + j) / 7 * g) ≤ g)
+    (ha : ∑ i, w i * G i ≤ a * (22 / 3 + x)) :
+    L ^ 2 * (((22.5 + 0.25 * j) / 7) ^ 2 * (1 + μ) + (2 + j) / 7 * g)
+      ≤ g * secondBracket j x μ a :=
+  second_comparison_upper_of_nonneg (by linarith : 0 ≤ j) hx0 hμ0 hg0 ht hτ0 hτ1 hσ0 hsum
+    hG0 hm0 hR0 hX0 w0 w1 w3 hL hm hC0 hC h7 ha
 
 /-- (E.5) is impossible for `k = 7`, `μ = 1/20 + y ≥ 1/20` (`main.tex` lines 1064–1130). -/
 theorem first_comparison_false {x y τ : ℝ} {σ G w : Fin 7 → ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 17 / 12)

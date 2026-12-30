@@ -10,7 +10,7 @@ public import HarmonicMap.Sphere.Isometry
 For a singular frame `e` of the first-harmonic matrix `A` with eigenvalues `x`, the normalized
 first harmonic `V = Aξ/√s` is an isometry up to the diagonal weights `x`: its Gram matrix on the
 frame is `diag x`, its length is the paper's `φ(ξ) = (∑ xᵢ ξᵢ²)^{1/2}`, and the three largest
-eigenvalues are positive once the spread is below `1.35`.
+eigenvalues are positive once the spread is below `1.51`.
 -/
 
 open MeasureTheory Metric
@@ -102,9 +102,9 @@ theorem frame_facts (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u) 
     ring
 
 /-- **Three positive axes**. If the eigenvalues are nonnegative, antitone, sum to `7`
-and have spread at most `1.35`, then the three largest are positive. -/
+and have spread at most `1.51`, then the three largest are positive. -/
 theorem axis_pos_of_spread_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hanti : Antitone x) (hd : spread x ≤ 1.35) : 0 < x 0 ∧ 0 < x 1 ∧ 0 < x 2 := by
+    (hanti : Antitone x) (hd : spread x ≤ 1.51) : 0 < x 0 ∧ 0 < x 1 ∧ 0 < x 2 := by
   have hpos2 : 0 < x 2 := by
     by_contra h
     rw [not_lt] at h
@@ -118,7 +118,7 @@ theorem axis_pos_of_spread_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
     have h6 : x 6 = 0 := le_antisymm (le_trans (hanti (show (2 : Fin 7) ≤ 6 by decide)) h2.le)
         (hx 6)
     rw [Fin.sum_univ_seven] at hsum
-    rw [spread, Fin.sum_univ_seven, show (1.35 : ℝ) = 27 / 20 by norm_num,
+    rw [spread, Fin.sum_univ_seven, show (1.51 : ℝ) = 151 / 100 by norm_num,
       div_le_iff₀ (by norm_num : (0 : ℝ) < 7)] at hd
     rw [h2, h3, h4, h5, h6] at hsum hd
     nlinarith [sq_nonneg (x 0 - x 1), hd, hsum]

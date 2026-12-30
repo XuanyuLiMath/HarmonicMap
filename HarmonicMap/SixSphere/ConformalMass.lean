@@ -3,7 +3,7 @@ module
 public import HarmonicMap.SixSphere.MeanEnergy
 
 /-!
-# II.1.3: the constraint on the masses `G_i`
+# II.1.3 and III.1.3: the constraint on the masses `G_i`
 
 `main.tex` lines 1059–1062. For an orthonormal basis `e` of the source and `G_i = ∫ |Z_{e_i}|²`,
 the stress identity (E.3) gives `∑ w_i G_i = 3 E / 7 - (5/2) ∫ |∇u|² P_w` with the quadratic
@@ -168,7 +168,7 @@ theorem weighted_quadratic_moments (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {
 /-- **The constraint on the masses `G_i = ∫ |Z_{e_i}|²`**, in place of the paper's bound for four
 entries (`main.tex` lines 1059–1062): for weights `0 ≤ w_i ≤ 1` of sum `3`, `∑ w_i G_i` differs from
 `3 E / 7` by at most `(5/2) √(8/147) ‖Π₂ |∇u|²‖`. -/
-theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
+theorem sum_weight_conformalMass_le_of_six_le (hk : 6 ≤ k) (hu : IsStableLink 6 k u)
     (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {w : Fin 7 → ℝ} (h0 : ∀ i, 0 ≤ w i)
     (h1 : ∀ i, w i ≤ 1) (hw : ∑ i, w i = 3) :
     ((∑ i, w i * ∫ ξ, ‖conformalField u (e i) ξ‖ ^ 2 ∂(sphereMeasure (𝔼 6)))
@@ -177,9 +177,7 @@ theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
         - (21 + 11 * ((k : ℝ) - 6)) / 81 * linkEnergy u ^ 2) := by
   have hs := hu.toIsSmoothLink
   have hh := hu.harmonic
-  have hj : (0 : ℝ) ≤ (k : ℝ) - 6 := by
-    have : (7 : ℝ) ≤ k := by exact_mod_cast hk
-    linarith
+  have hj : (0 : ℝ) ≤ (k : ℝ) - 6 := sub_nonneg.mpr (by exact_mod_cast hk)
   obtain ⟨P, hP, hP', hPe⟩ := exists_weighted_quadratic e hw
   obtain ⟨m1, m2⟩ := weighted_quadratic_moments e h0 h1 hw
   have hec : Continuous fun ξ : sphere (0 : 𝔼 6) 1 => gradNormSq (homExt u) ξ :=
@@ -269,7 +267,7 @@ theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
     simp only [e1, e5]
     rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hw, e2]
     ring
-  have hY := energy_variance_le (by omega : 6 ≤ k) hu
+  have hY := energy_variance_le hk hu
   have hV : 0 ≤ energySq u - linkEnergy u ^ 2 := sub_nonneg.mpr (sq_linkEnergy_le hs.contDiffOn)
   have hZ : 0 ≤ stressMass u := integral_nonneg fun ξ => stressNormSq_nonneg hs ξ.2
   rw [h6]
@@ -281,5 +279,15 @@ theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
       - (21 + 11 * ((k : ℝ) - 6)) / 81 * linkEnergy u ^ 2 := hY.trans' (by positivity)
   have a5 := mul_le_mul_of_nonneg_left m2 a4
   linarith
+
+/-- The higher-target case of the weighted mass constraint in II.1.3. -/
+theorem sum_weight_conformalMass_le (hk : 7 ≤ k) (hu : IsStableLink 6 k u)
+    (e : OrthonormalBasis (Fin 7) ℝ (𝔼 6)) {w : Fin 7 → ℝ} (h0 : ∀ i, 0 ≤ w i)
+    (h1 : ∀ i, w i ≤ 1) (hw : ∑ i, w i = 3) :
+    ((∑ i, w i * ∫ ξ, ‖conformalField u (e i) ξ‖ ^ 2 ∂(sphereMeasure (𝔼 6)))
+        - 3 / 7 * linkEnergy u) ^ 2 * ((63 + 18 * ((k : ℝ) - 6)) / 81)
+      ≤ 50 / 147 * ((355 / 72 + 25 / 27 * ((k : ℝ) - 6)) * linkEnergy u
+        - (21 + 11 * ((k : ℝ) - 6)) / 81 * linkEnergy u ^ 2) :=
+  sum_weight_conformalMass_le_of_six_le (by omega) hu e h0 h1 hw
 
 end HarmonicMap

@@ -5,7 +5,7 @@ public import HarmonicMap.SixSphere.LengthCrossing
 /-!
 # The four inverse-moment comparisons (E.IM)
 
-`main.tex` lines 3464–3516.  For `x_i ≥ 0`, `∑ x_i = 7` and `d = spread x ≤ 1.35`, the negative
+`main.tex` lines 3464–3516.  For `x_i ≥ 0`, `∑ x_i = 7` and `d = spread x ≤ 1.51`, the negative
 moments of `φ = (∑ x_i ξ_i²)^{1/2}` on `S⁶` satisfy the reverse-Hölder bound
 `χ_i ≤ chiRatioBound(m)·Γ_i²` for `2 < m ≤ k_i`; the diagonal bound `ν_ii ≤ b(x_i)·χ_i·Γ_i²`; and
 the Cauchy bound `ν_ij ≤ √ν_ii·√ν_jj` for `i ≠ j`.  The reverse-Hölder bound is imported from the
@@ -41,7 +41,7 @@ theorem lengthChi_nonneg (i : Fin 7) : 0 ≤ lengthChi x i := by
 
 /-- (E.IM, Cauchy) `ν_ij ≤ √ν_ii·√ν_jj` for `i ≠ j`. -/
 theorem lengthNu_le_sqrt (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i j : Fin 7) (hij : i ≠ j) :
+    (hd : spread x ≤ 1.51) (i j : Fin 7) (hij : i ≠ j) :
     lengthNu x i j ≤ Real.sqrt (lengthNuDiag x i) * Real.sqrt (lengthNuDiag x j) := by
   have hnu := bridgeNu hx hsum hd hij
   have hdi : lengthNuDiag x i
@@ -58,7 +58,7 @@ theorem lengthNu_le_sqrt (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
 
 /-- `ν_ii · μ_i ≤ b(x_i) · χ_i` (`main.tex` lines 3516–3531). -/
 theorem lengthNuDiag_mu_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i : Fin 7) :
+    (hd : spread x ≤ 1.51) (i : Fin 7) :
     lengthNuDiag x i * ((7 + 2 * x i) / 9) ≤ bVal (x i) * lengthChi x i := by
   set μ : ℝ := (7 + 2 * x i) / 9 with hμdef
   have hμpos : 0 < μ := by rw [hμdef]; have := hx i; positivity
@@ -110,7 +110,7 @@ theorem lengthNuDiag_mu_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
 
 /-- (E.IM, diagonal) `ν_ii ≤ b(x_i)·χ_i·Γ_i²`. -/
 theorem lengthNuDiag_le (hx : ∀ i, 0 ≤ x i) (hsum : ∑ i, x i = 7)
-    (hd : spread x ≤ 1.35) (i : Fin 7) :
+    (hd : spread x ≤ 1.51) (i : Fin 7) :
     lengthNuDiag x i ≤ bVal (x i) * lengthChi x i * lengthGamma x i ^ 2 := by
   have hμpos : (0:ℝ) < (7 + 2 * x i) / 9 := by have := hx i; positivity
   have hNμ := lengthNuDiag_mu_le hx hsum hd i

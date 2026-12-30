@@ -211,7 +211,7 @@ theorem variance_pairwise {ι : Type*} [Fintype ι] (p a : ι → ℝ) (hp : ∑
 /-- The angular defect `ℐ = d - ∫ |dφ|²` has the pairwise form
 `ℐ = (1/98) ∑_{i,j} x_i x_j (x_i - x_j)(χ_j - χ_i)`, and is nonnegative. -/
 theorem angularDefect_eq (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    (hd : spread x ≤ 1.35) :
+    (hd : spread x ≤ 1.51) :
     angularDefect u x
         = (1 / 98) * ∑ i, ∑ j, x i * x j * ((x i - x j) * (lengthChi x j - lengthChi x i)) ∧
       0 ≤ angularDefect u x := by
@@ -271,7 +271,7 @@ theorem gamma_ratio_bound {xi xj gi gj ν D cc : ℝ} (hxi : 0 < xi) (hxj : 0 < 
 /-- The weighted variance of the inverse length moments is controlled by the defect:
 `∑ (x_i/7) (Γ_i⁻¹ - ḡ)² ≤ c ℐ` when `ν_ij ≤ 18 c (Γ_i Γ_j)²`. -/
 theorem variance_le_defect (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    (hd : spread x ≤ 1.35) {c : ℝ} (_hc : 0 ≤ c)
+    (hd : spread x ≤ 1.51) {c : ℝ} (_hc : 0 ≤ c)
     (hnu : ∀ i j, i ≠ j → lengthNu x i j ≤ 18 * c * (lengthGamma x i * lengthGamma x j) ^ 2) :
     ∑ i, x i / 7 * ((lengthGamma x i)⁻¹ - ∑ j, x j / (7 * lengthGamma x j)) ^ 2
       ≤ c * angularDefect u x := by

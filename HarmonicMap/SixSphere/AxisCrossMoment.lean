@@ -97,7 +97,7 @@ theorem measurable_gammaResidual (i : Fin 7) :
 
 /-- Integrability of `h_i²` on the sphere. -/
 theorem integrable_gammaResidual_sq (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    (hd : spread x ≤ 1.35) (i : Fin 7) :
+    (hd : spread x ≤ 1.51) (i : Fin 7) :
     Integrable (fun ξ : sphere (0 : 𝔼 6) 1 =>
       (⟪e i, (ξ : 𝔼 6)⟫
         * (‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹ / lengthGamma x i - 1)) ^ 2)
@@ -120,7 +120,7 @@ theorem integrable_gammaResidual_sq (hF : IsSingularFrame u e x) (hs : 0 < first
 
 /-- `7 ∫ h_i² = χ_i / Γ_i² - 1`. -/
 theorem integral_gammaResidual_sq (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    (hd : spread x ≤ 1.35) (i : Fin 7) :
+    (hd : spread x ≤ 1.51) (i : Fin 7) :
     7 * ∫ ξ, (⟪e i, (ξ : 𝔼 6)⟫
         * (‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹ / lengthGamma x i - 1)) ^ 2
       ∂(sphereMeasure (𝔼 6)) = lengthChi x i / lengthGamma x i ^ 2 - 1 := by
@@ -162,7 +162,7 @@ theorem integral_gammaResidual_sq (hF : IsSingularFrame u e x) (hs : 0 < firstHa
 
 /-- `h_i ∈ L²`. -/
 theorem memLp_gammaResidual (hF : IsSingularFrame u e x) (hs : 0 < firstHarmonicMass u)
-    (hd : spread x ≤ 1.35) (i : Fin 7) :
+    (hd : spread x ≤ 1.51) (i : Fin 7) :
     MemLp (fun ξ : sphere (0 : 𝔼 6) 1 =>
       ⟪e i, (ξ : 𝔼 6)⟫ * (‖normalizedHarmonic u (ξ : 𝔼 6)‖⁻¹ / lengthGamma x i - 1)) 2
       (sphereMeasure (𝔼 6)) :=

@@ -139,7 +139,7 @@ theorem rho_mono (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (i : Fin 7) :
 
 /-- **Chebyshev correlation** for `x_i > 0`:
 `(∫ J/(1+x_i t)²)(∫ P) ≤ (∫ J/(1+x_i t))(∫ (1+x_i t)⁻¹ P)` with `P = (1+μ_i t)^{-9/2}`. -/
-theorem chebyshev_corr (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem chebyshev_corr (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) (hxi : 0 < x i) :
     (∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) ^ 2)
         * (∫ t in Ioi (0:ℝ), (1 + (7 + 2 * x i) / 9 * t) ^ (-(9:ℝ)/2))
@@ -280,7 +280,7 @@ theorem chebyshev_corr (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spr
   nlinarith [this]
 
 /-- Cauchy–Schwarz on the Laplace side: `((9/2)∫ J/((1+x_i t)(1+x_j t)))² ≤ N_i N_j`. -/
-theorem lengthNu_sq_le (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem lengthNu_sq_le (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i j : Fin 7) :
     ((9/2) * ∫ t in Ioi (0:ℝ), jKer x t / ((1 + x i * t) * (1 + x j * t))) ^ 2
       ≤ ((9/2) * ∫ t in Ioi (0:ℝ), jKer x t / (1 + x i * t) ^ 2)
@@ -349,7 +349,7 @@ private theorem integrable_sqrtinv_lower {μ : ℝ} (hμ : 0 < μ) :
     exact Real.rpow_le_rpow_of_exponent_le hMt (by norm_num)
 
 /-- **Tangent–line bound** (`main.tex` line 3477): `1 ≤ μ_i Γ_i²`, `μ_i = (7+2x_i)/9`. -/
-theorem lengthGamma_tangent (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem lengthGamma_tangent (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) : 1 ≤ (7 + 2 * x i) / 9 * lengthGamma x i ^ 2 := by
   set μ : ℝ := (7 + 2 * x i) / 9 with hμdef
   have hμpos : 0 < μ := by rw [hμdef]; have := hx i; positivity
@@ -373,7 +373,7 @@ theorem lengthGamma_tangent (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd 
   exact this
 
 /-- (E.IM, positivity) `Γ_i > 0` from the tangent–line bound. -/
-theorem lengthGamma_pos_lap (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.35)
+theorem lengthGamma_pos_lap (hx : ∀ k, 0 ≤ x k) (hsum : ∑ k, x k = 7) (hd : spread x ≤ 1.51)
     (i : Fin 7) : 0 < lengthGamma x i := by
   have htan := lengthGamma_tangent hx hsum hd i
   have hμpos : (0:ℝ) < (7 + 2 * x i) / 9 := by have := hx i; positivity

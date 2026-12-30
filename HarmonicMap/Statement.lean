@@ -32,20 +32,23 @@ public import HarmonicMap.Sphere.Measure
 # Headline statements
 
 Smooth version of `th:main` (`main.tex` lines 95–109; scope in `CLAUDE.md`), cases `n = 4`,
-`k = 3` (`main_n4`), `n = 5`, `k = 4` (`main_n5`), `n = 6`, `k = 5` (`main_n6`) and `n = 7`, `k ≥ 7`
-(`main_n7_high`), and the intermediate statements:
+`k = 3` (`main_n4`), `n = 5`, `k = 4` (`main_n5`), `n = 6`, `k = 5` (`main_n6`), `n = 7`, `k ≥ 7`
+(`main_n7_high`) and `n = 7`, `k = 6` (`main_n7_self`), the two cases with `n = 7` together
+(`main_n7`), and the intermediate statements:
 
 * `link_of_homogeneous`: the smooth half of `pr:link` (`main.tex` lines 232–271), for every `d`;
 * `link_classification_d3`: `pr:low` for `d = k = 3` (`main.tex` lines 404–410);
 * `link_classification_d4`: `pr:low` for `d = k = 4` (`main.tex` lines 404–435);
 * `link_classification_d5`: `pr:five`, `d = k = 5` (`main.tex` lines 438–831);
-* `link_classification_d6_high`: `pr:high`, `d = 6`, `k ≥ 7` (`main.tex` lines 833–2619).
+* `link_classification_d6_high`: `pr:high`, `d = 6`, `k ≥ 7` (`main.tex` lines 833–2619);
+* `link_classification_d6_self`: `pr:self`, `d = k = 6` (`main.tex` lines 4179–22637).
 
 `radial_projection_satisfies_hypotheses` and, for `n = 7`, `k ≥ 7`,
 `radial_isometry_satisfies_hypotheses` say that the maps `x ↦ A (x / |x|)` satisfy the hypotheses of
 the headlines, so these are not vacuous.
 
-All proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
+The statements `link_classification_d6_self`, `main_n7_self` and `main_n7` are not proved yet. All
+other proofs are written in full and use only proved lemmas from the imported files: `#print axioms`
 reports only `propext`, `Classical.choice` and `Quot.sound`. The proof of
 `link_classification_d6_high`, from which `main_n7_high` follows, uses one lemma for each chapter of
 Part II of `main.tex`; they are in `HarmonicMap/SixSphere/`. Definitions are in `HarmonicMap/Defs/`.
@@ -366,5 +369,38 @@ theorem radial_isometry_satisfies_hypotheses (k : ℕ) (hk : 7 ≤ k)
       ∃ x y : EuclideanSpace ℝ (Fin 7), x ≠ 0 ∧ y ≠ 0 ∧
         toEuclideanLin O (‖x‖⁻¹ • x) ≠ toEuclideanLin O (‖y‖⁻¹ • y) :=
   isStableTangentMap_radialIsometry k hk O hO
+
+/-- **`pr:self`.** A nonconstant smooth link `u : S⁶ → S⁶` satisfying `eq:link` is the restriction
+of an orthogonal map. For `d = 6` the shift is `h = 25/4`, so `H(W) ≥ 0` says that the first Jacobi
+eigenvalue of `u` is at least `-25/4`, as in the paper. -/
+theorem link_classification_d6_self (u : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin 7))
+    (hu : IsStableLink 6 6 u)
+    (hnc : ∃ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1,
+      ∃ η ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ ≠ u η) :
+    ∃ A : Matrix (Fin 7) (Fin 7) ℝ, Aᵀ * A = 1 ∧
+      ∀ ξ ∈ sphere (0 : EuclideanSpace ℝ (Fin 7)) 1, u ξ = toEuclideanLin A ξ := by
+  sorry
+
+/-- **Smooth `th:main` (1), `n = 7`, `k = 6`.** A nonconstant smooth stable harmonic map
+`U : ℝ⁷ \ {0} → S⁶`, homogeneous of degree zero, is `x ↦ A (x / |x|)` for an orthogonal `A`. By
+`radial_projection_satisfies_hypotheses` with `k = 6` these maps satisfy the hypotheses. -/
+theorem main_n7_self (U : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin 7))
+    (hU : IsStableTangentMap 7 6 U)
+    (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
+    ∃ A : Matrix (Fin 7) (Fin 7) ℝ, Aᵀ * A = 1 ∧
+      ∀ x, x ≠ 0 → U x = toEuclideanLin A (‖x‖⁻¹ • x) := by
+  sorry
+
+/-- **Smooth `th:main`, `n = 7`, every `k ≥ 6`.** A nonconstant smooth stable harmonic map
+`U : ℝ⁷ \ {0} → S^k`, homogeneous of degree zero, is `x ↦ O (x / |x|)` for an isometric embedding
+`O : ℝ⁷ → ℝ^{k+1}`; for `k = 6` this says that `O` is orthogonal. It is `main_n7_self` for `k = 6`
+and `main_n7_high` for `k ≥ 7`. -/
+theorem main_n7 (k : ℕ) (hk : 6 ≤ k)
+    (U : EuclideanSpace ℝ (Fin 7) → EuclideanSpace ℝ (Fin (k + 1)))
+    (hU : IsStableTangentMap 7 k U)
+    (hnc : ∃ x y, x ≠ 0 ∧ y ≠ 0 ∧ U x ≠ U y) :
+    ∃ O : Matrix (Fin (k + 1)) (Fin 7) ℝ, Oᵀ * O = 1 ∧
+      ∀ x, x ≠ 0 → U x = toEuclideanLin O (‖x‖⁻¹ • x) := by
+  sorry
 
 end HarmonicMap
